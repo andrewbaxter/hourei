@@ -30,7 +30,6 @@ import Law.L356AC0000000059.Art52_35
   持株会社）のいずれかについて第一号又は第二号に当たるものとする。 -/
 
 -- PLACEHOLDER 417AC0000000086:107/2/2/5 «第十六条の二の四_当該銀行持株会社の株式等»
--- lint: allow reference 16_2_4/2 「同項第二号に掲げる会社分割により承継する資産又は負債」は第二項が帳簿価額の基準を定める額の範囲を述べるもので、第二号の判断（イ・ロ）を用いない。その額は当該銀行持株会社が事業の一部を承継する立場（«第十六条の二の四_立場»）である場合の事実 «第十六条の二の四_承継する資産の付すこととなる帳簿価額» 等として読む（旧符号化は第二号が引用する記録を読んでいた。）。
 
 open Horei «銀行法»
 
@@ -50,7 +49,7 @@ inductive «第十六条の二の四_当該銀行持株会社の立場» where
   | «事業の一部を承継する»
   deriving Repr, DecidableEq
 attribute [provision "16_2_4/1", term "事業の一部を承継させ" en "has part of its business succeeded to"] «銀行法施行令».«第十六条の二の四_当該銀行持株会社の立場».«事業の一部を承継させる»
-attribute [provision "16_2_4/1", term "承継する" en "succeeds to it"] «銀行法施行令».«第十六条の二の四_当該銀行持株会社の立場».«事業の一部を承継する»
+attribute [provision "16_2_4/1", term "承継する" context "又は承継するものに限る" en "succeeds to it"] «銀行法施行令».«第十六条の二の四_当該銀行持株会社の立場».«事業の一部を承継する»
 
 /-- 第一項第二号ロ: 当該銀行持株会社が吸収分割会社に対して交付する金銭等の一つ。 -/
 @[provision "16_2_4/1/2/2", term "金銭等" en "money, etc.", entity]
@@ -108,7 +107,7 @@ attribute [provision "16_2_4/2", term "総負債の額" en "amount of total liab
 attribute [provision "16_2_4/1/1", term "承継させる資産" en "assets it has succeeded to"] «銀行法施行令».«第十六条の二の四の事実».«第十六条の二の四_承継させる資産の直前の帳簿価額»
 attribute [provision "16_2_4/1/1", term "承継させる" "負債" en "liabilities it has succeeded to"] «銀行法施行令».«第十六条の二の四の事実».«第十六条の二の四_承継させる負債の直前の帳簿価額»
 attribute [provision "16_2_4/1/2", term "承継する資産" en "assets succeeded to"] «銀行法施行令».«第十六条の二の四の事実».«第十六条の二の四_承継する資産の付すこととなる帳簿価額»
-attribute [provision "16_2_4/1/2", term "承継する" "負債" en "liabilities succeeded to"] «銀行法施行令».«第十六条の二の四の事実».«第十六条の二の四_承継する負債の付すこととなる帳簿価額»
+attribute [provision "16_2_4/1/2", term "承継する" "負債" context "により承継する資産又は負債" en "liabilities succeeded to"] «銀行法施行令».«第十六条の二の四の事実».«第十六条の二の四_承継する負債の付すこととなる帳簿価額»
 attribute [provision "16_2_4/1/2/1", term "当該銀行持株会社が承継する吸収分割会社（会社法第七百五十八条第一号に規定する吸収分割会社をいう。以下この号において同じ。）の債務の額として内閣府令で定める額（ロにおいて「承継債務額」という" en "the amount specified by Cabinet Office Order as the debts of the absorption-type split company succeeded to by the bank holding company (succeeded debt amount)"] «銀行法施行令».«第十六条の二の四の事実».«第十六条の二の四_内閣府令で定める承継債務額»
 attribute [provision "16_2_4/1/2/1", term "当該銀行持株会社が承継する吸収分割会社の資産の額として内閣府令で定める額（ロにおいて「承継資産額」という" en "the amount specified by Cabinet Office Order as the assets of the absorption-type split company succeeded to by the bank holding company (succeeded asset amount)"] «銀行法施行令».«第十六条の二の四の事実».«第十六条の二の四_内閣府令で定める承継資産額»
 attribute [provision "16_2_4/1/2/2", term "当該銀行持株会社が吸収分割会社に対して交付する金銭等" en "money, etc. delivered by the bank holding company to the absorption-type split company"] «銀行法施行令».«第十六条の二の四の事実».«第十六条の二の四_吸収分割会社に対して交付する金銭等»

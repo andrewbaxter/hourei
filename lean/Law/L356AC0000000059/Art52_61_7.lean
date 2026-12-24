@@ -1,4 +1,5 @@
 import Horei
+import Law.L129AC0000000089.Art141
 import Law.L129AC0000000089.Persons
 import Law.L323AC0000000120.Organs
 import Law.L356AC0000000059.Art2
@@ -240,9 +241,10 @@ def «廃業等の届出義務» («行政機関の休日» : List Date) (w : «
     some { obligor := .person «届出をする者»
            owedTo := .organ («権限を行う行政機関» w.«to権限の委任の事実»
              «第五十二条の六十一の七第一項の届出の受理の権限» «電子決済等代行業者»)
-           deadline := Deadline.withinRolled
-             (w.«廃業等の事由に該当することとなつた日» «電子決済等代行業者») «廃業等の届出期間»
-             «行政機関の休日» }
+           deadline := .between (w.«廃業等の事由に該当することとなつた日» «電子決済等代行業者»)
+             (Date.rollForward
+               («民法».«期間の末日» { «期間» := «廃業等の届出期間», «期間の初日» := w.«廃業等の事由に該当することとなつた日» «電子決済等代行業者», «午前零時から始まる» := false })
+               «行政機関の休日» true) }
   else none
 
 /-- 第一項: 電子決済等代行業者が各号のいずれかに該当することとなつたときは、当該各号に定める者のいずれかが

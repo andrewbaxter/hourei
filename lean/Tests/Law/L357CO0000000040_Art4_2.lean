@@ -133,7 +133,7 @@ def «保有表» : List (Ref «民法».«人» × Ref «民法».«人» × Na
 def «個人の世界» (t : List (Ref «民法».«人» × Ref «民法».«人» × Nat)) : «特定関係者の判断の事実» :=
   { «世界» with
     «人としての事実» := fun p => if p = «S» ∨ p = «I» then «個人» else «内国法人»
-    «会社である» := fun p => if p = «K» ∨ p = «J» then false else true
+    «会社である» := fun p => decide («民法».«法人» ((fun p => if p = «S» ∨ p = «I» then «個人» else «内国法人») p)) && ((fun p => if p = «K» ∨ p = «J» then false else true) p)  -- 法人のみが会社
     «株式会社である» := fun p => if p = «K» ∨ p = «J» then false else true
     «一般社団法人である» := fun p => if p = «K» ∨ p = «J» then false else false
     «保有する議決権» := fun p => ((List.range t.length).filter (fun i => (t.getD i («S», «S», 0)).1 == p)).map Ref.mk

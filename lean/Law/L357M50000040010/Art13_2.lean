@@ -38,7 +38,6 @@ import Law.L356AC0000000059.Art47
   （`defines`）。 -/
 
 
--- lint: allow party 13_2/1/1 「当該銀行」は「銀行の子会社である外国銀行」の銀行を指す語であり、本号は外国銀行がその銀行の子会社であること（«銀行の子会社である外国銀行»）で判断する。«第三十七条_事項に係る銀行» は銀行法第三十七条（銀行業の廃止・合併・解散の認可の届出）の事項に係る銀行の定義で、同条の事実を読むが、本条の状況にその事実はなく、本条の事項とは無関係である。
 open Horei «銀行法»
 
 namespace «銀行法施行規則»
@@ -129,7 +128,7 @@ instance (w : «第十条の事実») (v : Ref «業務») :
 
 /-- 第二項: その者を外国銀行支店（法第四十七条第二項により一の銀行とみなされる者）とする外国銀行（この状況の人から
 探す。）。外国銀行支店でなければ空。 -/
-@[provision "13_2/2/1", term "外国銀行支店に係る外国銀行" en "foreign bank pertaining to the branch of a foreign bank"]
+@[provision "13_2/2/1", term "外国銀行支店に係る外国銀行" context "外国銀行支店に係る外国銀行の外国銀行外国営業所（法第四十七条第三項" en "foreign bank pertaining to the branch of a foreign bank"]
 def «外国銀行支店に係る外国銀行» (w : «第四十七条の外国銀行の事実») («外国銀行支店» : Ref «民法».«人») :
     List (Ref «民法».«人») :=
   w.«この状況の人».filter (fun g =>
@@ -164,7 +163,7 @@ instance (w : «第十三条の二の事実») (g : Ref «民法».«人») (v :
 /-! ### 第一項（銀行） -/
 
 /-- 第一項第一号本文: 銀行の子会社である外国銀行（本人）の業務の代理又は媒介を当該銀行が行う。 -/
-@[provision "13_2/1/1", term "銀行の子会社である外国銀行" en "foreign bank that is a subsidiary of the bank"]
+@[provision "13_2/1/1", term "銀行の子会社である外国銀行" context "銀行の子会社である外国銀行の業務（" en "foreign bank that is a subsidiary of the bank"]
 def «銀行の子会社である外国銀行» (w : «第十三条の二の事実») («代理又は媒介» : Ref «業務») : Prop :=
   «子会社» w.«to子会社の事実» (w.«業務を営む者» «代理又は媒介»)
     (w.«代理又は媒介に係る業務を営む者» «代理又は媒介»)
@@ -379,7 +378,7 @@ instance (w : «第十三条の二の事実») (u : Ref «業務») :
 
 /-- 第十三条の二: 法第十条第二項第八号の二に規定する内閣府令で定める外国銀行の業務の代理又は媒介。
 外国銀行支店が行うものは、前項の規定にかかわらず第二項により、その他の銀行が行うものは第一項による。 -/
-@[provision "13_2", term "法第十条第二項第八号の二に規定する内閣府令で定めるもの"
+@[provision "13_2", term "法第十条第二項第八号の二に規定する内閣府令で定めるもの" context "に係る法第十条第二項第八号の二に規定する内閣府令で定めるもの"
     en "agency or intermediary services for foreign banks specified by Cabinet Office Ordinance",
   defines «銀行法».«第八号の二の内閣府令で定める代理又は媒介»]
 def «法第十条第二項第八号の二の内閣府令で定める代理又は媒介» (w : «第十三条の二の事実»)

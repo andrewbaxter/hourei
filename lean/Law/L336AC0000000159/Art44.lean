@@ -37,7 +37,6 @@ import Law.L336AC0000000159.Art42
   未符号化なので符号化しない（GUIDE: 準用される規定が未符号化のときはそこで止める）。
 -/
 
--- lint: allow reference 44/3 「同条第二項から第五項まで」の「同条」は行政不服審査法第三十一条であり、本条第二項ではない（同法は未符号化）。
 
 open Horei
 
@@ -48,7 +47,7 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 /-! ## 実体 -/
 
 /-- 第一項: 処分又はその不作為についての審査請求。 -/
-@[provision "44/1", term "審査請求" en "request for review", entity]
+@[provision "44/1", term "審査請求" context "審査請求に対する裁決" en "request for review", entity]
 structure «第四十四条の審査請求» where
   deriving Repr, DecidableEq
 

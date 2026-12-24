@@ -3,6 +3,8 @@ import Law.L132AC0000000048.Offices
 import Law.L356AC0000000059.Art2
 import Law.L356AC0000000059.Art57
 import Law.L356AC0000000059.Art59
+import Law.L416AC0000000075.Bankruptcy
+import Law.L356AC0000000059.Art21
 
 /-! # 銀行法 第十六条（臨時休業等）
 
@@ -33,7 +35,6 @@ import Law.L356AC0000000059.Art59
 * 第三項は前項の閲覧に供する措置を免除するもので、免除は前項の `«第十六条第二項の閲覧義務»` が本項の
   `«第十六条第三項_公告及び閲覧を要しない»` を呼ぶことで適用している（本項から前項の定義を呼ぶと循環する。）。 -/
 
--- lint: allow reference 16/3 第三項は前項の閲覧に供する措置を免除するもので、免除は前項の «第十六条第二項の閲覧義務» が本項の «第十六条第三項_公告及び閲覧を要しない» を呼ぶことで適用している（本項から前項の定義を呼ぶと循環する。）。
 
 open Horei
 
@@ -44,12 +45,12 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第一項: 銀行の一の営業所における、臨時の業務の休止又はその再開の一。 -/
-@[provision "16/1", term "休止" "再開" en "a suspension or resumption (one event)", entity]
+@[provision "16/1", term "休止" context "一部を休止するときは、直ちに" en "a suspension or resumption (one event; the resumption of the second sentence is treated likewise)", entity]
 structure «第十六条の休止又は再開» where
   deriving Repr, DecidableEq
 
 /-- 第一項: 営業所における臨時の業務の休止又はその再開の別。 -/
-@[provision "16/1", term "休止する" "再開する" en "whether suspending or resuming"]
+@[provision "16/1"]
 inductive «第十六条_休止又は再開» where
   /-- 臨時にその業務の全部又は一部を休止する（第一項前段）。 -/
   | «臨時の休止»
@@ -60,20 +61,20 @@ attribute [provision "16/1", term "臨時にその業務の全部又は一部を
 attribute [provision "16/1", term "臨時にその業務の全部又は一部を休止した営業所においてその業務の全部又は一部を再開する" en "resume all or part of the business at an office where it temporarily suspended all or part of its business"] «銀行法».«第十六条_休止又は再開».«臨時に休止した業務の再開»
 
 /-- 第一項・第四項: 休止し、又は再開する業務の範囲。 -/
-@[provision "16/1", term "全部" "一部" en "all or part"]
+@[provision "16/1"]
 inductive «第十六条_業務の範囲» where
   /-- 業務の全部。 -/
   | «全部»
   /-- 業務の一部。 -/
   | «一部»
   deriving Repr, DecidableEq
-attribute [provision "16/1", term "全部" en "all"] «銀行法».«第十六条_業務の範囲».«全部»
-attribute [provision "16/1", term "一部" en "part"] «銀行法».«第十六条_業務の範囲».«一部»
+attribute [provision "16/1", term "全部" context "臨時にその業務の全部又は一部を休止するときは" en "all"] «銀行法».«第十六条_業務の範囲».«全部»
+attribute [provision "16/1", term "一部" context "臨時にその業務の全部又は一部を休止するときは" en "part"] «銀行法».«第十六条_業務の範囲».«一部»
 
 /-- 第十六条: 銀行であるか、その営業所と定款の公告方法（第二条・第五十七条の事実）、権限の委任（第五十九条）と、
 営業所における臨時の休止又は再開に関する事実。 -/
 @[provision "16", situation]
-structure «第十六条の臨時休業等の事実» extends «第五十七条の事実», «商法».«営業所の事実», «権限の委任の事実» where
+structure «第十六条の臨時休業等の事実» extends «第五十七条の事実», «破産法».«破産法第五条第一項の営業所の事実», «銀行法».«第二十一条第一項の営業所の事実», «権限の委任の事実» where
   /-- 第三項・第四項: その営業所が無人の営業所であるか。 -/
   «第十六条_無人の営業所である» : Ref «商法».«営業所» → Bool
   /-- 休止し、又は再開する営業所。 -/
@@ -109,8 +110,6 @@ structure «第十六条の臨時休業等の事実» extends «第五十七条�
   «第十六条_閲覧が内閣府令で定めるところによる» : Ref «第十六条の休止又は再開» → Bool
 attribute [provision "16/3", term "無人の営業所" en "unstaffed office"] «銀行法».«第十六条の臨時休業等の事実».«第十六条_無人の営業所である»
 attribute [provision "16/1", term "その営業所" en "office where the business is suspended or resumed"] «銀行法».«第十六条の臨時休業等の事実».«第十六条_休止又は再開をする営業所»
-attribute [provision "16/1", term "休止する" "再開する" en "whether suspending or resuming"] «銀行法».«第十六条の臨時休業等の事実».«第十六条_休止又は再開の別»
-attribute [provision "16/1", term "業務の全部又は一部" en "all or part of the business (suspended or resumed)"] «銀行法».«第十六条の臨時休業等の事実».«第十六条_業務の範囲»
 attribute [provision "16/1", term "天災その他のやむを得ない理由により" en "due to a natural disaster or other unavoidable reason"] «銀行法».«第十六条の臨時休業等の事実».«第十六条_天災その他のやむを得ない理由による»
 attribute [provision "16/1", term "内閣府令で定める場合" en "cases specified by Cabinet Office Order"] «銀行法».«第十六条の臨時休業等の事実».«第十六条第一項_内閣府令で定める場合に当たる»
 attribute [provision "16/3", term "その他の内閣府令で定める場合" en "other cases specified by Cabinet Office Order"] «銀行法».«第十六条の臨時休業等の事実».«第十六条第三項_その他の内閣府令で定める場合に当たる»
@@ -297,7 +296,7 @@ instance (w : «第十六条の臨時休業等の事実») (t : Ref «第十六�
 
 /-- 第一項・第四項: 銀行は、直ちに、内閣府令で定めるところにより、当該営業所の店頭に掲示しなければならない
 （後段の再開の場合も同様。第四項の場合を除く。特定の者に対して負うものではない。）。 -/
-@[provision "16/1", term "銀行は、内閣府令で定める場合を除き、天災その他のやむを得ない理由によりその営業所において臨時にその業務の全部又は一部を休止するときは、直ちにその旨を、" "かつ、内閣府令で定めるところにより、当該営業所の店頭に掲示しなければならない"
+@[provision "16/1", term "銀行は、内閣府令で定める場合を除き、天災その他のやむを得ない理由によりその営業所において臨時にその業務の全部又は一部を休止するときは、直ちにその旨を、" "内閣府令で定めるところにより、当該営業所の店頭に掲示しなければならない"
     en "the bank must immediately post a notice to that effect at the office, as specified by Cabinet Office Order"]
 def «第十六条第一項の掲示義務» (w : «第十六条の臨時休業等の事実») («銀行» : Ref «民法».«人»)
     (t : Ref «第十六条の休止又は再開») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=

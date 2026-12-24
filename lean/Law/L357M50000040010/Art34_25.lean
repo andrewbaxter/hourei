@@ -1,4 +1,5 @@
 import Horei
+import Law.L129AC0000000089.Art141
 import Law.L323AC0000000120.Organs
 import Law.L356AC0000000059.Art2
 import Law.L356AC0000000059.Art52_28
@@ -30,7 +31,7 @@ import Law.L357M50000040010.Art19
 * 第二項は「法第五十二条の二十八第三項ただし書の規定による公告の延期」に限る（同条第四項後段において準用する
   場合を含むとはしていない。）ので、同条第三項の公告の義務を負う銀行持株会社について、承認を要する延期の基準と
   なる三月の期間の末日に対する `Deadline.inAdvanceOf` とする（第十九条第四項と同じ。）。銀行持株会社が、法第
-  五十二条の二十八第三項ただし書の承認の権限（`«第五十二条の二十八第三項の承認の権限»`）を行う行政機関（法第
+  五十二条の二十八第三項ただし書の承認の権限（`«銀行法».«第五十二条の二十八第三項の承認の権限»`）を行う行政機関（法第
   五十九条）に対して負う。この権限の定数は法第五十二条の二十八の移行で宣言されなかつたので、本条で宣言する
   （名の文字列 `"銀行法第五十二条の二十八第三項の承認"`）。提出先が金融庁長官等であるかは第五条の `«金融庁長官等»`
   による。
@@ -51,7 +52,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 事実 -/
 
 /-- 第一項・第四項: 別紙様式（及びその第一・第二の別）。様式の内容は e-Gov に本文データがない。 -/
-@[provision "34_25/1", term "別紙様式" en "annexed form"]
+@[provision "34_25/1"]
 inductive «第三十四条の二十五_別紙様式» where
   /-- 別紙様式第十三号第一。 -/
   | «第十三号第一»
@@ -112,11 +113,6 @@ attribute [provision "34_25/2", term "承認申請書に理由書を添付し" a
 attribute [provision "34_25/3", term "当該申請をした銀行持株会社が法第五十二条の二十八第三項ただし書の規定による公告の延期をすることについてやむを得ないと認められる理由があるかどうかを審査" actor "金融庁長官等" en "has examined whether the bank holding company that filed the application has a reason recognized as unavoidable for postponing the public notice under the proviso to Article 52-28, paragraph 3 of the Act"] «銀行法施行規則».«第三十四条の二十五の事実».«第三十四条の二十五_公告の延期についてやむを得ない理由があるかどうかを審査した»
 attribute [provision "34_25/5", term "第十九条第七項第一号ロに掲げる方法" en "method used for the measure (the method listed in Article 19, paragraph 7, item 1(b))"] «銀行法施行規則».«第三十四条の二十五の事実».«第三十四条の二十五_措置に用いた方法»
 attribute [provision "34_25/5", term "インターネットに接続された自動公衆送信装置を使用する" en "device used (uses an automatic public transmission server connected to the Internet)"] «銀行法施行規則».«第三十四条の二十五の事実».«第三十四条の二十五_措置に使用した装置»
-
-/-- 第二項: 法第五十二条の二十八第三項ただし書の公告の延期の承認の権限（内閣総理大臣の権限。法第五十九条により
-委任される。）。 -/
-@[provision "34_25/2", term "公告の延期の承認" en "power to approve postponement of public notice (bank holding company)"]
-def «第五十二条の二十八第三項の承認の権限» : Ref «権限» := named% "銀行法第五十二条の二十八第三項の承認"
 
 /-! ## 第一項 -/
 
@@ -183,10 +179,13 @@ def «第三十四条の二十五第二項_承認申請書提出義務» (w : «
               «書類»).isSome = true ∧
       w.«第三十四条の二十五_公告の延期の承認を受けようとする» «書類» = true then
     some { obligor := .person «銀行持株会社»
-           owedTo := .organ («権限を行う行政機関» w.«to権限の委任の事実» «第五十二条の二十八第三項の承認の権限»
+           owedTo := .organ («権限を行う行政機関» w.«to権限の委任の事実» «銀行法».«第五十二条の二十八第三項の承認の権限»
              «銀行持株会社»)
            deadline := .inAdvanceOf
-             (Period.lastDay («第五十二条の二十八_書類の末日» w.«to第五十二条の二十八の事実» «書類») (.months 3)) }
+             («民法».«期間の末日»
+               { «期間» := .months 3,
+                 «期間の初日» := «第五十二条の二十八_書類の末日» w.«to第五十二条の二十八の事実» «書類»,
+                 «午前零時から始まる» := false }) }
   else none
 
 /-- 第二項の義務を満たす: 期限内に、理由書を添付した承認申請書を金融庁長官等に提出した（義務が生じない場合を含む。）。 -/
@@ -228,7 +227,7 @@ def «第三十四条の二十五第三項_審査義務» (w : «第三十四条
     («書類» : Ref «第五十二条の二十八の書類») («承認申請書» : Ref «第三十四条の二十五第二項の承認申請書») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第三十四条の二十五第三項_承認の申請があつた» w «銀行持株会社» «書類» «承認申請書» then
-    some { obligor := .organ («権限を行う行政機関» w.«to権限の委任の事実» «第五十二条の二十八第三項の承認の権限»
+    some { obligor := .organ («権限を行う行政機関» w.«to権限の委任の事実» «銀行法».«第五十二条の二十八第三項の承認の権限»
              «銀行持株会社»)
            owedTo := .person «銀行持株会社»
            deadline := .continuing }
@@ -272,18 +271,17 @@ instance (w : «第三十四条の二十五の事実») (p : Ref «民法».«�
     en "The summary of the interim consolidated balance sheet, etc. to be publicly notified by a bank holding company under Article 52-28(4) of the Act is as specified in Annexed Form No. 13, Part 2, and that of the consolidated balance sheet, etc. in Annexed Form No. 13-2, Part 2",
   defines part «銀行法».«第五十二条の二十八第三項_内閣府令で定めるところにより公告した»]
 def «第三十四条の二十五第四項_公告した要旨が様式に定めるものである» (w : «第三十四条の二十五の事実»)
-    («銀行持株会社» : Ref «民法».«人») («書類» : Ref «第五十二条の二十八の書類») : Prop :=
+    («書類» : Ref «第五十二条の二十八の書類») : Prop :=
   («第五十二条の二十八第四項_公告方法が日刊新聞紙に掲載する方法である銀行持株会社»
-        w.«to第五十二条の二十八の事実» «銀行持株会社» ∧
-      w.«第五十二条の二十八_書類を作成すべき者» «書類» = «銀行持株会社» ∧
-      w.«第五十二条の二十八_書類の公告した内容» «書類» = .«書類の要旨») →
+        w.«to第五十二条の二十八の事実» (w.«第五十二条の二十八_書類を作成すべき者» «書類») ∧
+      w.«第五十二条の二十八_要旨を公告した» «書類» = true) →
     w.«第三十四条の二十五_公告した要旨を定めた様式» «書類»
       (match w.«第五十二条の二十八_書類の別» «書類» with
       | .«中間連結貸借対照表等» => .«第十三号第二»
       | .«連結貸借対照表等» => .«第十三号の二第二») = true
 
-instance (w : «第三十四条の二十五の事実») (p : Ref «民法».«人») (d : Ref «第五十二条の二十八の書類») :
-    Decidable («第三十四条の二十五第四項_公告した要旨が様式に定めるものである» w p d) := by
+instance (w : «第三十四条の二十五の事実») (d : Ref «第五十二条の二十八の書類») :
+    Decidable («第三十四条の二十五第四項_公告した要旨が様式に定めるものである» w d) := by
   unfold «第三十四条の二十五第四項_公告した要旨が様式に定めるものである»; infer_instance
 
 /-! ## 第五項 -/

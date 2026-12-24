@@ -31,7 +31,6 @@ import Law.L356AC0000000059.Art2
 -/
 
 
--- lint: allow reference 19_5/1 法第二十一条第七項は「参考となるべき事項」の範囲を名指すために引かれ、同項の符号化はその事項を定義せず（開示に努めたかを入力で問う）、同項の努力義務 «第二十一条第七項_開示の努力義務» は参考となるべき事項全般の開示についての別の義務で、本条の四半期ごとの義務の要件ではない。
 
 open Horei «銀行法»
 
@@ -47,7 +46,7 @@ structure «第十九条の五の四半期» where
   deriving Repr, DecidableEq
 
 /-- 第十九条の五: 開示の対象となり得る一の事項。 -/
-@[provision "19_5/1", term "事項" en "matter", entity]
+@[provision "19_5/1", term "事項" context "参考となるべき事項のうち" en "matter", entity]
 structure «第十九条の五の事項» where
   deriving Repr, DecidableEq
 
@@ -70,7 +69,7 @@ structure «第十九条の五の事実» extends «銀行法».«銀行の事�
     («四半期» : Ref «第十九条の五の四半期») → («事項» : Ref «第十九条の五の事項») → Bool
 attribute [provision "19_5/1", term "開示に努め" en "endeavour to disclose"] «銀行法施行規則».«第十九条の五の事実».«第十九条の五_当該事項の開示に努めた»
 attribute [provision "19_5/1", term "四半期ごとに" en "every quarter"] «銀行法施行規則».«第十九条の五の事実».«第十九条の五_四半期»
-attribute [provision "19_5/1", term "事項" en "matters"] «銀行法施行規則».«第十九条の五の事実».«第十九条の五_四半期の事項»
+attribute [provision "19_5/1", term "事項" context "参考となるべき事項のうち" en "matters"] «銀行法施行規則».«第十九条の五の事実».«第十九条の五_四半期の事項»
 attribute [provision "19_5/1", term "法第二十一条第七項に規定する預金者その他の顧客が当該銀行及びその子会社等の業務及び財産の状況を知るために参考となるべき事項" en "matters prescribed in Article 21(7) of the Act which serve as reference for depositors and other customers to know the state of business and assets of the bank and its subsidiaries, etc."] «銀行法施行規則».«第十九条の五の事実».«第十九条の五_顧客が業務及び財産の状況を知るために参考となるべき事項である»
 attribute [provision "19_5/1", term "特に重要なもの" en "particularly important ones"] «銀行法施行規則».«第十九条の五の事実».«第十九条の五_特に重要なものである»
 attribute [provision "19_5/1", term "金融庁長官が別に定める事項" en "matters separately specified by the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第十九条の五の事実».«第十九条の五_金融庁長官が別に定める事項である»

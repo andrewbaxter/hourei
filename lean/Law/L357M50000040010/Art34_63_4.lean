@@ -1,4 +1,5 @@
 import Horei
+import Law.L129AC0000000089.Art141
 import Law.L129AC0000000089.Persons
 import Law.L417AC0000000086.Company
 import Law.L356AC0000000059.Art2
@@ -162,7 +163,8 @@ instance (w : «第三十四条の六十三の四の添付書類の事実») (c 
 def «第三十四条の六十三の四_申請の日前三月以内に発行された» («申請の日» : Date)
     (c : Option Date) : Prop :=
   match c with
-  | some f => withinPeriod f «第三十四条の六十四の四_官公署が証明する書類の発行の期間» «申請の日»
+  | some f => f ≤ «申請の日» ∧ ¬ «民法».«期間が満了した»
+      { «期間» := «第三十四条の六十四の四_官公署が証明する書類の発行の期間», «期間の初日» := f, «午前零時から始まる» := false } «申請の日»
   | none => True
 
 instance («申請の日» : Date) (c : Option Date) :
@@ -193,7 +195,6 @@ instance (w : «第三十四条の六十三の四の添付書類の事実») (a 
     Decidable («第三十四条の六十三の四第二号の書類» w a p) := by
   unfold «第三十四条の六十三の四第二号の書類»; infer_instance
 
--- lint: allow reference 34_63_4/1/3 「前号に掲げる書類が当該役員の旧氏及び名を証するものでないとき」は前号の書類の内容（旧氏及び名を証するか）を問うもので、前号の添付の有無の判断ではない
 /-- 第三号: 役員の旧氏及び名を当該役員の氏名に併せて登録申請書に記載した場合において、前号に掲げる書類が当該役員
 の旧氏及び名を証するものでないときは、当該旧氏及び名を証する書面。 -/
 @[provision "34_63_4/1/3", term "役員の旧氏及び名を当該役員の氏名に併せて登録申請書に記載した場合において、前号に掲げる書類が当該役員の旧氏及び名を証するものでないときは、当該旧氏及び名を証する書面"
@@ -471,13 +472,14 @@ instance (w : «第三十四条の六十三の四の添付書類の事実») (p 
 @[provision "34_63_4/1", term "法第五十二条の六十の四第二項第三号に規定する内閣府令で定める書類は、次に掲げる書類（官公署が証明する書類については、申請の日前三月以内に発行されたものに限る。）とする。ただし、銀行等が法第五十二条の六十の三の登録の申請をする場合は、この限りでない"
     en "the documents specified by Cabinet Office Order under Article 52-60-4(2)(iii) of the Act are the following documents (those certified by a public agency limited to ones issued within three months before the application date); this does not apply where a bank, etc. applies for the registration under Article 52-60-3 of the Act", defines «銀行法».«第五十二条の六十の四第二項第三号_内閣府令で定める書類»]
 def «第三十四条の六十三の四の書類が添付されている» (w : «第三十四条の六十三の四の添付書類の事実»)
-    («登録申請者» : Ref «民法».«人») («登録申請書» : Ref «第五十二条の六十の四の登録申請書») : Prop :=
-  «第三十四条の六十三の四ただし書_銀行等が登録の申請をする» w «登録申請者» ∨
-  «第三十四条の六十三の四_各号の書類» w «登録申請者» «登録申請書»
+    («登録申請書» : Ref «第五十二条の六十の四の登録申請書») : Prop :=
+  ∃ «登録申請者» ∈ w.«この状況の人»,
+    «第五十二条の六十の四_登録申請者» w.«to第五十二条の六十の四の登録申請の事実» «登録申請者» ∧
+    («第三十四条の六十三の四ただし書_銀行等が登録の申請をする» w «登録申請者» ∨
+      «第三十四条の六十三の四_各号の書類» w «登録申請者» «登録申請書»)
 
-instance (w : «第三十四条の六十三の四の添付書類の事実») (p : Ref «民法».«人»)
-    (a : Ref «第五十二条の六十の四の登録申請書») :
-    Decidable («第三十四条の六十三の四の書類が添付されている» w p a) := by
+instance (w : «第三十四条の六十三の四の添付書類の事実») (a : Ref «第五十二条の六十の四の登録申請書») :
+    Decidable («第三十四条の六十三の四の書類が添付されている» w a) := by
   unfold «第三十四条の六十三の四の書類が添付されている»; infer_instance
 
 end «銀行法施行規則»

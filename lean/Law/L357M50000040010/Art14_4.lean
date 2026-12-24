@@ -21,7 +21,6 @@ import Law.L356AC0000000059.Art13
   `«第十四条の四_当該銀行と特殊の関係のある者»` がその判断である（`defines` 属性を参照）。
 -/
 
--- lint: allow party 14_4/1 本条は法第十三条の「当該銀行と内閣府令で定める特殊の関係のある者」を定める側であり（`defines` 属性）、法第十三条の定義は本条の答えを入力として読むので、本条から呼ぶと循環する。
 
 open Horei «銀行法»
 
@@ -61,11 +60,7 @@ instance (w : «第十四条の四の事実») (p c : Ref «民法».«人») : 
 当該銀行の子法人等とする。 -/
 @[provision "14_4/1", term "法第十三条第二項前段に規定する当該銀行と内閣府令で定める特殊の関係のある者は、当該銀行の子法人等（令第四条の二第二項に規定する子法人等をいい、金融庁長官が定める者を除く。次条第二項第二号及び第十四条の六の二において同じ。）とする" en "the person having a special relationship with the bank specified by Cabinet Office Order under the first sentence of Article 13(2) of the Act is a subsidiary entity of the bank", defines «銀行法».«第十三条の事実».«銀行と内閣府令で定める特殊の関係のある者に該当する»]
 def «第十四条の四_当該銀行と特殊の関係のある者» (w : «第十四条の四の事実»)
-    («当該銀行» «特殊の関係のある者» : Ref «民法».«人») : Prop :=
-  «銀行法».«銀行» w.«to銀行の事実» «当該銀行» ∧ «第十四条の四_子法人等» w «当該銀行» «特殊の関係のある者»
-
-instance (w : «第十四条の四の事実») (b c : Ref «民法».«人») :
-    Decidable («第十四条の四_当該銀行と特殊の関係のある者» w b c) := by
-  unfold «第十四条の四_当該銀行と特殊の関係のある者»; infer_instance
+    («当該銀行» «特殊の関係のある者» : Ref «民法».«人») : Bool :=
+  decide («銀行法».«銀行» w.«to銀行の事実» «当該銀行» ∧ «第十四条の四_子法人等» w «当該銀行» «特殊の関係のある者»)
 
 end «銀行法施行規則»

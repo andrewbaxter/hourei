@@ -50,8 +50,8 @@ inductive «第十五条の四の取引又は行為の別» where
   | «当該会社による事業の一部の譲渡»
   deriving Repr, DecidableEq
 attribute [provision "15_4/1/1", term "議決権の取得" en "acquisition of voting rights"] «銀行法施行令».«第十五条の四の取引又は行為の別».«会社等の議決権の取得»
-attribute [provision "15_4/1/2", term "合併" en "merger"] «銀行法施行令».«第十五条の四の取引又は行為の別».«当該会社を当事者とする合併»
-attribute [provision "15_4/1/3", term "会社分割" en "company split"] «銀行法施行令».«第十五条の四の取引又は行為の別».«当該会社を当事者とする会社分割»
+attribute [provision "15_4/1/2", term "合併" context "を当事者とする合併" en "merger"] «銀行法施行令».«第十五条の四の取引又は行為の別».«当該会社を当事者とする合併»
+attribute [provision "15_4/1/3", term "会社分割" context "を当事者とする会社分割" en "company split"] «銀行法施行令».«第十五条の四の取引又は行為の別».«当該会社を当事者とする会社分割»
 attribute [provision "15_4/1/4", term "事業の一部の譲渡" en "transfer of part of the business"] «銀行法施行令».«第十五条の四の取引又は行為の別».«当該会社による事業の一部の譲渡»
 
 /-- 第一項: 法第五十二条の九第一項第三号の取引又は行為に当たるかの判断に必要な事実。法第五十二条の九の事実
@@ -74,7 +74,7 @@ structure «第十五条の四の事実» extends «第五十二条の九の事�
   問う。）。 -/
   «当該会社分割により事業の一部を承継させる» : Ref «主要株主となる取引等» → Bool
 attribute [provision "15_4/1", term "次に掲げる取引又は行為" en "is one of the following transactions or acts"] «銀行法施行令».«第十五条の四の事実».«第十五条の四_次に掲げる取引又は行為である»
-attribute [provision "15_4/1/1", term "会社等" en "company, etc. whose voting rights are acquired"] «銀行法施行令».«第十五条の四の事実».«議決権の取得の対象となる会社等»
+attribute [provision "15_4/1/1", term "会社等" context "銀行以外の会社等" en "company, etc. whose voting rights are acquired"] «銀行法施行令».«第十五条の四の事実».«議決権の取得の対象となる会社等»
 attribute [provision "15_4/1/2", term "当該合併後も当該会社が存続する" en "the company survives the merger"] «銀行法施行令».«第十五条の四の事実».«当該合併後も当該会社が存続する»
 attribute [provision "15_4/1/1", term "担保権の実行による株式又は持分の取得その他の内閣府令で定める事由" en "grounds specified by Cabinet Office Ordinance, such as acquisition of shares or equity by enforcement of a security interest"] «銀行法施行令».«第十五条の四の事実».«担保権の実行による株式又は持分の取得その他の内閣府令で定める事由による»
 attribute [provision "15_4/1/3", term "当該会社分割により事業の一部を承継させる" en "the company has part of its business succeeded through the company split"] «銀行法施行令».«第十五条の四の事実».«当該会社分割により事業の一部を承継させる»

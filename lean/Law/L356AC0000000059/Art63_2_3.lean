@@ -10,7 +10,7 @@ import Law.L356AC0000000059.Art63_2_2
 読み方（関係による符号化。`Horei.Relation`）:
 
 * 一の財産上の利益は実体（`«第六十三条の二の三の財産上の利益»`）であり、その利益に係る前条の違反行為
-  （前条の `«第六十三条の二の二の違反行為»`）、利益を受けた者（人）、没収することができない部分の価額、混和の
+  （前条の `«第六十三条の二の二の違反の事実»`）、利益を受けた者（人）、没収することができない部分の価額、混和の
   事実はその利益の事実とする。状況 `«第六十三条の二の三の事実»` は前条の `«第六十三条の二の二の事実»` を拡張する。
 * 「前条の場合」は、この状況の人のうちにその違反行為について前条の罪を犯した者（`«第六十三条の二の二の違反があつた»`）が
   あることとする。「犯人」は利益を受けた者がその違反行為について前条の罪を犯した者であること、「情を知つた第三者」は
@@ -57,9 +57,9 @@ attribute [provision "63_2_3/2", applies "323AC0000000025:209_2/2" reading "混�
 
 /-- 第六十三条の二の三の判断に必要な、財産上の利益とその上に存在する権利に関する事実（前条の事実を拡張する。）。 -/
 @[provision "63_2_3", situation]
-structure «第六十三条の二の三の事実» extends «第六十三条の二の二の事実» where
+structure «第六十三条の二の三の事実» extends «第六十三条の二の二の事実», «民法».«人の事実» where
   /-- その利益に係る前条の違反行為。 -/
-  «第六十三条の二の三_違反行為» : Ref «第六十三条の二の三の財産上の利益» → «第六十三条の二の二の違反行為»
+  «第六十三条の二の三_違反行為» : Ref «第六十三条の二の三の財産上の利益» → «第六十三条の二の二の違反の事実»
   /-- その利益を受けた者。 -/
   «第六十三条の二の三_利益を受けた者» : Ref «第六十三条の二の三の財産上の利益» → Ref «民法».«人»
   /-- 受けた者が情を知つて受けたか（受けた者が犯人でないときに問う。）。 -/
@@ -83,8 +83,8 @@ attribute [provision "63_2_3/1", term "犯人又は情を知つた第三者" en 
 attribute [provision "63_2_3/1", term "その価額" en "its value (of the part that cannot be forfeited)"] «銀行法».«第六十三条の二の三の事実».«第六十三条の二の三_没収することができない部分の価額»
 attribute [provision "63_2_3/1", term "情を知つた" en "with knowledge (received the benefit)"] «銀行法».«第六十三条の二の三の事実».«第六十三条の二の三_情を知つて受けた»
 attribute [provision "63_2_3/2", applies "323AC0000000025:209_3/2", term "地上権、抵当権その他の権利がその上に存在する財産" en "property on which a superficies, mortgage or other right exists"] «銀行法».«第六十三条の二の三の事実».«第六十三条の二の三_財産の上に存在する権利»
-attribute [provision "63_2_3/2", term "混和" en "commingling (of the illicit property)"] «銀行法».«第六十三条の二の三の事実».«第六十三条の二の三_混和»
-attribute [provision "63_2_3/2", applies "323AC0000000025:209_3/2", term "犯人以外の者" en "person other than the offender (who acquired the right)"] «銀行法».«第六十三条の二の三の事実».«第六十三条の二の三_権利を取得した者»
+attribute [provision "63_2_3/2", term "混和" context "混和した財産の没収等" en "commingling (of the illicit property)"] «銀行法».«第六十三条の二の三の事実».«第六十三条の二の三_混和»
+attribute [provision "63_2_3/2", applies "323AC0000000025:209_3/2", term "犯人以外の者" context "犯人以外の者が犯罪の前に" en "person other than the offender (who acquired the right)"] «銀行法».«第六十三条の二の三の事実».«第六十三条の二の三_権利を取得した者»
 attribute [provision "63_2_3/2", applies "323AC0000000025:209_3/2", term "犯罪の前に当該権利を取得した" en "acquired the right before the crime"] «銀行法».«第六十三条の二の三の事実».«第六十三条の二の三_犯罪の前に取得した»
 attribute [provision "63_2_3/2", applies "323AC0000000025:209_3/2", term "犯罪の後情を知" en "after the crime, with knowledge (acquired the right)"] «銀行法».«第六十三条の二の三の事実».«第六十三条の二の三_情を知つて取得した»
 
@@ -92,10 +92,10 @@ attribute [provision "63_2_3/2", applies "323AC0000000025:209_3/2", term "犯罪
 
 /-- 第一項: 前条の場合（この状況の人のうちに、その違反行為について前条の罪を犯した者がある。）。 -/
 @[provision "63_2_3/1", term "前条の場合" en "the case under the preceding article"]
-def «第六十三条の二の三_前条の場合» (w : «第六十三条の二の三の事実») (a : «第六十三条の二の二の違反行為») : Prop :=
+def «第六十三条の二の三_前条の場合» (w : «第六十三条の二の三の事実») (a : «第六十三条の二の二の違反の事実») : Prop :=
   ∃ p ∈ w.«この状況の人», «第六十三条の二の二の違反があつた» w.«to第六十三条の二の二の事実» p a
 
-instance (w : «第六十三条の二の三の事実») (a : «第六十三条の二の二の違反行為») :
+instance (w : «第六十三条の二の三の事実») (a : «第六十三条の二の二の違反の事実») :
     Decidable («第六十三条の二の三_前条の場合» w a) := by
   unfold «第六十三条の二の三_前条の場合»; infer_instance
 

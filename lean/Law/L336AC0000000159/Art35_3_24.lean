@@ -121,7 +121,7 @@ attribute [provision "35_3_24/1", term "経済産業大臣に提出" en "submiss
 attribute [provision "35_3_24/2", term "前項の申請書には" en "to the application under the preceding paragraph"] «割賦販売法».«第三十五条の三の二十四の事実».«第三十五条の三の二十四_申請書の添付書類»
 attribute [provision "35_3_24/2", term "定款" en "articles of incorporation"] «割賦販売法».«第三十五条の三の二十四の事実».«第三十五条の三の二十四_定款の添付»
 attribute [provision "35_3_24/3", term "定款" en "articles of incorporation"] «割賦販売法».«第三十五条の三の二十四の事実».«第三十五条の三の二十四_定款の記録»
-attribute [provision "35_3_24/2", term "登記事項証明書" en "certificate of registered matters"] «割賦販売法».«第三十五条の三の二十四の事実».«第三十五条の三の二十四_登記事項証明書を添付した»
+attribute [provision "35_3_24/2", term "登記事項証明書" context "定款、登記事項証明書その他" en "certificate of registered matters (attached)"] «割賦販売法».«第三十五条の三の二十四の事実».«第三十五条の三の二十四_登記事項証明書を添付した»
 attribute [provision "35_3_24/2", term "経済産業省令で定める書類" en "documents specified by Order of the Ministry of Economy, Trade and Industry" status "delegated"] «割賦販売法».«第三十五条の三の二十四の事実».«第三十五条の三の二十四_経済産業省令で定める書類を添付した»
 attribute [provision "35_3_24/2", term "経済産業省令で定める場合" en "cases specified by Order of the Ministry of Economy, Trade and Industry" status "delegated"] «割賦販売法».«第三十五条の三の二十四の事実».«経済産業省令で定める登記事項証明書の添付を省略できる場合に当たる»
 

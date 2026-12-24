@@ -8,6 +8,7 @@ import Law.L356AC0000000059.Art25
 import Law.L356AC0000000059.Art31
 import Law.L356AC0000000059.Art41
 import Law.L356AC0000000059.Art59
+import Law.L129AC0000000089.Art141
 
 /-! # 銀行法 第四十三条（他業会社への転移等）
 
@@ -41,7 +42,7 @@ import Law.L356AC0000000059.Art59
 * 「政令で定める場合」（銀行法施行令第八条。同条が本条を参照する）は会社についての `status "delegated"` の入力と
   する。
 * 命令をすることができる期間の末日は、債務を完済する日と、免許が効力を失つた日（第二項では承継の効力が生じた
-  日）以後十年を経過する日（その日を初日に算入する `Period.endFrom _ (.years 10)`）のいずれか早い日とする。
+  日）以後十年を経過する日（その日を初日に算入する。民法第百四十条ただし書・第百四十一条の `«民法».«期間の末日»`）のいずれか早い日とする。
 * 内閣総理大臣の一の命令は実体（`«第四十三条の命令»`）であり、その種類（供託を命ずる額を含む。）、命令をする日、
   預金者等の保護を図るため必要な命令であるかをその事実とする。命令をする権限（`«第四十三条第一項の命令の権限»`）を
   行う行政機関は第五十九条の `«権限を行う行政機関»` による。参照符号化の欄「第一項又は第二項の場合の別」（命令・
@@ -132,7 +133,7 @@ structure «第四十三条の事実» extends «第二十五条の立入検査�
   /-- 第三項（第二十五条第一項の準用）: 立入り、質問又は検査をさせる日。 -/
   «第四十三条第三項_立入検査の日» : Ref «第二十五条の立入検査» → Date
 attribute [provision "43/1", term "残存する" en "remaining (moneys whose repayment obligation remains)"] «銀行法».«第四十三条の事実».«第四十三条_債務が残存する受け入れた金銭»
-attribute [provision "43/1", term "当該債務" en "the debts (amount remaining for that money)"] «銀行法».«第四十三条の事実».«第四十三条_残存する債務の額»
+attribute [provision "43/1", term "当該債務" en "the debts (amount remaining for that money)" context "当該債務の総額を限度として"] «銀行法».«第四十三条の事実».«第四十三条_残存する債務の額»
 attribute [provision "43/1", term "当該債務を完済する日" en "date of full repayment of the debts"] «銀行法».«第四十三条の事実».«第四十三条_債務を完済した日»
 attribute [provision "43/1", term "政令で定める場合" en "cases specified by Cabinet Order"] «銀行法».«第四十三条の事実».«第四十三条_政令で定める場合に当たる»
 attribute [provision "43/1", term "当該免許が効力を失つた日" en "date on which the licence lapsed"] «銀行法».«第四十三条の事実».«第四十三条第一項_免許が効力を失つた日»
@@ -214,7 +215,7 @@ instance (w : «第四十三条の事実») (p : Ref «民法».«人») : Decid
     en "the earlier of the day the company fully repays the debts or the day ten years pass from the day the licence lapsed"]
 def «第四十三条_命令をすることができる期間の末日» (w : «第四十三条の事実») («当該会社» : Ref «民法».«人»)
     («起算日» : Date) : Date :=
-  let ten := Period.endFrom «起算日» (.years 10)
+  let ten := «民法».«期間の末日» { «期間» := .years 10, «期間の初日» := «起算日», «午前零時から始まる» := true }
   match w.«第四十三条_債務を完済した日» «当該会社» with
   | some p => if p ≤ ten then p else ten
   | none => ten
@@ -368,7 +369,7 @@ instance (s : «第四十三条の事実») (t : «第四十三条の事実») (
 
 /-- 第一項・第五十九条: 命令をする行政機関（内閣総理大臣の権限を、第五十九条の委任により当該会社について行う
 行政機関）。 -/
-@[provision "43/1", term "内閣総理大臣" en "the Prime Minister (organ issuing the order, under Article 59)"]
+@[provision "43/1", term "内閣総理大臣" en "the Prime Minister (organ issuing the order, under Article 59)" context "内閣総理大臣は、当該会社が"]
 def «第四十三条_命令をする行政機関» (w : «第四十三条の事実») («当該会社» : Ref «民法».«人») :
     Ref «国家行政組織法».«行政機関» :=
   «権限を行う行政機関» w.«to権限の委任の事実» «第四十三条第一項の命令の権限» «当該会社»
@@ -474,9 +475,9 @@ instance (s : «第四十三条の事実») (t : «第四十三条の事実») (
   unfold «第四十三条第三項_証明書の義務を満たす»; infer_instance
 
 /-- 第三項（第二十五条第四項の準用）: 立入り、質問又は検査の権限は、犯罪捜査のために認められたものと
-解してはならない。措置がその権限の範囲内のもの（犯罪捜査のためのものでない。）であることをいう。 -/
+解してはならない。準用される権限による立入検査が、犯罪捜査のために行われるものでないことをいう。 -/
 @[provision "43/3", applies "25/4", term "第一項及び第二項の規定による権限は、犯罪捜査のために認められたものと解してはならない" en "the authority shall not be construed as granted for a criminal investigation (as applied)"]
-def «第四十三条第三項_立入検査が権限の範囲内である» («免許が効力を失つた時の事実» : «第四十三条の事実»)
+def «第四十三条第三項_権限は犯罪捜査のために認められたものと解してはならない» («免許が効力を失つた時の事実» : «第四十三条の事実»)
     («承継の時の事実» : «第四十三条の事実») (w : «第四十三条の事実») («当該会社» : Ref «民法».«人»)
     («立入検査» : Ref «第二十五条の立入検査») : Prop :=
   «第四十三条第三項_立入検査をさせることができる» «免許が効力を失つた時の事実» «承継の時の事実» w «当該会社»
@@ -485,7 +486,7 @@ def «第四十三条第三項_立入検査が権限の範囲内である» («�
 
 instance (s : «第四十三条の事実») (t : «第四十三条の事実») (w : «第四十三条の事実»)
     (p : Ref «民法».«人») (x : Ref «第二十五条の立入検査») :
-    Decidable («第四十三条第三項_立入検査が権限の範囲内である» s t w p x) := by
-  unfold «第四十三条第三項_立入検査が権限の範囲内である»; infer_instance
+    Decidable («第四十三条第三項_権限は犯罪捜査のために認められたものと解してはならない» s t w p x) := by
+  unfold «第四十三条第三項_権限は犯罪捜査のために認められたものと解してはならない»; infer_instance
 
 end «銀行法»

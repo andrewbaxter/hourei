@@ -63,7 +63,9 @@ example : «第一条の六第一号の会社等» «世界» «P» «B» := by 
 
 /-- 個人は会社等でない。 -/
 example : ¬ «第一条の六_密接な関係を有する会社等»
-    { «世界» with «人としての事実» := fun p => if p = «A» then «個人» else «内国法人» } «X» «A» := by decide
+    { «世界» with
+      «人としての事実» := fun p => if p = «A» then «個人» else «内国法人»
+      «会社である» := fun p => «世界».«会社である» p && decide (p ≠ «A») } «X» «A» := by decide
 
 #vector «第一条の六_密接な関係を有する会社等» «世界» «X» «C»
 #vector «第一条の六_過半数を保有される会社等の一覧» «世界» «P»

@@ -1,4 +1,5 @@
 import Horei
+import Law.L129AC0000000089.Art141
 import Law.L356AC0000000059.Art2
 import Law.L356AC0000000059.Art59
 
@@ -33,7 +34,6 @@ import Law.L356AC0000000059.Art59
   （行政機関の休日に関する法律第二条）。行政機関の休日は誰の事実でもないので、規定の引数とする。
 -/
 
--- lint: allow reference 52_17/4 第四項は前項の措置による場合とよらない場合の双方に同じ届出義務を課すので、前項の措置であつたかは義務の発生を左右しない。持株会社でなくなつた日で判断する。
 
 open Horei
 
@@ -113,7 +113,7 @@ attribute [provision "52_17/2", term "事由の生じた日" en "date on which t
 attribute [provision "52_17/1", term "内閣総理大臣の認可を受け" en "obtained the authorization of the Prime Minister (date)"] «銀行法».«第五十二条の十七の事実».«第一項の認可を受けた日»
 attribute [provision "52_17/3", term "事由の生じた日の属する事業年度の終了の日" en "last day of the business year in which the event occurred"] «銀行法».«第五十二条の十七の事実».«事由の生じた日の属する事業年度の終了の日»
 attribute [provision "52_17/2", term "当該会社が銀行を子会社とする持株会社になつた旨その他の内閣府令で定める事項を内閣総理大臣に届け出" en "notified the Prime Minister that the company has become a holding company with a bank as its subsidiary and other matters specified by Cabinet Office Ordinance (date)"] «銀行法».«第五十二条の十七の事実».«持株会社になつた旨を届け出た日»
-attribute [provision "52_17/4", term "銀行を子会社とする持株会社でなくなつた" en "has ceased to be a holding company with a bank as its subsidiary (date)"] «銀行法».«第五十二条の十七の事実».«銀行を子会社とする持株会社でなくなつた日»
+attribute [provision "52_17/4", term "銀行を子会社とする持株会社でなくなつた" context "措置により銀行を子会社とする持株会社でなくなつたときは" en "has ceased to be a holding company with a bank as its subsidiary (date)"] «銀行法».«第五十二条の十七の事実».«銀行を子会社とする持株会社でなくなつた日»
 attribute [provision "52_17/4", term "その旨を内閣総理大臣に届け出" en "notified the Prime Minister to that effect (date)"] «銀行法».«第五十二条の十七の事実».«持株会社でなくなつた旨を届け出た日»
 attribute [provision "52_17/4", term "遅滞なく" en "without delay (the notification was so made)"] «銀行法».«第五十二条の十七の事実».«持株会社でなくなつた旨を遅滞なく届け出た»
 
@@ -148,7 +148,7 @@ def «第五十二条の十七第五項の命令の権限» : Ref «権限» := 
 
 /-- 第一項: 状況 w において、その会社が銀行を子会社とする持株会社（第二条第十二項の持株会社であつて、
 銀行（第二条第一項）を子会社（同条第八項）とするもの）である。 -/
-@[provision "52_17/1", term "銀行を子会社とする持株会社" en "holding company with a bank subsidiary"]
+@[provision "52_17/1", term "銀行を子会社とする持株会社" context "銀行を子会社とする持株会社になろうとする" en "holding company with a bank subsidiary"]
 def «銀行を子会社とする持株会社である» (w : «持株会社の事実») («会社» : Ref «民法».«人») : Prop :=
   «持株会社» w «会社» ∧ ∃ b ∈ «子会社の一覧» w.«to子会社の事実» «会社», «銀行» w.«to銀行の事実» b
 
@@ -157,7 +157,7 @@ instance (w : «持株会社の事実») (p : Ref «民法».«人») : Decidabl
 
 /-- 取引等により、当該会社が銀行を子会社とする持株会社でなかつたもの（取引等の前の状況）から、銀行を
 子会社とする持株会社（取引等の後の状況）になる。 -/
-@[provision "52_17/2", term "銀行を子会社とする持株会社になつた"
+@[provision "52_17/2", term "銀行を子会社とする持株会社になつた" context "事由により銀行を子会社とする持株会社になつた会社"
     en "has become a holding company with a bank as its subsidiary"]
 def «銀行を子会社とする持株会社になる» («取引等の前» : «持株会社の事実») (w : «第五十二条の十七の事実»)
     («会社» : Ref «民法».«人») : Prop :=
@@ -212,16 +212,18 @@ instance («取引等の前» : «持株会社の事実») (w : «第五十二�
     (t : Ref «持株会社となる取引等») : Decidable («五十二条の十七第一項第二号の行為» «取引等の前» w p t) := by
   unfold «五十二条の十七第一項第二号の行為»; infer_instance
 
-/-- 第一項第三号: その他政令で定める取引又は行為（委任事項）。 -/
+/-- 第一項第三号: その他政令で定める取引又は行為（委任事項）。第一号・第二号と同じく、取引等の前の状況と
+当該会社（銀行を子会社とする持株会社になろうとする会社）を受け取る: 政令（施行令第十六条の二）の定める取引又は
+行為はいずれも当該会社についてのものであり、答える定義はそれらを読む。法自身はその取引等の類型のみを読む。 -/
 @[provision "52_17/1/3", term "その他政令で定める取引又は行為"
     en "other transactions or acts specified by Cabinet Order"
     status "delegated"]
-def «五十二条の十七第一項第三号の取引又は行為» (w : «第五十二条の十七の事実»)
-    («取引等» : Ref «持株会社となる取引等») : Prop :=
+def «五十二条の十七第一項第三号の取引又は行為» («取引等の前» : «持株会社の事実») (w : «第五十二条の十七の事実»)
+    («会社» : Ref «民法».«人») («取引等» : Ref «持株会社となる取引等») : Prop :=
   w.«取引等の類型» «取引等» = .«政令で定める取引又は行為»
 
-instance (w : «第五十二条の十七の事実») (t : Ref «持株会社となる取引等») :
-    Decidable («五十二条の十七第一項第三号の取引又は行為» w t) := by
+instance («取引等の前» : «持株会社の事実») (w : «第五十二条の十七の事実») (p : Ref «民法».«人»)
+    (t : Ref «持株会社となる取引等») : Decidable («五十二条の十七第一項第三号の取引又は行為» «取引等の前» w p t) := by
   unfold «五十二条の十七第一項第三号の取引又は行為»; infer_instance
 
 /-- 第一項各号: 次に掲げる取引若しくは行為のいずれかである。 -/
@@ -231,7 +233,7 @@ def «五十二条の十七第一項各号の取引又は行為» («取引等�
     («会社» : Ref «民法».«人») («取引等» : Ref «持株会社となる取引等») : Prop :=
   «五十二条の十七第一項第一号の取引» «取引等の前» w «会社» «取引等» ∨
   «五十二条の十七第一項第二号の行為» «取引等の前» w «会社» «取引等» ∨
-  «五十二条の十七第一項第三号の取引又は行為» w «取引等»
+  «五十二条の十七第一項第三号の取引又は行為» «取引等の前» w «会社» «取引等»
 
 instance («取引等の前» : «持株会社の事実») (w : «第五十二条の十七の事実») (p : Ref «民法».«人»)
     (t : Ref «持株会社となる取引等») : Decidable («五十二条の十七第一項各号の取引又は行為» «取引等の前» w p t) := by
@@ -359,8 +361,8 @@ def «特定持株会社の届出義務» («行政機関の休日» : List Date
     some { obligor := .person «特定持株会社»
            owedTo := .organ («権限を行う行政機関» w.«to権限の委任の事実» «第五十二条の十七第二項の届出の受理の権限»
              «特定持株会社»)
-           deadline := Deadline.withinRolled (w.«事由の生じた日の属する事業年度の終了の日» «取引等»)
-             «特定持株会社の届出期間» «行政機関の休日» }
+           deadline := .between (w.«事由の生じた日の属する事業年度の終了の日» «取引等»)
+             (Date.rollForward («民法».«期間の末日» { «期間» := «特定持株会社の届出期間», «期間の初日» := w.«事由の生じた日の属する事業年度の終了の日» «取引等», «午前零時から始まる» := false }) «行政機関の休日» true) }
   else none
 
 /-- 第二項: 届出義務が期間内に果たされた（義務が生じない場合を含む。）。 -/
@@ -382,7 +384,7 @@ instance (hs : List Date) («取引等の前» : «持株会社の事実») (w :
 @[provision "52_17/3", term "前項の事由の生じた日の属する事業年度の終了の日から一年を経過する日（以下この項及び第五項において「猶予期限日」という"
     en "the day on which one year elapses from the last day of the business year in which the event occurred (\"grace deadline\")"]
 def «猶予期限日» (w : «第五十二条の十七の事実») («取引等» : Ref «持株会社となる取引等») : Date :=
-  Period.lastDay (w.«事由の生じた日の属する事業年度の終了の日» «取引等») (.years 1)
+  «民法».«期間の末日» { «期間» := .years 1, «期間の初日» := w.«事由の生じた日の属する事業年度の終了の日» «取引等», «午前零時から始まる» := false }
 
 /-- 第三項ただし書: 当該特定持株会社が、猶予期限日後も引き続き銀行を子会社とする持株会社であることに
 ついて内閣総理大臣の認可を受けた（第二条第十三項の「同条第三項ただし書の認可を受けている」を、取引等の

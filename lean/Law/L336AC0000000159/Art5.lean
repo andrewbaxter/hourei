@@ -1,4 +1,5 @@
 import Horei
+import Law.L129AC0000000089.Art141
 import Law.L129AC0000000089.Persons
 import Law.L336AC0000000159.Art2
 import Law.L336AC0000000159.Art3
@@ -28,7 +29,7 @@ import Law.L336AC0000000159.Art3
 読み方の判断:
 * 「二十日以上の相当な期間を定めてその支払を書面で催告し」の期間は、書面による催告が購入者等に
   到達した日（民法第九十七条第一項）から起算し、初日を算入せず（民法第百四十条）、定めた日数の
-  期間の末日まで（`Period.lastDay`）とする。期間の日数が二十以上であることと、それが「相当な」
+  期間の末日（民法第百四十一条 `«民法».«期間の末日»`）までとする。期間の日数が二十以上であることと、それが「相当な」
   期間であること（判断を要する事実、`status "open"`）を要する。
 * 「その期間内にその義務が履行されないときでなければ…することができない」は、解除又は請求をした
   日が期間の末日の後で、期間内に義務が履行されなかつたときに限りすることができると読む。この
@@ -135,7 +136,7 @@ attribute [provision "5/1", term "賦払金（第二条第一項第二号に規�
 attribute [provision "5/1", term "契約を解除し、又は支払時期の到来していない賦払金の支払を請求する" en "(date of) cancelling the contract or claiming installment payments not yet due"] «割賦販売法».«第五条».«第五条の事実».«解除又は請求をした日»
 attribute [provision "5/1", term "賦払金の支払の遅滞を理由として" en "is based on delay in payment of the installments"] «割賦販売法».«第五条».«第五条の事実».«賦払金の支払の遅滞を理由とする»
 attribute [provision "5/1", term "割賦販売の方法により指定商品若しくは指定権利を販売する契約又は指定役務を提供する契約について" en "concerning a contract for selling designated goods or rights, or providing designated services, by the instalment-sale method"] «割賦販売法».«第五条».«第五条の事実».«解除等に係る契約»
-attribute [provision "5/1", term "割賦販売業者は" "契約を解除し、又は支払時期の到来していない賦払金の支払を請求する" en "the instalment seller ... cancels the contract or claims installment payments not yet due"] «割賦販売法».«第五条».«第五条の事実».«解除又は請求をした者»
+attribute [provision "5/1", term "割賦販売業者" en "the instalment seller (who cancels the contract or claims the instalments)"] «割賦販売法».«第五条».«第五条の事実».«解除又は請求をした者»
 attribute [provision "5/2", term "特約" en "(the instalment-sale contract of the) special agreement"] «割賦販売法».«第五条».«第五条の事実».«特約に係る契約»
 attribute [provision "5/1", term "その支払" actor "割賦販売業者" en "(written demands made for) that payment (under the contract)"] «割賦販売法».«第五条».«第五条の事実».«契約についてした書面による催告»
 
@@ -151,7 +152,7 @@ instance (w : «第五条の書面による催告の事実») (m : Ref «第五�
 /-- 第一項: その期間内（催告に定めた期間の末日。到達の日の翌日から起算する。）。 -/
 @[provision "5/1", term "その期間内" en "within that period (its last day)"]
 def «期間の末日» (w : «第五条の書面による催告の事実») (m : Ref «第五条の書面による催告») : Date :=
-  Period.lastDay (w.«書面による催告が到達した日» m) (.days (w.«催告に定めた期間の日数» m))
+  «民法».«期間の末日» { «期間» := .days (w.«催告に定めた期間の日数» m), «期間の初日» := w.«書面による催告が到達した日» m, «午前零時から始まる» := false }
 
 /-- 第一項: 二十日以上の相当な期間を定めてその支払を書面で催告し、その期間内にその義務が履行
 されない（その期間が経過した後に解除又は請求をする）とき。催告はその解除等が係る契約について

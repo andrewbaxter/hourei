@@ -169,12 +169,12 @@ attribute [provision "別表第一/6", term "暗号資産の種類別の残高" 
 /-! ## 事実 -/
 
 /-- 第四行六: 一の貸出金。 -/
-@[provision "別表第一/4", term "貸出金" en "loan", entity]
+@[provision "別表第一/4", term "貸出金" context "に対する貸出金（" en "loan", entity]
 structure «別表第一の貸出金» where
   deriving Repr, DecidableEq
 
 /-- 第六行十一: 一の金銭信託等に係る貸出金。 -/
-@[provision "別表第一/6", term "金銭信託等に係る貸出金" en "loan pertaining to money trusts, etc.", entity]
+@[provision "別表第一/6", term "金銭信託等に係る貸出金" context "に対する金銭信託等に係る貸出金" en "loan pertaining to money trusts, etc.", entity]
 structure «別表第一の金銭信託等に係る貸出金» where
   deriving Repr, DecidableEq
 
@@ -214,19 +214,19 @@ structure «別表第一の事実» extends «第十九条の二の事実», «�
   /-- 第四行七: その銀行のその国に係る特定海外債権の残高（円）。 -/
   «別表第一_国別の特定海外債権残高» : («銀行» : Ref «民法».«人») → («国» : Ref «銀行法施行令».«国») → Nat
 attribute [provision "別表第一", term "記載する事項" en "matters stated"] «銀行法施行規則».«別表第一の事実».«別表第一_記載した事項»
-attribute [provision "別表第一/4", term "貸出金" en "loans"] «銀行法施行規則».«別表第一の事実».«別表第一_銀行の貸出金»
+attribute [provision "別表第一/4", term "貸出金" context "に対する貸出金（" en "loans"] «銀行法施行規則».«別表第一の事実».«別表第一_銀行の貸出金»
 attribute [provision "別表第一/4", term "中小企業等（資本金三億円以下の会社若しくは常時使用する従業員が三百人以下の会社又は個人をいう。ただし、卸売業にあつては資本金一億円以下の会社若しくは常時使用する従業員が百人以下の会社又は個人を、サービス業にあつては資本金五千万円以下若しくは常時使用する従業員が百人以下の会社又は個人を、小売業及び飲食店にあつては資本金五千万円以下若しくは常時使用する従業員が五十人以下の会社又は個人をいう。）に対する貸出金" en "loans to small and medium-sized enterprises, etc."] «銀行法施行規則».«別表第一の事実».«別表第一_貸出金の貸出先»
-attribute [provision "別表第一/4", term "貸出金残高" en "balance of loans"] «銀行法施行規則».«別表第一の事実».«別表第一_貸出金の残高»
+attribute [provision "別表第一/4", term "残高" context "を除く。）残高" en "balance (of the loan)"] «銀行法施行規則».«別表第一の事実».«別表第一_貸出金の残高»
 attribute [provision "別表第一/4", term "外国に所在する営業所の貸出金" en "loans of a business office located in a foreign country"] «銀行法施行規則».«別表第一の事実».«別表第一_外国に所在する営業所の貸出金である»
 attribute [provision "別表第一/4", term "特別国際金融取引勘定に係る貸出金" en "loans pertaining to the special international financial transactions account"] «銀行法施行規則».«別表第一の事実».«別表第一_特別国際金融取引勘定に係る貸出金である»
-attribute [provision "別表第一/6", term "金銭信託等に係る貸出金" en "loans pertaining to money trusts, etc."] «銀行法施行規則».«別表第一の事実».«別表第一_銀行の金銭信託等に係る貸出金»
+attribute [provision "別表第一/6", term "金銭信託等に係る貸出金" context "に対する金銭信託等に係る貸出金" en "loans pertaining to money trusts, etc."] «銀行法施行規則».«別表第一の事実».«別表第一_銀行の金銭信託等に係る貸出金»
 attribute [provision "別表第一/6", term "中小企業等（資本金三億円以下の会社若しくは常時使用する従業員が三百人以下の会社又は個人をいう。ただし、卸売業にあつては資本金一億円以下の会社若しくは常時使用する従業員が百人以下の会社又は個人を、サービス業にあつては資本金五千万円以下若しくは常時使用する従業員が百人以下の会社又は個人を、小売業及び飲食店にあつては資本金五千万円以下若しくは常時使用する従業員が五十人以下の会社又は個人をいう。）に対する金銭信託等に係る貸出金" en "loans pertaining to money trusts, etc. to small and medium-sized enterprises, etc."] «銀行法施行規則».«別表第一の事実».«別表第一_金銭信託等に係る貸出金の貸出先»
-attribute [provision "別表第一/6", term "金銭信託等に係る貸出金残高" en "balance of loans pertaining to money trusts, etc."] «銀行法施行規則».«別表第一の事実».«別表第一_金銭信託等に係る貸出金の残高»
-attribute [provision "別表第一/4", term "常時使用する従業員" en "regular employees"] «銀行法施行規則».«別表第一の事実».«別表第一_常時使用する従業員の数»
+attribute [provision "別表第一/6", term "残高" context "に対する金銭信託等に係る貸出金残高" en "balance (of the loan pertaining to money trusts, etc.)"] «銀行法施行規則».«別表第一の事実».«別表第一_金銭信託等に係る貸出金の残高»
+attribute [provision "別表第一/4", term "常時使用する従業員" context "常時使用する従業員が三百人以下" en "regular employees"] «銀行法施行規則».«別表第一の事実».«別表第一_常時使用する従業員の数»
 attribute [provision "別表第一/4", term "卸売業" en "wholesale business"] «銀行法施行規則».«別表第一の事実».«別表第一_卸売業»
 attribute [provision "別表第一/4", term "サービス業" en "service business"] «銀行法施行規則».«別表第一の事実».«別表第一_サービス業»
 attribute [provision "別表第一/4", term "小売業及び飲食店" en "retail business and restaurants"] «銀行法施行規則».«別表第一の事実».«別表第一_小売業及び飲食店»
-attribute [provision "別表第一/4", term "国" en "countries"] «銀行法施行規則».«別表第一の事実».«別表第一_特定海外債権のある国»
+attribute [provision "別表第一/4", term "国別" en "by country (the countries with such claims)"] «銀行法施行規則».«別表第一の事実».«別表第一_特定海外債権のある国»
 attribute [provision "別表第一/4", term "国別の残高" en "balance by country"] «銀行法施行規則».«別表第一の事実».«別表第一_国別の特定海外債権残高»
 
 /-! ## 中小企業等 -/
@@ -260,7 +260,7 @@ def «別表第一第四行第六号_中小企業等に対する貸出金残高�
     (fun l => decide («別表第一_中小企業等» w (w.«別表第一_貸出金の貸出先» l)))).map w.«別表第一_貸出金の残高»).sum
 
 /-- 第四行六: 中小企業等に対する貸出金残高の貸出金の総額（同じ除外をしたもの）に占める割合。 -/
-@[provision "別表第一/4", term "貸出金の総額に占める割合" en "ratio to total loans"]
+@[provision "別表第一/4", term "貸出金の総額に占める割合" context "を除く。）残高及び貸出金の総額に占める割合" en "ratio to total loans"]
 def «別表第一第四行第六号_中小企業等に対する貸出金の割合» (w : «別表第一の事実») («銀行» : Ref «民法».«人») : Rat :=
   («別表第一第四行第六号_中小企業等に対する貸出金残高» w «銀行» : Rat) /
     ((((w.«別表第一_銀行の貸出金» «銀行»).filter (fun l =>
@@ -285,7 +285,7 @@ def «別表第一第六行第十一号_中小企業等に対する貸出金残�
     w.«別表第一_金銭信託等に係る貸出金の残高»).sum
 
 /-- 第六行十一: 中小企業等に対する金銭信託等に係る貸出金残高の、金銭信託等に係る貸出金の総額に占める割合。 -/
-@[provision "別表第一/6", term "貸出金の総額に占める割合" en "ratio to total loans"]
+@[provision "別表第一/6", term "貸出金の総額に占める割合" context "に対する金銭信託等に係る貸出金残高及び貸出金の総額に占める割合" en "ratio to total loans"]
 def «別表第一第六行第十一号_中小企業等に対する貸出金の割合» (w : «別表第一の事実») («銀行» : Ref «民法».«人») : Rat :=
   («別表第一第六行第十一号_中小企業等に対する貸出金残高» w «銀行» : Rat) /
     (((w.«別表第一_銀行の金銭信託等に係る貸出金» «銀行»).map w.«別表第一_金銭信託等に係る貸出金の残高»).sum : Rat)

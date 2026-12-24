@@ -42,7 +42,6 @@ import Law.L357M50000040010.Art14_11_17
   `«銀行法施行令».«第四条の五第二項第二号の事項を表示した»` に答える（`defines`）。
 -/
 
--- lint: allow party 14_11_21/1/2 「当該銀行」は広告等をした銀行（«広告をした銀行»）であり、法第二条第一項の «銀行» で判断している。法第三十七条の «第三十七条_事項に係る銀行»（廃止・合併・解散の事項に係る銀行）は同条の事実についての定義で、本号が引くものではない。
 
 open Horei «銀行法» «銀行法施行令»
 
@@ -91,7 +90,7 @@ inductive «第十四条の十一の二十一_掲出物» where
   | «これらに類するもの»
   deriving Repr, DecidableEq
 
-attribute [provision "14_11_21/1/3", term "看板" en "signboard"] «銀行法施行規則».«第十四条の十一の二十一_掲出物».«看板»
+attribute [provision "14_11_21/1/3", term "看板" context "であつて、看板、" en "signboard"] «銀行法施行規則».«第十四条の十一の二十一_掲出物».«看板»
 attribute [provision "14_11_21/1/3", term "立看板" en "standing signboard"] «銀行法施行規則».«第十四条の十一の二十一_掲出物».«立看板»
 attribute [provision "14_11_21/1/3", term "貼り紙" en "poster"] «銀行法施行規則».«第十四条の十一の二十一_掲出物».«貼り紙»
 attribute [provision "14_11_21/1/3", term "貼り札" en "placard"] «銀行法施行規則».«第十四条の十一の二十一_掲出物».«貼り札»

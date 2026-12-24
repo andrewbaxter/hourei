@@ -92,8 +92,8 @@ instance (w : «第三十条の五の六の事実») (a : Ref «カード等の�
 係る極度額又は当該増額された後の極度額が、利用者支払可能見込額を超えるときは、当該カード等を交付し若しくは付与
 し、又は極度額を増額してはならない。ただし、当該利用者の保護に支障を生ずることがない場合として経済産業省令・内閣
 府令で定める場合は、この限りでない。 -/
-@[provision "30_5_6/1", term "認定包括信用購入あつせん業者は、包括信用購入あつせんをするためカード等を利用者に交付し若しくは付与しようとする場合又は利用者に交付し若しくは付与したカード等についてそれに係る極度額を増額しようとする場合において、当該利用者に交付し若しくは付与しようとするカード等に係る極度額又は当該増額された後の極度額が、利用者支払可能見込額を超えるときは、当該カード等を交付し若しくは付与し、又は極度額を増額してはならない"
-    en "a certified comprehensive credit purchase intermediary must not issue or grant a card, etc. or increase a credit limit where the credit limit would exceed the user's estimated payable amount"]
+@[provision "30_5_6/1", term "認定包括信用購入あつせん業者は、包括信用購入あつせんをするためカード等を利用者に交付し若しくは付与しようとする場合又は利用者に交付し若しくは付与したカード等についてそれに係る極度額を増額しようとする場合において、当該利用者に交付し若しくは付与しようとするカード等に係る極度額又は当該増額された後の極度額が、利用者支払可能見込額を超えるときは、当該カード等を交付し若しくは付与し、又は極度額を増額してはならない。ただし、当該利用者の保護に支障を生ずることがない場合として経済産業省令・内閣府令で定める場合は、この限りでない"
+    en "a certified comprehensive credit purchase intermediary must not issue or grant a card, etc. or increase a credit limit where the credit limit would exceed the user's estimated payable amount, except in cases specified by ordinance as causing no hindrance to the protection of the user"]
 def «交付等をしてはならない» (w : «第三十条の五の六の事実»)
     («認定包括信用購入あつせん業者» «利用者» : Ref «民法».«人») (a : Ref «カード等の交付等又は極度額の増額») : Prop :=
   «第三十条の五の五».«認定業者が交付等又は増額をしようとする» w.«to第三十条の五の五の事実»

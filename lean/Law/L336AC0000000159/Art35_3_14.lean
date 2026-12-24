@@ -57,7 +57,6 @@ import Law.L336AC0000000159.Art35_3_13
 -/
 
 
--- lint: allow reference 35_3_14/1/5 本号は第三十五条の三の十一の各項の規定に「関する事項」を書面に記載することを求めるにとどまり、各項の効果（返還義務・請求の制限等）は判断しない。
 open Horei
 
 namespace «割賦販売法»
@@ -139,8 +138,8 @@ attribute [provision "35_3_14/1", term "事項" context "次に掲げる事項" 
 attribute [provision "35_3_14/2", term "特定商取引に関する法律第四十条の三第一項の規定により取り消された" en "the offer or acceptance of the specified individual multilevel marketing contract has been rescinded under Article 40-3(1) of the Act on Specified Commercial Transactions"] «割賦販売法».«第三十五条の三の十四».«第三十五条の三の十四の事実».«第三十五条の三の十四_特定商取引に関する法律第四十条の三第一項の規定により取り消された»
 attribute [provision "35_3_14/2", term "当該商品若しくは当該権利の販売又は当該役務の提供に係る" en "relates to the sale of the goods or rights or the provision of the services of the multilevel marketing business"] «割賦販売法».«第三十五条の三の十四».«第三十五条の三の十四の事実».«第三十五条の三の十四_当該連鎖販売業に係る商品等の販売等に係る»
 
-attribute [provision "35_3_14/1", term "統括者" en "is a supervisor (of the multilevel marketing business of the contract)"] «割賦販売法».«第三十五条の三の十四».«第三十五条の三の十四の事実».«第三十五条の三の十四_統括者に当たる»
-attribute [provision "35_3_14/1", term "勧誘者" en "is a solicitor (of the multilevel marketing business of the contract)"] «割賦販売法».«第三十五条の三の十四».«第三十五条の三の十四の事実».«第三十五条の三の十四_勧誘者に当たる»
+attribute [provision "35_3_14/1", term "統括者" context "統括者、勧誘者若しくは一般連鎖販売業者" en "is a supervisor (of the multilevel marketing business of the contract)"] «割賦販売法».«第三十五条の三の十四».«第三十五条の三の十四の事実».«第三十五条の三の十四_統括者に当たる»
+attribute [provision "35_3_14/1", term "勧誘者" context "統括者、勧誘者若しくは一般連鎖販売業者" en "is a solicitor (of the multilevel marketing business of the contract)"] «割賦販売法».«第三十五条の三の十四».«第三十五条の三の十四の事実».«第三十五条の三の十四_勧誘者に当たる»
 attribute [provision "35_3_14/1", term "一般連鎖販売業者" en "is a general multilevel marketing business operator (of the business of the contract)"] «割賦販売法».«第三十五条の三の十四».«第三十五条の三の十四の事実».«第三十五条の三の十四_一般連鎖販売業者に当たる»
 attribute [provision "35_3_14/1/3", term "特定商取引に関する法律第三十四条第一項第一号に規定する主務省令で定める事項" en "matters specified by ministerial ordinance under Art. 34(1)(i) of the Act on Specified Commercial Transactions"] «割賦販売法».«第三十五条の三の十四».«第三十五条の三の十四の事実».«第三十五条の三の十四_勧誘に際しての行為の事項が主務省令で定める事項に当たる»
 
@@ -149,7 +148,7 @@ attribute [provision "35_3_14/1/3", term "特定商取引に関する法律第�
 -- PLACEHOLDER 351AC0000000057:33_2 «第三十五条の三の十四».«統括者»
 /-- 統括者（特定商取引に関する法律第三十三条の二。同法が符号化されるまでは、その者の販売契約等に係る連鎖販売業
 についての事実による。）。 -/
-@[provision "35_3_14/1", term "統括者" en "supervisor of multilevel marketing" status "external"]
+@[provision "35_3_14/1", term "統括者" context "統括者、勧誘者若しくは一般連鎖販売業者" en "supervisor of multilevel marketing" status "external"]
 def «統括者» (w : «第三十五条の三の十四の事実») («者» : Ref «民法».«人») (t : Ref «取引») : Prop :=
   w.«第三十五条の三の十四_統括者に当たる» «者» t = true
 
@@ -159,7 +158,7 @@ instance (w : «第三十五条の三の十四の事実») (p : Ref «民法».�
 -- PLACEHOLDER 351AC0000000057:33_2 «第三十五条の三の十四».«勧誘者»
 /-- 勧誘者（特定商取引に関する法律第三十三条の二。同法が符号化されるまでは、その者の販売契約等に係る連鎖販売業
 についての事実による。）。 -/
-@[provision "35_3_14/1", term "勧誘者" en "solicitor of multilevel marketing" status "external"]
+@[provision "35_3_14/1", term "勧誘者" context "統括者、勧誘者若しくは一般連鎖販売業者" en "solicitor of multilevel marketing" status "external"]
 def «勧誘者» (w : «第三十五条の三の十四の事実») («者» : Ref «民法».«人») (t : Ref «取引») : Prop :=
   w.«第三十五条の三の十四_勧誘者に当たる» «者» t = true
 
@@ -341,6 +340,13 @@ instance (asOf : Date) (w : «第三十五条の三の十四の事実») (p : Re
     (c : Ref «個別信用購入あつせん関係受領契約») : Decidable («第一項_取り消すことができる» asOf w p c) := by
   unfold «第一項_取り消すことができる»; infer_instance
 
+/-- 第三項: 前条第二項から第七項までの規定の準用（一の準用）。準用による各規定（`applies` を付す。）はこの中に置き、
+それぞれ準用する規定の文言を引く。 -/
+@[provision "35_3_14/3", term "前条第二項から第七項までの規定は、第一項の規定による個別信用購入あつせん関係受領契約の申込み又はその承諾の意思表示の取消しに準用する"
+    en "Article 35-3-13(2) to (7) apply mutatis mutandis to rescission of the offer or acceptance under paragraph (1)", entity]
+structure «第三十五条の三の十四第三項の準用» where
+  deriving Repr, DecidableEq
+
 /-- 第一項の規定による取消しがあつた（購入者等が取消しの意思表示をした日に取り消すことができた。）。 -/
 @[provision "35_3_14/3", term "第一項の規定による個別信用購入あつせん関係受領契約の申込み又はその承諾の意思表示の取消し"
     en "rescission of the offer or acceptance under paragraph (1)"]
@@ -370,8 +376,8 @@ instance (w : «第三十五条の三の十四の事実») (p : Ref «民法».�
 /-- 第三項（第三十五条の三の十三第二項の準用）: その場合、当該個別信用購入あつせん業者（その受領契約の個別信用購入
 あつせん業者）は、購入者等に対し、販売業者等に対して交付をした代金又は対価の全部又は一部に相当する金額の支払を請求
 することができない。 -/
-@[provision "35_3_14/3", applies "35_3_13/2", term "前条第二項から第七項までの規定は、第一項の規定による個別信用購入あつせん関係受領契約の申込み又はその承諾の意思表示の取消しに準用する"
-    en "Art. 35-3-13(2) to (7) apply to rescission under paragraph (1): the intermediary may not claim payment of the amount delivered to the seller"]
+@[provision "35_3_14/3", applies "35_3_13/2", term "当該個別信用購入あつせん業者は、当該購入者又は当該役務の提供を受ける者に対し、個別信用購入あつせん関係販売業者又は個別信用購入あつせん関係役務提供事業者に対して交付をした商品若しくは指定権利の代金又は役務の対価の全部又は一部に相当する金額の支払を請求することができない"
+    en "the intermediary may not claim from the purchaser payment of the amount delivered to the seller or service provider (Art. 35-3-13(2) as applied)"]
 def «第二項の準用_交付をした金額の支払を請求することができない» (w : «第三十五条の三の十四の事実»)
     («個別信用購入あつせん業者» «購入者等» : Ref «民法».«人») (c : Ref «個別信用購入あつせん関係受領契約») :
     Prop :=
@@ -460,7 +466,7 @@ instance (w : «第三十五条の三の十四の事実») (p q : Ref «民法»
 より取り消すことができる。）。 -/
 @[provision "35_3_14/3", applies "35_3_13/6", term "第一項の規定は、同項に規定する個別信用購入あつせん関係受領契約の申込み又はその承諾の意思表示に対する民法（明治二十九年法律第八十九号）第九十六条の規定の適用を妨げるものと解してはならない"
     en "paragraph (1) does not preclude application of Art. 96 of the Civil Code"]
-def «第六項の準用_取り消すことができる» (asOf : Date) (w : «第三十五条の三の十四の事実»)
+def «第六項の準用_民法第九十六条の規定の適用を妨げるものと解してはならない» (asOf : Date) (w : «第三十五条の三の十四の事実»)
     («購入者等» : Ref «民法».«人») (c : Ref «個別信用購入あつせん関係受領契約») : Prop :=
   «第一項_取り消すことができる» asOf w «購入者等» c ∨
   («個別信用購入あつせん関係受領契約である» w.«to個別信用購入あつせん関係受領契約の事実» c ∧
@@ -470,23 +476,23 @@ def «第六項の準用_取り消すことができる» (asOf : Date) (w : «�
 
 instance (asOf : Date) (w : «第三十五条の三の十四の事実») (p : Ref «民法».«人»)
     (c : Ref «個別信用購入あつせん関係受領契約») :
-    Decidable («第六項の準用_取り消すことができる» asOf w p c) := by
-  unfold «第六項の準用_取り消すことができる»; infer_instance
+    Decidable («第六項の準用_民法第九十六条の規定の適用を妨げるものと解してはならない» asOf w p c) := by
+  unfold «第六項の準用_民法第九十六条の規定の適用を妨げるものと解してはならない»; infer_instance
 
 /-! ## 第二項 -/
 
--- PLACEHOLDER 351AC0000000057:40_3/1 «第三十五条の三の十四».«特定商取引に関する法律第四十条の三第一項の規定による取消し»
+-- PLACEHOLDER 351AC0000000057:40_3/1 «第三十五条の三の十四».«特定商取引に関する法律第四十条の三第一項の規定により取り消された»
 /-- 第二項: 特定連鎖販売個人契約（販売契約等）の申込み又はその承諾の意思表示が特定商取引に関する法律第四十条の三
 第一項の規定により取り消された（同法が符号化されるまでは販売契約等の事実による。）。 -/
-@[provision "35_3_14/2", term "特定商取引に関する法律第四十条の三第一項の規定による取消し"
-    en "rescission under Art. 40-3(1) of the Act on Specified Commercial Transactions" status "external"]
-def «特定商取引に関する法律第四十条の三第一項の規定による取消し» (w : «第三十五条の三の十四の事実»)
+@[provision "35_3_14/2", term "特定商取引に関する法律第四十条の三第一項の規定により取り消された"
+    en "has been rescinded under Art. 40-3(1) of the Act on Specified Commercial Transactions" status "external"]
+def «特定商取引に関する法律第四十条の三第一項の規定により取り消された» (w : «第三十五条の三の十四の事実»)
     (t : Ref «取引») : Prop :=
   w.«第三十五条の三の十四_特定商取引に関する法律第四十条の三第一項の規定により取り消された» t = true
 
 instance (w : «第三十五条の三の十四の事実») (t : Ref «取引») :
-    Decidable («特定商取引に関する法律第四十条の三第一項の規定による取消し» w t) := by
-  unfold «特定商取引に関する法律第四十条の三第一項の規定による取消し»; infer_instance
+    Decidable («特定商取引に関する法律第四十条の三第一項の規定により取り消された» w t) := by
+  unfold «特定商取引に関する法律第四十条の三第一項の規定により取り消された»; infer_instance
 
 /-- 第二項: 個別信用購入あつせん関係販売業者又は個別信用購入あつせん関係役務提供事業者（受領契約 `c` の販売業者等）が
 購入者等に対し当該連鎖販売業に係る商品若しくは権利の販売又は役務の提供を行つており、`c` を締結した個別信用購入
@@ -527,7 +533,7 @@ def «第二項_解除を行うことができる» (w : «第三十五条の三
     (c r : Ref «個別信用購入あつせん関係受領契約») : Prop :=
   ¬ «割賦販売法».«第三十五条の三の六十».«第二項の適用除外» w.«to特定契約の事実».«to第三章の適用除外に係る事実» («受領契約に係る販売契約等» w.«to申込みの撤回等の事実» r) ∧
   «第一項の取消しがあつた» w «購入者等» c ∧
-  «特定商取引に関する法律第四十条の三第一項の規定による取消し» w
+  «特定商取引に関する法律第四十条の三第一項の規定により取り消された» w
     («受領契約に係る販売契約等» w.«to申込みの撤回等の事実» c) ∧
   «併せて締結している受領契約» w «購入者等» c r
 

@@ -33,9 +33,8 @@ import Law.L357M50000040010.Art1_5
 * 令第四条は、意思決定機関の支配と重要な影響の関係を第四条の二と共通の関係の実体（`«法人等の間の関係»`）として
   受け取る（`«実質子法人等»` が支配の関係を、`«合算関連法人等»` が重要な影響の関係を読む。）。本条は、一の関係が
   本条の定める関係（受信者連結基準法人等が単独で支配し又は影響を与え、相手方の他の法人等が本条に当たる。）で
-  あるかを定め（`defines part` 属性。第四条の二の側の関係は第十四条の七が定める。）、本条に当たる組がすべて令の
-  入力の関係として挙げられていることを `«…の入力が本条に適合する»` が表す（入力には第十四条の七の関係も含まれる
-  ので、逆向きは問わない。）。
+  あるかを定める（`defines part` 属性。第四条の二の側の関係は第十四条の七が定める。令の入力が本条に適合するかを
+  表す定義は置かない。委任への答えが入力に代わる。）。
 -/
 
 
@@ -250,8 +249,8 @@ instance (w : «第十三条の十一の事実») (p c : Ref «民法».«人»)
 /-- 第一項: 令第四条第二項第一号に規定する内閣府令で定める他の法人等の意思決定機関を支配している法人等は、受信者
 連結基準法人等の区分に応じ、第一号（前条第一号に掲げる者の場合）又は第二号（それ以外の場合）に定める者とする。
 受信者連結基準法人等が他の法人等の意思決定機関を支配している法人等に当たる。 -/
-@[provision "13_11/1", term "次の各号に掲げる受信者連結基準法人等（同項第一号に規定する受信者連結基準法人等をいう。以下この条において同じ。）の区分に応じ、当該各号に定める者"
-    en "the person specified in each item according to the category of the base entity for consolidation listed there"]
+@[provision "13_11/1", term "令第四条第二項第一号に規定する内閣府令で定める他の法人等の意思決定機関を支配している法人等は、次の各号に掲げる受信者連結基準法人等（同項第一号に規定する受信者連結基準法人等をいう。以下この条において同じ。）の区分に応じ、当該各号に定める者とする"
+    en "the entity controlling the decision-making body of another entity specified by Cabinet Office Order under Article 4(2)(i) of the Order is the person specified in each item according to the category of the base entity for consolidation listed there", defines part «銀行法施行令».«実質子法人等»]
 def «第十三条の十一_意思決定機関を支配している法人等» (w : «第十三条の十一の事実»)
     («受信者連結基準法人等» «他の法人等» : Ref «民法».«人») : Prop :=
   «第十三条の十の受信者連結基準法人等» w.«to第十三条の十の事実» «受信者連結基準法人等» ∧
@@ -275,8 +274,7 @@ def «第十三条の十一_他の法人等» (w : «第十三条の十一の事
 /-- 第一項: 一の関係が、令第四条第二項第一号の内閣府令で定める意思決定機関の支配の関係（受信者連結基準法人等が
 単独で支配する者であり、相手方の他の法人等について意思決定機関を支配している法人等に当たる。）である。 -/
 @[provision "13_11/1", term "令第四条第二項第一号に規定する内閣府令で定める他の法人等の意思決定機関を支配している法人等"
-    en "entity controlling the decision-making body of another entity, as specified by Cabinet Office Order under Article 4(2)(i) of the Order",
-  defines part «銀行法施行令».«実質子法人等»]
+    en "entity controlling the decision-making body of another entity, as specified by Cabinet Office Order under Article 4(2)(i) of the Order"]
 def «第十三条の十一_意思決定機関の支配の関係» (w : «第十三条の十一の事実»)
     (r : Ref «銀行法施行令».«法人等の間の関係») : Prop :=
   ∃ f ∈ w.«支配等をする法人等» r, w.«支配等をする法人等» r = [f] ∧
@@ -285,20 +283,6 @@ def «第十三条の十一_意思決定機関の支配の関係» (w : «第十
 instance (w : «第十三条の十一の事実») (r : Ref «銀行法施行令».«法人等の間の関係») :
     Decidable («第十三条の十一_意思決定機関の支配の関係» w r) := by
   unfold «第十三条の十一_意思決定機関の支配の関係»; infer_instance
-
-/-- 第一項: この状況の人のうち、受信者連結基準法人等が他の法人等の意思決定機関を支配している法人等に当たる組は
-すべて、令の入力（その受信者連結基準法人等の `«意思決定機関の支配の関係»`）に、その者が単独で支配する関係として
-挙げられている。 -/
-@[provision "13_11/1", term "令第四条第二項第一号に規定する内閣府令で定める他の法人等の意思決定機関を支配している法人等は、次の各号に掲げる受信者連結基準法人等（同項第一号に規定する受信者連結基準法人等をいう。以下この条において同じ。）の区分に応じ、当該各号に定める者とする"
-    en "the entity controlling the decision-making body of another entity specified by Cabinet Office Order under Article 4(2)(i) of the Order is the person specified in each item (the Order's input conforms)"]
-def «第十三条の十一_意思決定機関の支配の関係の入力が本条に適合する» (w : «第十三条の十一の事実») : Prop :=
-  ∀ f ∈ w.«この状況の人», ∀ c ∈ w.«この状況の人»,
-    «第十三条の十一_意思決定機関を支配している法人等» w f c →
-      ∃ r ∈ w.«意思決定機関の支配の関係» f, w.«支配等をする法人等» r = [f] ∧ w.«相手方の法人等» r = c
-
-instance (w : «第十三条の十一の事実») :
-    Decidable («第十三条の十一_意思決定機関の支配の関係の入力が本条に適合する» w) := by
-  unfold «第十三条の十一_意思決定機関の支配の関係の入力が本条に適合する»; infer_instance
 
 /-! ## 第二項 合算関連法人等 -/
 
@@ -361,8 +345,8 @@ instance (w : «第十三条の十一の事実») (p c : Ref «民法».«人»)
 /-- 第二項: 令第四条第三項に規定する内閣府令で定めるものは、前項各号に掲げる場合の区分に応じ、第一号（前項第一号に
 掲げる場合）又は第二号（前項第二号に掲げる場合）に定める者（受信合算対象者にあつては、金融庁長官が定める者を
 除く。）とする。他の法人等が受信者連結基準法人等についてこれに当たる。 -/
-@[provision "13_11/2", term "次の各号に掲げる場合の区分に応じ、当該各号に定める者（受信合算対象者（同条第一項に規定する受信合算対象者をいう。）にあつては、金融庁長官が定める者を除く。）"
-    en "the person specified in each item according to the case listed there (for a credit-aggregated person, excluding persons specified by the Commissioner of the Financial Services Agency)"]
+@[provision "13_11/2", term "令第四条第三項に規定する内閣府令で定めるものは、次の各号に掲げる場合の区分に応じ、当該各号に定める者（受信合算対象者（同条第一項に規定する受信合算対象者をいう。）にあつては、金融庁長官が定める者を除く。）とする"
+    en "what is specified by Cabinet Office Order under Article 4(3) of the Order is the person specified in each item according to the case listed there (for a credit-aggregated person, excluding persons specified by the Commissioner of the Financial Services Agency)", defines part «銀行法施行令».«合算関連法人等»]
 def «第十三条の十一_合算関連法人等として内閣府令で定めるもの» (w : «第十三条の十一の事実»)
     («受信者連結基準法人等» «他の法人等» : Ref «民法».«人») : Prop :=
   «第十三条の十の受信者連結基準法人等» w.«to第十三条の十の事実» «受信者連結基準法人等» ∧
@@ -378,7 +362,7 @@ instance (w : «第十三条の十一の事実») (p c : Ref «民法».«人»)
 /-- 第二項: 一の関係が、令第四条第三項の内閣府令で定める重要な影響の関係（受信者連結基準法人等が単独で影響を与える
 者であり、相手方の他の法人等が合算関連法人等として内閣府令で定めるものに当たる。）である。 -/
 @[provision "13_11/2", term "令第四条第三項に規定する内閣府令で定めるもの"
-    en "what is specified by Cabinet Office Order under Article 4(3) of the Order", defines part «銀行法施行令».«合算関連法人等»]
+    en "what is specified by Cabinet Office Order under Article 4(3) of the Order"]
 def «第十三条の十一_重要な影響の関係» (w : «第十三条の十一の事実»)
     (r : Ref «銀行法施行令».«法人等の間の関係») : Prop :=
   ∃ f ∈ w.«支配等をする法人等» r, w.«支配等をする法人等» r = [f] ∧
@@ -387,19 +371,5 @@ def «第十三条の十一_重要な影響の関係» (w : «第十三条の十
 instance (w : «第十三条の十一の事実») (r : Ref «銀行法施行令».«法人等の間の関係») :
     Decidable («第十三条の十一_重要な影響の関係» w r) := by
   unfold «第十三条の十一_重要な影響の関係»; infer_instance
-
-/-- 第二項: この状況の人のうち、他の法人等が受信者連結基準法人等について合算関連法人等として内閣府令で定めるものに
-当たる組はすべて、令の入力（その受信者連結基準法人等の `«重要な影響の関係»`）に、その者が単独で影響を与える関係と
-して挙げられている。 -/
-@[provision "13_11/2", term "令第四条第三項に規定する内閣府令で定めるものは、次の各号に掲げる場合の区分に応じ、当該各号に定める者（受信合算対象者（同条第一項に規定する受信合算対象者をいう。）にあつては、金融庁長官が定める者を除く。）とする"
-    en "what is specified by Cabinet Office Order under Article 4(3) of the Order is the person specified in each item (the Order's input conforms)"]
-def «第十三条の十一_重要な影響の関係の入力が本条に適合する» (w : «第十三条の十一の事実») : Prop :=
-  ∀ f ∈ w.«この状況の人», ∀ c ∈ w.«この状況の人»,
-    «第十三条の十一_合算関連法人等として内閣府令で定めるもの» w f c →
-      ∃ r ∈ w.«重要な影響の関係» f, w.«支配等をする法人等» r = [f] ∧ w.«相手方の法人等» r = c
-
-instance (w : «第十三条の十一の事実») :
-    Decidable («第十三条の十一_重要な影響の関係の入力が本条に適合する» w) := by
-  unfold «第十三条の十一_重要な影響の関係の入力が本条に適合する»; infer_instance
 
 end «銀行法施行規則»

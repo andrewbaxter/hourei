@@ -1,5 +1,6 @@
 import Horei
 import Law.L129AC0000000089.Persons
+import Law.L129AC0000000089.Art141
 import Law.L140AC0000000045.Sentences
 import Law.L416AC0000000075.Bankruptcy
 import Law.L323AC0000000120.Organs
@@ -166,8 +167,6 @@ def «政令で定めるところにより計算した資産の合計額及び�
     Nat × Nat :=
   («資産の合計額» w «法人», «負債の合計額» w «法人»)
 
--- lint: allow duty-form 15/2 「計算しなければならない」は計算の方法を政令に委ねる規定で、義務者のある義務ではない（委任事項の定義とした。）
--- lint: allow obligors 15/2 資産の合計額・負債の合計額は計算の対象であつて義務者ではない（計算の方法を政令に委ねる規定。）
 
 /-- 第五号: 前払式割賦販売契約約款の内容が経済産業省令・内閣府令で定める基準（割賦販売法施行規則等が
 定める。）に適合しない。 -/
@@ -198,7 +197,7 @@ instance (w : «第十五条の事実») (p : Ref «民法».«人») : Decidabl
 def «執行を終わつた日から二年を経過しない» («日» : Date) (w : «刑法».«刑の事実») (k : Ref «刑法».«刑») : Prop :=
   match w.«刑の執行を終わり又は執行を受けることがなくなつた日» k with
   | none => True
-  | some d => notYetElapsedYears d 2 «日»
+  | some d => ¬ «民法».«期間が満了した» { «期間» := .years 2, «期間の初日» := d, «午前零時から始まる» := false } «日»
 
 instance («日» : Date) (w : «刑法».«刑の事実») (k : Ref «刑法».«刑») :
     Decidable («執行を終わつた日から二年を経過しない» «日» w k) := by
@@ -208,7 +207,7 @@ instance («日» : Date) (w : «刑法».«刑の事実») (k : Ref «刑法».
 @[provision "15/1/7", term "この法律の規定により罰金の刑に処せられ"
     en "was sentenced to a fine under the provisions of this Act"]
 def «この法律の規定による罰金の刑である» (w : «刑法».«刑の事実») (k : Ref «刑法».«刑») : Prop :=
-  «刑法».«罰金の刑である» w k ∧ «刑法».«法令の規定に違反した刑である» w k [«この法律»]
+  w.«刑の種類» k = «刑法».«刑の種類».«罰金» ∧ «刑法».«法令の規定に違反した刑である» w k [«この法律»]
 
 instance (w : «刑法».«刑の事実») (k : Ref «刑法».«刑») :
     Decidable («この法律の規定による罰金の刑である» w k) := by
@@ -216,7 +215,7 @@ instance (w : «刑法».«刑の事実») (k : Ref «刑法».«刑») :
 
 /-- 第八号: その者がその法人の役員である（業務を執行する社員、取締役、執行役、会計参与、監査役、理事、監事
 又はこれらに準ずる者の地位に就いている。第二章は「役員」を定義しないので通常の意味による。）。 -/
-@[provision "15/1/8", term "役員" en "officer"]
+@[provision "15/1/8", term "役員" context "役員のうちに次のいずれかに該当する者" en "officer"]
 def «第十五条_役員である» (w : «第十五条の事実») («法人» «役員» : Ref «民法».«人») : Prop :=
   (w.«就いている地位» «法人» «役員»).any (fun k => decide (k ∈
     [.«業務を執行する社員», .«取締役», .«執行役», .«会計参与», .«監査役», .«理事», .«監事»,
@@ -281,7 +280,9 @@ instance (w : «第十五条の事実») (p : Ref «民法».«人») : Decidabl
 @[provision "15/1/6", term "第二十三条第一項又は第二項の規定により許可を取り消され、その取消しの日から二年を経過しない法人" en "corporation whose permission was revoked under Article 23(1) or (2) less than two years ago"]
 def «第一項第六号» («日» : Date) (w : «第十五条の事実») («申請者» : Ref «民法».«人») : Prop :=
   «民法».«法人» (w.«人としての事実» «申請者») ∧
-  ∃ r ∈ w.«受けた許可の取消し» «申請者», notYetElapsedYears (w.«取消しの日» r) 2 «日»
+  ∃ r ∈ w.«受けた許可の取消し» «申請者»,
+    ¬ «民法».«期間が満了した»
+      { «期間» := .years 2, «期間の初日» := w.«取消しの日» r, «午前零時から始まる» := false } «日»
 
 instance («日» : Date) (w : «第十五条の事実») (p : Ref «民法».«人») :
     Decidable («第一項第六号» «日» w p) := by
@@ -329,7 +330,8 @@ instance («日» : Date) (w : «第十五条の事実») (p : Ref «民法».«
 def «第一項第八号ハ» («日» : Date) (w : «第十五条の事実») («役員» : Ref «民法».«人») : Prop :=
   ∃ q ∈ w.«この状況の人», ∃ r ∈ w.«受けた許可の取消し» q,
     w.«処分のあつた日前三十日以内にその許可割賦販売業者の役員であつた» «役員» r = true ∧
-    notYetElapsedYears (w.«取消しの日» r) 2 «日»
+    ¬ «民法».«期間が満了した»
+      { «期間» := .years 2, «期間の初日» := w.«取消しの日» r, «午前零時から始まる» := false } «日»
 
 instance («日» : Date) (w : «第十五条の事実») (p : Ref «民法».«人») :
     Decidable («第一項第八号ハ» «日» w p) := by

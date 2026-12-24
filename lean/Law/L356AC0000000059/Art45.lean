@@ -1,4 +1,5 @@
 import Horei
+import Law.L129AC0000000089.Art141
 import Law.L356AC0000000059.Art2
 import Law.L356AC0000000059.Art52_61_7
 
@@ -38,7 +39,8 @@ import Law.L356AC0000000059.Art52_61_7
   清算人の各人が負い、いずれかの提出で満たされる。
 * 会社法第四百七十五条第二号・第三号（第七項第一号）と第四百九十二条第三項（第八項）の参照は
   入力を読む一つの定義として置く（PLACEHOLDER）。
-* 第七項の届出先は裁判所であり行政機関ではないので、二週間の末日を休日により延長しない。
+* 第七項の届出先は裁判所であり行政機関ではないので、二週間の末日を休日により延長しない。二週間の末日は民法第百四十一条の
+  `«民法».«期間の末日»`（初日不算入）による。
 -/
 
 open Horei
@@ -60,7 +62,7 @@ structure «清算の監督に係る裁判» where
   deriving Repr, DecidableEq
 
 /-- 第八項: 清算銀行の一の財産目録等（会社法第四百九十二条第一項に規定する財産目録等）。 -/
-@[provision "45/8", term "財産目録等" en "inventory of property, etc.", entity]
+@[provision "45/8", term "財産目録等" context "同項に規定する財産目録等について" en "inventory of property, etc.", entity]
 structure «財産目録等» where
   deriving Repr, DecidableEq
 
@@ -160,7 +162,7 @@ attribute [provision "45/4", applies "417AC0000000086:872/1/1", term "利害関�
 attribute [provision "45/7", term "就任の日" en "date of assumption of office"] «銀行法».«第四十五条の事実».«就任の日»
 attribute [provision "45/7", term "裁判所に届け出" en "notify the court (date notified)"] «銀行法».«第四十五条の事実».«裁判所に届け出た日»
 attribute [provision "45/7/1", term "解散の事由" en "ground for dissolution (whether notified)"] «銀行法».«第四十五条の事実».«解散の事由を届け出た»
-attribute [provision "45/7/1", term "その旨" en "that fact (whether notified)"] «銀行法».«第四十五条の事実».«第四百七十五条第二号又は第三号に該当することとなつた旨を届け出た»
+attribute [provision "45/7/1", term "該当することとなつた清算銀行にあつては、その旨" en "for a bank in liquidation that has come to fall under those cases, that fact (whether notified)"] «銀行法».«第四十五条の事実».«第四百七十五条第二号又は第三号に該当することとなつた旨を届け出た»
 attribute [provision "45/7/1", term "その年月日" en "its date (whether notified)"] «銀行法».«第四十五条の事実».«解散の年月日を届け出た»
 attribute [provision "45/7/2", term "清算人の氏名及び住所" en "names and addresses of the liquidators (whether notified)"] «銀行法».«第四十五条の事実».«清算人の氏名及び住所を届け出た»
 attribute [provision "45/8", term "同項に規定する財産目録等" en "inventory of property, etc. prescribed in that paragraph"] «銀行法».«第四十五条の事実».«清算銀行の財産目録等»
@@ -173,7 +175,7 @@ attribute [provision "45/8", term "会社法第四百九十二条第三項（財
 /-! ## 第一項・第二項 -/
 
 /-- 清算銀行: 清算をしている銀行。 -/
-@[provision "45/3", term "清算銀行" en "bank in liquidation"]
+@[provision "45/3", term "清算銀行" context "清算銀行の清算事務" en "bank in liquidation"]
 def «清算銀行» (w : «第四十五条の事実») («銀行» : Ref «民法».«人») : Prop :=
   «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧ w.«清算をしている» «銀行» = true
 
@@ -466,7 +468,9 @@ def «清算人の就任の届出義務» (w : «第四十五条の事実») («
     Option (Duty «民法».«人» «裁判所») :=
   if «銀行法».«清算銀行» w «清算銀行» ∧ «清算人» ∈ w.«清算人» «清算銀行» then
     some { obligor := .person «清算人», owedTo := .organ (w.«清算の監督をする裁判所» «清算銀行»)
-           deadline := Deadline.within (w.«就任の日» «清算銀行» «清算人») (.weeks 2) }
+           deadline := .between (w.«就任の日» «清算銀行» «清算人»)
+             («民法».«期間の末日» { «期間» := .weeks 2, «期間の初日» := w.«就任の日» «清算銀行» «清算人»,
+                                  «午前零時から始まる» := false }) }
   else none
 
 /-- 第七項の届出義務を満たす: 清算人の各人が、二週間以内に、第一号及び第二号の事項を届け出た。 -/

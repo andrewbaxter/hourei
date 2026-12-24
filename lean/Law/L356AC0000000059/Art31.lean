@@ -56,11 +56,11 @@ inductive «第三十一条の合併等の事実» where
   /-- 前条第二項の会社分割又は同条第三項の事業の全部又は一部の譲渡又は譲受け。 -/
   | «会社分割等» (x : Ref «銀行法施行令».«会社分割等»)
   deriving Repr, DecidableEq
-attribute [provision "31/1/1", term "合併" en "merger"] «銀行法».«第三十一条の合併等の事実».«合併»
+attribute [provision "31/1/1", term "合併" context "前条の規定による合併、" en "merger"] «銀行法».«第三十一条の合併等の事実».«合併»
 attribute [provision "31/1/1", term "会社分割、事業の全部又は一部の譲渡又は譲受け" en "company split, or transfer or acquisition of all or part of a business"] «銀行法».«第三十一条の合併等の事実».«会社分割等»
 
 /-- 前条の一の認可の申請。 -/
-@[provision "31/1", term "前条の認可の申請" en "application for the authorization under the preceding Article", entity]
+@[provision "31/1", term "前条の認可の申請" context "前条の認可の申請があつたときは" en "application for the authorization under the preceding Article", entity]
 structure «第三十一条の合併等の認可の申請» where
   deriving Repr, DecidableEq
 
@@ -219,7 +219,7 @@ instance (w : «第三十一条の合併等の認可の審査の事実») (x : R
 
 /-- 第一項: 審査は前条の認可の権限の行使の一部である。申請に係る合併等の認可の権限（合併は前条第一項、
 会社分割は第二項、事業の譲渡又は譲受けは第三項）。 -/
-@[provision "31/1", term "前条の認可" en "the authorization under the preceding Article (the power under its paragraph that the application concerns)"]
+@[provision "31/1", term "前条の認可" context "前条の認可の申請があつたときは" en "the authorization under the preceding Article (the power under its paragraph that the application concerns)"]
 def «第三十一条_審査に係る認可の権限» (w : «第三十一条の合併等の認可の審査の事実»)
     («申請» : Ref «第三十一条の合併等の認可の申請») : Ref «権限» :=
   match w.«第三十一条_認可の申請に係る合併等» «申請» with

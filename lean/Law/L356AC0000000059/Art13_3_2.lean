@@ -20,11 +20,13 @@ import Law.L356AC0000000059.Art16_2
   委任事項（PLACEHOLDER）とする。例示の「総株主（等）の議決権の過半数を保有している」は第二条第八項の
   `«過半数の議決権を保有する»` で判断し、政令で定める者との論理和とする。
 * 第一項の取引は実体（`«第十三条の三の二の取引»`）であり、取引を行う者、その取引に伴い顧客の利益が害される
-  おそれのある業務を行う者（いずれも人）とその業務の種類、措置の対象とされているかを取引の事実として問う。
+  おそれのある業務を行う者（いずれも人）とその業務（第二条の実体）、措置の対象とされているかを取引の事実として問う。
   当該銀行について問題となる取引は当該銀行の事実 `«第十三条の三の二の当該銀行に係る取引»` が挙げる（旧符号化の
   番号による対応は、人を直接指す事実となつた。）。
-* 第一項の「銀行業、銀行代理業その他の内閣府令で定める業務」（銀行法施行規則第十四条の十一の三の三）は業務の
-  種類の列挙と委任事項とする。
+* 第一項の括弧書の業務は第二条第二十五項の実体 `«業務»`（`Ref «業務»`）であり、「銀行業、銀行代理業その他の
+  内閣府令で定める業務」はその業務についての事実（銀行業である、銀行代理業である）と、当該銀行とその業務に
+  ついての委任事項（`«第十三条の三の二第一項の内閣府令で定める業務»`。銀行法施行規則第十四条の十一の三の二が
+  `defines` で答える。）の論理和とする。
 * 措置を講ずる義務は当該銀行が負い、特定の者に対して負うものではなく、期限の定めがないので `.continuing` と
   する。講じたかどうか（「不当に」「適正に」「適切に」「必要な」、内閣府令で定めるところ）は判断を要する入力とし、
   さらに対象となる取引のそれぞれが措置の対象とされていることを求める。
@@ -42,20 +44,6 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 @[provision "13_3_2/1", term "取引" en "transaction", entity]
 structure «第十三条の三の二の取引» where
   deriving Repr, DecidableEq
-
-/-- 第一項括弧書: 業務の種類（銀行業、銀行代理業その他の内閣府令で定める業務。これらに当たらない業務は列挙しない。）。 -/
-@[provision "13_3_2/1", term "業務" en "business"]
-inductive «第十三条の三の二の業務の種類» where
-  /-- 銀行業。 -/
-  | «銀行業の業務»
-  /-- 銀行代理業。 -/
-  | «銀行代理業の業務»
-  /-- その他の内閣府令で定める業務（銀行法施行規則第十四条の十一の三の三）。 -/
-  | «内閣府令で定める業務»
-  deriving Repr, DecidableEq
-attribute [provision "13_3_2/1", term "銀行業" en "banking business"] «銀行法».«第十三条の三の二の業務の種類».«銀行業の業務»
-attribute [provision "13_3_2/1", term "銀行代理業" en "bank agency service"] «銀行法».«第十三条の三の二の業務の種類».«銀行代理業の業務»
-attribute [provision "13_3_2/1", term "内閣府令で定める業務" en "business specified by Cabinet Office Ordinance"] «銀行法».«第十三条の三の二の業務の種類».«内閣府令で定める業務»
 
 /-- 第十三条の三の二の判断に必要な、当該銀行、親金融機関等又は子金融機関等となり得る者、銀行代理業者及び
 取引に関する事実。 -/
@@ -80,8 +68,15 @@ structure «第十三条の三の二の事実» extends «第十六条の二の�
   «第十三条の三の二の取引を行う者» : Ref «第十三条の三の二の取引» → Ref «民法».«人»
   /-- 第一項: その取引に伴い顧客の利益が害されるおそれのある業務を行う者。 -/
   «顧客の利益が害されるおそれのある業務を行う者» : Ref «第十三条の三の二の取引» → Ref «民法».«人»
-  /-- 第一項括弧書: その業務の種類（銀行業、銀行代理業その他の内閣府令で定める業務に当たらなければ none）。 -/
-  «顧客の利益が害されるおそれのある業務の種類» : Ref «第十三条の三の二の取引» → Option «第十三条の三の二の業務の種類»
+  /-- 第一項: その取引に伴い顧客の利益が害されるおそれのある業務（第二条第二十五項の実体）。 -/
+  «顧客の利益が害されるおそれのある業務» : Ref «第十三条の三の二の取引» → Ref «業務»
+  /-- 第一項括弧書: その業務が銀行業であるか。 -/
+  «第十三条の三の二の業務が銀行業である» : Ref «業務» → Bool
+  /-- 第一項括弧書: その業務が銀行代理業であるか。 -/
+  «第十三条の三の二の業務が銀行代理業である» : Ref «業務» → Bool
+  /-- 第一項括弧書: その業務が、当該銀行について、その他の内閣府令で定める業務（銀行法施行規則第十四条の十一の
+  三の二: 当該銀行が営むことができる業務）に該当するか。 -/
+  «第十三条の三の二第一項の内閣府令で定める業務に該当する» : («当該銀行» : Ref «民法».«人») → («業務» : Ref «業務») → Bool
   /-- 第一項: その取引が、当該取引に伴い当該業務に係る顧客の利益が不当に害されることのないよう講じた体制の整備
   その他の措置の対象とされているか。 -/
   «当該取引が顧客の利益の保護のための措置の対象とされている» : Ref «第十三条の三の二の取引» → Bool
@@ -95,7 +90,10 @@ attribute [provision "13_3_2/3", term "政令で定める金融業を行う者" 
 attribute [provision "13_3_2/1", term "当該銀行、当該銀行を所属銀行とする銀行代理業者又は当該銀行の親金融機関等若しくは子金融機関等が行う取引" en "transactions conducted by the bank, a bank agent whose principal bank is the bank, or the bank's parent or subsidiary financial institution, etc."] «銀行法».«第十三条の三の二の事実».«第十三条の三の二の当該銀行に係る取引»
 attribute [provision "13_3_2/1", term "当該銀行、当該銀行を所属銀行とする銀行代理業者又は当該銀行の親金融機関等若しくは子金融機関等が行う" en "conducted by the bank, a bank agent whose principal bank is the bank, or the bank's parent or subsidiary financial institution, etc."] «銀行法».«第十三条の三の二の事実».«第十三条の三の二の取引を行う者»
 attribute [provision "13_3_2/1", term "当該銀行、当該銀行を所属銀行とする銀行代理業者又は当該銀行の子金融機関等が行う" en "conducted by the bank, a bank agent whose principal bank is the bank, or the bank's subsidiary financial institution, etc."] «銀行法».«第十三条の三の二の事実».«顧客の利益が害されるおそれのある業務を行う者»
-attribute [provision "13_3_2/1", term "業務（銀行業、銀行代理業その他の内閣府令で定める業務に限る。）" en "business (limited to banking, bank agency service and other business specified by Cabinet Office Ordinance)"] «銀行法».«第十三条の三の二の事実».«顧客の利益が害されるおそれのある業務の種類»
+attribute [provision "13_3_2/1", term "業務" context "が行う業務（銀行業" en "business"] «銀行法».«第十三条の三の二の事実».«顧客の利益が害されるおそれのある業務»
+attribute [provision "13_3_2/1", term "銀行業" en "banking business"] «銀行法».«第十三条の三の二の事実».«第十三条の三の二の業務が銀行業である»
+attribute [provision "13_3_2/1", term "銀行代理業" context "銀行業、銀行代理業その他の" en "bank agency service"] «銀行法».«第十三条の三の二の事実».«第十三条の三の二の業務が銀行代理業である»
+attribute [provision "13_3_2/1", term "その他の内閣府令で定める業務" en "other business specified by Cabinet Office Ordinance"] «銀行法».«第十三条の三の二の事実».«第十三条の三の二第一項の内閣府令で定める業務に該当する»
 attribute [provision "13_3_2/1", term "顧客の利益が不当に害されることのないよう" en "so that the interests of customers are not unjustly harmed"] «銀行法».«第十三条の三の二の事実».«当該取引が顧客の利益の保護のための措置の対象とされている»
 attribute [provision "13_3_2/1", term "内閣府令で定めるところにより、当該業務に関する情報を適正に管理し、かつ、当該業務の実施状況を適切に監視するための体制の整備その他必要な措置を講じ" en "in accordance with Cabinet Office Ordinance, establish systems to properly manage information on the business and appropriately monitor its conduct, and take other necessary measures"] «銀行法».«第十三条の三の二の事実».«顧客の利益の保護のための体制の整備その他必要な措置を講じている»
 
@@ -238,7 +236,7 @@ instance (w : «第十三条の三の二の事実») (b p : Ref «民法».«人
 /-! ## 第一項 体制整備 -/
 
 /-- 第一項: その者が当該銀行を所属銀行とする銀行代理業者である。 -/
-@[provision "13_3_2/1", term "当該銀行を所属銀行とする銀行代理業者" en "bank agent whose principal bank is the bank"]
+@[provision "13_3_2/1", term "当該銀行を所属銀行とする銀行代理業者" context "銀行は、当該銀行、当該銀行を所属銀行とする銀行代理業者" en "bank agent whose principal bank is the bank"]
 def «第十三条の三の二の当該銀行を所属銀行とする銀行代理業者» (w : «第十三条の三の二の事実»)
     («当該銀行» «者» : Ref «民法».«人») : Prop :=
   «銀行代理業者» w.«to銀行代理業の事実» «者» ∧ «所属銀行» w.«to銀行代理業の事実» «者» «当該銀行»
@@ -273,17 +271,30 @@ instance (w : «第十三条の三の二の事実») (b p : Ref «民法».«人
     Decidable («第十三条の三の二の業務を行う者に当たる» w b p) := by
   unfold «第十三条の三の二の業務を行う者に当たる»; infer_instance
 
-/-- 第一項括弧書: 銀行業、銀行代理業その他の内閣府令で定める業務（銀行法施行規則第十四条の十一の三の三
-への委任事項）。 -/
-@[provision "13_3_2/1", term "銀行業、銀行代理業その他の内閣府令で定める業務"
-    en "banking business, bank agency service and other business specified by Cabinet Office Ordinance"
+/-- 第一項括弧書: 業務が、当該銀行について、その他の内閣府令で定める業務である（銀行法施行規則第十四条の十一の
+三の二への委任事項。同条が当該銀行の営むことができる業務と定める。）。 -/
+@[provision "13_3_2/1", term "その他の内閣府令で定める業務"
+    en "other business specified by Cabinet Office Ordinance"
     status "delegated"]
-def «第十三条の三の二第一項の内閣府令で定める業務» (k : «第十三条の三の二の業務の種類») : Prop :=
-  k = .«銀行業の業務» ∨ k = .«銀行代理業の業務» ∨ k = .«内閣府令で定める業務»
+def «第十三条の三の二第一項の内閣府令で定める業務» (w : «第十三条の三の二の事実») («当該銀行» : Ref «民法».«人»)
+    («業務» : Ref «業務») : Prop :=
+  w.«第十三条の三の二第一項の内閣府令で定める業務に該当する» «当該銀行» «業務» = true
 
-instance (k : «第十三条の三の二の業務の種類») :
-    Decidable («第十三条の三の二第一項の内閣府令で定める業務» k) := by
+instance (w : «第十三条の三の二の事実») (b : Ref «民法».«人») (u : Ref «業務») :
+    Decidable («第十三条の三の二第一項の内閣府令で定める業務» w b u) := by
   unfold «第十三条の三の二第一項の内閣府令で定める業務»; infer_instance
+
+/-- 第一項括弧書: 業務が、銀行業、銀行代理業その他の内閣府令で定める業務（当該銀行について）のいずれかに当たる。 -/
+@[provision "13_3_2/1", term "銀行業、銀行代理業その他の内閣府令で定める業務"
+    en "banking business, bank agency service or other business specified by Cabinet Office Ordinance"]
+def «第十三条の三の二第一項の業務に当たる» (w : «第十三条の三の二の事実») («当該銀行» : Ref «民法».«人»)
+    («業務» : Ref «業務») : Prop :=
+  w.«第十三条の三の二の業務が銀行業である» «業務» = true ∨ w.«第十三条の三の二の業務が銀行代理業である» «業務» = true ∨
+  «第十三条の三の二第一項の内閣府令で定める業務» w «当該銀行» «業務»
+
+instance (w : «第十三条の三の二の事実») (b : Ref «民法».«人») (u : Ref «業務») :
+    Decidable («第十三条の三の二第一項の業務に当たる» w b u) := by
+  unfold «第十三条の三の二第一項の業務に当たる»; infer_instance
 
 /-- 第一項: 取引 t が措置の対象となる取引である（当該銀行等が行う取引に伴い、当該銀行、銀行代理業者又は
 子金融機関等が行う内閣府令で定める業務に係る顧客の利益が害されるおそれがある。）。 -/
@@ -291,7 +302,7 @@ instance (k : «第十三条の三の二の業務の種類») :
     en "business (limited to banking, bank agency service and other business specified by Cabinet Office Ordinance) conducted by the bank, its bank agent or its subsidiary financial institution, etc. in connection with transactions conducted by the bank, its bank agent or its parent or subsidiary financial institution, etc."]
 def «第十三条の三の二第一項の対象となる取引» (w : «第十三条の三の二の事実») («当該銀行» : Ref «民法».«人»)
     (t : Ref «第十三条の三の二の取引») : Prop :=
-  (∃ k ∈ (w.«顧客の利益が害されるおそれのある業務の種類» t).toList, «第十三条の三の二第一項の内閣府令で定める業務» k) ∧
+  «第十三条の三の二第一項の業務に当たる» w «当該銀行» (w.«顧客の利益が害されるおそれのある業務» t) ∧
   «第十三条の三の二の取引を行う者に当たる» w «当該銀行» (w.«第十三条の三の二の取引を行う者» t) ∧
   «第十三条の三の二の業務を行う者に当たる» w «当該銀行» (w.«顧客の利益が害されるおそれのある業務を行う者» t)
 

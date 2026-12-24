@@ -36,9 +36,6 @@ import Law.L356AC0000000059.Art2
   は、該当する前各号のうち最も前の号に定める数とする。
 -/
 
--- lint: allow reference 3_2/1/7 第七号の「前各号に掲げる者に準ずる者」は内閣府令で定める者であり、前各号の判定を用いず内閣府令が定める（委任事項として入力で問う）。
--- lint: allow party 3_2/1/5 「前各号に掲げる者」は本項第一号から第四号までに掲げる者であり、本条の各号の定義（«当該会社等が前各号に掲げる者であるときは、それぞれ当該各号に定める数»）で判断している。提示された «第四条の二の二第二項第一号から第十号まで»・«第一号から第八号までに掲げる者» は施行令・施行規則の別の列挙で、本法から呼べない。
--- lint: allow party 3_2/1/6 「前各号に掲げる者」は本項第一号から第五号までに掲げる者であり、本条の各号の定義で判断している。提示された «第四条の二の二第二項第一号から第十号まで»・«第一号から第八号までに掲げる者» は施行令・施行規則の別の列挙で、本法から呼べない。
 
 open Horei
 
@@ -80,7 +77,7 @@ structure «議決権の保有者とみなす者の事実» extends «銀行主�
   /-- 第七号: その者の当該銀行に対する実質的な影響力を表すものとして内閣府令で定めるところにより計算される数
   （第七号に該当する場合に限つて問う。委任事項）。 -/
   «第七号の実質的な影響力を表す数» : Ref «民法».«人» → («当該銀行» : Ref «民法».«人») → Nat
-attribute [provision "3_2/1/1", term "法人に準ずるものとして内閣府令で定めるもの" en "is specified by Cabinet Office Ordinance as equivalent to a juridical person"] «銀行法».«議決権の保有者とみなす者の事実».«法人に準ずるものとして内閣府令で定める法人でない団体である»
+attribute [provision "3_2/1/1", term "法人に準ずるものとして内閣府令で定めるもの" en "is specified by Cabinet Office Ordinance as equivalent to a juridical person" status "delegated"] «銀行法».«議決権の保有者とみなす者の事実».«法人に準ずるものとして内閣府令で定める法人でない団体である»
 attribute [provision "3_2/1/2", term "内閣府令で定めるところにより連結してその計算書類その他の書類を作成するものとされる" en "is required to prepare consolidated financial statements and other documents as specified by Cabinet Office Ordinance"] «銀行法».«議決権の保有者とみなす者の事実».«内閣府令で定めるところにより連結して計算書類を作成するものとされる»
 attribute [provision "3_2/1/2", term "その連結する会社その他の法人" en "company or other juridical person consolidated in its financial statements"] «銀行法».«議決権の保有者とみなす者の事実».«計算書類その他の書類に連結する会社等»
 attribute [provision "3_2/1/2", term "当該会社の当該銀行に対する実質的な影響力を表すものとして内閣府令で定めるところにより計算される数" en "number calculated as specified by Cabinet Office Ordinance as representing the company's substantial influence over the bank"] «銀行法».«議決権の保有者とみなす者の事実».«実質的な影響力を表す数»
@@ -113,7 +110,7 @@ def «三条の二_保有する議決権の数の合計» (w : «議決権の保
   «保有する議決権の数の合計» w.«to子会社の事実» «保有者たち».eraseDups «当該銀行»
 
 /-- 第二項: 議決権の保有者が当該銀行について保有する議決権の数（第二条第十一項による。）。 -/
-@[provision "3_2/2", applies "2/11", term "議決権の保有者が保有する議決権"
+@[provision "3_2/2", applies "2/11", term "議決権の保有者が保有する議決権" context "議決権の保有者が保有する議決権について準用する"
   en "voting rights held by a holder of voting rights"]
 def «三条の二_保有する議決権の数» (w : «議決権の保有者とみなす者の事実»)
     («議決権の保有者» «当該銀行» : Ref «民法».«人») : Nat :=
@@ -142,8 +139,9 @@ instance (w : «議決権の保有者とみなす者の事実») (n : Nat) (b : 
 
 /-! ## 第一号 法人でない団体 -/
 
-/-- 第一項第一号: 法人でない団体であつて、法人に準ずるものとして内閣府令で定めるもの（委任事項）。 -/
-@[provision "3_2/1/1", term "法人でない団体（法人に準ずるものとして内閣府令で定めるものに限る。）" en "association without legal personality specified by Cabinet Office Ordinance as equivalent to a juridical person" status "delegated"]
+/-- 第一項第一号: 法人でない団体であつて、法人に準ずるものとして内閣府令で定めるもの（内閣府令で定めるかは
+委任事項の事実として問う）。 -/
+@[provision "3_2/1/1", term "法人でない団体（法人に準ずるものとして内閣府令で定めるものに限る。）" en "association without legal personality specified by Cabinet Office Ordinance as equivalent to a juridical person"]
 def «法人に準ずるものとして内閣府令で定める法人でない団体» (w : «議決権の保有者とみなす者の事実»)
     («団体» : Ref «民法».«人») : Prop :=
   ¬ «民法».«法人» (w.«人としての事実» «団体») ∧
@@ -415,7 +413,7 @@ def «合算議決権数» (w : «議決権の保有者とみなす者の事実�
   «三条の二_保有する議決権の数» w «個人» «当該銀行»
 
 /-- 第一項第五号: 個人（法人でない団体を除く。）である。 -/
-@[provision "3_2/1/5", term "個人" en "individual"]
+@[provision "3_2/1/5", term "個人" context "保有者である個人のうち" en "individual"]
 def «三条の二_個人» (w : «議決権の保有者とみなす者の事実») («個人» : Ref «民法».«人») : Prop :=
   «民法».«個人» (w.«人としての事実» «個人») ∧ ¬ «法人に準ずるものとして内閣府令で定める法人でない団体» w «個人»
 
@@ -575,7 +573,7 @@ instance (w : «議決権の保有者とみなす者の事実») (h b : Ref «�
   unfold «三条の二_第六号に掲げる者»; infer_instance
 
 /-- 第一項第六号に定める数: 共同保有議決権数。 -/
-@[provision "3_2/1/6", term "共同保有議決権数" en "number of jointly held voting rights"]
+@[provision "3_2/1/6", term "共同保有議決権数" context "「共同保有議決権数」という" en "number of jointly held voting rights"]
 def «三条の二_第六号に定める数» (w : «議決権の保有者とみなす者の事実») («議決権の保有者» «当該銀行» : Ref «民法».«人») :
     Nat :=
   «共同保有議決権数» w «議決権の保有者» «当該銀行»
@@ -625,7 +623,7 @@ instance (w : «議決権の保有者とみなす者の事実») (p b : Ref «�
 
 /-- 第一項: その者が当該銀行の議決権の保有者とみなされる議決権の数（該当する号ごとに、当該号に定める数）。
 いずれの号にも掲げる者でなければ空の一覧。 -/
-@[provision "3_2/1", term "それぞれ当該各号に定める数" en "the number specified in each item"]
+@[provision "3_2/1", term "それぞれ当該各号に定める数" context "それぞれ当該各号に定める数の銀行の議決権の保有者とみなして" en "the number specified in each item"]
 def «みなされる議決権の数» (w : «議決権の保有者とみなす者の事実») («議決権の保有者» «当該銀行» : Ref «民法».«人») :
     List Nat :=
   (if («銀行» w.«to銀行の事実» «当該銀行» ∧ «法人に準ずるものとして内閣府令で定める法人でない団体» w «議決権の保有者») then

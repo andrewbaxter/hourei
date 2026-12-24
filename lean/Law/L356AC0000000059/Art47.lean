@@ -8,6 +8,8 @@ import Law.L356AC0000000059.Art4
 import Law.L356AC0000000059.Art41
 import Law.L356AC0000000059.Art59
 import Law.L357CO0000000040.Art1_2
+import Law.L416AC0000000075.Bankruptcy
+import Law.L356AC0000000059.Art21
 
 /-! # 銀行法 第四十七条（外国銀行の免許等）
 
@@ -66,7 +68,6 @@ import Law.L357CO0000000040.Art1_2
 
 
 
--- lint: allow reference 47/2 第五十七条の二第二項は本項ただし書が外国銀行支店に適用しない規定として掲げるにとどまり（構成子 «第五十七条の二第二項»）、その内容（«第五十七条の二第二項の準用»・«第五十七条の二第二項_中断が効力に影響を及ぼさない» 等）を本項は判断しない。
 
 open Horei
 
@@ -79,7 +80,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-- 第一項・第二項: 日本において銀行業を営もうとする外国銀行とその営業所、外国銀行支店及び日本における代表者に
 関する事実。 -/
 @[provision "47", situation]
-structure «第四十七条の外国銀行の事実» extends «銀行法施行令».«特殊関係者の判定の事実», «商法».«営業所の事実»,
+structure «第四十七条の外国銀行の事実» extends «銀行法施行令».«特殊関係者の判定の事実», «破産法».«破産法第五条第一項の営業所の事実», «銀行法».«第二十一条第一項の営業所の事実»,
     «権限の委任の事実», «第四十一条の事実» where
   /-- 第一項・第二項: その外国銀行の日本における支店その他の営業所（外国銀行支店）を一体として、日本において営み、
   又は営もうとする営業を営む者（第二項により一の銀行とみなされる。）。その者の営業についての事実は第二条の事実で
@@ -98,7 +99,7 @@ structure «第四十七条の外国銀行の事実» extends «銀行法施行�
 attribute [provision "47/2", term "一の銀行とみなされた外国銀行支店" en "branches of the foreign bank deemed one bank"] «銀行法».«第四十七条の外国銀行の事実».«日本における営業を営む外国銀行支店»
 attribute [provision "47/1", term "日本において銀行業を営" en "(date on which it) carries on banking in Japan"] «銀行法».«第四十七条の外国銀行の事実».«日本において営業を開始しようとする日»
 attribute [provision "47/1", term "当該外国銀行の日本における銀行業の本拠となる一の支店" en "one branch that is to be the base of the foreign bank's banking in Japan"] «銀行法».«第四十七条の外国銀行の事実».«銀行業の本拠として定めた支店»
-attribute [provision "47/1", term "支店" en "branch"] «銀行法».«第四十七条の外国銀行の事実».«第四十七条_営業所が支店である»
+attribute [provision "47/1", term "支店" context "本拠となる一の支店" en "branch"] «銀行法».«第四十七条の外国銀行の事実».«第四十七条_営業所が支店である»
 attribute [provision "47/2", term "当該外国銀行の日本における代表者" en "representative in Japan of the foreign bank"] «銀行法».«第四十七条の外国銀行の事実».«日本における代表者である»
 attribute [provision "47/1", term "内閣府令で定めるところにより" en "as specified by Cabinet Office Ordinance" status "delegated"] «銀行法».«第四十七条の外国銀行の事実».«内閣府令で定めるところにより第四条第一項の免許を受けた»
 
@@ -106,7 +107,7 @@ attribute [provision "47/1", term "内閣府令で定めるところにより" e
 
 /-- 第一項: その者が外国銀行（外国の法令に準拠して外国において銀行業を営む者で、第四条第五項に規定する銀行等を
 除く。）である。 -/
-@[provision "47/1", term "外国銀行" en "foreign bank"]
+@[provision "47/1", term "外国銀行" context "外国銀行が日本において" en "foreign bank"]
 def «第四十七条_外国銀行である» (w : «第四十七条の外国銀行の事実») («外国銀行» : Ref «民法».«人») : Prop :=
   «銀行法施行令».«外国銀行» w.«to特殊関係者の判定の事実» «外国銀行»
 
@@ -366,7 +367,7 @@ attribute [provision "47/2", term "第五十三条第一項（第一号、第五
 attribute [provision "47/2", term "第五十三条" "第二項" "第三項" "第七項" en "第五十三条第二項第三項又は第七項"] «銀行法».«第四十七条第二項ただし書の規定».«第五十三条第二項第三項又は第七項»
 attribute [provision "47/2", term "第五十五条第二項及び第三項" en "第五十五条第二項又は第三項"] «銀行法».«第四十七条第二項ただし書の規定».«第五十五条第二項又は第三項»
 attribute [provision "47/2", term "第五十六条第五号から第九号まで" en "第五十六条"] «銀行法».«第四十七条第二項ただし書の規定».«第五十六条»
-attribute [provision "47/2", term "第五十七条" en "第五十七条"] «銀行法».«第四十七条第二項ただし書の規定».«第五十七条»
+attribute [provision "47/2", term "第五十七条" context "第五十七条並びに" en "第五十七条"] «銀行法».«第四十七条第二項ただし書の規定».«第五十七条»
 attribute [provision "47/2", term "第五十七条の二第二項" en "第五十七条の二第二項"] «銀行法».«第四十七条第二項ただし書の規定».«第五十七条の二第二項»
 
 /-- 第二項: 適用しようとするこの法律の規定。ただし書に掲げる規定であるかを問い、その別はそれに当たるときに限り

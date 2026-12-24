@@ -47,7 +47,6 @@ import Law.L336AC0000000159.Art38
   事実とする。
 -/
 
--- lint: allow subject 39/1 本項の「職員」は事業者（割賦販売業者等）の職員で、共有の事実 `«法人の職員である»` で判断する（`«事業者又はその役員若しくは職員»`）。第三十五条の三の五十九の «その日に職員である» は同条の状況（指定信用情報機関の加入業者）について基準日ごとに判断する定義で、本条の状況は同条の状況を含まず、本条に基準日もない。
 
 open Horei
 
@@ -109,7 +108,7 @@ structure «第三十九条の事実» extends «包括信用購入あつせん�
 attribute [provision "39/1", term "割賦販売業者、ローン提携販売業者、包括信用購入あつせん業者若しくは個別信用購入あつせん業者又はこれらの役員若しくは職員" en "the person who did the act (an installment seller, loan-tie-up seller, comprehensive or individual credit purchase intermediary, or an officer or employee of one)"] «割賦販売法».«第三十九条».«第三十九条の事実».«第三十九条_行為をした者»
 attribute [provision "39/1", term "信用情報機関に信用情報の提供の依頼をし、又は信用情報機関から提供を受けた信用情報を支払能力に関する事項の調査以外の目的に使用し、若しくは第三者に提供" en "kind of act"] «割賦販売法».«第三十九条».«第三十九条の事実».«第三十九条_行為の種類»
 attribute [provision "39/1", term "信用情報機関に" "信用情報機関から提供を受けた" en "the credit information agency requested, or from which the credit information was received"] «割賦販売法».«第三十九条».«第三十九条の事実».«第三十九条_相手方»
-attribute [provision "39/1", term "支払能力に関する事項の調査" en "the person whose ability to pay the act investigates"] «割賦販売法».«第三十九条».«第三十九条の事実».«第三十九条_支払能力に関する事項の調査の対象»
+attribute [provision "39/1", term "支払能力に関する事項の調査" context "受ける者の支払能力に関する事項の調査以外の目的のために信用情報機関に" en "the person whose ability to pay the act investigates"] «割賦販売法».«第三十九条».«第三十九条の事実».«第三十九条_支払能力に関する事項の調査の対象»
 attribute [provision "39/1", term "第二条第一項第二号に規定する利用者及び同条第三項第一号に規定する利用者" en "the card issuance with respect to which the person investigated may be a user under Article 2(1)(ii) or 2(3)(i)"] «割賦販売法».«第三十九条».«第三十九条の事実».«第三十九条_調査に係るカード等の交付又は付与»
 attribute [provision "39/1", term "購入者若しくは役務の提供を受ける者" en "the transaction of which the person investigated may be the purchaser or service recipient"] «割賦販売法».«第三十九条».«第三十九条の事実».«第三十九条_調査に係る取引»
 attribute [provision "39/3", term "提供するよう努め" en "endeavours to provide (accurate credit information)"] «割賦販売法».«第三十九条».«第三十九条の事実».«第三十九条_正確な信用情報を提供するよう努めている»

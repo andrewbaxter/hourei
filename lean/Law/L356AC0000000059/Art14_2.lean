@@ -25,7 +25,6 @@ import Law.L356AC0000000059.Art59
   として名指す。
 -/
 
--- lint: allow party 14_2/1/2 「当該銀行」は本項の主体である銀行自身（第二条第一項の «銀行» で判断する。）を指す。提示された «第三十七条_事項に係る銀行» は第三十七条の届出事項に係る銀行を定める定義であり、本項の「当該銀行」の意味ではない。
 
 open Horei
 
@@ -150,7 +149,7 @@ instance (w : «第十四条の二の銀行の事実») (b : Ref «民法».«�
 def «第十四条の二第一項の基準を定める権限» : Ref «権限» := named% "銀行法第十四条の二第一項の基準の制定"
 
 /-- 第一項柱書: 内閣総理大臣が定め、又は定めようとする一の基準。 -/
-@[provision "14_2/1", term "基準" en "standard", entity]
+@[provision "14_2/1", term "基準" context "その他の基準を定めることができる" en "standard", entity]
 structure «第十四条の二の基準» where
   deriving Repr, DecidableEq
 

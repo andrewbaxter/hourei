@@ -40,7 +40,7 @@ structure «第三十四条の三十二の事実» extends «銀行代理業の�
   所在地を記載したか。 -/
   «許可申請書に商号名称又は氏名及び主たる営業所又は事務所の所在地を記載» :
     («申請書» : Ref «銀行代理業の許可申請書») → («相手方» : Ref «民法».«人») → Bool
-attribute [provision "34_32/1", term "商号、名称又は氏名及び主たる営業所又は事務所の所在地" en "trade name, name and location of the principal business office or office (stated in the application for the counterparty)"] «銀行法施行規則».«第三十四条の三十二の事実».«許可申請書に商号名称又は氏名及び主たる営業所又は事務所の所在地を記載»
+attribute [provision "34_32/1", term "商号、名称又は氏名及び主たる営業所又は事務所の所在地" context "当該銀行代理業再委託者の商号、名称又は氏名及び主たる営業所又は事務所の所在地" en "trade name, name and location of the principal business office or office (stated in the application for the counterparty)"] «銀行法施行規則».«第三十四条の三十二の事実».«許可申請書に商号名称又は氏名及び主たる営業所又は事務所の所在地を記載»
 
 /-! ## 各号 -/
 

@@ -302,7 +302,7 @@ structure «第三十四条の六十三第二項の準用» where
 法令等を遵守させるための研修の実施等の措置を講じている。 -/
 @[provision "34_63/2", applies "34_63/1/1" reading "銀行代理業者" "銀行代理業再受託者"
     reading "銀行代理業" "再委託を受けて営む銀行代理業",
-    term "法令等を遵守させるための研修の実施等の措置" en "training measures for compliance with laws and regulations (applied)"]
+    term "銀行代理業再受託者及びその再委託を受けて営む銀行代理業の従事者に対し、再委託を受けて営む銀行代理業に係る業務の指導、再委託を受けて営む銀行代理業に関する法令等を遵守させるための研修の実施等の措置" en "measures such as guidance on the bank agency services conducted upon re-entrustment and training for compliance with laws and regulations, for the re-entrustee and its staff (applied)"]
 def «第三十四条の六十三第二項_第一号の措置» (w : «第三十四条の六十三の事実»)
     («銀行代理業再委託者» «銀行代理業再受託者» : Ref «民法».«人») : Prop :=
   «第三十四条の六十三第一項第一号の措置» w «銀行代理業再委託者» «銀行代理業再受託者»
@@ -316,7 +316,7 @@ instance (w : «第三十四条の六十三の事実») (r p : Ref «民法».«
 の所属銀行であり、措置を講ずる者（銀行代理業再委託者）ではないので、この状況の人のうちから所属銀行を探して判断する。 -/
 @[provision "34_63/2", applies "34_63/1/2" reading "銀行代理業者" "銀行代理業再受託者"
     reading "銀行代理業" "再委託を受けて営む銀行代理業",
-    term "必要かつ適切な監督等を行うための措置" en "measures to carry out necessary and appropriate supervision, etc. (applied)"]
+    term "銀行代理業再受託者（所属銀行の属する銀行持株会社グループに属する銀行であるものを除く。以下この号において同じ。）における再委託を受けて営む銀行代理業に係る業務の実施状況を、定期的に又は必要に応じて確認すること等により、銀行代理業再受託者が当該再委託を受けて営む銀行代理業の業務を的確に遂行しているかを検証し、必要に応じ改善させる等、銀行代理業再受託者に対する必要かつ適切な監督等を行うための措置" en "measures to carry out necessary and appropriate supervision, etc. of the re-entrustee (excluding a bank belonging to the bank holding company group of the principal bank), such as verifying by regular or as-needed confirmation that it properly performs the bank agency services conducted upon re-entrustment and having it improve as needed (applied)"]
 def «第三十四条の六十三第二項_第二号の措置» (w : «第三十四条の六十三の事実»)
     («銀行代理業再委託者» «銀行代理業再受託者» : Ref «民法».«人») : Prop :=
   ¬ (∃ b ∈ w.«この状況の人», «所属銀行» w.«to銀行代理業の事実» «銀行代理業再受託者» b ∧
@@ -331,7 +331,7 @@ instance (w : «第三十四条の六十三の事実») (r p : Ref «民法».«
 と銀行代理業再受託者との間の再委託契約の内容を変更し、又は解除するための措置を講じている。 -/
 @[provision "34_63/2", applies "34_63/1/3" reading "銀行代理業者" "銀行代理業再受託者"
     reading "銀行代理業" "再委託を受けて営む銀行代理業",
-    term "再委託契約の内容を変更し、又は解除するための措置" en "measures to amend or cancel the re-entrustment contract (applied)"]
+    term "再委託を受けて営む銀行代理業の業務の健全かつ適切な運営を確保するため必要があると認めるときには、銀行代理業再受託者との間の委託契約" "の内容を変更し、又は解除するための措置" en "measures to amend or cancel the entrustment contract with the re-entrustee and the re-entrustment contract between the re-entrustor and the re-entrustee when necessary to ensure the sound and appropriate operation of the bank agency services conducted upon re-entrustment (applied)"]
 def «第三十四条の六十三第二項_第三号の措置» (w : «第三十四条の六十三の事実»)
     («銀行代理業再委託者» «銀行代理業再受託者» : Ref «民法».«人») : Prop :=
   «第三十四条の六十三第一項第三号の措置» w «銀行代理業再委託者» «銀行代理業再受託者»
@@ -344,7 +344,7 @@ instance (w : «第三十四条の六十三の事実») (r p : Ref «民法».«
 適切な管理を確保するための措置を講じている。 -/
 @[provision "34_63/2", applies "34_63/1/5" reading "銀行代理業者" "銀行代理業再受託者"
     reading "銀行代理業" "再委託を受けて営む銀行代理業",
-    term "顧客情報の適切な管理を確保するための措置" en "measures to ensure appropriate management of customer information (applied)"]
+    term "銀行代理業再受託者に所属銀行から顧客に関する情報を不正に取得させない等、顧客情報の適切な管理を確保するための措置" en "measures to ensure appropriate management of customer information, such as not letting the re-entrustee improperly obtain customer information from the principal bank (applied)"]
 def «第三十四条の六十三第二項_第五号の措置» (w : «第三十四条の六十三の事実»)
     («銀行代理業再委託者» «銀行代理業再受託者» : Ref «民法».«人») : Prop :=
   «第三十四条の六十三第一項第五号の措置» w «銀行代理業再委託者» «銀行代理業再受託者»
@@ -358,7 +358,7 @@ instance (w : «第三十四条の六十三の事実») (r p : Ref «民法».«
 ウェブサイトに掲載する方法により公衆の閲覧に供させるための措置を講じている。 -/
 @[provision "34_63/2", applies "34_63/1/6" reading "銀行代理業者" "銀行代理業再受託者"
     reading "銀行代理業" "再委託を受けて営む銀行代理業",
-    term "公衆の閲覧に供させるための措置" en "measures to have them made available for public inspection (applied)"]
+    term "所属銀行の商号、銀行代理業再受託者であることを示す文字及び当該銀行代理業再受託者の商号又は名称を店頭に掲示させるとともに、第三十四条の四十第三項各号に掲げる場合を除き、当該銀行代理業再受託者のウェブサイトに掲載する方法により公衆の閲覧に供させるための措置" en "measures to have the principal bank's trade name, the words showing it is a re-entrustee and the re-entrustee's trade name or name posted at its premises and, except in the cases of Article 34-40(3), made available for public inspection on the re-entrustee's website (applied)"]
 def «第三十四条の六十三第二項_第六号の措置» (w : «第三十四条の六十三の事実»)
     («銀行代理業再委託者» «銀行代理業再受託者» : Ref «民法».«人») : Prop :=
   «第三十四条の六十三第一項第六号の措置» w «銀行代理業再委託者» «銀行代理業再受託者»
@@ -371,7 +371,7 @@ instance (w : «第三十四条の六十三の事実») (r p : Ref «民法».«
 関し犯罪を防止するための措置を講じている。 -/
 @[provision "34_63/2", applies "34_63/1/7" reading "銀行代理業者" "銀行代理業再受託者"
     reading "銀行代理業" "再委託を受けて営む銀行代理業",
-    term "犯罪を防止するための措置" en "measures to prevent crime (applied)"]
+    term "銀行代理業再受託者の営業所又は事務所における再委託を受けて営む銀行代理業に係る業務に関し犯罪を防止するための措置" en "measures to prevent crime in connection with the bank agency services conducted upon re-entrustment at the re-entrustee's business offices (applied)"]
 def «第三十四条の六十三第二項_第七号の措置» (w : «第三十四条の六十三の事実»)
     («銀行代理業再委託者» «銀行代理業再受託者» : Ref «民法».«人») : Prop :=
   «第三十四条の六十三第一項第七号の措置» w «銀行代理業再委託者» «銀行代理業再受託者»
@@ -384,7 +384,7 @@ instance (w : «第三十四条の六十三の事実») (r p : Ref «民法».«
 処理するために必要な措置を講じている。 -/
 @[provision "34_63/2", applies "34_63/1/9" reading "銀行代理業者" "銀行代理業再受託者"
     reading "銀行代理業" "再委託を受けて営む銀行代理業",
-    term "苦情を適切かつ迅速に処理するために必要な措置" en "measures necessary to handle complaints appropriately and promptly (applied)"]
+    term "銀行代理業再受託者の再委託を受けて営む銀行代理業に係る顧客からの苦情を適切かつ迅速に処理するために必要な措置" en "measures necessary to handle complaints from customers of the bank agency services conducted upon re-entrustment appropriately and promptly (applied)"]
 def «第三十四条の六十三第二項_第九号の措置» (w : «第三十四条の六十三の事実»)
     («銀行代理業再委託者» «銀行代理業再受託者» : Ref «民法».«人») : Prop :=
   «第三十四条の六十三第一項第九号の措置» w «銀行代理業再委託者» «銀行代理業再受託者»

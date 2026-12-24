@@ -29,8 +29,13 @@ import Law.L357CO0000000040.Art4_2
 * 第四項（法第二条第十一項の準用）は、同項による算入を含む第二条の `«過半数の議決権を保有する»` を
   呼ぶ定義として置く。
 * 第六項〜第十四項は、法第十三条の符号化（`Law.L356AC0000000059.Art13`）が入力として受け取る委任事項
-  （信用の供与等、区分と率、やむを得ない理由、第三項各号の信用の供与等）を定める。法第十三条の入力が
-  本条に適合することを表す定義（`«…の入力が本条に適合する»` など）を状況 `«第四条の信用の供与等の事実»`
+  （信用の供与等、区分と率、やむを得ない理由、第三項各号の信用の供与等）を定める。委任事項に答える定義は
+  `defines` 属性でその語を示す（第六項 `«信用の供与等»`、第十三項 `«これらに準ずるものとして政令で定める信用の
+  供与等»`、第十四項 `«第十三条第三項第二号の信用の供与等»`。第九項と第十二項は一の語
+  `«第十三条の政令で定めるやむを得ない理由がある»` に第一項ただし書と第二項後段の準用のそれぞれについて答える
+  `defines part`。第一項の `«受信合算対象者»` は、当該銀行を受け取る法第十三条の
+  `«同一人と政令で定める特殊の関係のある者»` に `defines`。）。法第十三条の入力が本条に適合するかを
+  表す定義は置かない（委任への答えが入力に代わる。）。第十三項・第十四項は状況 `«第四条の信用の供与等の事実»`
   （法第十三条の事実と本条の事実を合わせたもの）の上に置く。区分と率は法第十三条の `«第十三条の区分»` の値
   として与える。
 * 第六項の類型は取引（`«第十三条の取引»`）の事実、第九項・第十二項の事情は債務者等（信用の供与等を受けて
@@ -48,20 +53,7 @@ import Law.L357CO0000000040.Art4_2
 信用の供与等について第九項各号の理由があるかを問う。
 -/
 
--- lint: allow reference 4/5 第五項のみなしは第一号リ・第二号ロの会社を求める閉包（«第一号リの会社の一覧»・«第二号ロの会社の一覧»）として置き、«第四条第二号ロ» はその閉包を呼ぶ。
--- lint: allow reference 4/6/4 第四号の「前三号に掲げるものに類するもの」は内閣府令が定める類型であり、取引の類型（«第四条第六項の類型»）の一つとして入力する。前三号の類型とは互いに排他である。
--- lint: allow reference 4/8/1 率は区分ごとの定数である。信用の供与等がどの区分に属するかは «第七項の区分に属する» が判定し、«第十三条の区分としての区分» が区分と率を結び付ける。
--- lint: allow reference 4/8/2 第八項第一号と同じ理由による。
--- lint: allow reference 4/11/1 第八項第一号と同じ理由による（第十項で準用する区分は «第十項において準用する第七項の区分に属する» が判定する。）。
--- lint: allow reference 4/11/2 第八項第一号と同じ理由による。
--- lint: allow reference 4/13/2 「前号に該当する法人を除く」は相手方の類型（«第四条第十三項の相手方»）の構成子が互いに排他であることで表す。
 
--- lint: allow reference 4/2 「前項に規定する「合算子法人等」」は語が用いられる項を示すにとどまり、第一項の定義（«受信合算対象者» など）が本項の «合算子法人等» を呼ぶ（本項から前項を呼ぶと循環する。）。
--- lint: allow party 4/3 「役員若しくは使用人である者」は合算関連法人等の内閣府令で定める定義の中で法人等の使用人を述べる語であり、電子決済等取扱業者の使用人（«第十六条の八の二_使用人»）ではない。
--- lint: allow party 4/9/1 「当該銀行」は法第十三条第一項の信用の供与等を行う銀行（同項の主体）を指し、銀行であることは法第十三条の側で «銀行法».«銀行» により判断される。本項の理由はその銀行を引数に受け取る（挙げられた定義は施行規則の別の概念である。）。
--- lint: allow party 4/9/2 第九項第一号と同じ理由による。
--- lint: allow party 4/9/4 第九項第一号と同じ理由による。
--- lint: allow party 4/12/2 第九項第一号と同じ理由による（法第十三条第二項の銀行）。
 
 open Horei
 
@@ -270,7 +262,7 @@ instance (w : «受信合算対象者の判断の事実») (s q : Ref «民法»
   unfold «第四条第一号ハ»; infer_instance
 
 /-- 第一号イからハまでに掲げる者。 -/
-@[provision "4/1/1/4", term "イからハまでに掲げる者" en "persons in (a) to (c)"]
+@[provision "4/1/1/4", term "イからハまでに掲げる者" context "当該同一人自身又はイからハまでに掲げる者の合算関連法人等" en "persons in (a) to (c)"]
 def «第四条第一号イからハまで» (w : «受信合算対象者の判断の事実») (s q : Ref «民法».«人») : Prop :=
   «第四条第一号イ» w s q ∨ «第四条第一号ロ» w s q ∨ «第四条第一号ハ» w s q
 
@@ -548,7 +540,8 @@ instance (w : «受信合算対象者の判断の事実») (b q : Ref «民法»
 
 /-- 第一項: 法第十三条第一項本文に規定する政令で定める特殊の関係のある者は、同一人自身が当該銀行の側の者
 でない場合の、第一号又は第二号に掲げる者（当該銀行の側の者を除く。）（受信合算対象者）とする。 -/
-@[provision "4/1", term "同一人（当該政令で定める特殊の関係のある者を除く。以下この項において「同一人自身」という。）が当該銀行の合算子法人等若しくは合算関連法人等、当該銀行を合算子法人等若しくは合算関連法人等とする銀行持株会社（法第二条第十三項に規定する銀行持株会社をいう。以下同じ。）又は当該銀行持株会社の合算子法人等若しくは合算関連法人等でない場合の次に掲げる者（当該銀行、当該銀行の合算子法人等及び合算関連法人等、当該銀行を合算子法人等又は合算関連法人等とする銀行持株会社並びに当該銀行持株会社の合算子法人等及び合算関連法人等を除く。第九項及び第十二項において「受信合算対象者」という" en "where the same person itself is not an aggregated subsidiary or affiliated entity of the bank or of its bank holding company, the persons listed below excluding the bank side (\"persons aggregated with the credit recipient\")"]
+@[provision "4/1", term "法第十三条第一項本文に規定する政令で定める特殊の関係のある者は、同項本文に規定する同一人（当該政令で定める特殊の関係のある者を除く。以下この項において「同一人自身」という。）が当該銀行の合算子法人等若しくは合算関連法人等、当該銀行を合算子法人等若しくは合算関連法人等とする銀行持株会社（法第二条第十三項に規定する銀行持株会社をいう。以下同じ。）又は当該銀行持株会社の合算子法人等若しくは合算関連法人等でない場合の次に掲げる者（当該銀行、当該銀行の合算子法人等及び合算関連法人等、当該銀行を合算子法人等又は合算関連法人等とする銀行持株会社並びに当該銀行持株会社の合算子法人等及び合算関連法人等を除く。第九項及び第十二項において「受信合算対象者」という。）とする" en "the persons in a special relationship specified by Cabinet Order under the main clause of Article 13(1) of the Act are, where the same person itself is not an aggregated subsidiary or affiliated entity of the bank or of its bank holding company, the persons listed below excluding the bank side (\"persons aggregated with the credit recipient\")",
+  defines «銀行法».«同一人と政令で定める特殊の関係のある者»]
 def «受信合算対象者» (w : «受信合算対象者の判断の事実») («当該銀行» «同一人» q : Ref «民法».«人») : Prop :=
   «銀行» w.«to銀行の事実» «当該銀行» ∧ ¬ «当該銀行の側の者» w «当該銀行» «同一人» ∧ q ≠ «同一人» ∧
   unless' («第四条第一項第一号に掲げる者» w «同一人» q ∨ «第四条第一項第二号に掲げる者» w «同一人» q)
@@ -583,12 +576,13 @@ structure «第四条第六項の事実» where
   «第六項の次に掲げるものに当たる» : Ref «第十三条の取引» → Bool
   /-- 第六項: その取引が各号のいずれに当たるか（`«第六項の次に掲げるものに当たる»` が成り立つときに限つて読む。）。 -/
   «第六項の取引の類型» : Ref «第十三条の取引» → «第四条第六項の類型»
+  -- 各号の委任事項の定義はこの類型のみを読み、「次に掲げるもの」は第六項の定義が先に確かめる。
 attribute [provision "4/6", term "次に掲げるもの" en "is one of the following"] «銀行法施行令».«第四条第六項の事実».«第六項の次に掲げるものに当たる»
 
 /-- 第六項第一号: 貸出金として内閣府令で定めるもの。 -/
 @[provision "4/6/1", term "貸出金として内閣府令で定めるもの" en "loans specified by Cabinet Office Ordinance" status "delegated"]
 def «貸出金として内閣府令で定めるもの» (w : «第四条第六項の事実») (t : Ref «第十三条の取引») : Prop :=
-  w.«第六項の次に掲げるものに当たる» t = true ∧ w.«第六項の取引の類型» t = .«貸出金»
+  w.«第六項の取引の類型» t = .«貸出金»
 
 instance (w : «第四条第六項の事実») (t : Ref «第十三条の取引») :
     Decidable («貸出金として内閣府令で定めるもの» w t) := by
@@ -597,7 +591,7 @@ instance (w : «第四条第六項の事実») (t : Ref «第十三条の取引�
 /-- 第六項第二号: 債務の保証として内閣府令で定めるもの。 -/
 @[provision "4/6/2", term "債務の保証として内閣府令で定めるもの" en "guarantees of obligations specified by Cabinet Office Ordinance" status "delegated"]
 def «債務の保証として内閣府令で定めるもの» (w : «第四条第六項の事実») (t : Ref «第十三条の取引») : Prop :=
-  w.«第六項の次に掲げるものに当たる» t = true ∧ w.«第六項の取引の類型» t = .«債務の保証»
+  w.«第六項の取引の類型» t = .«債務の保証»
 
 instance (w : «第四条第六項の事実») (t : Ref «第十三条の取引») :
     Decidable («債務の保証として内閣府令で定めるもの» w t) := by
@@ -606,7 +600,7 @@ instance (w : «第四条第六項の事実») (t : Ref «第十三条の取引�
 /-- 第六項第三号: 出資として内閣府令で定めるもの。 -/
 @[provision "4/6/3", term "出資として内閣府令で定めるもの" en "investments specified by Cabinet Office Ordinance" status "delegated"]
 def «出資として内閣府令で定めるもの» (w : «第四条第六項の事実») (t : Ref «第十三条の取引») : Prop :=
-  w.«第六項の次に掲げるものに当たる» t = true ∧ w.«第六項の取引の類型» t = .«出資»
+  w.«第六項の取引の類型» t = .«出資»
 
 instance (w : «第四条第六項の事実») (t : Ref «第十三条の取引») :
     Decidable («出資として内閣府令で定めるもの» w t) := by
@@ -616,7 +610,7 @@ instance (w : «第四条第六項の事実») (t : Ref «第十三条の取引�
 @[provision "4/6/4", term "前三号に掲げるものに類するものとして内閣府令で定めるもの" en "items specified by Cabinet Office Ordinance as similar to those in the preceding three items" status "delegated"]
 def «前三号に類するものとして内閣府令で定めるもの» (w : «第四条第六項の事実») (t : Ref «第十三条の取引») :
     Prop :=
-  w.«第六項の次に掲げるものに当たる» t = true ∧ w.«第六項の取引の類型» t = .«前三号に類するもの»
+  w.«第六項の取引の類型» t = .«前三号に類するもの»
 
 instance (w : «第四条第六項の事実») (t : Ref «第十三条の取引») :
     Decidable («前三号に類するものとして内閣府令で定めるもの» w t) := by
@@ -624,10 +618,12 @@ instance (w : «第四条第六項の事実») (t : Ref «第十三条の取引�
 
 /-- 第六項: 法第十三条第一項本文に規定する信用の供与又は出資として政令で定めるものは、次に掲げるものと
 する。 -/
-@[provision "4/6", term "信用の供与又は出資（信用の供与又は出資に相当するものを含む。）として政令で定めるもの" en "extension of credit or investment (including equivalents) specified by Cabinet Order"]
+@[provision "4/6", term "法第十三条第一項本文に規定する信用の供与又は出資（信用の供与又は出資に相当するものを含む。）として政令で定めるものは、次に掲げるものとする" en "the extension of credit or investment (including equivalents) specified by Cabinet Order under the main clause of Article 13(1) of the Act is the following",
+  defines «銀行法».«信用の供与等»]
 def «第四条第六項の信用の供与等» (w : «第四条第六項の事実») (t : Ref «第十三条の取引») : Prop :=
-  «貸出金として内閣府令で定めるもの» w t ∨ «債務の保証として内閣府令で定めるもの» w t ∨
-  «出資として内閣府令で定めるもの» w t ∨ «前三号に類するものとして内閣府令で定めるもの» w t
+  w.«第六項の次に掲げるものに当たる» t = true ∧
+  («貸出金として内閣府令で定めるもの» w t ∨ «債務の保証として内閣府令で定めるもの» w t ∨
+  «出資として内閣府令で定めるもの» w t ∨ «前三号に類するものとして内閣府令で定めるもの» w t)
 
 instance (w : «第四条第六項の事実») (t : Ref «第十三条の取引») : Decidable («第四条第六項の信用の供与等» w t) := by
   unfold «第四条第六項の信用の供与等»; infer_instance
@@ -838,7 +834,8 @@ instance (w : «第四条第九項の事実») (b d : Ref «民法».«人») : 
 
 /-- 第九項: 法第十三条第一項ただし書に規定する政令で定めるやむを得ない理由は、次に掲げる理由とする
 （当該銀行の、同一人に係る債務者等に対する信用の供与等について）。 -/
-@[provision "4/9", term "次に掲げる理由" en "the following reasons"]
+@[provision "4/9", term "法第十三条第一項ただし書に規定する政令で定めるやむを得ない理由は、次に掲げる理由とする" en "the unavoidable reasons specified by Cabinet Order under the proviso to Article 13(1) of the Act are the following",
+  defines part «銀行法».«第十三条の政令で定めるやむを得ない理由がある»]
 def «第九項のやむを得ない理由» (w : «第四条第九項の事実») («当該銀行» «同一人» «債務者等» : Ref «民法».«人») :
     Prop :=
   «第九項第一号の理由» w «当該銀行» «債務者等» ∨ «第九項第二号の理由» w «当該銀行» «債務者等» ∨
@@ -907,7 +904,8 @@ instance (w : «第四条第九項の事実») (b d : Ref «民法».«人») : 
 
 /-- 第十二項: 法第十三条第二項後段において準用する同条第一項ただし書に規定する政令で定めるやむを得ない理由は、
 次に掲げる理由とする。 -/
-@[provision "4/12", term "次に掲げる理由" en "the following reasons"]
+@[provision "4/12", term "法第十三条第二項後段において準用する同条第一項ただし書に規定する政令で定めるやむを得ない理由は、次に掲げる理由とする" en "the unavoidable reasons specified by Cabinet Order under the proviso to Article 13(1) as applied by the second sentence of Article 13(2) are the following",
+  defines part «銀行法».«第十三条の政令で定めるやむを得ない理由がある»]
 def «第十二項のやむを得ない理由» (w : «第四条第九項の事実») («当該銀行» «同一人» «債務者等» : Ref «民法».«人») :
     Prop :=
   «第十二項第一号の理由» w «当該銀行» «債務者等» ∨ «第十二項第二号の理由» w «当該銀行» «同一人» ∨
@@ -989,7 +987,8 @@ instance (w : «第四条の信用の供与等の事実») (p : Ref «民法».�
 /-- 第十三項: 法第十三条第三項第一号に規定する政令で定める信用の供与等は、次に掲げるものに対する信用の
 供与等（政府が元本の返済及び利息の支払について保証しているものを除く。）とする。相手方は、法第十三条
 第五項により規定を適用する相手方である。 -/
-@[provision "4/13", term "次に掲げるものに対する信用の供与等（政府が元本の返済及び利息の支払について保証しているものを除く。）" en "extension of credit, etc. to the following (excluding that guaranteed by the government as to principal and interest)"]
+@[provision "4/13", term "法第十三条第三項第一号に規定する政令で定める信用の供与等は、次に掲げるものに対する信用の供与等（政府が元本の返済及び利息の支払について保証しているものを除く。）とする" en "the extension of credit, etc. specified by Cabinet Order under Article 13(3)(i) of the Act is that to the following (excluding that guaranteed by the government as to principal and interest)",
+  defines «銀行法».«これらに準ずるものとして政令で定める信用の供与等»]
 def «第十三項の信用の供与等» (w : «第四条の信用の供与等の事実») (t : Ref «第十三条の取引») : Prop :=
   unless'
     (w.«第十三項の次に掲げるものに当たる» («第十三条の規定を適用する相手方» w.«to第十三条の事実» t) = true ∧
@@ -1013,101 +1012,31 @@ instance (w : «第四条の信用の供与等の事実») (l q : Ref «民法»
   unfold «実質的に同一と認められる者»; infer_instance
 
 /-- 第十四項: 法第十三条第三項第二号に規定する政令で定める信用の供与等は、信用の供与等を行う銀行又はその
-子会社等と実質的に同一と認められる者に対する信用の供与等とする。当該銀行又はその子会社等のうちその取引を
-行つた者と、その相手方について判断する。 -/
-@[provision "4/14", term "信用の供与等を行う銀行又はその子会社等と実質的に同一と認められる者に対する信用の供与等" en "extension of credit, etc. to a person found substantially identical to the bank or its subsidiaries, etc. extending it"]
-def «第十四項の信用の供与等» (w : «第四条の信用の供与等の事実») («当該銀行» : Ref «民法».«人»)
-    (t : Ref «第十三条の取引») : Prop :=
-  ∃ l ∈ «当該銀行» :: «第十三条の子会社等の一覧» w.«to第十三条の事実» «当該銀行»,
-    t ∈ w.«行つた信用の供与等» l ∧
-    «実質的に同一と認められる者» w l («第十三条の規定を適用する相手方» w.«to第十三条の事実» t)
-
-instance (w : «第四条の信用の供与等の事実») (b : Ref «民法».«人») (t : Ref «第十三条の取引») :
-    Decidable («第十四項の信用の供与等» w b t) := by
-  unfold «第十四項の信用の供与等»; infer_instance
-
-/-! ## 法第十三条の入力との対応 -/
-
-/-- 法第十三条第一項本文の委任事項（特殊の関係のある者の事実）が第一項に適合している: この状況の人の各人に
-ついて、法第十三条の入力がその者を同一人と特殊の関係のある者とするのは、受信合算対象者である場合に限る。 -/
-@[provision "4/1", term "法第十三条第一項本文に規定する政令で定める特殊の関係のある者は、同項本文に規定する同一人（当該政令で定める特殊の関係のある者を除く。以下この項において「同一人自身」という。）が当該銀行の合算子法人等若しくは合算関連法人等、当該銀行を合算子法人等若しくは合算関連法人等とする銀行持株会社（法第二条第十三項に規定する銀行持株会社をいう。以下同じ。）又は当該銀行持株会社の合算子法人等若しくは合算関連法人等でない場合の次に掲げる者（当該銀行、当該銀行の合算子法人等及び合算関連法人等、当該銀行を合算子法人等又は合算関連法人等とする銀行持株会社並びに当該銀行持株会社の合算子法人等及び合算関連法人等を除く。第九項及び第十二項において「受信合算対象者」という。）とする" en "the persons in a special relationship specified by Cabinet Order under the main clause of Article 13(1) of the Act are the persons aggregated with the credit recipient"]
-def «特殊の関係のある者の入力が本条に適合する» (w : «第四条の信用の供与等の事実»)
-    («当該銀行» «同一人» : Ref «民法».«人») : Prop :=
-  ∀ q ∈ w.«この状況の人»,
-    («同一人と政令で定める特殊の関係のある者» w.«to第十三条の事実» «同一人» q ↔
-      «受信合算対象者» w.«to受信合算対象者の判断の事実» «当該銀行» «同一人» q)
-
-instance (w : «第四条の信用の供与等の事実») (b s : Ref «民法».«人») :
-    Decidable («特殊の関係のある者の入力が本条に適合する» w b s) := by
-  unfold «特殊の関係のある者の入力が本条に適合する»; infer_instance
-
-/-- 法第十三条の取引についての「信用の供与等」の入力が第六項に適合している。 -/
-@[provision "4/6", term "法第十三条第一項本文に規定する信用の供与又は出資（信用の供与又は出資に相当するものを含む。）として政令で定めるものは、次に掲げるものとする" en "the extension of credit or investment specified by Cabinet Order under the main clause of Article 13(1) of the Act is the following"]
-def «信用の供与等の入力が本条に適合する» (w : «第四条の信用の供与等の事実») (t : Ref «第十三条の取引») : Prop :=
-  «信用の供与等» w.«to第十三条の事実» t ↔ «第四条第六項の信用の供与等» w.«to第四条第六項の事実» t
+子会社等と実質的に同一と認められる者に対する信用の供与等とする。その取引を行つた者（この状況の人のうち銀行で
+あるもの又はその子会社等）と、その相手方について判断する（法の委任事項と同じく取引だけを受け取る。）。 -/
+@[provision "4/14", term "法第十三条第三項第二号に規定する政令で定める信用の供与等は、信用の供与等を行う銀行又はその子会社等と実質的に同一と認められる者に対する信用の供与等とする" en "the extension of credit, etc. specified by Cabinet Order under Article 13(3)(ii) of the Act is extension of credit, etc. to a person found substantially identical to the bank or its subsidiaries, etc. extending it",
+  defines «銀行法».«第十三条第三項第二号の信用の供与等»]
+def «第十四項の信用の供与等» (w : «第四条の信用の供与等の事実») (t : Ref «第十三条の取引») : Prop :=
+  ∃ b ∈ w.«この状況の人», «銀行» w.«to第十三条の事実».«to銀行の事実» b ∧
+    ∃ l ∈ b :: «第十三条の子会社等の一覧» w.«to第十三条の事実» b,
+      t ∈ w.«行つた信用の供与等» l ∧
+      «実質的に同一と認められる者» w l («第十三条の規定を適用する相手方» w.«to第十三条の事実» t)
 
 instance (w : «第四条の信用の供与等の事実») (t : Ref «第十三条の取引») :
-    Decidable («信用の供与等の入力が本条に適合する» w t) := by
-  unfold «信用の供与等の入力が本条に適合する»; infer_instance
+    Decidable («第十四項の信用の供与等» w t) := by
+  unfold «第十四項の信用の供与等»; infer_instance
+
+/-! ## 第九項・第十二項 債務者等 -/
 
 /-- 第九項・第十二項: 債務者等（信用の供与等を受けている者）。「行う者たち」（当該銀行、又は当該銀行及びその
 子会社等）が行つた信用の供与等のうち、同一人（特殊の関係のある者を含む。）に対するものの相手方。 -/
 @[provision "4/9/1", term "信用の供与等を受けている者（以下この項及び第十二項において「債務者等」という" en "person receiving the extension of credit, etc. (\"obligor\")"]
-def «第四条の債務者等の一覧» (w : «第四条の信用の供与等の事実») («行う者たち» : List (Ref «民法».«人»))
-    («同一人» : Ref «民法».«人») : List (Ref «民法».«人») :=
+def «第四条の債務者等の一覧» (w : «第四条の信用の供与等の事実») («当該銀行» : Ref «民法».«人»)
+    («行う者たち» : List (Ref «民法».«人»)) («同一人» : Ref «民法».«人») : List (Ref «民法».«人») :=
   ((«行う者たち».flatMap w.«行つた信用の供与等»).filter (fun t =>
       decide («信用の供与等» w.«to第十三条の事実» t ∧
-        «第十三条の同一人に含まれる» w.«to第十三条の事実» «同一人»
+        «第十三条の同一人に含まれる» w.«to第十三条の事実» «当該銀行» «同一人»
           («第十三条の規定を適用する相手方» w.«to第十三条の事実» t)))).map
     («第十三条の規定を適用する相手方» w.«to第十三条の事実»)
-
-/-- 法第十三条第一項ただし書の「政令で定めるやむを得ない理由」の入力が第九項に適合している: 当該銀行の同一人に
-係る債務者等のいずれかについて第九項の理由がある場合に限る。 -/
-@[provision "4/9", term "法第十三条第一項ただし書に規定する政令で定めるやむを得ない理由は、次に掲げる理由とする" en "the unavoidable reasons specified by Cabinet Order under the proviso to Article 13(1) of the Act are the following"]
-def «やむを得ない理由の入力が第九項に適合する» (w : «第四条の信用の供与等の事実»)
-    («当該銀行» «同一人» : Ref «民法».«人») : Prop :=
-  «第十三条の政令で定めるやむを得ない理由がある» (w.«第一項ただし書の事情» «当該銀行» «同一人») ↔
-    ∃ d ∈ «第四条の債務者等の一覧» w [«当該銀行»] «同一人»,
-      «第九項のやむを得ない理由» w.«to第四条第九項の事実» «当該銀行» «同一人» d
-
-instance (w : «第四条の信用の供与等の事実») (b s : Ref «民法».«人») :
-    Decidable («やむを得ない理由の入力が第九項に適合する» w b s) := by
-  unfold «やむを得ない理由の入力が第九項に適合する»; infer_instance
-
-/-- 法第十三条第二項後段で準用する第一項ただし書の「政令で定めるやむを得ない理由」の入力が第十二項に適合
-している（債務者等は当該銀行及びその子会社等の債務者等。第二号は債務者等によらない。）。 -/
-@[provision "4/12", term "法第十三条第二項後段において準用する同条第一項ただし書に規定する政令で定めるやむを得ない理由は、次に掲げる理由とする" en "the unavoidable reasons specified by Cabinet Order under the proviso to Article 13(1) as applied by Article 13(2) are the following"]
-def «やむを得ない理由の入力が第十二項に適合する» (w : «第四条の信用の供与等の事実»)
-    («当該銀行» «同一人» : Ref «民法».«人») : Prop :=
-  «第十三条の政令で定めるやむを得ない理由がある»
-      (w.«第二項後段において準用する第一項ただし書の事情» «当該銀行» «同一人») ↔
-    («第十二項第二号の理由» w.«to第四条第九項の事実» «当該銀行» «同一人» ∨
-      ∃ d ∈ «第四条の債務者等の一覧» w
-          («当該銀行» :: «第十三条の子会社等の一覧» w.«to第十三条の事実» «当該銀行») «同一人»,
-        «第十二項のやむを得ない理由» w.«to第四条第九項の事実» «当該銀行» «同一人» d)
-
-instance (w : «第四条の信用の供与等の事実») (b s : Ref «民法».«人») :
-    Decidable («やむを得ない理由の入力が第十二項に適合する» w b s) := by
-  unfold «やむを得ない理由の入力が第十二項に適合する»; infer_instance
-
-/-- 法第十三条第三項第一号の「これらに準ずるものとして政令で定める信用の供与等」の入力が第十三項に適合
-している。 -/
-@[provision "4/13", term "法第十三条第三項第一号に規定する政令で定める信用の供与等は、次に掲げるものに対する信用の供与等（政府が元本の返済及び利息の支払について保証しているものを除く。）とする" en "the extension of credit, etc. specified by Cabinet Order under Article 13(3)(i) of the Act is that to the following, excluding that guaranteed by the government"]
-def «第三項第一号の入力が本条に適合する» (w : «第四条の信用の供与等の事実») (t : Ref «第十三条の取引») : Prop :=
-  (w.«これらに準ずるものとして政令で定める信用の供与等に該当する» t = true) ↔ «第十三項の信用の供与等» w t
-
-instance (w : «第四条の信用の供与等の事実») (t : Ref «第十三条の取引») :
-    Decidable («第三項第一号の入力が本条に適合する» w t) := by
-  unfold «第三項第一号の入力が本条に適合する»; infer_instance
-
-/-- 法第十三条第三項第二号の入力が第十四項に適合している。 -/
-@[provision "4/14", term "法第十三条第三項第二号に規定する政令で定める信用の供与等は、信用の供与等を行う銀行又はその子会社等と実質的に同一と認められる者に対する信用の供与等とする" en "the extension of credit, etc. specified by Cabinet Order under Article 13(3)(ii) of the Act is that to a person found substantially identical to the bank or its subsidiaries, etc."]
-def «第三項第二号の入力が本条に適合する» (w : «第四条の信用の供与等の事実») («当該銀行» : Ref «民法».«人»)
-    (t : Ref «第十三条の取引») : Prop :=
-  «第十三条第三項第二号の信用の供与等» w.«to第十三条の事実» t ↔ «第十四項の信用の供与等» w «当該銀行» t
-
-instance (w : «第四条の信用の供与等の事実») (b : Ref «民法».«人») (t : Ref «第十三条の取引») :
-    Decidable («第三項第二号の入力が本条に適合する» w b t) := by
-  unfold «第三項第二号の入力が本条に適合する»; infer_instance
 
 end «銀行法施行令»

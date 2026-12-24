@@ -41,7 +41,7 @@ namespace «第三十五条の三の五十一»
 /-! ## 事実 -/
 
 /-- 第一項: 指定信用情報機関の一の事業年度（当該事業年度に係る業務及び財産に関する報告書を作成し提出する単位）。 -/
-@[provision "35_3_51/1", term "事業年度" en "business year", entity]
+@[provision "35_3_51/1", term "事業年度" context "事業年度ごとに" en "business year", entity]
 structure «第三十五条の三の五十一の事業年度» where
   deriving Repr, DecidableEq
 

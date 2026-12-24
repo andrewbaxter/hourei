@@ -33,7 +33,6 @@ import Law.L336AC0000000159.Art35_3_2
 -/
 
 open Horei
--- lint: allow party 35_3_20/1 本項の「購入者又は役務の提供を受ける者」は保護すべき利益・情報・苦情の主体を一般に述べる語で、特定の受領契約の当事者を判断する箇所はない（措置を講じたかは委任事項として問う。）。提案の «受領契約の購入者等» は第三十五条の三の十三が一の受領契約についてその購入者等を判断する定義である。
 
 namespace «割賦販売法»
 
@@ -58,10 +57,10 @@ structure «第三十五条の三の二十の事実» extends «個別信用購�
   /-- その者が、購入者又は役務の提供を受ける者からの苦情の適切かつ迅速な処理のために、府令で定めるところにより
   必要な措置を講じているか。 -/
   «第三十五条の三の二十_購入者等からの苦情の適切かつ迅速な処理のための措置を講じている» : Ref «民法».«人» → Bool
-attribute [provision "35_3_20/1", term "情報の適正な取扱い" en "(has taken the measures for) proper handling of the information"] «割賦販売法».«第三十五条の三の二十の事実».«第三十五条の三の二十_購入者等に関する情報の適正な取扱いのための措置を講じている»
-attribute [provision "35_3_20/1", term "当該業務の適確な遂行" en "(has taken the measures for) proper performance of the outsourced business"] «割賦販売法».«第三十五条の三の二十の事実».«第三十五条の三の二十_個別信用購入あつせんの委託業務の適確な遂行のための措置を講じている»
-attribute [provision "35_3_20/1", term "適切な業務の実施" en "(has taken the measures for) appropriate conduct of business"] «割賦販売法».«第三十五条の三の二十の事実».«第三十五条の三の二十_知識経験財産の状況及び契約締結の目的に照らして適切な業務の実施のための措置を講じている»
-attribute [provision "35_3_20/1", term "苦情の適切かつ迅速な処理" en "(has taken the measures for) appropriate and prompt handling of complaints"] «割賦販売法».«第三十五条の三の二十の事実».«第三十五条の三の二十_購入者等からの苦情の適切かつ迅速な処理のための措置を講じている»
+attribute [provision "35_3_20/1", term "その個別信用購入あつせんの業務に関して取得した購入者又は役務の提供を受ける者に関する情報の適正な取扱い" en "(has taken the measures for) proper handling of information on purchasers or service recipients acquired in its business"] «割賦販売法».«第三十五条の三の二十の事実».«第三十五条の三の二十_購入者等に関する情報の適正な取扱いのための措置を講じている»
+attribute [provision "35_3_20/1", term "その個別信用購入あつせんの業務を第三者に委託する場合における当該業務の適確な遂行" en "(has taken the measures for) proper performance of the business where it is outsourced to a third party"] «割賦販売法».«第三十五条の三の二十の事実».«第三十五条の三の二十_個別信用購入あつせんの委託業務の適確な遂行のための措置を講じている»
+attribute [provision "35_3_20/1", term "その購入者又は役務の提供を受ける者の知識、経験、財産の状況及び個別信用購入あつせん関係受領契約を締結する目的に照らして適切な業務の実施" en "(has taken the measures for) conduct of business appropriate to the purchaser's knowledge, experience, financial situation and purpose"] «割賦販売法».«第三十五条の三の二十の事実».«第三十五条の三の二十_知識経験財産の状況及び契約締結の目的に照らして適切な業務の実施のための措置を講じている»
+attribute [provision "35_3_20/1", term "その購入者又は役務の提供を受ける者からの苦情の適切かつ迅速な処理" en "(has taken the measures for) appropriate and prompt handling of complaints from purchasers or service recipients"] «割賦販売法».«第三十五条の三の二十の事実».«第三十五条の三の二十_購入者等からの苦情の適切かつ迅速な処理のための措置を講じている»
 attribute [provision "35_3_20/1", term "その個別信用購入あつせんの業務を第三者に委託する" en "outsources its individual credit purchase intermediation business to a third party"] «割賦販売法».«第三十五条の三の二十の事実».«第三十五条の三の二十_個別信用購入あつせんの業務を第三者に委託している»
 
 namespace «第三十五条の三の二十»

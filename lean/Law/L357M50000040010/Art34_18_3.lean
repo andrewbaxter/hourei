@@ -18,6 +18,7 @@ import Law.L357M50000040010.Art17_4_4
 会社は業務の事実である。
 -/
 
+
 open Horei «銀行法»
 
 namespace «銀行法施行規則»

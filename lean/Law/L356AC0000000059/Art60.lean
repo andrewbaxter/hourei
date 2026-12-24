@@ -24,7 +24,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 第六十条（経過措置） -/
 
 /-- 第六十条: 一の命令（制定され、又は改廃される法令としての命令）。 -/
-@[provision "60/1", term "命令" en "order", entity]
+@[provision "60/1", term "命令" context "命令を制定し" en "order", entity]
 structure «第六十条の命令» where
   deriving Repr, DecidableEq
 

@@ -48,7 +48,7 @@ structure «第三十四条の五十八の帳簿書類» where
   deriving Repr, DecidableEq
 
 /-- 第一項第三号: 銀行代理業に係る顧客に対して行つた一の契約の締結の媒介。 -/
-@[provision "34_58/1/3", term "媒介" en "intermediation", entity]
+@[provision "34_58/1/3", term "媒介" context "契約の締結の媒介の内容を記録した書面" en "intermediation", entity]
 structure «第三十四条の五十八の媒介» where
   deriving Repr, DecidableEq
 

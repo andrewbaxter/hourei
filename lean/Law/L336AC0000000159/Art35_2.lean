@@ -57,7 +57,6 @@ namespace «割賦販売法»
 
 instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律" "割賦販売法"
 
--- lint: allow reference 35_2/2 「前項の規定に反する」は特約の内容（将来に向かつてその契約を解除することができるとするか。第一項の語句を引用する欄）を第一項の文言と比べる判断であり、第一項の規則（今解除できるか）は特約の内容を定めないので呼ばない。
 
 namespace «第三十五条の二»
 
@@ -168,7 +167,8 @@ instance («基準日» : Date) (w : «第三十五条の二の事実») (p : Re
 あつせん関係立替払取次業者（その者が自己の名をもつて交付をする取引のうちに、代金に相当する額の交付をする者が当該
 業者である包括信用購入あつせんで、適用除外に当たらないものがある。）。 -/
 @[provision "35_2/1", term "当該登録包括信用購入あつせん業者のために包括信用購入あつせん関係立替払取次ぎを行う包括信用購入あつせん関係立替払取次業者"
-    en "comprehensive credit purchase intermediation-related payment intermediary that performs such intermediation for the registered comprehensive credit purchase intermediary"]
+    en "comprehensive credit purchase intermediation-related payment intermediary that performs such intermediation for the registered comprehensive credit purchase intermediary"
+    context "当該登録包括信用購入あつせん業者のために包括信用購入あつせん関係立替払取次ぎを行う包括信用購入あつせん関係立替払取次業者と包括信用購入あつせん関係立替払取次ぎに係る契約を締結した販売業者"]
 def «当該業者のために立替払取次ぎを行う» (w : «包括信用購入あつせんに係る購入等の事実»)
     («登録包括信用購入あつせん業者» «包括信用購入あつせん関係立替払取次業者» : Ref «民法».«人») : Prop :=
   «割賦販売法».«包括信用購入あつせん関係立替払取次業者» w «包括信用購入あつせん関係立替払取次業者» ∧
@@ -199,7 +199,7 @@ instance (w : «包括信用購入あつせんに係る購入等の事実») (p 
 /-- 第一項: 販売業者（当該業者が主体として行う取引のいずれかの包括信用購入あつせん関係販売業者）又は包括信用購入
 あつせん関係役務提供事業者である。 -/
 @[provision "35_2/1", term "販売業者" "役務提供事業者"
-    en "seller or service provider"]
+    en "seller or service provider" context "契約を締結した販売業者（"]
 def «販売業者又は役務提供事業者» (w : «包括信用購入あつせんに係る購入等の事実»)
     («登録包括信用購入あつせん業者» «販売業者等» : Ref «民法».«人») : Prop :=
   (∃ t ∈ w.«包括信用購入あつせんの主体として行う取引» «登録包括信用購入あつせん業者»,

@@ -72,7 +72,7 @@ attribute [provision "52_72/1", term "当該加入銀行業関係業者に対し
 
 /-- 第一項: 苦情の相手方である業者が、申立てを受けた機関の加入銀行業関係業者（第五十二条の六十五第二項）
 である。 -/
-@[provision "52_72/1", term "加入銀行業関係業者" en "member banking-related business operator"]
+@[provision "52_72/1", term "加入銀行業関係業者" context "加入銀行業関係業者の顧客" en "member banking-related business operator"]
 def «第五十二条の七十二_相手方が加入銀行業関係業者» (w : «第五十二条の七十二の苦情処理の事実»)
     («指定紛争解決機関» : Ref «民法».«人») («申立て» : Ref «第五十二条の七十二の苦情の解決の申立て») : Prop :=
   «第五十二条の六十五第二項の加入銀行業関係業者» w.«to指定紛争解決機関の業務の事実»

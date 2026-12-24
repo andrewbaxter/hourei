@@ -1,5 +1,6 @@
 import Horei
 import Law.L129AC0000000089.Persons
+import Law.L129AC0000000089.Art141
 import Law.L417AC0000000086.Company
 import Law.L356AC0000000059.Art2
 import Law.L356AC0000000059.Art52_61
@@ -40,8 +41,8 @@ import Law.L357M50000040010.Art34_64_2
   `«会社»`、会計監査人設置会社は会社法のプレースホルダー（`«会社法».«会計監査人設置会社»`）による。
 * 第二号ニの財産に関する調書は別紙様式第二十号（本文データなし）により作成したかを入力とし、前事業年度に係る
   ものであるかも入力とする（本条は個人の事業年度を定めない。）。
-* `«第三十四条の六十四の四の書類が添付されている»` は、法第五十二条の六十一の三の `«登録申請書»` の入力
-  `«内閣府令で定める書類を添付»` に答える（`defines`）。
+* `«第三十四条の六十四の四の書類が添付されている»` は、法第五十二条の六十一の三の委任事項
+  `«第二項第四号_内閣府令で定める書類を添付している»`（登録申請者についての事実）に答える（`defines`）。
 -/
 
 open Horei «銀行法»
@@ -80,7 +81,7 @@ attribute [provision "34_64_4/1/1/3", term "旧氏及び名を証する書面" e
 attribute [provision "34_64_4/1/1/4", term "誓約する書面" en "written pledge"] «銀行法施行規則».«第三十四条の六十四の四_書面の種類».«欠格事由に該当しないことを誓約する書面»
 
 /-- 第一項各号: 一の者について添付した一の書面（人を含まない。）。 -/
-@[provision "34_64_4/1", term "次に掲げる書類" en "the following documents (one attached document)"]
+@[provision "34_64_4/1", term "次に掲げる書類" context "は、次に掲げる書類（" en "the following documents (one attached document)"]
 structure «第三十四条の六十四の四_添付した書面» where
   /-- 書面の種類。 -/
   «第三十四条の六十四の四_添付した書面の種類» : «第三十四条の六十四の四_書面の種類»
@@ -119,14 +120,14 @@ structure «第三十四条の六十四の四の添付書類の事実» extends 
   «第三十四条の六十四の四_前事業年度に係る財産に関する調書を添付した» : Ref «民法».«人» → Bool
   /-- 第二号ニ: 財産に関する調書を別紙様式第二十号により作成したか（様式の内容は本文データなし）。 -/
   «第三十四条の六十四の四_財産に関する調書を別紙様式第二十号により作成した» : Ref «民法».«人» → Bool
-attribute [provision "34_64_4/1", term "申請の日" en "date of the application for registration"] «銀行法施行規則».«第三十四条の六十四の四の添付書類の事実».«第三十四条の六十四の四_登録の申請の日»
-attribute [provision "34_64_4/1", term "次に掲げる書類" en "documents among the following attached concerning the person"] «銀行法施行規則».«第三十四条の六十四の四の添付書類の事実».«第三十四条の六十四の四_添付した書面»
+attribute [provision "34_64_4/1", term "申請の日" context "申請の日前三月以内" en "date of the application for registration"] «銀行法施行規則».«第三十四条の六十四の四の添付書類の事実».«第三十四条の六十四の四_登録の申請の日»
+attribute [provision "34_64_4/1", term "次に掲げる書類" context "は、次に掲げる書類（" en "documents among the following attached concerning the person"] «銀行法施行規則».«第三十四条の六十四の四の添付書類の事実».«第三十四条の六十四の四_添付した書面»
 attribute [provision "34_64_4/1/1/3", term "旧氏及び名を当該役員の氏名に併せて登録申請書に記載し" en "has stated the former surname and given name together with the name in the application for registration"] «銀行法施行規則».«第三十四条の六十四の四の添付書類の事実».«第三十四条の六十四の四_旧氏及び名を氏名に併せて登録申請書に記載した»
 attribute [provision "34_64_4/1/1/3", term "ロに掲げる書類が当該役員の旧氏及び名を証するもの" en "the documents listed in (b) certify the former surname and given name"] «銀行法施行規則».«第三十四条の六十四の四の添付書類の事実».«第三十四条の六十四の四_ロに掲げる書類が旧氏及び名を証する»
-attribute [provision "34_64_4/1/1/5", term "登録の申請の日を含む事業年度" en "first day of the business year that includes the date of the application for registration"] «銀行法施行規則».«第三十四条の六十四の四の添付書類の事実».«第三十四条の六十四の四_登録の申請の日を含む事業年度の初日»
-attribute [provision "34_64_4/1/1/5", term "貸借対照表又はこれに代わる書面" en "reference dates of the attached balance sheets or substitute documents"] «銀行法施行規則».«第三十四条の六十四の四の添付書類の事実».«第三十四条の六十四の四_添付した貸借対照表又はこれに代わる書面の基準日»
+attribute [provision "34_64_4/1/1/5", term "登録の申請の日を含む事業年度" context "登録の申請の日を含む事業年度の前事業年度" en "first day of the business year that includes the date of the application for registration"] «銀行法施行規則».«第三十四条の六十四の四の添付書類の事実».«第三十四条の六十四の四_登録の申請の日を含む事業年度の初日»
+attribute [provision "34_64_4/1/1/5", term "貸借対照表又はこれに代わる書面" context "前事業年度に係る貸借対照表又はこれに代わる書面。" en "reference dates of the attached balance sheets or substitute documents"] «銀行法施行規則».«第三十四条の六十四の四の添付書類の事実».«第三十四条の六十四の四_添付した貸借対照表又はこれに代わる書面の基準日»
 attribute [provision "34_64_4/1/1/6", term "登録の申請の日を含む事業年度の前事業年度の会計監査報告の内容を記載した書面" en "document stating the content of the accounting audit report for the business year preceding the one that includes the date of the application for registration (attached)"] «銀行法施行規則».«第三十四条の六十四の四の添付書類の事実».«第三十四条の六十四の四_前事業年度の会計監査報告の内容を記載した書面を添付した»
-attribute [provision "34_64_4/1/2/2", term "日本における代理人" en "agent in Japan"] «銀行法施行規則».«第三十四条の六十四の四の添付書類の事実».«第三十四条の六十四の四_日本における代理人»
+attribute [provision "34_64_4/1/2/2", term "日本における代理人" context "その日本における代理人を含む" en "agent in Japan"] «銀行法施行規則».«第三十四条の六十四の四の添付書類の事実».«第三十四条の六十四の四_日本における代理人»
 attribute [provision "34_64_4/1/2/4", term "登録の申請の日を含む事業年度の前事業年度に係る別紙様式第二十号により作成した財産に関する調書" en "statement of assets for the business year preceding the one that includes the date of the application for registration (attached)"] «銀行法施行規則».«第三十四条の六十四の四の添付書類の事実».«第三十四条の六十四の四_前事業年度に係る財産に関する調書を添付した»
 attribute [provision "34_64_4/1/2/4", term "別紙様式第二十号により作成した" en "has prepared the statement of assets using Appended Form No. 20"] «銀行法施行規則».«第三十四条の六十四の四の添付書類の事実».«第三十四条の六十四の四_財産に関する調書を別紙様式第二十号により作成した»
 
@@ -180,7 +181,8 @@ def «第三十四条の六十四の四_官公署が証明する書類の発行�
 def «第三十四条の六十四の四_申請の日前三月以内に発行された» («申請の日» : Date)
     (d : «第三十四条の六十四の四_添付した書面») : Prop :=
   match d.«第三十四条の六十四の四_添付した書面の証明» with
-  | some f => withinPeriod f «第三十四条の六十四の四_官公署が証明する書類の発行の期間» «申請の日»
+  | some f => f ≤ «申請の日» ∧ ¬ «民法».«期間が満了した»
+      { «期間» := «第三十四条の六十四の四_官公署が証明する書類の発行の期間», «期間の初日» := f, «午前零時から始まる» := false } «申請の日»
   | none => True
 
 instance («申請の日» : Date) (d : «第三十四条の六十四の四_添付した書面») :
@@ -445,7 +447,7 @@ instance (w : «第三十四条の六十四の四の添付書類の事実») (a 
 する書類については、申請の日前三月以内に発行されたものに限る。）とする。ただし、銀行等が法第五十二条の六十一の二
 の登録の申請をする場合は、この限りでない。銀行等の申請であるか、又は各号の書類がすべて添付されている。 -/
 @[provision "34_64_4/1", term "法第五十二条の六十一の三第二項第四号に規定する内閣府令で定める書類は、次に掲げる書類（官公署が証明する書類については、申請の日前三月以内に発行されたものに限る。）とする。ただし、銀行等が法第五十二条の六十一の二の登録の申請をする場合は、この限りでない"
-    en "the documents specified by Cabinet Office Order under Article 52-61-3(2)(iv) of the Act are the following documents (those certified by a public agency limited to ones issued within three months before the application date); this does not apply where a bank, etc. applies for the registration under Article 52-61-2 of the Act", defines «銀行法».«登録申請書».«内閣府令で定める書類を添付»]
+    en "the documents specified by Cabinet Office Order under Article 52-61-3(2)(iv) of the Act are the following documents (those certified by a public agency limited to ones issued within three months before the application date); this does not apply where a bank, etc. applies for the registration under Article 52-61-2 of the Act", defines «銀行法».«第二項第四号_内閣府令で定める書類を添付している»]
 def «第三十四条の六十四の四の書類が添付されている» (w : «第三十四条の六十四の四の添付書類の事実»)
     («登録申請者» : Ref «民法».«人») : Prop :=
   «第三十四条の六十四の四ただし書_銀行等が登録の申請をする» w «登録申請者» ∨

@@ -56,7 +56,7 @@ attribute [provision "13_6_11/1", term "電子決済手段の特性、取引の�
 
 /-- 第一項の電子決済手段: 電子決済手段であつて、暗号等資産に該当するものを除く（第十三条の六の十第一項括弧書
 「次条第一項において同じ。」。同項の定義による。）。 -/
-@[provision "13_6_11/1", term "電子決済手段" en "electronic payment instruments (excluding crypto-assets, etc.)"]
+@[provision "13_6_11/1", term "電子決済手段" context "電子決済手段を取得し" en "electronic payment instruments (excluding crypto-assets, etc.)"]
 def «第十三条の六の十一第一項の電子決済手段» (w : «第十三条の六の十一の事実»)
     («財産» : Ref «第十三条の六の十の財産») : Prop :=
   «第十三条の六の十_電子決済手段» w.«to第十三条の六の十の事実» «財産»
@@ -66,7 +66,7 @@ instance (w : «第十三条の六の十一の事実») (a : Ref «第十三条�
   unfold «第十三条の六の十一第一項の電子決済手段»; infer_instance
 
 /-- 第二項: 暗号等資産（金融商品取引法第二条第二十四項第三号の二）である（前条の財産についての PLACEHOLDER）。 -/
-@[provision "13_6_11/2", term "暗号等資産" en "crypto-assets, etc."]
+@[provision "13_6_11/2", term "暗号等資産" context "暗号等資産を取得し" en "crypto-assets, etc."]
 def «第十三条の六の十一第二項の暗号等資産» (w : «第十三条の六の十一の事実»)
     («財産» : Ref «第十三条の六の十の財産») : Prop :=
   «第十三条の六の十_暗号等資産» w.«to第十三条の六の十の事実» «財産»

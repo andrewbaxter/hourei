@@ -83,7 +83,7 @@ attribute [provision "1_3_2/1", term "事業の譲渡" en "transfer of business"
 attribute [provision "1_3_2/1", term "その他当該会社の資産に重要な変更" en "other (material) change in the company's assets"] «銀行法施行規則».«第一条の三の二_資産の変更の種類».«その他の変更»
 
 /-- 第一項: 会社の資産に生じた一の変更（「これら」）。 -/
-@[provision "1_3_2/1", term "これら" en "these (changes)", entity]
+@[provision "1_3_2/1", term "総資産の額の変動" en "a change in the amount of total assets", entity]
 structure «第一条の三の二_資産の変更» where
   deriving Repr, DecidableEq
 
@@ -99,7 +99,7 @@ attribute [provision "1_3_2/2", term "銀行持株会社（金融庁長官が指
 attribute [provision "1_3_2/2", term "その他金融庁長官が定める資産" en "other assets (specified by the Commissioner of the FSA)"] «銀行法施行規則».«第一条の三の二_資産の区分».«その他の資産»
 
 /-- 第三項: 附属明細書又は成立時の貸借対照表に記載された一の資産の項目。 -/
-@[provision "1_3_2/3", term "資産" en "asset (item stated)", entity]
+@[provision "1_3_2/3", term "資産" context "別紙様式第十五号に基づき記載された前項に規定する資産" en "asset (item stated)", entity]
 structure «第一条の三の二_記載された資産» where
   deriving Repr, DecidableEq
 
@@ -149,14 +149,14 @@ structure «第一条の三の二の事実» extends «持株会社の事実» w
 attribute [provision "1_3_2/2", term "金融庁長官が指定するものに限る" context "銀行持株会社（金融庁長官が指定するものに限る。）" en "limited to those designated by the Commissioner of the FSA (bank holding company)"] «銀行法施行規則».«第一条の三の二の事実».«第一条の三の二_金融庁長官が指定する銀行持株会社である»
 attribute [provision "1_3_2/2", term "金融庁長官が指定するものに限る" context "子会社（金融庁長官が指定するものに限る。）" en "limited to those designated by the Commissioner of the FSA (subsidiary)"] «銀行法施行規則».«第一条の三の二の事実».«第一条の三の二_金融庁長官が指定する子会社である»
 attribute [provision "1_3_2/1", term "会社の最終の貸借対照表（当該会社の設立後最初の事業年度が終了していない場合にあつては、当該会社の成立の日における貸借対照表）" en "the company's latest balance sheet (or its balance sheet as of formation)"] «銀行法施行規則».«第一条の三の二の事実».«第一条の三の二_基準となる貸借対照表»
-attribute [provision "1_3_2/1", term "これら" en "these (the changes in the company's assets)"] «銀行法施行規則».«第一条の三の二の事実».«第一条の三の二_当該会社の資産の変更»
+attribute [provision "1_3_2/1", term "後において会社法（平成十七年法律第八十六号）第百九十九条第一項に規定する募集株式の発行、新株予約権の行使による株式の交付、社債の発行、株式交換、株式交付、合併、会社分割、事業の譲受け、事業の譲渡その他当該会社の資産に重要な変更があつた" en "the changes in the company's assets that occurred after that date (issuance of shares for subscription, …, or other material change)"] «銀行法施行規則».«第一条の三の二の事実».«第一条の三の二_当該会社の資産の変更»
 attribute [provision "1_3_2/1", term "会社法（平成十七年法律第八十六号）第百九十九条第一項に規定する募集株式の発行、新株予約権の行使による株式の交付、社債の発行、株式交換、株式交付、合併、会社分割、事業の譲受け、事業の譲渡その他当該会社の資産に重要な変更" en "kind of the change"] «銀行法施行規則».«第一条の三の二の事実».«第一条の三の二_変更の種類»
 attribute [provision "1_3_2/1", term "会社法（平成十七年法律第八十六号）第百九十九条第一項に規定する募集株式の発行、新株予約権の行使による株式の交付、社債の発行、株式交換、株式交付、合併、会社分割、事業の譲受け、事業の譲渡その他当該会社の資産に重要な変更があつた" en "the issuance of shares for subscription … or other material change in the company's assets occurred (date)"] «銀行法施行規則».«第一条の三の二の事実».«第一条の三の二_変更があつた日»
 attribute [provision "1_3_2/1", term "これらによる総資産の額の変動" en "change in the amount of total assets due to these"] «銀行法施行規則».«第一条の三の二の事実».«第一条の三の二_変更による総資産の額の変動»
 attribute [provision "1_3_2/1", term "当該会社の資産に重要な変更" en "material change in the company's assets"] «銀行法施行規則».«第一条の三の二の事実».«第一条の三の二_当該会社の資産に重要な変更である»
 attribute [provision "1_3_2/3", term "会社が会社法第四百三十五条第二項の規定により作成した最終の事業年度に係る計算書類の附属明細書に別紙様式第十五号に基づき記載された前項に規定する資産の合計金額（当該会社の設立後最初の事業年度が終了していない場合にあつては、当該会社の成立時の貸借対照表に記載された前項に規定する資産の合計金額）" en "assets stated in the annexed detailed statement of the latest business year (or in the balance sheet at formation)"] «銀行法施行規則».«第一条の三の二の事実».«第一条の三の二_附属明細書等に記載された資産»
 attribute [provision "1_3_2/2", term "銀行持株会社（金融庁長官が指定するものに限る。）の子会社（金融庁長官が指定するものに限る。）に対する貸付金その他金融庁長官が定める資産" en "category of the asset"] «銀行法施行規則».«第一条の三の二の事実».«第一条の三の二_記載された資産の区分»
-attribute [provision "1_3_2/3", term "記載された前項に規定する資産の合計金額" en "total amount of the assets stated (amount of each item)"] «銀行法施行規則».«第一条の三の二の事実».«第一条の三の二_記載された金額»
+attribute [provision "1_3_2/3", term "記載された前項に規定する資産の合計金額" context "別紙様式第十五号に基づき記載された前項に規定する資産の合計金額" en "total amount of the assets stated (amount of each item)"] «銀行法施行規則».«第一条の三の二の事実».«第一条の三の二_記載された金額»
 attribute [provision "1_3_2/2", term "金融庁長官が定める資産" en "assets specified by the Commissioner of the FSA" status "delegated"] «銀行法施行規則».«第一条の三の二の事実».«第一条の三の二_金融庁長官が定める資産に該当する»
 
 /-! ## 第一項 総資産の額 -/

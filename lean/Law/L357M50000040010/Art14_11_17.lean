@@ -35,7 +35,6 @@ import Law.L357M50000040010.Art14_11_23
   内閣府令で定める行為）のうち、広告に類似する行為の部分に答える（`defines part`）。
 -/
 
--- lint: allow reference 14_11_17/1/3/4 「第十四条の十一の二十三第一項に規定する方法により提供される情報を十分に確認すべき旨」は物品に表示する文言を名指すだけであり、その表示の有無は同項の方法の定義では決まらない（入力とする）。
 
 open Horei «銀行法» «銀行法施行令»
 
@@ -46,7 +45,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 信書便・電子メール -/
 
 /-- 柱書括弧書: 一の信書の送達（民間事業者による信書の送達に関する法律による。）。 -/
-@[provision "14_11_17/1", term "信書便" en "correspondence delivery (one delivery)", entity]
+@[provision "14_11_17/1", term "信書便" context "郵便、信書便（" en "correspondence delivery (one delivery)", entity]
 structure «第十四条の十一の十七の信書の送達» where
   deriving Repr, DecidableEq
 
@@ -62,7 +61,7 @@ structure «第十四条の十一の十七_信書の送達の事実» where
   «第十四条の十一の十七_一般信書便事業者である» : Ref «民法».«人» → Bool
   /-- その者が同法第二条第九項に規定する特定信書便事業者（同法第二十九条の許可を受けた者）であるか。 -/
   «第十四条の十一の十七_特定信書便事業者である» : Ref «民法».«人» → Bool
-attribute [provision "14_11_17/1", term "提供する" en "provider of the delivery service"] «銀行法施行規則».«第十四条の十一の十七_信書の送達の事実».«第十四条の十一の十七_送達の役務を提供する者»
+attribute [provision "14_11_17/1", term "提供する" context "特定信書便事業者の提供する同条第二項に規定する信書便をいう" en "provider of the delivery service"] «銀行法施行規則».«第十四条の十一の十七_信書の送達の事実».«第十四条の十一の十七_送達の役務を提供する者»
 attribute [provision "14_11_17/1", term "同条第二項に規定する信書便" en "correspondence delivery prescribed in paragraph 2 of that Article"] «銀行法施行規則».«第十四条の十一の十七_信書の送達の事実».«第十四条の十一の十七_信書便法第二条第二項の信書便である»
 attribute [provision "14_11_17/1", term "民間事業者による信書の送達に関する法律（平成十四年法律第九十九号）第二条第六項に規定する一般信書便事業者" en "general correspondence delivery operator prescribed in Article 2(6) of the Act on Correspondence Delivery by Private Business Operators (Act No. 99 of 2002)"] «銀行法施行規則».«第十四条の十一の十七_信書の送達の事実».«第十四条の十一の十七_一般信書便事業者である»
 attribute [provision "14_11_17/1", term "同条第九項に規定する特定信書便事業者" en "specified correspondence delivery operator prescribed in paragraph 9 of that Article"] «銀行法施行規則».«第十四条の十一の十七_信書の送達の事実».«第十四条の十一の十七_特定信書便事業者である»
@@ -118,7 +117,7 @@ instance (w : «第十四条の十一の十七_信書の送達の事実») (s : 
   unfold «第十四条の十一の十七_信書便»; infer_instance
 
 /-- 柱書括弧書: 一の電気通信による情報の伝達（特定電子メールの送信の適正化等に関する法律による。）。 -/
-@[provision "14_11_17/1", term "電子メール" en "electronic mail (one transmission)", entity]
+@[provision "14_11_17/1", term "電子メール" context "送信する方法、電子メール（" en "electronic mail (one transmission)", entity]
 structure «第十四条の十一の十七の電気通信» where
   deriving Repr, DecidableEq
 
@@ -186,7 +185,7 @@ inductive «第十四条の十一の十七_提供するもの» where
   deriving Repr, DecidableEq
 attribute [provision "14_11_17/1/1", term "法令又は法令に基づく行政官庁の処分に基づき作成された書類" en "documents prepared under laws and regulations or dispositions of administrative agencies based on them"] «銀行法施行規則».«第十四条の十一の十七_提供するもの».«法令又は行政官庁の処分に基づき作成された書類»
 attribute [provision "14_11_17/1/2", term "個別の企業の分析及び評価に関する資料" en "materials on the analysis and evaluation of individual companies"] «銀行法施行規則».«第十四条の十一の十七_提供するもの».«個別の企業の分析及び評価に関する資料»
-attribute [provision "14_11_17/1/3", term "景品その他の物品" en "premiums and other goods"] «銀行法施行規則».«第十四条の十一の十七_提供するもの».«景品その他の物品»
+attribute [provision "14_11_17/1/3", term "景品その他の物品" context "全てのみが表示されている景品その他の物品（" en "premiums and other goods"] «銀行法施行規則».«第十四条の十一の十七_提供するもの».«景品その他の物品»
 attribute [provision "14_11_17/1", term "その他の方法" en "other methods"] «銀行法施行規則».«第十四条の十一の十七_提供するもの».«その他のもの»
 
 /-- 銀行がする一の情報の提供（郵便、信書便、ファクシミリ装置を用いて送信する方法、電子メールを送信する方法、ビラ又は
@@ -203,8 +202,8 @@ structure «第十四条の十一の十七の事実» extends «第四条の五�
     «第十四条の十一の十七_提供するもの»
   /-- 第二号: 配布する個別の企業の分析及び評価に関する資料が、特定預金等契約の締結の勧誘に使用しないものであるか。 -/
   «第十四条の十一の十七_特定預金等契約の締結の勧誘に使用しない» : Ref «第十三条の四_第三十七条の広告» → Bool
-attribute [provision "14_11_17/1", term "多数の者に対して" en "to a large number of persons"] «銀行法施行規則».«第十四条の十一の十七の事実».«第十四条の十一の十七_多数の者に対して行う»
-attribute [provision "14_11_17/1", term "同様の内容で行う" en "is made with the same content"] «銀行法施行規則».«第十四条の十一の十七の事実».«第十四条の十一の十七_同様の内容で行う»
+attribute [provision "14_11_17/1", term "多数の者に対して" context "により多数の者に対して同様の内容で行う情報の提供とする" en "to a large number of persons"] «銀行法施行規則».«第十四条の十一の十七の事実».«第十四条の十一の十七_多数の者に対して行う»
+attribute [provision "14_11_17/1", term "同様の内容で行う" context "により多数の者に対して同様の内容で行う情報の提供とする" en "is made with the same content"] «銀行法施行規則».«第十四条の十一の十七の事実».«第十四条の十一の十七_同様の内容で行う»
 attribute [provision "14_11_17/1", term "次に掲げるもの" en "the thing distributed or provided (whether one of those listed below)"] «銀行法施行規則».«第十四条の十一の十七の事実».«第十四条の十一の十七_配布し又は提供するもの»
 attribute [provision "14_11_17/1/2", term "特定預金等契約の締結の勧誘に使用しない" en "is not used to solicit specified deposit contracts"] «銀行法施行規則».«第十四条の十一の十七の事実».«第十四条の十一の十七_特定預金等契約の締結の勧誘に使用しない»
 
@@ -336,6 +335,7 @@ instance (w : «第十四条の十一の十七の事実») (a : Ref «第十三�
 
 /-- 柱書: 多数の者に対して同様の内容で行う情報の提供である。 -/
 @[provision "14_11_17/1", term "多数の者に対して同様の内容で行う情報の提供"
+    context "により多数の者に対して同様の内容で行う情報の提供とする"
     en "provision of information with the same content to a large number of persons"]
 def «第十四条の十一の十七_多数の者に対して同様の内容で行う情報の提供» (w : «第十四条の十一の十七の事実»)
     (a : Ref «第十三条の四_第三十七条の広告») : Prop :=

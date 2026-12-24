@@ -36,7 +36,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 事実 -/
 
 /-- 第一項・第二項: 別紙様式。様式の内容は e-Gov に本文データがない。 -/
-@[provision "20/1", term "別紙様式" en "annexed form"]
+@[provision "20/1", term "別紙様式" context "別紙様式第九号（" en "annexed form"]
 inductive «第二十条_別紙様式» where
   /-- 別紙様式第九号。 -/
   | «第九号»
@@ -45,7 +45,7 @@ inductive «第二十条_別紙様式» where
   /-- 別紙様式第十号。 -/
   | «第十号»
   deriving Repr, DecidableEq
-attribute [provision "20/1", term "別紙様式第九号" en "Annexed Form No. 9"] «銀行法施行規則».«第二十条_別紙様式».«第九号»
+attribute [provision "20/1", term "別紙様式第九号" context "別紙様式第九号（" en "Annexed Form No. 9"] «銀行法施行規則».«第二十条_別紙様式».«第九号»
 attribute [provision "20/1", term "別紙様式第九号の二" en "Annexed Form No. 9-2"] «銀行法施行規則».«第二十条_別紙様式».«第九号の二»
 attribute [provision "20/2", term "別紙様式第十号" en "Annexed Form No. 10"] «銀行法施行規則».«第二十条_別紙様式».«第十号»
 

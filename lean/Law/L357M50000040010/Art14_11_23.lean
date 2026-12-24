@@ -47,7 +47,6 @@ import Law.L357M50000040010.Art14_11_26
   書面を交付する場合にだけ問う。
 -/
 
--- lint: allow reference 14_11_23/2/2/2 「前項第一号に掲げる方法による…請求することができる旨」は告知の内容を名指すだけであり、告知したかは同号の方法の定義では決まらない（入力とする）。
 
 open Horei «銀行法»
 
@@ -93,8 +92,6 @@ structure «第十四条の十一の二十三の事実» extends «第十四条�
   /-- 第二項: 顧客に対し、その旨（情報の提供を前項第二号に掲げる方法により行う旨）及び事項を示し又は告知した日（示して
   いなければない。）。 -/
   «第十四条の十一の二十三_その旨及び事項を示し又は告知した日» : Ref «第十三条の四の契約» → Option Date
-  /-- 第二項: その旨（情報の提供を前項第二号に掲げる方法により行う旨）を示し又は告知したか。 -/
-  «第十四条の十一の二十三_電磁的方法により提供する旨を示し又は告知した» : Ref «第十三条の四の契約» → Bool
   /-- 第二項第一号: 前項第二号に掲げる方法により情報の提供を受けることについて顧客の承諾を得た日（得ていなければ
   ない。）。 -/
   «第十四条の十一の二十三_顧客の承諾を得た日» : Ref «第十三条の四の契約» → Option Date
@@ -130,8 +127,7 @@ attribute [provision "14_11_23/1", term "顧客から第一号に掲げる方法
 attribute [provision "14_11_23/1/1/2", term "既に成立している特定預金等契約の一部の変更をすることを内容とする" en "has as its content a partial change to a specified deposit contract already concluded"] «銀行法施行規則».«第十四条の十一の二十三の事実».«第十四条の十一の二十三_既に成立している特定預金等契約の一部の変更をすることを内容とする»
 attribute [provision "14_11_23/1/1/2", term "変更すべきものがある" en "has matters that need to be changed as a result of the change"] «銀行法施行規則».«第十四条の十一の二十三の事実».«第十四条の十一の二十三_変更に伴い変更すべき事項がある»
 attribute [provision "14_11_23/1/1/2", term "当該変更すべき事項を記載した" en "has stated the matters to be changed"] «銀行法施行規則».«第十四条の十一の二十三の事実».«第十四条の十一の二十三_変更すべき事項を記載した»
-attribute [provision "14_11_23/2/1", term "顧客に対し、その旨" en "date on which that effect was shown or notified to the customer"] «銀行法施行規則».«第十四条の十一の二十三の事実».«第十四条の十一の二十三_その旨及び事項を示し又は告知した日»
-attribute [provision "14_11_23/2/1", term "その旨" en "that effect (has been shown or notified)"] «銀行法施行規則».«第十四条の十一の二十三の事実».«第十四条の十一の二十三_電磁的方法により提供する旨を示し又は告知した»
+attribute [provision "14_11_23/2/1", term "顧客に対し、その旨" "を示し" en "date on which the bank showed the customer that effect (and the matters)"] «銀行法施行規則».«第十四条の十一の二十三の事実».«第十四条の十一の二十三_その旨及び事項を示し又は告知した日»
 attribute [provision "14_11_23/2/2/2", term "当該銀行に対し、当該顧客が前項第一号に掲げる方法による当該情報の提供を請求することができる旨" en "has notified that the customer may request the bank to provide the information by the method in item 1 of the preceding paragraph"] «銀行法施行規則».«第十四条の十一の二十三の事実».«第十四条の十一の二十三_書面による提供を請求することができる旨を告知した»
 attribute [provision "14_11_23/3", term "大きさの文字及び数字を用いて" en "size of the characters and numerals used"] «銀行法施行規則».«第十四条の十一の二十三の事実».«第十四条の十一の二十三第三項_記載に用いた文字及び数字の大きさ»
 attribute [provision "14_11_23/4", term "大きさの文字及び数字を用いて" en "size of the characters and numerals used"] «銀行法施行規則».«第十四条の十一の二十三の事実».«第十四条の十一の二十三第四項_記載に用いた文字及び数字の大きさ»
@@ -267,7 +263,6 @@ instance (w : «第十四条の十一の二十三の事実») (c : Ref «第十�
 @[provision "14_11_23/2/1", term "あらかじめ、顧客に対し、その旨" en "in advance, to the customer, that effect (shown or notified)"]
 def «第十四条の十一の二十三第二項_あらかじめその旨を示し又は告知した» (w : «第十四条の十一の二十三の事実»)
     («特定預金等契約» : Ref «第十三条の四の契約») : Prop :=
-  w.«第十四条の十一の二十三_電磁的方法により提供する旨を示し又は告知した» «特定預金等契約» = true ∧
   ∃ d ∈ (w.«第十四条の十一の二十三_その旨及び事項を示し又は告知した日» «特定預金等契約»).toList,
     ∃ f ∈ (w.«第十三条の四_第三十七条の三第一項の情報を提供した日» «特定預金等契約»).toList, d ≤ f
 

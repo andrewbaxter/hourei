@@ -261,7 +261,7 @@ instance (w : «個別信用購入あつせんに係る販売等の事実») (t 
 /-! ## 事実 -/
 
 /-- 第二項: 販売条件又は提供条件についての一の広告。 -/
-@[provision "35_3_2/2", term "広告" en "advertisement", entity]
+@[provision "35_3_2/2", term "広告" context "について広告をするとき" en "advertisement", entity]
 structure «第三十五条の三の二の広告» where
   deriving Repr, DecidableEq
 

@@ -8,7 +8,9 @@ import Horei.IR
 * Linter `linter.citationRequired`: in modules under `Law`, every `def`,
   `theorem`, `structure`, `inductive`, `abbrev`, `opaque` and `axiom` must carry
   a `provision` attribute, so nothing enters the corpus without a provision
-  behind it.
+  behind it. The only exception is `@[plumbing "why"]`: a declaration that
+  states nothing of the law (wiring, an index, a value domain) says so and why,
+  and may then cite nothing — but must not cite a provision or carry a term.
 * Linter `linter.irRequired`: a cited `def`, `structure` or `inductive` whose
   body falls outside the IR fragment cannot be evaluated outside Lean; the
   ordinary build rejects it at the declaration instead of only exporting an error.
@@ -62,6 +64,10 @@ def citationRequiredLinter : Linter where
       | n :: _ => pure n
       | [] => pure ((← getCurrNamespace) ++ id)
     unless env.contains n do return
+    if (plumbingAttr.getParam? env n).isSome then
+      if (provisionAttr.getParam? env n).isSome || (termAttr.getParam? env n).isSome then
+        logErrorAt declId m!"`{n}` is `plumbing` and also cites a provision or carries a term; plumbing states nothing of the law."
+      return
     if (provisionAttr.getParam? env n).isNone then
       logLint linter.citationRequired declId
         m!"`{n}` has no `@[provision \"…\"]` attribute. Every declaration in a Law module must cite the provision it implements."

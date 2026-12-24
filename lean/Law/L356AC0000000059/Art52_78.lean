@@ -57,8 +57,8 @@ structure «第五十二条の七十八の事実» extends «紛争解決等業�
   /-- 第二項: 内閣総理大臣がその旨を官報で告示したか。 -/
   «第五十二条の七十八_変更の旨を官報で告示した» : Ref «第五十二条の七十八の変更» → Bool
 attribute [provision "52_78/1", term "指定紛争解決機関は、第五十二条の六十三第一項第二号から第四号までに掲げる事項に変更があつた" en "the designated dispute resolution organization has had a change in the matters listed in items (ii) to (iv) of Article 52-63(1) (whose change it is)"] «銀行法».«第五十二条の七十八の事実».«第五十二条の七十八_変更があつた者»
-attribute [provision "52_78/1", term "があつた" en "(date on which it) occurred"] «銀行法».«第五十二条の七十八の事実».«第五十二条の七十八_変更があつた日»
-attribute [provision "52_78/1", term "第五十二条の六十三第一項第二号から第四号までに掲げる事項に変更" en "change in the matters listed in items (ii) to (iv) of Article 52-63(1) (which matter changed)"] «銀行法».«第五十二条の七十八の事実».«第五十二条の七十八_変更があつた事項»
+attribute [provision "52_78/1", term "変更があつた" en "(date on which) the change occurred"] «銀行法».«第五十二条の七十八の事実».«第五十二条の七十八_変更があつた日»
+attribute [provision "52_78/1", term "第五十二条の六十三第一項第二号から第四号までに掲げる事項" en "the matters listed in items (ii) to (iv) of Article 52-63(1) (which matter changed)"] «銀行法».«第五十二条の七十八の事実».«第五十二条の七十八_変更があつた事項»
 attribute [provision "52_78/1", term "その旨を内閣総理大臣に届け出" en "notify the Prime Minister to that effect (date notified)"] «銀行法».«第五十二条の七十八の事実».«第五十二条の七十八_変更の旨を届け出た日»
 attribute [provision "52_78/2", term "主たる営業所若しくは事務所の所在地" en "(the change is of) the location of the principal business office or office"] «銀行法».«第五十二条の七十八の事実».«第五十二条の七十八_主たる営業所又は事務所の所在地の変更である»
 attribute [provision "52_78/2", term "官報で告示" actor "内閣総理大臣" en "give public notice in the Official Gazette (whether given)"] «銀行法».«第五十二条の七十八の事実».«第五十二条の七十八_変更の旨を官報で告示した»

@@ -166,14 +166,18 @@ instance (w : «第四十九条の二の事実») (f : Ref «民法».«人») (
     en "the technical replacement of terms concerning Articles 940(3) and 941 of the Companies Act, where they apply mutatis mutandis under Article 49-2 of the Act when a foreign bank branch gives public notice under the Act or other laws (excluding public notice under the Companies Act (Act No. 86 of 2005)) by electronic public notice, is as in the following table",
   defines «銀行法».«第四十九条の二第二項の政令で定める技術的読替えによる»]
 def «第十四条の二_技術的読替えによる要件を満たす» (w : «第四十九条の二の事実»)
-    («外国銀行» : Ref «民法».«人») («公告» : Ref «第五十七条の二の公告») : Prop :=
-  «第十四条の二_会社法第九百四十条第三項及び第九百四十一条を準用する場合» w «外国銀行» «公告» →
-    ((w.«第五十七条の二_公告の中断が生じた時間の合計の分数» «公告» = 0 ∨
-        «第十四条の二_読み替えた第九百四十条第三項により中断が効力に影響を及ぼさない» w «外国銀行» «公告») ∧
-      «第十四条の二_外国銀行支店の電子公告調査を求める義務を履行している» w «外国銀行» «公告»)
+    («公告» : Ref «第五十七条の二の公告») : Prop :=
+  ∃ «外国銀行» ∈ w.«to第四十七条の外国銀行の事実».«この状況の人»,
+    «第四十九条の二_外国銀行支店である» w «外国銀行» ∧
+    «公告» ∈ w.«第五十七条の二_電子公告によりする公告»
+      («第四十七条第二項_一の銀行とみなされる外国銀行支店» w.«to第四十七条の外国銀行の事実» «外国銀行») ∧
+    («第十四条の二_会社法第九百四十条第三項及び第九百四十一条を準用する場合» w «外国銀行» «公告» →
+      ((w.«第五十七条の二_公告の中断が生じた時間の合計の分数» «公告» = 0 ∨
+          «第十四条の二_読み替えた第九百四十条第三項により中断が効力に影響を及ぼさない» w «外国銀行» «公告») ∧
+        «第十四条の二_外国銀行支店の電子公告調査を求める義務を履行している» w «外国銀行» «公告»))
 
-instance (w : «第四十九条の二の事実») (f : Ref «民法».«人») (a : Ref «第五十七条の二の公告») :
-    Decidable («第十四条の二_技術的読替えによる要件を満たす» w f a) := by
+instance (w : «第四十九条の二の事実») (a : Ref «第五十七条の二の公告») :
+    Decidable («第十四条の二_技術的読替えによる要件を満たす» w a) := by
   unfold «第十四条の二_技術的読替えによる要件を満たす»; infer_instance
 
 end «銀行法施行令»

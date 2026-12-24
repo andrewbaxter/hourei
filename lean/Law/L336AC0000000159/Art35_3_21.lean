@@ -111,7 +111,7 @@ inductive «違反に係る事実» where
   deriving Repr, DecidableEq
 attribute [provision "35_3_21/1", term "第三十五条の三の三第一項本文、第三項若しくは第四項" en "Article 35-3-3(1) main clause, (3) or (4)"] «割賦販売法».«第三十五条の三の二十一».«違反に係る事実».«第三十五条の三の三»
 attribute [provision "35_3_21/1", term "第三十五条の三の四本文" en "Article 35-3-4 main clause"] «割賦販売法».«第三十五条の三の二十一».«違反に係る事実».«第三十五条の三の四»
-attribute [provision "35_3_21/1", term "第三十五条の三の五" en "Article 35-3-5"] «割賦販売法».«第三十五条の三の二十一».«違反に係る事実».«第三十五条の三の五»
+attribute [provision "35_3_21/1", term "第三十五条の三の五" context "第三十五条の三の五、第三十五条の三の七本文" en "Article 35-3-5"] «割賦販売法».«第三十五条の三の二十一».«違反に係る事実».«第三十五条の三の五»
 attribute [provision "35_3_21/1", term "第三十五条の三の七本文" en "Article 35-3-7 main clause"] «割賦販売法».«第三十五条の三の二十一».«違反に係る事実».«第三十五条の三の七»
 attribute [provision "35_3_21/1", term "第三十五条の三の十第四項" en "Article 35-3-10(4)"] «割賦販売法».«第三十五条の三の二十一».«違反に係る事実».«第三十五条の三の十»
 attribute [provision "35_3_21/1", term "第三十五条の三の十一第六項" en "Article 35-3-11(6)"] «割賦販売法».«第三十五条の三の二十一».«違反に係る事実».«第三十五条の三の十一»

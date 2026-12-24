@@ -1,4 +1,5 @@
 import Horei
+import Law.L129AC0000000089.Art141
 import Law.L129AC0000000089.Persons
 import Law.L323AC0000000120.Organs
 import Law.L356AC0000000059.Art2
@@ -71,8 +72,12 @@ import Law.L356AC0000000059.Art13_4
   日付ごとに判断する（`«第五十二条の六十の十七_特定投資家として取り扱われる»`）。第四十五条はこれを用いる。
 * 「契約の種類」（内閣府令で定めるもの）は委任事項であり、申出はいずれも特定預金等契約の契約の種類について
   されたものとする。
-* 第三十四条の二第四項・第十二項（電磁的方法による書面の交付・同意）は、内閣府令で定める方法により申出者の
-  承諾を得て提供したか（委任事項）を問い、そうであれば書面の交付・同意があつたものとして扱う。
+* 第三十四条の二第四項・第十二項（電磁的方法による書面の交付・同意）は、申出に係る提供・同意の取得を実体として
+  持ち、それが内閣府令で定める方法によるものか（委任事項。内閣府令はその提供・同意の取得を受け取る）を問い、
+  そうであれば書面の交付・同意があつたものとして扱う。第十一項の書面も実体として持ち、内閣府令で定める事項を
+  記載したか（委任事項）はその書面について問う。
+* 第三十四条の三第二項の期限日・第七項の期間（委任事項）は、電子決済等取扱業者と承諾日（期間は申出も）を
+  受け取る。
 * 「遅滞なく」は open-textured であり、期限内であつたかを入力とする。「違法又は不当な行為」「不適当と
   認められる勧誘」などの判断は `status "open"` の入力とする。
 * 罰則は本条にはない（第六十三条の三等）。
@@ -89,7 +94,6 @@ namespace «銀行法»
 
 instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律" "銀行法"
 
--- lint: allow party 52_60_17/1 第一項の「指定紛争解決機関」は準用から除く金融商品取引法第三十七条の七の見出し（指定紛争解決機関との契約締結義務等）の中にあるだけで、本項が地位を判断する者ではない。«第三十四条の七十六_申立先が指定紛争解決機関である» は別の法律の申立先の判断であり当てはまらない。
 
 /-! ## 準用の対象者・特定預金等契約・顧客 -/
 
@@ -102,7 +106,7 @@ structure «第五十二条の六十の十七の準用» where
 
 
 /-- 一の電子決済等取扱業者が一の契約の締結を媒介すること（又はその勧誘）。 -/
-@[provision "52_60_17/1", term "特定預金等契約の締結の媒介" en "intermediation of the conclusion of a specified deposit, etc. contract", entity]
+@[provision "52_60_17/1", term "特定預金等契約の締結の媒介" context "とあるのは「特定預金等契約の締結の媒介を行う」と、同法第三十四条の二第二項中" en "intermediation of the conclusion of a specified deposit, etc. contract", entity]
 structure «第五十二条の六十の十七の取引» where
   deriving Repr, DecidableEq
 
@@ -139,12 +143,12 @@ inductive «第五十二条の六十の十七_第四十五条の対象» where
   /-- 第一号: 第四十条第一号（電子決済等取扱業者の勧誘）。 -/
   | «第四十条の勧誘» (p : Ref «民法».«人»)
   deriving Repr, DecidableEq
-attribute [provision "52_60_17/1", applies "323AC0000000025:45/1/1", term "第三十七条" en "Article 37 (an advertisement)"] «銀行法».«第五十二条の六十の十七_第四十五条の対象».«第三十七条の広告»
-attribute [provision "52_60_17/1", applies "323AC0000000025:45/1/2" reading "第三十七条の二から第三十七条の六まで、第四十条の二第四項及び第四十三条の四" "第三十七条の三（第一項第一号から第五号まで及び第七号に係る部分に限り、第三項を除く。）、第三十七条の四並びに第三十七条の六第三項及び第四項（ただし書を除く。）", term "第三十七条の三（第一項第一号から第五号まで及び第七号に係る部分に限り、第三項を除く。）" en "Article 37-3 (limited to paragraph (1)(i) to (v) and (vii), excluding paragraph (3)) (a transaction)"] «銀行法».«第五十二条の六十の十七_第四十五条の対象».«第三十七条の三の取引»
-attribute [provision "52_60_17/1", applies "323AC0000000025:45/1/2" reading "第三十七条の二から第三十七条の六まで、第四十条の二第四項及び第四十三条の四" "第三十七条の三（第一項第一号から第五号まで及び第七号に係る部分に限り、第三項を除く。）、第三十七条の四並びに第三十七条の六第三項及び第四項（ただし書を除く。）", term "第三十七条の四" en "Article 37-4 (an occasion for providing information)"] «銀行法».«第五十二条の六十の十七_第四十五条の対象».«第三十七条の四の契機»
-attribute [provision "52_60_17/1", applies "323AC0000000025:45/1/2" reading "第三十七条の二から第三十七条の六まで、第四十条の二第四項及び第四十三条の四" "第三十七条の三（第一項第一号から第五号まで及び第七号に係る部分に限り、第三項を除く。）、第三十七条の四並びに第三十七条の六第三項及び第四項（ただし書を除く。）", term "第三十七条の六第三項及び第四項（ただし書を除く。）" en "Article 37-6 paragraphs (3) and (4) (excluding the proviso) (a transaction)"] «銀行法».«第五十二条の六十の十七_第四十五条の対象».«第三十七条の六の取引»
+attribute [provision "52_60_17/1", applies "323AC0000000025:45/1/1", term "第三十七条" context "第三十七条、第三十八条第四号から第六号まで" en "Article 37 (an advertisement)"] «銀行法».«第五十二条の六十の十七_第四十五条の対象».«第三十七条の広告»
+attribute [provision "52_60_17/1", applies "323AC0000000025:45/1/2" reading "第三十七条の二から第三十七条の六まで、第四十条の二第四項及び第四十三条の四" "第三十七条の三（第一項第一号から第五号まで及び第七号に係る部分に限り、第三項を除く。）、第三十七条の四並びに第三十七条の六第三項及び第四項（ただし書を除く。）", term "第三十七条の三（第一項第一号から第五号まで及び第七号に係る部分に限り、第三項を除く。）" context "とあるのは「第三十七条の三（第一項第一号から第五号まで及び第七号に係る部分に限り、第三項を除く。）" en "Article 37-3 (limited to paragraph (1)(i) to (v) and (vii), excluding paragraph (3)) (a transaction)"] «銀行法».«第五十二条の六十の十七_第四十五条の対象».«第三十七条の三の取引»
+attribute [provision "52_60_17/1", applies "323AC0000000025:45/1/2" reading "第三十七条の二から第三十七条の六まで、第四十条の二第四項及び第四十三条の四" "第三十七条の三（第一項第一号から第五号まで及び第七号に係る部分に限り、第三項を除く。）、第三十七条の四並びに第三十七条の六第三項及び第四項（ただし書を除く。）", term "第三十七条の四" context "、第三十七条の四並びに第三十七条の六第三項及び第四項（ただし書を除く。）」と" en "Article 37-4 (an occasion for providing information)"] «銀行法».«第五十二条の六十の十七_第四十五条の対象».«第三十七条の四の契機»
+attribute [provision "52_60_17/1", applies "323AC0000000025:45/1/2" reading "第三十七条の二から第三十七条の六まで、第四十条の二第四項及び第四十三条の四" "第三十七条の三（第一項第一号から第五号まで及び第七号に係る部分に限り、第三項を除く。）、第三十七条の四並びに第三十七条の六第三項及び第四項（ただし書を除く。）", term "第三十七条の六第三項及び第四項（ただし書を除く。）" context "並びに第三十七条の六第三項及び第四項（ただし書を除く。）」と" en "Article 37-6 paragraphs (3) and (4) (excluding the proviso) (a transaction)"] «銀行法».«第五十二条の六十の十七_第四十五条の対象».«第三十七条の六の取引»
 attribute [provision "52_60_17/1", applies "323AC0000000025:45/1/1", term "第三十八条第四号から第六号まで" en "Article 38 items (iv) to (vi) (an act)"] «銀行法».«第五十二条の六十の十七_第四十五条の対象».«第三十八条の行為»
-attribute [provision "52_60_17/1", applies "323AC0000000025:45/1/1", term "第四十条第一号" en "Article 40 item (i) (a solicitation by the provider)"] «銀行法».«第五十二条の六十の十七_第四十五条の対象».«第四十条の勧誘»
+attribute [provision "52_60_17/1", applies "323AC0000000025:45/1/1", term "第四十条第一号" context "及び第四十条第一号" en "Article 40 item (i) (a solicitation by the provider)"] «銀行法».«第五十二条の六十の十七_第四十五条の対象».«第四十条の勧誘»
 
 /-- 取引の当事者と、第三十四条の申込みに関する事実。 -/
 @[provision "52_60_17/1", situation]
@@ -159,10 +163,10 @@ structure «第五十二条の六十の十七の取引の事実» extends «第�
   /-- 第四十五条: 広告又は勧誘について、当該各号に定める者（その相手方）がすべて特定投資家であるか（取引について
   は申出の事実から判断する（`«第五十二条の六十の十七_特定投資家として取り扱われる»`）ので、広告と第四十条の勧誘に
   ついて問う。）。 -/
-  «第四十五条_当該各号に定める者が特定投資家である» : «第五十二条の六十の十七_第四十五条の対象» → Bool := fun _ => false
+  «第四十五条_当該各号に定める者が特定投資家である» : «第五十二条の六十の十七_第四十五条の対象» → Bool
   /-- 第四十五条ただし書: その対象について、公益又は特定投資家の保護のため支障を生ずるおそれがあるものとして内閣府令で
   定める場合に当たるか（委任事項）。 -/
-  «第四十五条ただし書の内閣府令で定める場合に当たる» : «第五十二条の六十の十七_第四十五条の対象» → Bool := fun _ => false
+  «第四十五条ただし書の内閣府令で定める場合に当たる» : «第五十二条の六十の十七_第四十五条の対象» → Bool
   /-- 特定預金等契約の締結の媒介を行つた日（媒介を行おうとする取引では媒介を行う日。行わなければ none）。 -/
   «特定預金等契約の締結の媒介を行つた日» : Ref «第五十二条の六十の十七の取引» → Option Date
   /-- 第三十四条: その契約の申込みを顧客から受けた日（受けていなければ none）。 -/
@@ -173,7 +177,7 @@ structure «第五十二条の六十の十七の取引の事実» extends «第�
     Ref «第五十二条の六十の十七の取引» → Bool
   /-- 第三十四条: 第三十四条の二第一項の規定による申出ができる旨を告知した日（告知していなければ none）。 -/
   «第三十四条の告知をした日» : Ref «第五十二条の六十の十七の取引» → Option Date
-attribute [provision "52_60_17/1", applies "323AC0000000025:37_3/1" reading "金融商品取引契約" "特定預金等契約" reading "を締結しようとする" "の締結の媒介を行う", term "特定預金等契約の締結の媒介を行う" en "(date of) intermediating the conclusion of the specified deposit, etc. contract"] «銀行法».«第五十二条の六十の十七の取引の事実».«特定預金等契約の締結の媒介を行つた日»
+attribute [provision "52_60_17/1", applies "323AC0000000025:37_3/1" reading "金融商品取引契約" "特定預金等契約" reading "を締結しようとする" "の締結の媒介を行う", term "特定預金等契約の締結の媒介を行う" context "特定預金等契約の締結の媒介を行うときは" en "(date of) intermediating the conclusion of the specified deposit, etc. contract"] «銀行法».«第五十二条の六十の十七の取引の事実».«特定預金等契約の締結の媒介を行つた日»
 attribute [provision "52_60_17/1", applies "323AC0000000025:34" reading "顧客を相手方とし、又は顧客のために金融商品取引行為（第二条第八項各号に掲げる行為をいう。以下同じ。）を行うことを内容とする契約（以下「金融商品取引契約」という" "特定預金等契約（銀行法第十三条の四に規定する特定預金等契約をいう。以下同じ" reading "同条第三十一項第四号" "第二条第三十一項第四号" reading "金融商品取引契約と同じ金融商品取引契約" "特定預金等契約と同じ特定預金等契約" reading "金融商品取引契約を過去" "特定預金等契約の締結の媒介を過去" reading "締結した" "行つた" reading "金融商品取引契約を締結する" "特定預金等契約の締結の媒介を行う", term "申込みを特定投資家（第二条第三十一項第四号に掲げる者に限る。）から受け" en "(date of) receiving the application from a professional investor (limited to persons in Article 2(31)(iv))"] «銀行法».«第五十二条の六十の十七の取引の事実».«第三十四条の申込みを受けた日»
 attribute [provision "52_60_17/1", applies "323AC0000000025:34" reading "顧客を相手方とし、又は顧客のために金融商品取引行為（第二条第八項各号に掲げる行為をいう。以下同じ。）を行うことを内容とする契約（以下「金融商品取引契約」という" "特定預金等契約（銀行法第十三条の四に規定する特定預金等契約をいう。以下同じ" reading "同条第三十一項第四号" "第二条第三十一項第四号" reading "金融商品取引契約と同じ金融商品取引契約" "特定預金等契約と同じ特定預金等契約" reading "金融商品取引契約を過去" "特定預金等契約の締結の媒介を過去" reading "締結した" "行つた" reading "金融商品取引契約を締結する" "特定預金等契約の締結の媒介を行う", term "当該特定投資家が次条第一項の規定による申出ができる旨を告知し" en "(date of) notifying that the professional investor may make a request under paragraph (1) of the following Article"] «銀行法».«第五十二条の六十の十七の取引の事実».«第三十四条の告知をした日»
 attribute [provision "52_60_17/1", applies "323AC0000000025:37_3/1" reading "金融商品取引契約" "特定預金等契約" reading "を締結しようとする" "の締結の媒介を行う", term "金融商品取引業者等は、特定預金等契約の締結の媒介を行う" en "the financial instruments business operator, etc. intermediating the conclusion of the specified deposit, etc. contract"] «銀行法».«第五十二条の六十の十七の取引の事実».«取引の媒介業者»
@@ -184,13 +188,13 @@ attribute [provision "52_60_17/1", applies "323AC0000000025:45/1", term "当該�
 attribute [provision "52_60_17/1", applies "323AC0000000025:45/1", term "公益又は特定投資家の保護のため支障を生ずるおそれがあるものとして内閣府令で定める場合" en "cases specified by Cabinet Office Order as likely to hinder the public interest or the protection of professional investors" status "delegated"] «銀行法».«第五十二条の六十の十七の取引の事実».«第四十五条ただし書の内閣府令で定める場合に当たる»
 
 /-- 本条の顧客: 媒介する契約の相手方。 -/
-@[provision "52_60_17/1", term "顧客" en "customer"]
+@[provision "52_60_17/1", term "顧客" context "とあるのは「顧客」と、「補足するため」" en "customer"]
 def «第五十二条の六十の十七の顧客» (w : «第五十二条の六十の十七の取引の事実»)
     (t : Ref «第五十二条の六十の十七の取引») : Ref «民法».«人» :=
   w.«取引の相手方たる顧客» (w.«取引に係る契約» t)
 
 /-- 特定預金等契約（第十三条の四に規定する特定預金等契約）: 媒介する契約が同条の特定預金等契約である。 -/
-@[provision "52_60_17/1", term "特定預金等契約" en "specified deposit, etc. contract"]
+@[provision "52_60_17/1", term "銀行法第十三条の四に規定する特定預金等契約" en "specified deposit, etc. contract prescribed in Article 13-4 of the Banking Act"]
 def «第五十二条の六十の十七の特定預金等契約» (w : «第五十二条の六十の十七の取引の事実»)
     (t : Ref «第五十二条の六十の十七の取引») : Prop :=
   «第十三条の四の特定預金等契約» w.«to第十三条の四の顧客の事実».«to第十三条の四の特定預金等契約の事実»
@@ -333,6 +337,24 @@ instance (w : «第五十二条の六十の十七の取引の事実») (t : Ref 
 structure «第五十二条の六十の十七_第三十四条の二の申出» where
   deriving Repr, DecidableEq
 
+/-- 第三十四条の二第四項: 書面の交付に代えて、当該書面に記載すべき事項を情報通信の技術を利用する方法であつて
+内閣府令で定めるものにより提供する一の提供（内閣府令はこの提供について方法を定める。）。 -/
+@[provision "52_60_17/1", applies "323AC0000000025:34_2/4", term "当該書面に記載すべき事項を電子情報処理組織を使用する方法その他の情報通信の技術を利用する方法であつて内閣府令で定めるものにより提供する" en "provision of the matters to be stated in the document by a method using information and communications technology specified by Cabinet Office Order", entity]
+structure «第五十二条の六十の十七_第三十四条の二第四項の提供» where
+  deriving Repr, DecidableEq
+
+/-- 第三十四条の二第十一項: 承諾をする日その他の内閣府令で定める事項を記載した、復帰申出者が同意を行う一の書面
+（内閣府令はこの書面について記載事項を定める。）。 -/
+@[provision "52_60_17/1", applies "323AC0000000025:34_2/11", term "この項の規定による承諾をする日その他の内閣府令で定める事項を記載した書面" en "document stating the date of acceptance under this paragraph and other matters specified by Cabinet Office Order", entity]
+structure «第五十二条の六十の十七_第三十四条の二第十一項の書面» where
+  deriving Repr, DecidableEq
+
+/-- 第三十四条の二第十二項: 書面による同意に代えて、当該書面による同意を情報通信の技術を利用する方法であつて
+内閣府令で定めるものにより得る一の取得（内閣府令はこの取得について方法を定める。）。 -/
+@[provision "52_60_17/1", applies "323AC0000000025:34_2/12", term "当該書面による同意を電子情報処理組織を使用する方法その他の情報通信の技術を利用する方法であつて内閣府令で定めるものにより得る" en "obtaining the written consent by a method using information and communications technology specified by Cabinet Office Order", entity]
+structure «第五十二条の六十の十七_第三十四条の二第十二項の同意の取得» where
+  deriving Repr, DecidableEq
+
 /-- 第三十四条の二の申出とその後の経過に関する事実。 -/
 @[provision "52_60_17/1", situation]
 structure «第五十二条の六十の十七_第三十四条の二の申出の事実» extends «第五十二条の六十の十七の取引の事実» where
@@ -349,13 +371,13 @@ structure «第五十二条の六十の十七_第三十四条の二の申出の�
   /-- 第三項: 書面を交付した日（交付していなければ none）。 -/
   «第三十四条の二第三項の書面を交付した日» : Ref «第五十二条の六十の十七_第三十四条の二の申出» → Option Date
   /-- 第四項: 書面の交付に代えて、申出者の承諾を得て電子情報処理組織を使用する方法その他の情報通信の技術を
-  利用する方法により記載事項を提供した日（提供していなければ none）。 -/
-  «第三十四条の二第三項の事項を電磁的方法により提供した日» :
-    Ref «第五十二条の六十の十七_第三十四条の二の申出» → Option Date
+  利用する方法により行つた記載事項の提供（行つていなければ none）。 -/
+  «第三十四条の二第四項の提供» : Ref «第五十二条の六十の十七_第三十四条の二の申出» → Option (Ref «第五十二条の六十の十七_第三十四条の二第四項の提供»)
+  /-- 第四項: その提供をした日。 -/
+  «第三十四条の二第四項の提供をした日» : Ref «第五十二条の六十の十七_第三十四条の二第四項の提供» → Date
   /-- 第四項: その提供が、政令で定めるところにより申出者の承諾を得て、内閣府令で定める方法によるものであるか
   （委任事項）。 -/
-  «第三十四条の二第四項の内閣府令で定める方法により申出者の承諾を得て提供した» :
-    Ref «第五十二条の六十の十七_第三十四条の二の申出» → Bool
+  «第三十四条の二第四項の内閣府令で定める方法による» : Ref «第五十二条の六十の十七_第三十四条の二第四項の提供» → Bool
   /-- 第三項第一号: 書面に承諾日を記載したか。 -/
   «第三十四条の二第三項の書面に承諾日を記載した» : Ref «第五十二条の六十の十七_第三十四条の二の申出» → Bool
   /-- 第三項第二号: 書面に対象契約の属する契約の種類を記載したか。 -/
@@ -377,22 +399,24 @@ structure «第五十二条の六十の十七_第三十四条の二の申出の�
   /-- 第十一項: 承諾をする日その他の内閣府令で定める事項を記載した書面により復帰申出者の同意を得た日
   （得ていなければ none）。 -/
   «第三十四条の二第十一項の書面による同意を得た日» : Ref «第五十二条の六十の十七_第三十四条の二の申出» → Option Date
-  /-- 第十一項: 同意を得た書面に、承諾をする日その他の内閣府令で定める事項を記載したか（委任事項）。 -/
-  «第三十四条の二第十一項の書面に内閣府令で定める事項を記載した» :
-    Ref «第五十二条の六十の十七_第三十四条の二の申出» → Bool
+  /-- 第十一項: 同意を得るのに用いた、承諾をする日その他の内閣府令で定める事項を記載した書面（なければ none）。 -/
+  «第三十四条の二第十一項の書面» : Ref «第五十二条の六十の十七_第三十四条の二の申出» → Option (Ref «第五十二条の六十の十七_第三十四条の二第十一項の書面»)
+  /-- 第十一項: その書面に、承諾をする日その他の内閣府令で定める事項を記載したか（委任事項）。 -/
+  «第三十四条の二第十一項の書面に内閣府令で定める事項を記載した» : Ref «第五十二条の六十の十七_第三十四条の二第十一項の書面» → Bool
   /-- 第十二項: 書面による同意に代えて、復帰申出者の承諾を得て電子情報処理組織を使用する方法その他の
-  情報通信の技術を利用する方法により同意を得た日（得ていなければ none）。 -/
-  «第三十四条の二第十一項の同意を電磁的方法により得た日» :
-    Ref «第五十二条の六十の十七_第三十四条の二の申出» → Option Date
+  情報通信の技術を利用する方法により行つた同意の取得（行つていなければ none）。 -/
+  «第三十四条の二第十二項の同意の取得» : Ref «第五十二条の六十の十七_第三十四条の二の申出» → Option (Ref «第五十二条の六十の十七_第三十四条の二第十二項の同意の取得»)
+  /-- 第十二項: その同意を得た日。 -/
+  «第三十四条の二第十二項の同意を得た日» : Ref «第五十二条の六十の十七_第三十四条の二第十二項の同意の取得» → Date
   /-- 第十二項: その方法が、政令で定めるところにより復帰申出者の承諾を得た、内閣府令で定める方法であるか
   （委任事項）。 -/
-  «第三十四条の二第十二項の内閣府令で定める方法により同意を得た» :
-    Ref «第五十二条の六十の十七_第三十四条の二の申出» → Bool
+  «第三十四条の二第十二項の内閣府令で定める方法による» : Ref «第五十二条の六十の十七_第三十四条の二第十二項の同意の取得» → Bool
 attribute [provision "52_60_17/1", applies "323AC0000000025:34_2/3", term "第一項の規定による申出をした" en "(date of) making the request under paragraph (1)"] «銀行法».«第五十二条の六十の十七_第三十四条の二の申出の事実».«第三十四条の二の申出をした日»
 attribute [provision "52_60_17/1", applies "323AC0000000025:34_2/2" reading "金融商品取引契約" "特定預金等契約" reading "又は締結" "又は媒介", term "申出を受けた後最初に当該申出に係る契約の種類に属する特定預金等契約（以下この条において「対象契約」という。）の締結の勧誘又は媒介のいずれかを行う" en "(date of) first soliciting or intermediating the conclusion of a covered contract after receiving the request"] «銀行法».«第五十二条の六十の十七_第三十四条の二の申出の事実».«第三十四条の二の申出後最初に勧誘又は媒介を行つた日»
 attribute [provision "52_60_17/1", applies "323AC0000000025:34_2/2", term "当該申出を承諾し" en "(date of) accepting the request"] «銀行法».«第五十二条の六十の十七_第三十四条の二の申出の事実».«第三十四条の二の申出を承諾した日»
 attribute [provision "52_60_17/1", applies "323AC0000000025:34_2/3", term "次に掲げる事項を記載した書面を交付し" en "(date of) delivering a document stating the following matters"] «銀行法».«第五十二条の六十の十七_第三十四条の二の申出の事実».«第三十四条の二第三項の書面を交付した日»
-attribute [provision "52_60_17/1", applies "323AC0000000025:34_2/4", term "当該書面に記載すべき事項を電子情報処理組織を使用する方法その他の情報通信の技術を利用する方法であつて内閣府令で定めるものにより提供する" en "(date of) providing the matters to be stated in the document by an electronic method specified by Cabinet Office Order"] «銀行法».«第五十二条の六十の十七_第三十四条の二の申出の事実».«第三十四条の二第三項の事項を電磁的方法により提供した日»
+attribute [provision "52_60_17/1", applies "323AC0000000025:34_2/4", term "当該書面に記載すべき事項を電子情報処理組織を使用する方法その他の情報通信の技術を利用する方法であつて内閣府令で定めるものにより提供する" en "(date of) providing the matters to be stated in the document by an electronic method specified by Cabinet Office Order"] «銀行法».«第五十二条の六十の十七_第三十四条の二の申出の事実».«第三十四条の二第四項の提供をした日»
+attribute [provision "52_60_17/1", applies "323AC0000000025:34_2/4", term "前項の規定による書面の交付に代えて" en "the provision made in lieu of delivering the document under the preceding paragraph"] «銀行法».«第五十二条の六十の十七_第三十四条の二の申出の事実».«第三十四条の二第四項の提供»
 attribute [provision "52_60_17/1", applies "323AC0000000025:34_2/3/1", term "前項の規定により承諾する日（以下この条において「承諾日」という。）" en "the date of acceptance under the preceding paragraph (acceptance date)"] «銀行法».«第五十二条の六十の十七_第三十四条の二の申出の事実».«第三十四条の二第三項の書面に承諾日を記載した»
 attribute [provision "52_60_17/1", applies "323AC0000000025:34_2/3/2", term "対象契約の属する契約の種類" en "the type of contract to which the covered contract belongs"] «銀行法».«第五十二条の六十の十七_第三十四条の二の申出の事実».«第三十四条の二第三項の書面に契約の種類を記載した»
 attribute [provision "52_60_17/1", applies "323AC0000000025:34_2/3/3" reading "締結をする" "媒介を行う", term "承諾日以後に対象契約の締結の勧誘又は媒介を行う場合において、当該申出者を特定投資家以外の顧客として取り扱う旨" en "that the applicant will be treated as a customer other than a professional investor when soliciting or intermediating covered contracts on or after the acceptance date"] «銀行法».«第五十二条の六十の十七_第三十四条の二の申出の事実».«第三十四条の二第三項の書面に特定投資家以外の顧客として取り扱う旨を記載した»
@@ -400,12 +424,14 @@ attribute [provision "52_60_17/1", applies "323AC0000000025:34_2/9", term "承�
 attribute [provision "52_60_17/1", applies "323AC0000000025:34_2/10", term "対象契約に関して自己を再び特定投資家として取り扱うよう申し出る" en "(date of) requesting to be treated again as a professional investor for covered contracts"] «銀行法».«第五十二条の六十の十七_第三十四条の二の申出の事実».«第三十四条の二第十項の申出をした日»
 attribute [provision "52_60_17/1", applies "323AC0000000025:34_2/13", term "第十一項の規定による承諾をした" en "(date of) accepting under paragraph (11)"] «銀行法».«第五十二条の六十の十七_第三十四条の二の申出の事実».«第三十四条の二第十項の申出を承諾した日»
 attribute [provision "52_60_17/1", applies "323AC0000000025:34_2/11", term "書面により、当該申出をした者（次項において「復帰申出者」という。）の同意を得" en "(date of) obtaining, by a document, the consent of the person who made the request (returning applicant)"] «銀行法».«第五十二条の六十の十七_第三十四条の二の申出の事実».«第三十四条の二第十一項の書面による同意を得た日»
-attribute [provision "52_60_17/1", applies "323AC0000000025:34_2/12", term "当該書面による同意を電子情報処理組織を使用する方法その他の情報通信の技術を利用する方法であつて内閣府令で定めるものにより得る" en "(date of) obtaining the written consent by an electronic method specified by Cabinet Office Order"] «銀行法».«第五十二条の六十の十七_第三十四条の二の申出の事実».«第三十四条の二第十一項の同意を電磁的方法により得た日»
+attribute [provision "52_60_17/1", applies "323AC0000000025:34_2/12", term "当該書面による同意を電子情報処理組織を使用する方法その他の情報通信の技術を利用する方法であつて内閣府令で定めるものにより得る" en "(date of) obtaining the written consent by an electronic method specified by Cabinet Office Order"] «銀行法».«第五十二条の六十の十七_第三十四条の二の申出の事実».«第三十四条の二第十二項の同意を得た日»
+attribute [provision "52_60_17/1", applies "323AC0000000025:34_2/12", term "前項の規定による書面による同意に代えて" en "the obtaining of consent made in lieu of the written consent under the preceding paragraph"] «銀行法».«第五十二条の六十の十七_第三十四条の二の申出の事実».«第三十四条の二第十二項の同意の取得»
+attribute [provision "52_60_17/1", applies "323AC0000000025:34_2/11", term "この項の規定による承諾をする日その他の内閣府令で定める事項を記載した書面" en "the document stating the date of acceptance under this paragraph and other prescribed matters"] «銀行法».«第五十二条の六十の十七_第三十四条の二の申出の事実».«第三十四条の二第十一項の書面»
 attribute [provision "52_60_17/1", applies "323AC0000000025:34_2/1" reading "金融商品取引契約" "特定預金等契約", term "金融商品取引業者等に対し、契約の種類ごとに、当該契約の種類に属する特定預金等契約に関して自己を特定投資家以外の顧客として取り扱うよう申し出る" en "requests the financial instruments business operator, etc. to treat it as a customer other than a professional investor"] «銀行法».«第五十二条の六十の十七_第三十四条の二の申出の事実».«第五十二条の六十の十七の特定投資家以外の顧客として取り扱う申出»
-attribute [provision "52_60_17/1", applies "323AC0000000025:34_2/4", term "情報通信の技術を利用する方法であつて内閣府令で定めるもの" en "method using information and communications technology specified by Cabinet Office Order" status "delegated"] «銀行法».«第五十二条の六十の十七_第三十四条の二の申出の事実».«第三十四条の二第四項の内閣府令で定める方法により申出者の承諾を得て提供した»
+attribute [provision "52_60_17/1", applies "323AC0000000025:34_2/4", term "情報通信の技術を利用する方法であつて内閣府令で定めるもの" en "method using information and communications technology specified by Cabinet Office Order" status "delegated"] «銀行法».«第五十二条の六十の十七_第三十四条の二の申出の事実».«第三十四条の二第四項の内閣府令で定める方法による»
 attribute [provision "52_60_17/1", applies "323AC0000000025:34_2/3/4", term "その他内閣府令で定める事項" en "other matters specified by Cabinet Office Order" status "delegated"] «銀行法».«第五十二条の六十の十七_第三十四条の二の申出の事実».«第三十四条の二第三項の書面に内閣府令で定める事項を記載した»
 attribute [provision "52_60_17/1", applies "323AC0000000025:34_2/11", term "この項の規定による承諾をする日その他の内閣府令で定める事項" en "the date of acceptance under this paragraph and other matters specified by Cabinet Office Order" status "delegated"] «銀行法».«第五十二条の六十の十七_第三十四条の二の申出の事実».«第三十四条の二第十一項の書面に内閣府令で定める事項を記載した»
-attribute [provision "52_60_17/1", applies "323AC0000000025:34_2/12", term "情報通信の技術を利用する方法であつて内閣府令で定めるもの" en "method using information and communications technology specified by Cabinet Office Order" status "delegated"] «銀行法».«第五十二条の六十の十七_第三十四条の二の申出の事実».«第三十四条の二第十二項の内閣府令で定める方法により同意を得た»
+attribute [provision "52_60_17/1", applies "323AC0000000025:34_2/12", term "情報通信の技術を利用する方法であつて内閣府令で定めるもの" en "method using information and communications technology specified by Cabinet Office Order" status "delegated"] «銀行法».«第五十二条の六十の十七_第三十四条の二の申出の事実».«第三十四条の二第十二項の内閣府令で定める方法による»
 
 /-- 第三十四条の二第二項（読替え後）: 電子決済等取扱業者は、前項の規定による申出を受けた後最初に対象契約の
 締結の勧誘又は媒介のいずれかを行うまでに、当該申出を承諾しなければならない。 -/
@@ -467,12 +493,12 @@ instance (w : «第五十二条の六十の十七_第三十四条の二の申出
 方法により記載事項を提供した（委任事項）。この場合、書面を交付したものとみなす。 -/
 @[provision "52_60_17/1", applies "323AC0000000025:34_2/4", term "情報通信の技術を利用する方法であつて内閣府令で定めるもの" en "method using information and communications technology specified by Cabinet Office Order" status "delegated"]
 def «第五十二条の六十の十七_第三十四条の二第四項の方法による提供»
-    (w : «第五十二条の六十の十七_第三十四条の二の申出の事実») (r : Ref «第五十二条の六十の十七_第三十四条の二の申出») :
+    (w : «第五十二条の六十の十七_第三十四条の二の申出の事実») («提供» : Ref «第五十二条の六十の十七_第三十四条の二第四項の提供») :
     Prop :=
-  w.«第三十四条の二第四項の内閣府令で定める方法により申出者の承諾を得て提供した» r = true
+  w.«第三十四条の二第四項の内閣府令で定める方法による» «提供» = true
 
-instance (w : «第五十二条の六十の十七_第三十四条の二の申出の事実») (r : Ref «第五十二条の六十の十七_第三十四条の二の申出») :
-    Decidable («第五十二条の六十の十七_第三十四条の二第四項の方法による提供» w r) := by
+instance (w : «第五十二条の六十の十七_第三十四条の二の申出の事実») («提供» : Ref «第五十二条の六十の十七_第三十四条の二第四項の提供») :
+    Decidable («第五十二条の六十の十七_第三十四条の二第四項の方法による提供» w «提供») := by
   unfold «第五十二条の六十の十七_第三十四条の二第四項の方法による提供»; infer_instance
 
 /-- 第三十四条の二第三項・第四項: 書面を交付した日（第四項の方法による提供の日を含む。）。 -/
@@ -481,9 +507,9 @@ def «第五十二条の六十の十七_第三十四条の二の書面を交付�
     (w : «第五十二条の六十の十七_第三十四条の二の申出の事実») (r : Ref «第五十二条の六十の十七_第三十四条の二の申出») :
     List Date :=
   (w.«第三十四条の二第三項の書面を交付した日» r).toList ++
-    (if «第五十二条の六十の十七_第三十四条の二第四項の方法による提供» w r then
-      (w.«第三十四条の二第三項の事項を電磁的方法により提供した日» r).toList
-    else [])
+    ((w.«第三十四条の二第四項の提供» r).toList.filter
+      (fun p => decide («第五十二条の六十の十七_第三十四条の二第四項の方法による提供» w p))).map
+      w.«第三十四条の二第四項の提供をした日»
 
 /-- 第三十四条の二第三項（読替え後）: 電子決済等取扱業者は、前項の規定により承諾する場合には、申出者に対し、
 あらかじめ、同項各号に掲げる事項を記載した書面を交付しなければならない。 -/
@@ -529,24 +555,24 @@ instance (w : «第五十二条の六十の十七_第三十四条の二の申出
 /-- 第三十四条の二第十一項: 書面に承諾をする日その他の内閣府令で定める事項を記載した（委任事項）。 -/
 @[provision "52_60_17/1", applies "323AC0000000025:34_2/11", term "この項の規定による承諾をする日その他の内閣府令で定める事項" en "the date of acceptance under this paragraph and other matters specified by Cabinet Office Order" status "delegated"]
 def «第五十二条の六十の十七_第三十四条の二第十一項の事項を記載した»
-    (w : «第五十二条の六十の十七_第三十四条の二の申出の事実») (r : Ref «第五十二条の六十の十七_第三十四条の二の申出») :
+    (w : «第五十二条の六十の十七_第三十四条の二の申出の事実») («書面» : Ref «第五十二条の六十の十七_第三十四条の二第十一項の書面») :
     Prop :=
-  w.«第三十四条の二第十一項の書面に内閣府令で定める事項を記載した» r = true
+  w.«第三十四条の二第十一項の書面に内閣府令で定める事項を記載した» «書面» = true
 
-instance (w : «第五十二条の六十の十七_第三十四条の二の申出の事実») (r : Ref «第五十二条の六十の十七_第三十四条の二の申出») :
-    Decidable («第五十二条の六十の十七_第三十四条の二第十一項の事項を記載した» w r) := by
+instance (w : «第五十二条の六十の十七_第三十四条の二の申出の事実») («書面» : Ref «第五十二条の六十の十七_第三十四条の二第十一項の書面») :
+    Decidable («第五十二条の六十の十七_第三十四条の二第十一項の事項を記載した» w «書面») := by
   unfold «第五十二条の六十の十七_第三十四条の二第十一項の事項を記載した»; infer_instance
 
 /-- 第三十四条の二第十二項: 書面による同意に代えて、政令で定めるところにより復帰申出者の承諾を得て、内閣府令で
 定める方法により同意を得た（委任事項）。この場合、書面による同意を得たものとみなす。 -/
 @[provision "52_60_17/1", applies "323AC0000000025:34_2/12", term "情報通信の技術を利用する方法であつて内閣府令で定めるもの" en "method using information and communications technology specified by Cabinet Office Order" status "delegated"]
 def «第五十二条の六十の十七_第三十四条の二第十二項の方法による同意»
-    (w : «第五十二条の六十の十七_第三十四条の二の申出の事実») (r : Ref «第五十二条の六十の十七_第三十四条の二の申出») :
+    (w : «第五十二条の六十の十七_第三十四条の二の申出の事実») («同意の取得» : Ref «第五十二条の六十の十七_第三十四条の二第十二項の同意の取得») :
     Prop :=
-  w.«第三十四条の二第十二項の内閣府令で定める方法により同意を得た» r = true
+  w.«第三十四条の二第十二項の内閣府令で定める方法による» «同意の取得» = true
 
-instance (w : «第五十二条の六十の十七_第三十四条の二の申出の事実») (r : Ref «第五十二条の六十の十七_第三十四条の二の申出») :
-    Decidable («第五十二条の六十の十七_第三十四条の二第十二項の方法による同意» w r) := by
+instance (w : «第五十二条の六十の十七_第三十四条の二の申出の事実») («同意の取得» : Ref «第五十二条の六十の十七_第三十四条の二第十二項の同意の取得») :
+    Decidable («第五十二条の六十の十七_第三十四条の二第十二項の方法による同意» w «同意の取得») := by
   unfold «第五十二条の六十の十七_第三十四条の二第十二項の方法による同意»; infer_instance
 
 /-- 第三十四条の二第十一項・第十二項: 書面による同意を得た日（第十二項の方法による同意の日を含む。）。 -/
@@ -555,9 +581,9 @@ def «第五十二条の六十の十七_第三十四条の二第十一項の同�
     (w : «第五十二条の六十の十七_第三十四条の二の申出の事実») (r : Ref «第五十二条の六十の十七_第三十四条の二の申出») :
     List Date :=
   (w.«第三十四条の二第十一項の書面による同意を得た日» r).toList ++
-    (if «第五十二条の六十の十七_第三十四条の二第十二項の方法による同意» w r then
-      (w.«第三十四条の二第十一項の同意を電磁的方法により得た日» r).toList
-    else [])
+    ((w.«第三十四条の二第十二項の同意の取得» r).toList.filter
+      (fun c => decide («第五十二条の六十の十七_第三十四条の二第十二項の方法による同意» w c))).map
+      w.«第三十四条の二第十二項の同意を得た日»
 
 /-- 第三十四条の二第十一項: 電子決済等取扱業者は、前項の規定による申出を承諾する場合には、あらかじめ、承諾を
 する日その他の内閣府令で定める事項を記載した書面により、復帰申出者の同意を得なければならない。 -/
@@ -579,7 +605,8 @@ def «第五十二条の六十の十七_第三十四条の二第十一項の同�
     (w : «第五十二条の六十の十七_第三十四条の二の申出の事実»)
     (t : Ref «第五十二条の六十の十七の取引») (r : Ref «第五十二条の六十の十七_第三十四条の二の申出») : Prop :=
   ∀ d ∈ («第五十二条の六十の十七_第三十四条の二第十一項の同意取得義務» w t r).toList,
-    «第五十二条の六十の十七_第三十四条の二第十一項の事項を記載した» w r ∧
+    (∃ b ∈ (w.«第三十四条の二第十一項の書面» r).toList,
+      «第五十二条の六十の十七_第三十四条の二第十一項の事項を記載した» w b) ∧
     ∃ f ∈ «第五十二条の六十の十七_第三十四条の二第十一項の同意を得た日» w r, d.deadline.metBy f false = true
 
 instance (w : «第五十二条の六十の十七_第三十四条の二の申出の事実») (t : Ref «第五十二条の六十の十七の取引»)
@@ -691,9 +718,10 @@ structure «第五十二条の六十の十七_第三十四条の三の申出の�
     Ref «第五十二条の六十の十七_特定投資家として取り扱う申出» → Bool
   /-- 第二項後段: 期限日を承諾日から起算して一年を経過する日前の日とすることができる内閣府令で定める場合に
   当たるときの、内閣府令で定める日（当たらなければ none。委任事項）。 -/
-  «第三十四条の三第二項の内閣府令で定める期限日» : Ref «第五十二条の六十の十七_特定投資家として取り扱う申出» → Option Date
+  «第三十四条の三第二項の内閣府令で定める期限日» : («電子決済等取扱業者» : Ref «民法».«人») → («承諾日» : Date) → Option Date
   /-- 第七項: 更新申出をすることができるまでの、承諾日から起算した内閣府令で定める期間（委任事項）。 -/
-  «第三十四条の三第七項の内閣府令で定める期間» : Ref «第五十二条の六十の十七_特定投資家として取り扱う申出» → Period
+  «第三十四条の三第七項の内閣府令で定める期間» :
+    («電子決済等取扱業者» : Ref «民法».«人») → Ref «第五十二条の六十の十七_特定投資家として取り扱う申出» → («承諾日» : Date) → Period
   /-- 第九項: 再び特定投資家以外の顧客として取り扱うよう申し出た日（申し出ていなければ none）。 -/
   «第三十四条の三第九項の申出をした日» : Ref «第五十二条の六十の十七_特定投資家として取り扱う申出» → Option Date
   /-- 第十項: 第九項の申出を受けた後最初に対象契約の締結の勧誘又は媒介のいずれかを行つた日（行つていなけれ
@@ -714,7 +742,7 @@ structure «第五十二条の六十の十七_第三十四条の三の申出の�
   /-- 第三十四条の四第二項: 個人の申出者が第一項各号のいずれかに該当することを確認したか。 -/
   «第三十四条の四第二項の確認をした» : Ref «第五十二条の六十の十七_特定投資家として取り扱う申出» → Bool
 attribute [provision "52_60_17/1", applies "323AC0000000025:34_3/2", term "当該申出をした" en "(date of) making the request"] «銀行法».«第五十二条の六十の十七_第三十四条の三の申出の事実».«特定投資家として取り扱う申出をした日»
-attribute [provision "52_60_17/1", applies "323AC0000000025:34_3/8", term "前回の期限日" en "the previous expiry date"] «銀行法».«第五十二条の六十の十七_第三十四条の三の申出の事実».«更新申出に係る前回の期限日»
+attribute [provision "52_60_17/1", applies "323AC0000000025:34_3/8", term "前回の期限日" context "前項中「承諾日」とあるのは「前回の期限日の翌日」とする" en "the previous expiry date"] «銀行法».«第五十二条の六十の十七_第三十四条の三の申出の事実».«更新申出に係る前回の期限日»
 attribute [provision "52_60_17/1", applies "323AC0000000025:34_3/2/1", term "この項の規定による承諾をする日" en "the date of acceptance under this paragraph"] «銀行法».«第五十二条の六十の十七_第三十四条の三の申出の事実».«特定投資家として取り扱う申出を承諾した日»
 attribute [provision "52_60_17/1", applies "323AC0000000025:34_3/2", term "次に掲げる事項を記載した書面により、当該申出をした法人（以下この条において「申出者」という。）の同意を得" en "(date of) obtaining the applicant's consent by a document stating the following matters"] «銀行法».«第五十二条の六十の十七_第三十四条の三の申出の事実».«第三十四条の三第二項の書面による同意を得た日»
 attribute [provision "52_60_17/1", applies "323AC0000000025:34_3/2/1", term "この項の規定による承諾をする日（以下この条において「承諾日」という。）" en "the date of acceptance under this paragraph (acceptance date)"] «銀行法».«第五十二条の六十の十七_第三十四条の三の申出の事実».«第三十四条の三第二項の書面に承諾日を記載した»
@@ -831,10 +859,11 @@ def «第五十二条の六十の十七_第三十四条の三の起算日» (w :
 当該経過する日前で内閣府令で定める日）としなければならない。a は承諾日。 -/
 @[provision "52_60_17/1", applies "323AC0000000025:34_3/2", term "第二号に規定する期限日は、第一号に規定する承諾日から起算して一年を経過する日（内閣府令で定める場合にあつては、当該経過する日前で内閣府令で定める日）としなければならない" en "the expiry date must be the day on which one year elapses from the acceptance date (or, in cases specified by Cabinet Office Order, an earlier day so specified)"]
 def «第五十二条の六十の十七_第三十四条の三の期限日とすべき日» (w : «第五十二条の六十の十七_第三十四条の三の申出の事実»)
-    (r : Ref «第五十二条の六十の十七_特定投資家として取り扱う申出») (a : Date) : Date :=
-  match w.«第三十四条の三第二項の内閣府令で定める期限日» r with
+    («電子決済等取扱業者» : Ref «民法».«人») (r : Ref «第五十二条の六十の十七_特定投資家として取り扱う申出») (a : Date) : Date :=
+  match w.«第三十四条の三第二項の内閣府令で定める期限日» «電子決済等取扱業者» a with
   | some e => e
-  | none => Period.endFrom («第五十二条の六十の十七_第三十四条の三の起算日» w r a) (.years 1)
+  | none => «民法».«期間の末日»
+      { «期間» := .years 1, «期間の初日» := «第五十二条の六十の十七_第三十四条の三の起算日» w r a, «午前零時から始まる» := true }
 
 /-- 第三十四条の三第二項第四号イ: 特定投資家が対象契約の締結の勧誘を受け、又は申込みをし、若しくは媒介により
 対象契約を締結する場合におけるこの法律の規定の適用の特例の内容として内閣府令で定める事項（委任事項）。 -/
@@ -866,10 +895,10 @@ instance (w : «第五十二条の六十の十七_第三十四条の三の申出
 @[provision "52_60_17/1", applies "323AC0000000025:34_3/2"
     reading "締結をする" "媒介を行う", term "次に掲げる事項を記載した" en "stating the following matters"]
 def «第五十二条の六十の十七_第三十四条の三第二項の事項を記載した» (w : «第五十二条の六十の十七_第三十四条の三の申出の事実»)
-    (r : Ref «第五十二条の六十の十七_特定投資家として取り扱う申出») (a : Date) : Prop :=
+    («電子決済等取扱業者» : Ref «民法».«人») (r : Ref «第五十二条の六十の十七_特定投資家として取り扱う申出») (a : Date) : Prop :=
   w.«第三十四条の三第二項の書面に承諾日を記載した» r = true ∧
   w.«第三十四条の三第二項の書面に記載した期限日» r =
-    some («第五十二条の六十の十七_第三十四条の三の期限日とすべき日» w r a) ∧
+    some («第五十二条の六十の十七_第三十四条の三の期限日とすべき日» w «電子決済等取扱業者» r a) ∧
   w.«第三十四条の三第二項の書面に契約の種類を記載した» r = true ∧
   «第五十二条の六十の十七_第三十四条の三第二項第四号イの事項を記載した» w r ∧
   w.«第三十四条の三第二項の書面に第四号ロの事項を理解している旨を記載した» r = true ∧
@@ -877,8 +906,8 @@ def «第五十二条の六十の十七_第三十四条の三第二項の事項�
   w.«第三十四条の三第二項の書面に期限日後は特定投資家以外の顧客として取り扱う旨を記載した» r = true ∧
   «第五十二条の六十の十七_第三十四条の三第二項第七号の事項を記載した» w r
 
-instance (w : «第五十二条の六十の十七_第三十四条の三の申出の事実») (r : Ref «第五十二条の六十の十七_特定投資家として取り扱う申出»)
-    (a : Date) : Decidable («第五十二条の六十の十七_第三十四条の三第二項の事項を記載した» w r a) := by
+instance (w : «第五十二条の六十の十七_第三十四条の三の申出の事実») («電子決済等取扱業者» : Ref «民法».«人») (r : Ref «第五十二条の六十の十七_特定投資家として取り扱う申出»)
+    (a : Date) : Decidable («第五十二条の六十の十七_第三十四条の三第二項の事項を記載した» w «電子決済等取扱業者» r a) := by
   unfold «第五十二条の六十の十七_第三十四条の三第二項の事項を記載した»; infer_instance
 
 /-- 第三十四条の三第二項（第三十四条の四第六項による準用を含む。）: 電子決済等取扱業者は、申出を承諾する場合には、
@@ -900,7 +929,7 @@ def «第五十二条の六十の十七_第三十四条の三第二項の同意�
     (t : Ref «第五十二条の六十の十七の取引») (r : Ref «第五十二条の六十の十七_特定投資家として取り扱う申出») : Prop :=
   ∀ d ∈ («第五十二条の六十の十七_第三十四条の三第二項の同意取得義務» w t r).toList,
     (∀ a, w.«特定投資家として取り扱う申出を承諾した日» r = some a →
-      «第五十二条の六十の十七_第三十四条の三第二項の事項を記載した» w r a) ∧
+      «第五十二条の六十の十七_第三十四条の三第二項の事項を記載した» w (w.«取引の媒介業者» t) r a) ∧
     ∃ f ∈ (w.«第三十四条の三第二項の書面による同意を得た日» r).toList, d.deadline.metBy f false = true
 
 instance (w : «第五十二条の六十の十七_第三十四条の三の申出の事実») (t : Ref «第五十二条の六十の十七の取引»)
@@ -927,13 +956,14 @@ r は前回の申出、a は前回の承諾日、s は更新申出の日。更�
 @[provision "52_60_17/1", applies "323AC0000000025:34_3/7", term "申出者は、期限日以前に対象契約の属する契約の種類に係る第一項の規定による申出（次項において「更新申出」という。）をする場合には、承諾日から起算して内閣府令で定める期間を経過する日以後にしなければならない" en "a renewal request made on or before the expiry date must be made on or after the day on which the period specified by Cabinet Office Order has elapsed from the acceptance date"]
 def «第五十二条の六十の十七_第三十四条の三第七項_更新申出の時期に適合する»
     (w : «第五十二条の六十の十七_第三十四条の三の申出の事実»)
-    (r : Ref «第五十二条の六十の十七_特定投資家として取り扱う申出») (a s : Date) : Prop :=
-  Period.endFrom («第五十二条の六十の十七_第三十四条の三の起算日» w r a)
-    (w.«第三十四条の三第七項の内閣府令で定める期間» r) ≤ s
+    («電子決済等取扱業者» : Ref «民法».«人») (r : Ref «第五十二条の六十の十七_特定投資家として取り扱う申出») (a s : Date) : Prop :=
+  «民法».«期間の末日»
+    { «期間» := w.«第三十四条の三第七項の内閣府令で定める期間» «電子決済等取扱業者» r a,
+      «期間の初日» := «第五十二条の六十の十七_第三十四条の三の起算日» w r a, «午前零時から始まる» := true } ≤ s
 
 instance (w : «第五十二条の六十の十七_第三十四条の三の申出の事実»)
-    (r : Ref «第五十二条の六十の十七_特定投資家として取り扱う申出») (a s : Date) :
-    Decidable («第五十二条の六十の十七_第三十四条の三第七項_更新申出の時期に適合する» w r a s) := by
+    («電子決済等取扱業者» : Ref «民法».«人») (r : Ref «第五十二条の六十の十七_特定投資家として取り扱う申出») (a s : Date) :
+    Decidable («第五十二条の六十の十七_第三十四条の三第七項_更新申出の時期に適合する» w «電子決済等取扱業者» r a s) := by
   unfold «第五十二条の六十の十七_第三十四条の三第七項_更新申出の時期に適合する»; infer_instance
 
 /-- 第三十四条の三第九項: 申出者は、承諾日以後いつでも、対象契約に関して自己を再び特定投資家以外の顧客として
@@ -1057,9 +1087,9 @@ def «第五十二条の六十の十七_第三十四条の三第四項_特定投
   («民法».«個人» (w.«人としての事実» («第五十二条の六十の十七の顧客» w.«to第五十二条の六十の十七の取引の事実» t)) →
     «第五十二条の六十の十七_第三十四条の四第二項の義務を満たす» w t r) ∧
   (∃ a, w.«特定投資家として取り扱う申出を承諾した日» r = some a ∧ a ≤ d ∧
-    «第五十二条の六十の十七_第三十四条の三第二項の事項を記載した» w r a ∧
+    «第五十二条の六十の十七_第三十四条の三第二項の事項を記載した» w (w.«取引の媒介業者» t) r a ∧
     (∃ f ∈ (w.«第三十四条の三第二項の書面による同意を得た日» r).toList, f ≤ a) ∧
-    d ≤ «第五十二条の六十の十七_第三十四条の三の期限日とすべき日» w r a) ∧
+    d ≤ «第五十二条の六十の十七_第三十四条の三の期限日とすべき日» w (w.«取引の媒介業者» t) r a) ∧
   ¬ «第五十二条の六十の十七_第三十四条の三第十三項_復帰の承諾後» w r d
 
 instance (w : «第五十二条の六十の十七_第三十四条の三の申出の事実») (t : Ref «第五十二条の六十の十七の取引»)
@@ -1154,15 +1184,15 @@ instance (w : «第五十二条の六十の十七の取引の事実») (c : «�
 この限りでない。d は勧誘の日、c はただし書の場合に当たるかを問う対象。 -/
 @[provision "52_60_17/1", applies "323AC0000000025:45/1/1"
     reading "金融商品取引契約" "特定預金等契約", term "金融商品取引業者等が行う特定預金等契約の締結の勧誘の相手方" en "the counterparty of a solicitation of the conclusion of a specified deposit, etc. contract by the financial instruments business operator, etc."]
-def «第五十二条の六十の十七_第四十五条第一号により適用しない» (w : «第五十二条の六十の十七の特定投資家の取扱いの事実»)
+def «第五十二条の六十の十七_第四十五条第一号の場合» (w : «第五十二条の六十の十七の特定投資家の取扱いの事実»)
     (t : Ref «第五十二条の六十の十七の取引») (d : Date) (c : «第五十二条の六十の十七_第四十五条の対象») : Prop :=
   unless' («第五十二条の六十の十七_特定投資家として取り扱われる» w t d)
     («第五十二条の六十の十七_第四十五条ただし書の場合» w.«to第五十二条の六十の十七_第三十四条の二の申出の事実».«to第五十二条の六十の十七の取引の事実» c)
 
 instance (w : «第五十二条の六十の十七の特定投資家の取扱いの事実») (t : Ref «第五十二条の六十の十七の取引») (d : Date)
     (c : «第五十二条の六十の十七_第四十五条の対象») :
-    Decidable («第五十二条の六十の十七_第四十五条第一号により適用しない» w t d c) := by
-  unfold «第五十二条の六十の十七_第四十五条第一号により適用しない»; infer_instance
+    Decidable («第五十二条の六十の十七_第四十五条第一号の場合» w t d c) := by
+  unfold «第五十二条の六十の十七_第四十五条第一号の場合»; infer_instance
 
 /-- 第四十五条第二号（読替え後）: 第三十七条の三（第一項第一号から第五号まで及び第七号に係る部分に限り、第三項を
 除く。）、第三十七条の四並びに第三十七条の六第三項及び第四項（ただし書を除く。）の規定は、電子決済等取扱業者が
@@ -1171,15 +1201,15 @@ instance (w : «第五十二条の六十の十七の特定投資家の取扱い�
 @[provision "52_60_17/1", applies "323AC0000000025:45/1/2"
     reading "金融商品取引契約" "特定預金等契約"
     reading "締結した" "締結の媒介を行つた", term "金融商品取引業者等が申込みを受け、又は締結の媒介を行つた特定預金等契約の相手方" en "the counterparty of a specified deposit, etc. contract for which the financial instruments business operator, etc. received an application or which it intermediated"]
-def «第五十二条の六十の十七_第四十五条第二号により適用しない» (w : «第五十二条の六十の十七の特定投資家の取扱いの事実»)
+def «第五十二条の六十の十七_第四十五条第二号の場合» (w : «第五十二条の六十の十七の特定投資家の取扱いの事実»)
     (t : Ref «第五十二条の六十の十七の取引») (d : Date) (c : «第五十二条の六十の十七_第四十五条の対象») : Prop :=
   unless' («第五十二条の六十の十七_特定投資家として取り扱われる» w t d)
     («第五十二条の六十の十七_第四十五条ただし書の場合» w.«to第五十二条の六十の十七_第三十四条の二の申出の事実».«to第五十二条の六十の十七の取引の事実» c)
 
 instance (w : «第五十二条の六十の十七の特定投資家の取扱いの事実») (t : Ref «第五十二条の六十の十七の取引») (d : Date)
     (c : «第五十二条の六十の十七_第四十五条の対象») :
-    Decidable («第五十二条の六十の十七_第四十五条第二号により適用しない» w t d c) := by
-  unfold «第五十二条の六十の十七_第四十五条第二号により適用しない»; infer_instance
+    Decidable («第五十二条の六十の十七_第四十五条第二号の場合» w t d c) := by
+  unfold «第五十二条の六十の十七_第四十五条第二号の場合»; infer_instance
 
 /-! ## 金融商品取引法第三十七条（広告等の規制） -/
 
@@ -1349,7 +1379,7 @@ attribute [provision "52_60_17/1", applies "323AC0000000025:37_3/1/2", term "金
 attribute [provision "52_60_17/1", applies "323AC0000000025:37_3/1/3" reading "金融商品取引契約" "特定預金等契約", term "当該特定預金等契約の概要" en "an outline of the specified deposit, etc. contract"] «銀行法».«第五十二条の六十の十七_第三十七条の三の事実».«特定預金等契約の概要を提供した»
 attribute [provision "52_60_17/1", applies "323AC0000000025:37_3/1/5" reading "行う金融商品取引行為" "締結する特定預金等契約", term "顧客が締結する特定預金等契約について金利、通貨の価格、金融商品市場における相場その他の指標に係る変動により損失が生ずることとなるおそれがある" en "there is a risk of loss on the specified deposit, etc. contract the customer concludes from fluctuations in interest rates, currency prices, market prices or other indicators"] «銀行法».«第五十二条の六十の十七_第三十七条の三の事実».«指標に係る変動により損失が生ずることとなるおそれがある»
 attribute [provision "52_60_17/1", applies "323AC0000000025:37_3/1/5", term "損失が生ずることとなるおそれがあるときは、その旨" en "where there is a risk of loss, that fact"] «銀行法».«第五十二条の六十の十七_第三十七条の三の事実».«損失が生ずるおそれがある旨を提供した»
-attribute [provision "52_60_17/1", applies "323AC0000000025:37_3/1" reading "金融商品取引契約" "特定預金等契約" reading "を締結しようとする" "の締結の媒介を行う" reading "掲げる事項" "掲げる事項及び顧客の保護に資するための当該特定預金等契約の内容その他顧客に参考となるべき事項（次項において「参考事項等」という。）", term "顧客の保護に資するための当該特定預金等契約の内容その他顧客に参考となるべき事項" en "the content of the specified deposit, etc. contract for the customer's protection and other matters for the customer's reference"] «銀行法».«第五十二条の六十の十七_第三十七条の三の事実».«参考事項等を提供した»
+attribute [provision "52_60_17/1", applies "323AC0000000025:37_3/1" reading "金融商品取引契約" "特定預金等契約" reading "を締結しようとする" "の締結の媒介を行う" reading "掲げる事項" "掲げる事項及び顧客の保護に資するための当該特定預金等契約の内容その他顧客に参考となるべき事項（次項において「参考事項等」という。）", term "顧客の保護に資するための当該特定預金等契約の内容その他顧客に参考となるべき事項" context "次に掲げる事項及び顧客の保護に資するための当該特定預金等契約の内容その他顧客に参考となるべき事項" en "the content of the specified deposit, etc. contract for the customer's protection and other matters for the customer's reference"] «銀行法».«第五十二条の六十の十七_第三十七条の三の事実».«参考事項等を提供した»
 attribute [provision "52_60_17/1", applies "323AC0000000025:37_3/2", term "当該顧客に理解されるために必要な方法及び程度により、説明をし" en "explains in the manner and to the extent necessary for the customer to understand" status "open"] «銀行法».«第五十二条の六十の十七_第三十七条の三の事実».«顧客属性に照らして必要な方法及び程度により説明をした»
 attribute [provision "52_60_17/1", applies "323AC0000000025:37_3/1", term "投資者の保護に支障を生ずることがない場合として内閣府令で定める場合" en "cases specified by Cabinet Office Order as not hindering investor protection" status "delegated"] «銀行法».«第五十二条の六十の十七_第三十七条の三の事実».«第三十七条の三第一項ただし書の内閣府令で定める場合に当たる»
 attribute [provision "52_60_17/1", applies "323AC0000000025:37_3/1", term "内閣府令で定めるところにより" en "as specified by Cabinet Office Order" status "delegated"] «銀行法».«第五十二条の六十の十七_第三十七条の三の事実».«第三十七条の三第一項の内閣府令で定めるところにより提供した»
@@ -1361,7 +1391,7 @@ attribute [provision "52_60_17/1", applies "323AC0000000025:37_3/2" reading "当
 行わなければ none）。 -/
 @[provision "52_60_17/1", applies "323AC0000000025:37_3/1"
     reading "金融商品取引契約" "特定預金等契約"
-    reading "を締結しようとする" "の締結の媒介を行う", term "特定預金等契約の締結の媒介を行う" en "intermediating the conclusion of a specified deposit, etc. contract"]
+    reading "を締結しようとする" "の締結の媒介を行う", term "特定預金等契約の締結の媒介を行う" context "特定預金等契約の締結の媒介を行うときは" en "intermediating the conclusion of a specified deposit, etc. contract"]
 def «第五十二条の六十の十七_第三十七条の三の締結の媒介を行う日» (w : «第五十二条の六十の十七の取引の事実»)
     (t : Ref «第五十二条の六十の十七の取引») : Option Date :=
   w.«特定預金等契約の締結の媒介を行つた日» t
@@ -1391,7 +1421,7 @@ def «第五十二条の六十の十七_第三十七条の三第一項の情報�
   match «第五十二条の六十の十七_第三十七条の三の締結の媒介を行う日» w.«to第五十二条の六十の十七の取引の事実» t with
   | some e =>
     if «第五十二条の六十の十七の準用の対象となる取引» w.«to第五十二条の六十の十七の取引の事実» t ∧
-        ¬ «第五十二条の六十の十七_第四十五条第二号により適用しない»
+        ¬ «第五十二条の六十の十七_第四十五条第二号の場合»
           w.«to第五十二条の六十の十七の特定投資家の取扱いの事実» t e (.«第三十七条の三の取引» t) ∧
         ¬ «第五十二条の六十の十七_第三十七条の三第一項ただし書の場合» w t then
       some ({ obligor := .person (w.«取引の媒介業者» t), owedTo := .person («第五十二条の六十の十七の顧客» w.«to第五十二条の六十の十七の取引の事実» t), deadline := (.inAdvanceOf e) })
@@ -1570,7 +1600,7 @@ def «第五十二条の六十の十七_第三十七条の四の情報提供義�
   | some e =>
     if «第五十二条の六十の十七の準用の対象となる取引» w.«to第五十二条の六十の十七の取引の事実»
           (w.«第三十七条の四の契機に係る取引» k) ∧
-        ¬ «第五十二条の六十の十七_第四十五条第二号により適用しない»
+        ¬ «第五十二条の六十の十七_第四十五条第二号の場合»
           w.«to第五十二条の六十の十七の特定投資家の取扱いの事実» (w.«第三十七条の四の契機に係る取引» k) e
           (.«第三十七条の四の契機» k) ∧
         ¬ «第五十二条の六十の十七_第三十七条の四ただし書の場合» w k then
@@ -1610,11 +1640,11 @@ structure «第五十二条の六十の十七_第三十七条の六の事実» e
   /-- 第四項: 前払を受けた対価を当該顧客に返還したか。 -/
   «前払を受けた対価を顧客に返還した» : Ref «第五十二条の六十の十七の取引» → Bool
 attribute [provision "52_60_17/1", applies "323AC0000000025:37_6/3" reading "第一項の規定" "顧客からの申出" reading "金融商品取引契約の解除があつた場合には" "特定預金等契約の解除に伴い委託銀行に損害賠償その他の金銭の支払をした場合において" reading "金融商品取引契約の解除までの期間に相当する手数料、報酬その他の当該金融商品取引契約に関して顧客が支払うべき対価（次項において「対価」という。）の額として内閣府令で定める金額を超えて当該金融商品取引契約の解除" "支払" reading "又は違約金の支払を" "その他の金銭の支払を、当該顧客に対し、", term "顧客からの申出による特定預金等契約の解除" en "(date of) cancellation of the specified deposit, etc. contract at the customer's request"] «銀行法».«第五十二条の六十の十七_第三十七条の六の事実».«顧客からの申出による解除があつた日»
-attribute [provision "52_60_17/1", applies "323AC0000000025:37_6/3" reading "第一項の規定" "顧客からの申出" reading "金融商品取引契約の解除があつた場合には" "特定預金等契約の解除に伴い委託銀行に損害賠償その他の金銭の支払をした場合において" reading "金融商品取引契約の解除までの期間に相当する手数料、報酬その他の当該金融商品取引契約に関して顧客が支払うべき対価（次項において「対価」という。）の額として内閣府令で定める金額を超えて当該金融商品取引契約の解除" "支払" reading "又は違約金の支払を" "その他の金銭の支払を、当該顧客に対し、", term "特定預金等契約の解除に伴い委託銀行に損害賠償その他の金銭の支払をし" en "has paid damages or other money to the entrusting bank in connection with the cancellation of the specified deposit, etc. contract"] «銀行法».«第五十二条の六十の十七_第三十七条の六の事実».«解除に伴い損害賠償その他の金銭の支払をした»
+attribute [provision "52_60_17/1", applies "323AC0000000025:37_6/3" reading "第一項の規定" "顧客からの申出" reading "金融商品取引契約の解除があつた場合には" "特定預金等契約の解除に伴い委託銀行に損害賠償その他の金銭の支払をした場合において" reading "金融商品取引契約の解除までの期間に相当する手数料、報酬その他の当該金融商品取引契約に関して顧客が支払うべき対価（次項において「対価」という。）の額として内閣府令で定める金額を超えて当該金融商品取引契約の解除" "支払" reading "又は違約金の支払を" "その他の金銭の支払を、当該顧客に対し、", term "特定預金等契約の解除に伴い委託銀行に損害賠償その他の金銭の支払をし" context "申出による特定預金等契約の解除に伴い委託銀行に損害賠償その他の金銭の支払をした場合において" en "has paid damages or other money to the entrusting bank in connection with the cancellation of the specified deposit, etc. contract"] «銀行法».«第五十二条の六十の十七_第三十七条の六の事実».«解除に伴い損害賠償その他の金銭の支払をした»
 attribute [provision "52_60_17/1", applies "323AC0000000025:37_6/3" reading "第一項の規定" "顧客からの申出" reading "金融商品取引契約の解除があつた場合には" "特定預金等契約の解除に伴い委託銀行に損害賠償その他の金銭の支払をした場合において" reading "金融商品取引契約の解除までの期間に相当する手数料、報酬その他の当該金融商品取引契約に関して顧客が支払うべき対価（次項において「対価」という。）の額として内閣府令で定める金額を超えて当該金融商品取引契約の解除" "支払" reading "又は違約金の支払を" "その他の金銭の支払を、当該顧客に対し、", term "当該支払に伴う損害賠償その他の金銭の支払を、当該顧客に対し、請求する" en "demands from the customer payment of damages or other money in connection with that payment"] «銀行法».«第五十二条の六十の十七_第三十七条の六の事実».«当該支払に伴う損害賠償その他の金銭の支払を顧客に請求した»
 attribute [provision "52_60_17/1", applies "323AC0000000025:37_6/4" reading "金融商品取引契約" "特定預金等契約", term "当該特定預金等契約に係る対価の前払を受けている" en "has received advance payment of consideration for the specified deposit, etc. contract"] «銀行法».«第五十二条の六十の十七_第三十七条の六の事実».«特定預金等契約に係る対価の前払を受けている»
 attribute [provision "52_60_17/1", applies "323AC0000000025:37_6/4" reading "金融商品取引契約" "特定預金等契約" reading "顧客" "当該顧客" reading "第一項の規定" "顧客からの申出", term "これを当該顧客に返還し" en "returns it to the customer"] «銀行法».«第五十二条の六十の十七_第三十七条の六の事実».«前払を受けた対価を顧客に返還した»
-attribute [provision "52_60_17/1", applies "323AC0000000025:37_6/3" reading "第一項の規定" "顧客からの申出" reading "金融商品取引契約の解除があつた場合には" "特定預金等契約の解除に伴い委託銀行に損害賠償その他の金銭の支払をした場合において" reading "金融商品取引契約の解除までの期間に相当する手数料、報酬その他の当該金融商品取引契約に関して顧客が支払うべき対価（次項において「対価」という。）の額として内閣府令で定める金額を超えて当該金融商品取引契約の解除" "支払" reading "又は違約金の支払を" "その他の金銭の支払を、当該顧客に対し、", term "委託銀行に損害賠償その他の金銭の支払をし" en "paid damages or other money to the entrusting bank"] «銀行法».«第五十二条の六十の十七_第三十七条の六の事実».«解除に伴う支払の相手方»
+attribute [provision "52_60_17/1", applies "323AC0000000025:37_6/3" reading "第一項の規定" "顧客からの申出" reading "金融商品取引契約の解除があつた場合には" "特定預金等契約の解除に伴い委託銀行に損害賠償その他の金銭の支払をした場合において" reading "金融商品取引契約の解除までの期間に相当する手数料、報酬その他の当該金融商品取引契約に関して顧客が支払うべき対価（次項において「対価」という。）の額として内閣府令で定める金額を超えて当該金融商品取引契約の解除" "支払" reading "又は違約金の支払を" "その他の金銭の支払を、当該顧客に対し、", term "委託銀行に損害賠償その他の金銭の支払をし" context "申出による特定預金等契約の解除に伴い委託銀行に損害賠償その他の金銭の支払をした場合において" en "paid damages or other money to the entrusting bank"] «銀行法».«第五十二条の六十の十七_第三十七条の六の事実».«解除に伴う支払の相手方»
 
 /-- 第三十七条の六: 準用の対象となる取引について顧客からの申出による解除があり、第四十五条第二号により適用が除外
 されない。 -/
@@ -1626,7 +1656,7 @@ def «第五十二条の六十の十七_第三十七条の六が適用される�
     (t : Ref «第五十二条の六十の十七の取引») : Prop :=
   «第五十二条の六十の十七の準用の対象となる取引» w.«to第五十二条の六十の十七の取引の事実» t ∧
   ∃ e, w.«顧客からの申出による解除があつた日» t = some e ∧
-    ¬ «第五十二条の六十の十七_第四十五条第二号により適用しない»
+    ¬ «第五十二条の六十の十七_第四十五条第二号の場合»
       w.«to第五十二条の六十の十七の特定投資家の取扱いの事実» t e (.«第三十七条の六の取引» t)
 
 instance (w : «第五十二条の六十の十七_第三十七条の六の事実») (t : Ref «第五十二条の六十の十七の取引») :
@@ -1733,12 +1763,12 @@ structure «第五十二条の六十の十七_第三十八条の事実» extends
   行為に当たるか（委任事項）。 -/
   «第三十八条第九号の内閣府令で定める行為に当たる» : Ref «第五十二条の六十の十七_第三十八条の行為» → Bool
 attribute [provision "52_60_17/1", applies "323AC0000000025:38/1", term "金融商品取引業者等又はその役員若しくは使用人" en "the financial instruments business operator, etc. or its officer or employee"] «銀行法».«第五十二条の六十の十七_第三十八条の事実».«第三十八条の行為をした者の別»
-attribute [provision "52_60_17/1", applies "323AC0000000025:38/1" reading "金融商品取引契約" "特定預金等契約", term "特定預金等契約の締結の勧誘をする" en "(date of) soliciting the conclusion of the specified deposit, etc. contract"] «銀行法».«第五十二条の六十の十七_第三十八条の事実».«第三十八条の勧誘の日»
+attribute [provision "52_60_17/1", applies "323AC0000000025:38/1" reading "金融商品取引契約" "特定預金等契約", term "特定預金等契約の締結の勧誘をする" context "訪問し又は電話をかけて、特定預金等契約の締結の勧誘をする" en "(date of) soliciting the conclusion of the specified deposit, etc. contract"] «銀行法».«第五十二条の六十の十七_第三十八条の事実».«第三十八条の勧誘の日»
 attribute [provision "52_60_17/1", applies "323AC0000000025:38/1/3" reading "金融商品取引契約" "特定預金等契約", term "顧客に対し、信用格付業者以外の信用格付業を行う者の付与した信用格付（投資者の保護に欠けるおそれが少ないと認められるものとして内閣府令で定めるものを除く。）について、当該信用格付を付与した者が第六十六条の二十七の登録を受けていない者である旨及び当該登録の意義その他の事項として内閣府令で定める事項を告げることなく提供して、特定預金等契約の締結の勧誘をする" en "solicits the conclusion of a specified deposit, etc. contract by providing a credit rating assigned by a person other than a credit rating agency without stating that the person is unregistered and the other prescribed matters"] «銀行法».«第五十二条の六十の十七_第三十八条の事実».«無登録業者の信用格付を所定の事項を告げることなく提供して勧誘した»
 attribute [provision "52_60_17/1", applies "323AC0000000025:38/1/4" reading "金融商品取引契約" "特定預金等契約", term "の締結の勧誘の要請をしていない顧客に対し、訪問し又は電話をかけて、特定預金等契約の締結の勧誘をする" en "solicits, by visiting or telephoning, a customer who has not requested solicitation"] «銀行法».«第五十二条の六十の十七_第三十八条の事実».«勧誘の要請をしていない顧客に訪問し又は電話をかけて勧誘した»
 attribute [provision "52_60_17/1", applies "323AC0000000025:38/1/5" reading "金融商品取引契約" "特定預金等契約", term "の締結につき、その勧誘に先立つて、顧客に対し、その勧誘を受ける意思の有無を確認することをしないで勧誘をする" en "solicits without first confirming whether the customer wishes to be solicited"] «銀行法».«第五十二条の六十の十七_第三十八条の事実».«勧誘を受ける意思の有無を確認しないで勧誘した»
 attribute [provision "52_60_17/1", applies "323AC0000000025:38/1/6" reading "金融商品取引契約" "特定預金等契約", term "の締結の勧誘を受けた顧客が当該特定預金等契約を締結しない旨の意思（当該勧誘を引き続き受けることを希望しない旨の意思を含む。）を表示したにもかかわらず、当該勧誘を継続する" en "continues the solicitation although the customer has expressed an intention not to conclude the contract"] «銀行法».«第五十二条の六十の十七_第三十八条の事実».«締結しない旨の意思の表示にかかわらず勧誘を継続した»
-attribute [provision "52_60_17/1", applies "323AC0000000025:38/1" reading "金融商品取引契約" "特定預金等契約", term "特定預金等契約の締結の勧誘" en "solicitation of the conclusion of the specified deposit, etc. contract"] «銀行法».«第五十二条の六十の十七_第三十八条の事実».«第三十八条の行為に係る取引»
+attribute [provision "52_60_17/1", applies "323AC0000000025:38/1" reading "金融商品取引契約" "特定預金等契約", term "特定預金等契約の締結の勧誘" context "訪問し又は電話をかけて、特定預金等契約の締結の勧誘をする" en "solicitation of the conclusion of the specified deposit, etc. contract"] «銀行法».«第五十二条の六十の十七_第三十八条の事実».«第三十八条の行為に係る取引»
 attribute [provision "52_60_17/1", applies "323AC0000000025:38/1/4" reading "金融商品取引契約" "特定預金等契約", term "特定預金等契約（当該特定預金等契約の内容その他の事情を勘案し、投資者の保護を図ることが特に必要なものとして政令で定めるものに限る。）" en "specified deposit, etc. contract (limited to those specified by Cabinet Order as especially necessary for investor protection)" status "delegated"] «銀行法».«第五十二条の六十の十七_第三十八条の事実».«第三十八条第四号の政令で定める契約である»
 attribute [provision "52_60_17/1", applies "323AC0000000025:38/1/5" reading "金融商品取引契約" "特定預金等契約", term "特定預金等契約（当該特定預金等契約の内容その他の事情を勘案し、投資者の保護を図ることが必要なものとして政令で定めるものに限る。）" en "specified deposit, etc. contract (limited to those specified by Cabinet Order as necessary for investor protection)" status "delegated"] «銀行法».«第五十二条の六十の十七_第三十八条の事実».«第三十八条第五号及び第六号の政令で定める契約である»
 attribute [provision "52_60_17/1", applies "323AC0000000025:38/1", term "投資者の保護に欠け、取引の公正を害し、又は金融商品取引業の信用を失墜させるおそれのないものとして内閣府令で定めるもの" en "acts specified by Cabinet Office Order as not likely to harm investor protection, the fairness of transactions or the credibility of the business" status "delegated"] «銀行法».«第五十二条の六十の十七_第三十八条の事実».«第三十八条ただし書の内閣府令で定めるものに当たる»
@@ -1850,7 +1880,7 @@ def «第五十二条の六十の十七_第三十八条に違反する» (w : «
     unless' ((«第五十二条の六十の十七_第三十八条第四号の行為» w x ∨
         «第五十二条の六十の十七_第三十八条第五号の行為» w x ∨ «第五十二条の六十の十七_第三十八条第六号の行為» w x))
       («第五十二条の六十の十七_第三十八条ただし書の除外» w x ∨
-        «第五十二条の六十の十七_第四十五条第一号により適用しない»
+        «第五十二条の六十の十七_第四十五条第一号の場合»
           w.«to第五十二条の六十の十七の特定投資家の取扱いの事実» (w.«第三十八条の行為に係る取引» x)
           (w.«第三十八条の勧誘の日» x) (.«第三十八条の行為» x)) ∨
     «第五十二条の六十の十七_第三十八条第九号の行為» w x)

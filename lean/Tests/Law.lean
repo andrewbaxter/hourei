@@ -1,4 +1,17 @@
 -- Per-module tests, added as modules are migrated.
+import Tests.Law.L129AC0000000089_Art138
+import Tests.Law.L129AC0000000089_Art139
+import Tests.Law.L129AC0000000089_Art140
+import Tests.Law.L129AC0000000089_Art141
+import Tests.Law.L129AC0000000089_Art142
+import Tests.Law.L129AC0000000089_Art143
+import Tests.Law.L129AC0000000089_InterestRate
+import Tests.Law.L129AC0000000089_Kinship
+import Tests.Law.L129AC0000000089_Succession
+import Tests.Law.L326AC0100000198_Managers
+import Tests.Law.L322AC0000000005_Organs
+import Tests.Law.L323AC0000000120_Organs
+import Tests.Law.L325AC0000000147_Nationality
 import Tests.Law.L336AC0000000159_Art1
 import Tests.Law.L336AC0000000159_Art10
 import Tests.Law.L336AC0000000159_Art11
@@ -999,3 +1012,11 @@ import Tests.Law.L357M50000040010_Table3
 import Tests.Law.L357M50000040010_Table3_2
 import Tests.Law.L357M50000040010_Table3_3
 import Tests.Law.L357M50000040010_Table4
+import Tests.Law.L410AC1000000130_Art8
+import Tests.Law.L411AC0000000089_Organs
+import Tests.Law.L411AC0000000095_Organs
+import Tests.Law.L411AC0000000098_Organs
+import Tests.Law.L411AC0000000100_Organs
+import Tests.Law.L416AC0000000075_Bankruptcy
+import Tests.Law.L412CO0000000250_Organs
+import Tests.Law.L323AC0000000103_Auditors

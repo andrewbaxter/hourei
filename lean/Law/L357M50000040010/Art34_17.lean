@@ -28,6 +28,7 @@ import Law.L357M50000040010.Art17_4
   答える（第十七条の四と同じ。）。同条の各規定への当てはめは本条が述べることではないので置かない。
 -/
 
+
 open Horei
 
 namespace «銀行法施行規則»
@@ -130,19 +131,19 @@ instance (w : «第十七条の四の事実») (b : Ref «民法».«人») (e :
 @[provision "34_17/1/7", term "銀行持株会社の子会社である法第五十二条の二十三第一項第十一号から第十三号までに掲げる会社による株式等の取得"
     en "acquisition of shares, etc. by a company listed in Article 52-23(1)(xi) to (xiii) of the Act that is a subsidiary of the bank holding company"]
 def «第三十四条の十七第一項第七号の事由» (w : «第十七条の四の事実») («当該銀行持株会社» : Ref «民法».«人»)
-    («事由» : Ref «子会社化の事由») : Prop :=
+    («事由» : Ref «子会社化の事由») («判断の日» : Date) : Prop :=
   «銀行法».«銀行持株会社» w.«to持株会社の事実» «当該銀行持株会社» ∧
   (w.«第十七条の四_次に掲げる事由である» «事由» = true ∧ w.«第十七条の四_事由の類型» «事由» = .«第十二号から第十四号までに掲げる会社による株式等の取得») ∧
   «銀行法».«子会社» w.«to子会社の事実» «当該銀行持株会社» (w.«第十七条の四_取得し又は株式等を所有する者» «事由») ∧
-  («銀行法».«第五十二条の二十三第一項第十一号に掲げる会社» w.«to第十六条の二の事実» «当該銀行持株会社»
+  («銀行法».«第五十二条の二十三第一項第十一号に掲げる会社» «判断の日» w.«to第十六条の二の事実» «当該銀行持株会社»
       (w.«第十七条の四_取得し又は株式等を所有する者» «事由») ∨
-    «銀行法».«第五十二条の二十三第一項第十二号に掲げる会社» w.«to第十六条の二の事実» «当該銀行持株会社»
+    «銀行法».«第五十二条の二十三第一項第十二号に掲げる会社» «判断の日» w.«to第十六条の二の事実» «当該銀行持株会社»
       (w.«第十七条の四_取得し又は株式等を所有する者» «事由») ∨
-    «銀行法».«第五十二条の二十三第一項第十三号に掲げる会社» w.«to第十六条の二の事実» «当該銀行持株会社»
+    «銀行法».«第五十二条の二十三第一項第十三号に掲げる会社» «判断の日» w.«to第十六条の二の事実» «当該銀行持株会社»
       (w.«第十七条の四_取得し又は株式等を所有する者» «事由»))
 
-instance (w : «第十七条の四の事実») (b : Ref «民法».«人») (e : Ref «子会社化の事由») :
-    Decidable («第三十四条の十七第一項第七号の事由» w b e) := by
+instance (w : «第十七条の四の事実») (b : Ref «民法».«人») (e : Ref «子会社化の事由») (d : Date) :
+    Decidable («第三十四条の十七第一項第七号の事由» w b e d) := by
   unfold «第三十四条の十七第一項第七号の事由»; infer_instance
 
 /-- 第一項: 法第五十二条の二十三第二項本文に規定する内閣府令で定める事由は、次に掲げる事由とする。 -/
@@ -150,17 +151,17 @@ instance (w : «第十七条の四の事実») (b : Ref «民法».«人») (e :
     en "the grounds specified by Cabinet Office Order under the main clause of Article 52-23(2) of the Act are the grounds listed below",
   defines part «銀行法».«第一項を適用しない内閣府令で定める事由»]
 def «第三十四条の十七第一項各号の事由» (w : «第十七条の四の事実») («当該銀行持株会社» : Ref «民法».«人»)
-    («事由» : Ref «子会社化の事由») : Prop :=
+    («事由» : Ref «子会社化の事由») («判断の日» : Date) : Prop :=
   «第三十四条の十七第一項第一号の事由» w «当該銀行持株会社» «事由» ∨
   «第三十四条の十七第一項第二号の事由» w «当該銀行持株会社» «事由» ∨
   «第三十四条の十七第一項第三号の事由» w «当該銀行持株会社» «事由» ∨
   «第三十四条の十七第一項第四号の事由» w «当該銀行持株会社» «事由» ∨
   «第三十四条の十七第一項第五号の事由» w «当該銀行持株会社» «事由» ∨
   «第三十四条の十七第一項第六号の事由» w «当該銀行持株会社» «事由» ∨
-  «第三十四条の十七第一項第七号の事由» w «当該銀行持株会社» «事由»
+  «第三十四条の十七第一項第七号の事由» w «当該銀行持株会社» «事由» «判断の日»
 
-instance (w : «第十七条の四の事実») (b : Ref «民法».«人») (e : Ref «子会社化の事由») :
-    Decidable («第三十四条の十七第一項各号の事由» w b e) := by
+instance (w : «第十七条の四の事実») (b : Ref «民法».«人») (e : Ref «子会社化の事由») (d : Date) :
+    Decidable («第三十四条の十七第一項各号の事由» w b e d) := by
   unfold «第三十四条の十七第一項各号の事由»; infer_instance
 
 /-! ## 第二項 -/
@@ -170,11 +171,11 @@ instance (w : «第十七条の四の事実») (b : Ref «民法».«人») (e :
     en "the grounds specified by Cabinet Office Order under the proviso to Article 52-23(2) of the Act are the grounds listed in item (vii) of the preceding paragraph",
   defines part «銀行法».«ただし書から除かれる内閣府令で定める事由»]
 def «第三十四条の十七第二項の事由» (w : «第十七条の四の事実») («当該銀行持株会社» : Ref «民法».«人»)
-    («事由» : Ref «子会社化の事由») : Prop :=
-  «第三十四条の十七第一項第七号の事由» w «当該銀行持株会社» «事由»
+    («事由» : Ref «子会社化の事由») («判断の日» : Date) : Prop :=
+  «第三十四条の十七第一項第七号の事由» w «当該銀行持株会社» «事由» «判断の日»
 
-instance (w : «第十七条の四の事実») (b : Ref «民法».«人») (e : Ref «子会社化の事由») :
-    Decidable («第三十四条の十七第二項の事由» w b e) := by
+instance (w : «第十七条の四の事実») (b : Ref «民法».«人») (e : Ref «子会社化の事由») (d : Date) :
+    Decidable («第三十四条の十七第二項の事由» w b e d) := by
   unfold «第三十四条の十七第二項の事由»; infer_instance
 
 /-! ## 第三項 -/
@@ -206,11 +207,11 @@ instance (w : «第十七条の四の事実») (b : Ref «民法».«人») (e :
     en "the grounds specified by Cabinet Office Order under the main clause of Article 52-23(11) of the Act are the grounds listed in the items of paragraph (1)",
   defines part «銀行法».«第一項を適用しない内閣府令で定める事由»]
 def «第三十四条の十七第四項の事由» (w : «第十七条の四の事実») («当該銀行持株会社» : Ref «民法».«人»)
-    («事由» : Ref «子会社化の事由») : Prop :=
-  «第三十四条の十七第一項各号の事由» w «当該銀行持株会社» «事由»
+    («事由» : Ref «子会社化の事由») («判断の日» : Date) : Prop :=
+  «第三十四条の十七第一項各号の事由» w «当該銀行持株会社» «事由» «判断の日»
 
-instance (w : «第十七条の四の事実») (b : Ref «民法».«人») (e : Ref «子会社化の事由») :
-    Decidable («第三十四条の十七第四項の事由» w b e) := by
+instance (w : «第十七条の四の事実») (b : Ref «民法».«人») (e : Ref «子会社化の事由») (d : Date) :
+    Decidable («第三十四条の十七第四項の事由» w b e d) := by
   unfold «第三十四条の十七第四項の事由»; infer_instance
 
 /-- 第五項: 法第五十二条の二十三第十一項ただし書に規定する内閣府令で定める事由は、第一項第七号に掲げる事由とする。 -/
@@ -218,11 +219,11 @@ instance (w : «第十七条の四の事実») (b : Ref «民法».«人») (e :
     en "the grounds specified by Cabinet Office Order under the proviso to Article 52-23(11) of the Act are the grounds listed in item (vii) of paragraph (1)",
   defines part «銀行法».«ただし書から除かれる内閣府令で定める事由»]
 def «第三十四条の十七第五項の事由» (w : «第十七条の四の事実») («当該銀行持株会社» : Ref «民法».«人»)
-    («事由» : Ref «子会社化の事由») : Prop :=
-  «第三十四条の十七第一項第七号の事由» w «当該銀行持株会社» «事由»
+    («事由» : Ref «子会社化の事由») («判断の日» : Date) : Prop :=
+  «第三十四条の十七第一項第七号の事由» w «当該銀行持株会社» «事由» «判断の日»
 
-instance (w : «第十七条の四の事実») (b : Ref «民法».«人») (e : Ref «子会社化の事由») :
-    Decidable («第三十四条の十七第五項の事由» w b e) := by
+instance (w : «第十七条の四の事実») (b : Ref «民法».«人») (e : Ref «子会社化の事由») (d : Date) :
+    Decidable («第三十四条の十七第五項の事由» w b e d) := by
   unfold «第三十四条の十七第五項の事由»; infer_instance
 
 end «銀行法施行規則»

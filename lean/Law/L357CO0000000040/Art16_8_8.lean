@@ -51,7 +51,7 @@ attribute [provision "16_8_8/2", term "認定信用協同組合電子決済等�
 /-- 協同組合による金融事業に関する法律第六条の四の六の規定による認定を受けた者（同法は未符号化であり
 入力とする。）。 -/
 @[provision "16_8_8/1",
-  term "協同組合による金融事業に関する法律第六条の四の六の規定による認定を受けた者"
+  term "協同組合による金融事業に関する法律（昭和二十四年法律第百八十三号）第六条の四の六の規定による認定を受けた者"
     en "person certified under Article 6-4-6 of the Act on Financial Businesses by Cooperatives"
     status "external"]
 def «協同組合による金融事業に関する法律第六条の四の六の規定による認定を受けた者»

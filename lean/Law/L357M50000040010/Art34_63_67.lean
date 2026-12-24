@@ -60,7 +60,7 @@ structure «第三十四条の六十三の六十七の情報の事実» extends 
   /-- 第三号: その協会が、その情報を顧客の利益を保護するために必要と認めるか（判断に委ねられる。）。 -/
   «第三十四条の六十三の六十七_顧客の利益を保護するために協会が必要と認める» :
     («情報» : Ref «第五十二条の六十の三十_情報») → («認定電子決済等取扱事業者協会» : Ref «民法».«人») → Bool
-attribute [provision "34_63_67/1/1", term "当該者" en "the person the information concerns"] «銀行法施行規則».«第三十四条の六十三の六十七の情報の事実».«第三十四条の六十三の六十七_情報に係る者»
+attribute [provision "34_63_67/1/1", term "当該者" context "当該者の氏名" en "the person the information concerns"] «銀行法施行規則».«第三十四条の六十三の六十七の情報の事実».«第三十四条の六十三の六十七_情報に係る者»
 attribute [provision "34_63_67/1/1", term "当該者の氏名、住所及び電話番号（法人にあつては、商号又は名称、住所、電話番号及び代表者の氏名）その他の当該者に関する情報" en "the person's name, address and telephone number (for a juridical person, trade name or name, address, telephone number and representative's name) or other information on the person"] «銀行法施行規則».«第三十四条の六十三の六十七の情報の事実».«第三十四条の六十三の六十七_当該者に関する情報である»
 attribute [provision "34_63_67/1/1", term "当該者が行う電子決済等取扱業務に関する情報" en "information on the electronic payment handling business the person conducts"] «銀行法施行規則».«第三十四条の六十三の六十七の情報の事実».«第三十四条の六十三の六十七_当該者が行う電子決済等取扱業務に関する情報である»
 attribute [provision "34_63_67/1/1", term "法第五十二条の六十の三の登録を受けないで電子決済等取扱業を営んでいる者を知つた" en "has learned of a person conducting electronic payment handling services without the registration under Article 52-60-3 of the Act"] «銀行法施行規則».«第三十四条の六十三の六十七の情報の事実».«第三十四条の六十三の六十七_会員が当該者を知つた»
@@ -174,16 +174,22 @@ instance (w : «第三十四条の六十三の六十七の情報の事実») (a 
 /-! ## 第一項 柱書 -/
 
 /-- 第一項: 法第五十二条の六十の三十第一項に規定する内閣府令で定めるものは、次に掲げる情報（第一号から第三号
-までのいずれか）とする。 -/
+までのいずれか）とする。法第五十二条の六十の三十第一項の委任事項はその情報について問われるので、第一号・第二号の
+「知つた」会員はその情報を取得した会員（同項）、第三号の認定電子決済等取扱事業者協会はその会員の属する協会として、
+状況の人の中から求める。 -/
 @[provision "34_63_67/1", term "法第五十二条の六十の三十第一項に規定する内閣府令で定めるものは、次に掲げる情報とする" en "the information specified by Cabinet Office Order under Article 52-60-30(1) of the Act is the information listed below", defines «銀行法».«第五十二条の六十の三十第一項の情報»]
 def «第三十四条の六十三の六十七_内閣府令で定める情報» (w : «第三十四条の六十三の六十七の情報の事実»)
-    («認定電子決済等取扱事業者協会» «会員» : Ref «民法».«人») («情報» : Ref «第五十二条の六十の三十_情報») : Prop :=
-  «第三十四条の六十三の六十七第一項第一号の情報» w «会員» «情報» ∨
-  «第三十四条の六十三の六十七第一項第二号の情報» w «会員» «情報» ∨
-  «第三十四条の六十三の六十七第一項第三号の情報» w «認定電子決済等取扱事業者協会» «情報»
+    («情報» : Ref «第五十二条の六十の三十_情報») : Prop :=
+  ∃ «会員» ∈ w.«この状況の人»,
+    «情報» ∈ w.«第五十二条の六十の三十_会員が取得した情報» «会員» ∧
+    («第三十四条の六十三の六十七第一項第一号の情報» w «会員» «情報» ∨
+     «第三十四条の六十三の六十七第一項第二号の情報» w «会員» «情報» ∨
+     ∃ «認定電子決済等取扱事業者協会» ∈ w.«この状況の人»,
+       «取扱事業者協会の会員» w.«to取扱事業者協会の認定の事実» «認定電子決済等取扱事業者協会» «会員» ∧
+       «第三十四条の六十三の六十七第一項第三号の情報» w «認定電子決済等取扱事業者協会» «情報»)
 
-instance (w : «第三十四条の六十三の六十七の情報の事実») (a m : Ref «民法».«人»)
-    (i : Ref «第五十二条の六十の三十_情報») : Decidable («第三十四条の六十三の六十七_内閣府令で定める情報» w a m i) := by
+instance (w : «第三十四条の六十三の六十七の情報の事実»)
+    (i : Ref «第五十二条の六十の三十_情報») : Decidable («第三十四条の六十三の六十七_内閣府令で定める情報» w i) := by
   unfold «第三十四条の六十三の六十七_内閣府令で定める情報»; infer_instance
 
 end «銀行法施行規則»

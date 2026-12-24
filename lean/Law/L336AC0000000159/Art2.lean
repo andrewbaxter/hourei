@@ -1,4 +1,5 @@
 import Horei
+import Law.L129AC0000000089.Art141
 import Law.L129AC0000000089.Persons
 
 /-!
@@ -61,7 +62,6 @@ import Law.L129AC0000000089.Persons
 -/
 
 open Horei
--- lint: allow party 2/1/1 本号の「購入者又は役務の提供を受ける者」は取引の事実の欄 «購入者等»（取引の購入者等）そのもので、本条が定める基礎の事実である。提案の «受領契約の購入者等» は第三十五条の三の十三が個別信用購入あつせん関係受領契約の事実からこの欄を読んで定める同条の当事者で、同条は本条を import する（循環するので呼べない。）。
 
 namespace «割賦販売法»
 
@@ -70,7 +70,7 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 /-! ## 目的物 -/
 
 /-- 販売の目的である商品に関する事実。 -/
-@[provision "2/5", term "商品" en "goods"]
+@[provision "2/5", term "商品" en "goods" context "適する商品であつて"]
 structure «商品» where
   /-- 第五項: 定型的な条件で販売するのに適する商品であつて政令（割賦販売法施行令）で
   定めるものに該当するか。政令が符号化されるまでは入力とする。 -/
@@ -79,7 +79,7 @@ structure «商品» where
 attribute [provision "2/5", term "この法律において「指定商品」とは、定型的な条件で販売するのに適する商品であつて政令で定めるものをいい" en "falls under the goods specified by Cabinet Order as designated goods"] «割賦販売法».«商品».«政令で定める指定商品に該当する»
 
 /-- 販売の目的である権利に関する事実。 -/
-@[provision "2/5", term "権利" en "rights"]
+@[provision "2/5", term "権利" en "rights" context "受ける権利のうち"]
 structure «権利» where
   /-- 第五項: 施設を利用し又は役務の提供を受ける権利のうち国民の日常生活に係る取引に
   おいて販売されるものであつて政令（割賦販売法施行令）で定めるものに該当するか。 -/
@@ -88,7 +88,7 @@ structure «権利» where
 attribute [provision "2/5", term "「指定権利」とは、施設を利用し又は役務の提供を受ける権利のうち国民の日常生活に係る取引において販売されるものであつて政令で定めるものをいい" en "falls under the rights specified by Cabinet Order as designated rights"] «割賦販売法».«権利».«政令で定める指定権利に該当する»
 
 /-- 提供の目的である役務に関する事実。 -/
-@[provision "2/5", term "役務" en "services"]
+@[provision "2/5", term "役務" en "services" context "提供される役務であつて"]
 structure «役務» where
   /-- 第五項: 国民の日常生活に係る取引において有償で提供される役務であつて政令
   （割賦販売法施行令）で定めるものに該当するか。 -/
@@ -100,7 +100,7 @@ attribute [provision "2/5", term "「指定役務」とは、次項、第三十�
 attribute [provision "2/6", term "政令で定める役務（以下この項、第三十五条の三の六十一、第三十五条の三の六十二、第四十一条及び第四十一条の二において「指定役務」という" en "falls under the services specified by Cabinet Order for paragraph 6"] «割賦販売法».«役務».«第六項の政令で定める役務に該当する»
 
 /-- 取引の目的物。商品、権利、役務のいずれか一つ。 -/
-@[provision "2/1/1", term "商品若しくは権利" "役務" en "goods or rights, or services"]
+@[provision "2/1/1", term "商品若しくは権利" "役務" en "goods or rights, or services" context "購入者から商品若しくは権利の代金を、又は役務の提供を受ける者"]
 inductive «目的物» where
   /-- 商品の販売。 -/
   | «商品» («商品» : «商品»)
@@ -109,9 +109,9 @@ inductive «目的物» where
   /-- 役務の提供。 -/
   | «役務» («役務» : «役務»)
   deriving Repr, DecidableEq
-attribute [provision "2/1/1", term "商品" en "goods"] «割賦販売法».«目的物».«商品»
-attribute [provision "2/1/1", term "権利" en "rights"] «割賦販売法».«目的物».«権利»
-attribute [provision "2/1/1", term "役務" en "services"] «割賦販売法».«目的物».«役務»
+attribute [provision "2/1/1", term "商品" en "goods" context "購入者から商品若しくは権利"] «割賦販売法».«目的物».«商品»
+attribute [provision "2/1/1", term "権利" en "rights" context "商品若しくは権利の代金を、"] «割賦販売法».«目的物».«権利»
+attribute [provision "2/1/1", term "役務" en "services" context "又は役務の提供を受ける者から"] «割賦販売法».«目的物».«役務»
 
 /-- 第五項: 「指定商品」とは、定型的な条件で販売するのに適する商品であつて政令で定める
 ものをいう。政令（割賦販売法施行令）が定める。 -/
@@ -203,7 +203,7 @@ structure «カード等の交付の事実» where
   «これにより購入等をしようとする者である» : Ref «カード等の交付又は付与» → Bool
 attribute [provision "2/1/2", term "商品若しくは権利を購入し、又は有償で役務の提供を受けることができる" en "with which goods or rights can be purchased or services received for consideration"] «割賦販売法».«カード等の交付の事実».«提示等により購入等ができる»
 attribute [provision "2/3/1", term "特定の販売業者から商品若しくは権利を購入し、又は特定の役務提供事業者から有償で役務の提供を受けることができる" en "with which goods or rights can be purchased from specific sellers or services received from specific service providers for consideration"] «割賦販売法».«カード等の交付の事実».«提示等により特定の販売業者等から購入等ができる»
-attribute [provision "2/3/2", term "カード等" en "the card, etc. issued or granted"] «割賦販売法».«カード等の交付の事実».«交付し又は付与した物又は符号»
+attribute [provision "2/3/2", term "カード等" en "the card, etc. issued or granted" context "カード等を利用者に交付し又は付与し"] «割賦販売法».«カード等の交付の事実».«交付し又は付与した物又は符号»
 attribute [provision "2/1/2", term "交付し又は付与し" en "issuer of the card, etc."] «割賦販売法».«カード等の交付の事実».«交付し又は付与した者»
 attribute [provision "2/2/1", term "利用者に交付し又は付与し" en "recipient of the card, etc."] «割賦販売法».«カード等の交付の事実».«交付又は付与を受けた者»
 attribute [provision "2/1/2", term "これにより商品若しくは権利を購入しようとする者又は役務の提供を受けようとする者" en "a person who intends to purchase goods or rights or receive services with it"] «割賦販売法».«カード等の交付の事実».«これにより購入等をしようとする者である»
@@ -273,11 +273,11 @@ inductive «支払の条件» where
   あらかじめ定められた方法により算定して得た金額を支払う。 -/
   | «合計額を基礎として算定した金額を時期ごとに支払う»
   deriving Repr, DecidableEq
-attribute [provision "2/4", term "あらかじめ定められた時期" en "at times fixed in advance"] «割賦販売法».«支払の条件».«時期を定めて支払う»
+attribute [provision "2/4", term "あらかじめ定められた時期" en "at times fixed in advance" context "あらかじめ定められた時期までに当該金額を受領する"] «割賦販売法».«支払の条件».«時期を定めて支払う»
 attribute [provision "2/3/2", term "合計額を基礎としてあらかじめ定められた方法により算定して得た金額を受領する" en "receives amounts calculated by a method fixed in advance on the basis of the total"] «割賦販売法».«支払の条件».«合計額を基礎として算定した金額を時期ごとに支払う»
 
 /-- 第一項第一号: 販売業者等が代金又は対価を受領する方法。 -/
-@[provision "2/1/1", term "受領" en "receipt of the price"]
+@[provision "2/1/1", term "受領" en "receipt of the price" context "分割して受領すること"]
 inductive «販売業者等による受領» where
   /-- 購入者等から直接受領する。 -/
   | «直接受領する» («条件» : «支払の条件»)
@@ -289,7 +289,7 @@ attribute [provision "2/1/1", term "購入者から商品若しくは権利の�
 attribute [provision "2/1/1", term "預金させた後、その預金のうちから商品若しくは権利の代金又は役務の対価を受領する" en "after having them make deposits, receives the price or consideration out of the deposits"] «割賦販売法».«販売業者等による受領».«預金させた後その預金のうちから受領する»
 
 /-- 第二項: 購入者等の債務の保証の方法。保証がないときは `none`。 -/
-@[provision "2/2/1", term "債務の保証" en "guarantee of the debt"]
+@[provision "2/2/1", term "債務の保証" en "guarantee of the debt" context "役務の提供を受ける者の債務の保証"]
 inductive «債務の保証» where
   /-- 販売業者等が自ら債務の保証をする。 -/
   | «販売業者等が保証する»
@@ -309,7 +309,7 @@ structure «金銭の借入れ» where
   «債務の保証» : Option «債務の保証»
   deriving Repr, DecidableEq
 attribute [provision "2/2/1", term "返還することを条件とする" en "conditions for repayment"] «割賦販売法».«金銭の借入れ».«返還の条件»
-attribute [provision "2/2/1", term "債務の保証" en "guarantee of the debt"] «割賦販売法».«金銭の借入れ».«債務の保証»
+attribute [provision "2/2/1", term "債務の保証" en "guarantee of the debt" context "役務の提供を受ける者の債務の保証"] «割賦販売法».«金銭の借入れ».«債務の保証»
 
 /-- 第三項・第四項: 販売業者等に交付する金額が代金若しくは対価の全部に相当するか一部に
 相当するか。 -/
@@ -336,7 +336,7 @@ attribute [provision "2/4", term "全部又は一部に相当する金額" en "a
 attribute [provision "2/4", term "あらかじめ定められた時期までに当該金額を受領すること" en "receiving the amount by times fixed in advance"] «割賦販売法».«代金相当額の交付».«受領の条件»
 
 /-- 代金又は対価の支払の仕組み。排他的な三つの方式のいずれか。 -/
-@[provision "2", term "代金" en "payment of the price"]
+@[provision "2", term "代金" en "payment of the price" context "商品若しくは権利の代金を、又は役務の提供を受ける者から"]
 inductive «代金の支払の仕組み» where
   /-- 販売業者等が購入者等から代金又は対価を受領する（第一項）。 -/
   | «販売業者等が受領する» («受領» : «販売業者等による受領»)
@@ -346,12 +346,12 @@ inductive «代金の支払の仕組み» where
   する（第三項・第四項）。交付をする者は取引の事実 `«代金に相当する額の交付をする者»`。 -/
   | «販売業者等以外の者が交付する» («交付» : «代金相当額の交付»)
   deriving Repr, DecidableEq
-attribute [provision "2/1/1", term "受領すること" en "the seller receives the price"] «割賦販売法».«代金の支払の仕組み».«販売業者等が受領する»
+attribute [provision "2/1/1", term "受領すること" en "the seller receives the price" context "三回以上に分割して受領すること"] «割賦販売法».«代金の支払の仕組み».«販売業者等が受領する»
 attribute [provision "2/2/1", term "対価に充てるためにする金銭の借入れ" en "borrowing of money to pay the price"] «割賦販売法».«代金の支払の仕組み».«借入金により支払う»
 attribute [provision "2/3/1", term "当該販売業者又は当該役務提供事業者に当該商品若しくは当該権利の代金又は当該役務の対価に相当する額の交付（当該販売業者又は当該役務提供事業者以外の者を通じた当該販売業者又は当該役務提供事業者への交付を含む。）をする" en "delivers to the seller or service provider an amount equivalent to the price (including delivery through another person)"] «割賦販売法».«代金の支払の仕組み».«販売業者等以外の者が交付する»
 
 /-- 一の売買契約（商品・権利）又は役務提供契約とその代金（対価）の支払の仕組み。 -/
-@[provision "2", term "契約" en "contract", entity]
+@[provision "2", term "契約" en "contract" context "当該販売業者から商品若しくは権利を購入する契約", entity]
 structure «取引» where
   deriving Repr, DecidableEq
 
@@ -379,9 +379,9 @@ structure «取引の事実» extends «カード等の交付の事実» where
 attribute [provision "2/1/1", term "役務の提供の事業を営む" en "engages in the business of providing services"] «割賦販売法».«取引の事実».«役務の提供の事業を営む»
 attribute [provision "2/1/1", term "販売業者" en "seller or service provider"] «割賦販売法».«取引の事実».«販売業者等»
 attribute [provision "2/1/1", term "購入者又は役務の提供を受ける者" en "purchaser or service recipient"] «割賦販売法».«取引の事実».«購入者等»
-attribute [provision "2/1/1", term "商品若しくは権利" "役務" en "goods or rights, or services (subject matter)"] «割賦販売法».«取引の事実».«取引の目的物»
+attribute [provision "2/1/1", term "商品若しくは権利" "役務" en "goods or rights, or services (subject matter)" context "購入者から商品若しくは権利の代金を、又は役務の提供を受ける者"] «割賦販売法».«取引の事実».«取引の目的物»
 attribute [provision "2/3/1", term "契約を締結した時" en "date of concluding the contract"] «割賦販売法».«取引の事実».«契約を締結した日»
-attribute [provision "2/1/1", term "代金" en "payment of the price"] «割賦販売法».«取引の事実».«代金の支払»
+attribute [provision "2/1/1", term "代金" en "payment of the price" context "購入者から商品若しくは権利の代金を"] «割賦販売法».«取引の事実».«代金の支払»
 attribute [provision "2/2/1", term "そのカード等を提示し若しくは通知して、又はそれと引換えに" en "card, etc. presented in the transaction"] «割賦販売法».«取引の事実».«利用したカード等の交付又は付与»
 attribute [provision "2/3/1", term "当該役務の対価に相当する額の交付" en "person delivering the amount to the seller or service provider"] «割賦販売法».«取引の事実».«代金に相当する額の交付をする者»
 
@@ -440,7 +440,7 @@ instance (w : «取引の事実») (t : Ref «取引») : Decidable («カード
 時期があり、回数が三以上である。 -/
 @[provision "2/1/1", term "二月以上の期間にわたり三回以上" en "three or more times over a period of two months or more"]
 def «二月以上の期間にわたり三回以上に分割» (ds : List Date) : Prop :=
-  3 ≤ ds.length ∧ ∃ f ∈ ds, ∃ l ∈ ds, Period.lastDay f (.months 2) ≤ l
+  3 ≤ ds.length ∧ ∃ f ∈ ds, ∃ l ∈ ds, «民法».«期間の末日» { «期間» := .months 2, «期間の初日» := f, «午前零時から始まる» := false } ≤ l
 
 instance (ds : List Date) : Decidable («二月以上の期間にわたり三回以上に分割» ds) := by
   unfold «二月以上の期間にわたり三回以上に分割»; infer_instance
@@ -467,7 +467,7 @@ instance (c : «支払の条件») :
   unfold «合計額を基礎として算定した金額を時期ごとに支払う»; infer_instance
 
 /-- 第三項第一号・第四項: あらかじめ定められた時期までに受領する条件である。 -/
-@[provision "2/3/1", term "あらかじめ定められた時期までに受領すること" en "receiving by times fixed in advance"]
+@[provision "2/3/1", term "あらかじめ定められた時期までに受領すること" en "receiving by times fixed in advance" context "に相当する額をあらかじめ定められた時期までに受領すること"]
 def «あらかじめ定められた時期までに受領する» (c : «支払の条件») : Prop :=
   match c with
   | .«時期を定めて支払う» ds => ds ≠ []
@@ -483,7 +483,7 @@ instance (c : «支払の条件») : Decidable («あらかじめ定められた
 def «契約を締結した時から二月を超えない範囲内において受領する»
     («締結日» : Date) (c : «支払の条件») : Prop :=
   match c with
-  | .«時期を定めて支払う» ds => ∀ d ∈ ds, d ≤ Period.lastDay «締結日» (.months 2)
+  | .«時期を定めて支払う» ds => ∀ d ∈ ds, d ≤ «民法».«期間の末日» { «期間» := .months 2, «期間の初日» := «締結日», «午前零時から始まる» := false }
   | .«合計額を基礎として算定した金額を時期ごとに支払う» => False
 
 instance («締結日» : Date) (c : «支払の条件») :
@@ -705,12 +705,12 @@ inductive «前払式の取引の種類» where
   | «役務の提供を受けることの取次ぎ» («役務» : «役務»)
   deriving Repr, DecidableEq
 attribute [provision "2/6", term "商品の売買の取次ぎ" en "brokerage of the sale of goods"] «割賦販売法».«前払式の取引の種類».«商品の売買の取次ぎ»
-attribute [provision "2/6", term "指定役務の提供" en "provision of designated services"] «割賦販売法».«前払式の取引の種類».«役務の提供»
+attribute [provision "2/6", term "指定役務の提供" en "provision of designated services" context "指定役務の提供又は"] «割賦販売法».«前払式の取引の種類».«役務の提供»
 attribute [provision "2/6", term "指定役務の提供をすること" "の取次ぎ" en "brokerage of providing designated services"] «割賦販売法».«前払式の取引の種類».«役務の提供をすることの取次ぎ»
 attribute [provision "2/6", term "指定役務の提供を受けることの取次ぎ" en "brokerage of receiving designated services"] «割賦販売法».«前払式の取引の種類».«役務の提供を受けることの取次ぎ»
 
 /-- 第六項の判断の対象となる一の取引。 -/
-@[provision "2/6", term "取引" en "transaction", entity]
+@[provision "2/6", term "取引" en "transaction" context "次の各号に掲げる取引で", entity]
 structure «前払式の取引» where
   deriving Repr, DecidableEq
 
@@ -725,11 +725,11 @@ structure «前払式の取引の事実» where
   一部を受領する各回の時期（順序は問わない。）。 -/
   «引渡し又は提供に先立つて受領する時期» : Ref «前払式の取引» → List Date
 attribute [provision "2/6", term "次の各号に掲げる取引" en "type of transaction"] «割賦販売法».«前払式の取引の事実».«取引の種類»
-attribute [provision "2/6", term "購入者" "当該指定役務の提供を受ける者" en "the purchaser, or the recipient of the designated services"] «割賦販売法».«前払式の取引の事実».«前払式の取引の相手方»
+attribute [provision "2/6", term "当該各号に定める者" en "the person specified in the item (the purchaser, or the recipient of the designated services)"] «割賦販売法».«前払式の取引の事実».«前払式の取引の相手方»
 attribute [provision "2/6", term "提供に先立つてその者から当該商品の代金又は当該指定役務の対価の全部又は一部を二月以上の期間にわたり、かつ、三回以上に分割して受領する" en "times of receiving payment before the delivery or provision"] «割賦販売法».«前払式の取引の事実».«引渡し又は提供に先立つて受領する時期»
 
 /-- 第六項第一号: 商品の売買の取次ぎ（購入者に対する商品の引渡しに先立つ受領）。 -/
-@[provision "2/6/1", term "商品の売買の取次ぎ" en "brokerage of the sale of goods"]
+@[provision "2/6/1", term "商品の売買の取次ぎ" "購入者" en "brokerage of the sale of goods; the person specified is the purchaser"]
 def «第六項第一号» (w : «前払式の取引の事実») (x : Ref «前払式の取引») : Prop :=
   w.«取引の種類» x = some .«商品の売買の取次ぎ»
 
@@ -738,7 +738,7 @@ instance (w : «前払式の取引の事実») (x : Ref «前払式の取引») 
 
 /-- 第六項第二号: 指定役務の提供又は指定役務の提供をすること若しくは指定役務の提供を受ける
 ことの取次ぎ（当該指定役務の提供を受ける者に対する提供に先立つ受領）。 -/
-@[provision "2/6/2", term "指定役務の提供又は指定役務の提供をすること若しくは指定役務の提供を受けることの取次ぎ" en "provision of designated services, or brokerage of providing or receiving designated services"]
+@[provision "2/6/2", term "指定役務の提供又は指定役務の提供をすること若しくは指定役務の提供を受けることの取次ぎ" "当該指定役務の提供を受ける者" en "provision of designated services, or brokerage of providing or receiving designated services; the person specified is the recipient of those services"]
 def «第六項第二号» (w : «前払式の取引の事実») (x : Ref «前払式の取引») : Prop :=
   match w.«取引の種類» x with
   | some (.«役務の提供» s) => «第六項の指定役務» s

@@ -1,5 +1,5 @@
 import Horei
-import Law.L357CO0000000040.Kinship
+import Law.L129AC0000000089.Kinship
 import Law.L129AC0000000089.Persons
 import Law.L356AC0000000059.Art2
 import Law.L356AC0000000059.Art3_2

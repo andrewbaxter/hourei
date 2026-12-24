@@ -57,7 +57,6 @@ namespace «銀行法»
 
 instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律" "銀行法"
 
--- lint: allow party 52_45_2/1 第一項の「指定紛争解決機関」は準用から除かれる金融商品取引法第三十七条の七の見出し（指定紛争解決機関との契約締結義務等）に現れるだけで、本条が地位を問う者ではない。施行規則第三十四条の七十六の «第三十四条の七十六_申立先が指定紛争解決機関である» は手続実施記録の申立先を問う定義であり、当てはまらない。
 
 /-! ## 準用の対象 -/
 
@@ -67,12 +66,12 @@ structure «第五十二条の四十五の二の準用» where
   deriving Repr, DecidableEq
 
 /-- 銀行代理業者が行う、一の契約（特定預金等契約となりうる契約）の締結の代理又は媒介。 -/
-@[provision "52_45_2/1", term "特定預金等契約の締結の代理又は媒介" en "agency or intermediation for the conclusion of a specified deposit contract", entity]
+@[provision "52_45_2/1", term "特定預金等契約の締結の代理又は媒介" context "銀行代理業に係る特定預金等契約の締結の代理又は媒介について準用する" en "agency or intermediation for the conclusion of a specified deposit contract", entity]
 structure «第五十二条の四十五の二の代理又は媒介» where
   deriving Repr, DecidableEq
 
 /-- 第三十七条の一の広告その他これに類似する行為。 -/
-@[provision "52_45_2/1", applies "323AC0000000025:37/1", term "広告" en "advertisement", entity]
+@[provision "52_45_2/1", applies "323AC0000000025:37/1", term "広告" context "について広告その他これに類似するものとして" en "advertisement", entity]
 structure «第五十二条の四十五の二_第三十七条の広告» where
   deriving Repr, DecidableEq
 
@@ -261,7 +260,7 @@ structure «第五十二条の四十五の二の事実» extends «銀行代理�
   おそれがあるものとして内閣府令で定める状況にあるか（委任事項）。 -/
   «第五十二条の四十五の二_第四十条第二号の内閣府令で定める状況にある» : Ref «民法».«人» → Bool
 attribute [provision "52_45_2/1", term "銀行代理業者が行う" en "conducted by the bank agent"] «銀行法».«第五十二条の四十五の二の事実».«第五十二条の四十五の二_代理又は媒介をする者»
-attribute [provision "52_45_2/1", term "特定預金等契約の締結の代理又は媒介" en "the contract whose conclusion is the object of the agency or intermediation"] «銀行法».«第五十二条の四十五の二の事実».«第五十二条の四十五の二_代理又は媒介に係る契約»
+attribute [provision "52_45_2/1", term "特定預金等契約の締結の代理又は媒介" context "銀行代理業に係る特定預金等契約の締結の代理又は媒介について準用する" en "the contract whose conclusion is the object of the agency or intermediation"] «銀行法».«第五十二条の四十五の二の事実».«第五十二条の四十五の二_代理又は媒介に係る契約»
 attribute [provision "52_45_2/1", term "銀行代理業に係る特定預金等契約の締結の代理又は媒介" en "agency or intermediation pertaining to bank agency services"] «銀行法».«第五十二条の四十五の二の事実».«第五十二条の四十五の二_銀行代理業として代理又は媒介を行う»
 attribute [provision "52_45_2/1", applies "323AC0000000025:37/1" reading "金融商品取引業" "銀行法第十三条の四に規定する特定預金等契約の締結の代理又は媒介の業務", term "その行う銀行法第十三条の四に規定する特定預金等契約の締結の代理又は媒介の業務の内容について広告" en "advertising concerning the business of agency or intermediation it conducts"] «銀行法».«第五十二条の四十五の二の事実».«第五十二条の四十五の二_広告に係る代理又は媒介»
 attribute [provision "52_45_2/1", applies "323AC0000000025:37/1", term "広告その他これに類似するものとして内閣府令で定める行為" en "advertising or similar acts specified by Cabinet Office Ordinance" status "delegated"] «銀行法».«第五十二条の四十五の二の事実».«第五十二条の四十五の二_広告その他これに類似するものとして内閣府令で定める行為に当たる»
@@ -277,9 +276,9 @@ attribute [provision "52_45_2/1", applies "323AC0000000025:37_3/1/1" reading "�
 attribute [provision "52_45_2/1", applies "323AC0000000025:37_3/1/3" reading "金融商品取引契約" "銀行法第十三条の四に規定する特定預金等契約", term "当該銀行法第十三条の四に規定する特定預金等契約の概要" en "outline of the specified deposit contract"] «銀行法».«第五十二条の四十五の二の事実».«第五十二条の四十五の二_特定預金等契約の概要を提供した»
 attribute [provision "52_45_2/1", applies "323AC0000000025:37_3/1/4" reading "金融商品取引契約" "銀行法第十三条の四に規定する特定預金等契約", term "手数料、報酬その他の当該銀行法第十三条の四に規定する特定預金等契約に関して顧客が支払うべき対価に関する事項であつて内閣府令で定めるもの" en "matters concerning consideration payable by the customer specified by Cabinet Office Ordinance" status "delegated"] «銀行法».«第五十二条の四十五の二の事実».«第五十二条の四十五の二_第三十七条の三第一項第四号の内閣府令で定める対価に関する事項を提供した»
 attribute [provision "52_45_2/1", applies "323AC0000000025:37_3/1/5" reading "金融商品取引行為" "銀行法第十三条の四に規定する特定預金等契約の締結", term "顧客が行う銀行法第十三条の四に規定する特定預金等契約の締結について金利、通貨の価格、金融商品市場における相場その他の指標に係る変動により損失が生ずることとなるおそれがある" en "the customer's conclusion of the specified deposit contract may incur a loss due to fluctuations in interest rates, currency values, market prices or other indicators"] «銀行法».«第五十二条の四十五の二の事実».«第五十二条の四十五の二_指標に係る変動により損失が生ずることとなるおそれがある»
-attribute [provision "52_45_2/1", applies "323AC0000000025:37_3/1/5", term "その旨" en "that fact"] «銀行法».«第五十二条の四十五の二の事実».«第五十二条の四十五の二_損失が生ずるおそれがある旨を提供した»
+attribute [provision "52_45_2/1", applies "323AC0000000025:37_3/1/5" reading "金融商品取引行為" "銀行法第十三条の四に規定する特定預金等契約の締結", term "顧客が行う銀行法第十三条の四に規定する特定預金等契約の締結について金利、通貨の価格、金融商品市場における相場その他の指標に係る変動により損失が生ずることとなるおそれがあるときは、その旨" en "where the customer's conclusion of the specified deposit contract may incur a loss due to fluctuations in interest rates, currency values, market prices or other indicators, that fact (provided)"] «銀行法».«第五十二条の四十五の二の事実».«第五十二条の四十五の二_損失が生ずるおそれがある旨を提供した»
 attribute [provision "52_45_2/1", applies "323AC0000000025:37_3/1/7" reading "金融商品取引業" "銀行法第十三条の四に規定する特定預金等契約の締結の代理又は媒介の業務", term "前各号に掲げるもののほか、銀行法第十三条の四に規定する特定預金等契約の締結の代理又は媒介の業務の内容に関する事項であつて、顧客の判断に影響を及ぼすこととなる重要なものとして内閣府令で定める事項" en "other important matters affecting customers' judgment specified by Cabinet Office Ordinance" status "delegated"] «銀行法».«第五十二条の四十五の二の事実».«第五十二条の四十五の二_第三十七条の三第一項第七号の内閣府令で定める事項を提供した»
-attribute [provision "52_45_2/1", applies "323AC0000000025:37_3/1" reading "金融商品取引契約" "銀行法第十三条の四に規定する特定預金等契約" reading "掲げる事項" "掲げる事項及び預金者等（銀行法第二条第五項に規定する預金者等をいう。以下この項において同じ。）の保護に資するための当該特定預金等契約の内容その他預金者等に参考となるべき事項（次項において「参考事項等」という。）", term "預金者等（銀行法第二条第五項に規定する預金者等をいう。以下この項において同じ。）の保護に資するための当該特定預金等契約の内容その他預金者等に参考となるべき事項（次項において「参考事項等」という。）" en "matters for the protection of and reference to depositors, etc. (reference matters)"] «銀行法».«第五十二条の四十五の二の事実».«第五十二条の四十五の二_参考事項等を提供した»
+attribute [provision "52_45_2/1", applies "323AC0000000025:37_3/1" reading "金融商品取引契約" "銀行法第十三条の四に規定する特定預金等契約" reading "掲げる事項" "掲げる事項及び預金者等（銀行法第二条第五項に規定する預金者等をいう。以下この項において同じ。）の保護に資するための当該特定預金等契約の内容その他預金者等に参考となるべき事項（次項において「参考事項等」という。）", term "預金者等（銀行法第二条第五項に規定する預金者等をいう。以下この項において同じ。）の保護に資するための当該特定預金等契約の内容その他預金者等に参考となるべき事項（次項において「参考事項等」という。）" context "預金者等（銀行法第二条第五項に規定する預金者等をいう。以下この項において同じ。）の保護に資するための当該特定預金等契約の内容その他預金者等に参考となるべき事項（次項において「参考事項等」という。）に係る情報" en "matters for the protection of and reference to depositors, etc. (reference matters)"] «銀行法».«第五十二条の四十五の二の事実».«第五十二条の四十五の二_参考事項等を提供した»
 attribute [provision "52_45_2/1", applies "323AC0000000025:37_3/2", term "当該顧客に理解されるために必要な方法及び程度により、説明をし" en "explained in the manner and to the degree necessary for the customer to understand" status "open"] «銀行法».«第五十二条の四十五の二の事実».«第五十二条の四十五の二_顧客属性に照らして必要な方法及び程度により説明をした»
 attribute [provision "52_45_2/1", applies "323AC0000000025:37_3/2" reading "当該事項" "これらの事項", term "顧客属性に照らして、当該情報の提供のみで当該顧客がこれらの事項の内容を理解したことを適切な方法により確認した場合その他の内閣府令で定める場合" en "cases specified by Cabinet Office Ordinance where explanation is not required" status "delegated"] «銀行法».«第五十二条の四十五の二の事実».«第五十二条の四十五の二_第三十七条の三第二項ただし書の内閣府令で定める場合に当たる»
 attribute [provision "52_45_2/1", term "銀行代理業者が行う銀行代理業に係る特定預金等契約の締結の代理又は媒介について" en "concerning the agency or intermediation for the conclusion of a specified deposit contract pertaining to bank agency services conducted by a bank agent (the one an occasion, act or offer concerns)"] «銀行法».«第五十二条の四十五の二の事実».«第五十二条の四十五の二_準用する規定の行為等に係る代理又は媒介»
@@ -310,13 +309,13 @@ attribute [provision "52_45_2/1", applies "323AC0000000025:40/1/1" reading "金�
 attribute [provision "52_45_2/1", applies "323AC0000000025:40/1/2", term "前号に掲げるもののほか、業務に関して取得した顧客に関する情報の適正な取扱いを確保するための措置を講じていないと認められる状況、その他業務の運営の状況が公益に反し、又は投資者の保護に支障を生ずるおそれがあるものとして内閣府令で定める状況にある" en "is in a situation specified by Cabinet Office Ordinance" status "delegated"] «銀行法».«第五十二条の四十五の二の事実».«第五十二条の四十五の二_第四十条第二号の内閣府令で定める状況にある»
 
 /-- 代理又は媒介をする者。 -/
-@[provision "52_45_2/1", term "銀行代理業者" en "bank agent"]
+@[provision "52_45_2/1", term "銀行代理業者" context "銀行代理業者が行う銀行代理業に係る" en "bank agent"]
 def «第五十二条の四十五の二_代理業者» (w : «第五十二条の四十五の二の事実») (a : Ref «第五十二条の四十五の二の代理又は媒介») :
     Ref «民法».«人» :=
   w.«第五十二条の四十五の二_代理又は媒介をする者» a
 
 /-- 代理又は媒介に係る契約の相手方である顧客（第十三条の四の契約の事実による。）。 -/
-@[provision "52_45_2/1", term "顧客" en "customer"]
+@[provision "52_45_2/1", term "顧客" context "とあるのは「顧客」と、" en "customer"]
 def «第五十二条の四十五の二_顧客» (w : «第五十二条の四十五の二の事実»)
     (a : Ref «第五十二条の四十五の二の代理又は媒介») : Ref «民法».«人» :=
   w.«取引の相手方たる顧客» (w.«第五十二条の四十五の二_代理又は媒介に係る契約» a)
@@ -628,7 +627,7 @@ structure «第五十二条の四十五の二_第三十七条の六の事実» e
   «第五十二条の四十五の二_特定預金等契約に係る対価の前払を受けている» : Ref «第五十二条の四十五の二の代理又は媒介» → Bool
   /-- 第四項: 前払を受けた対価を顧客に返還したか。 -/
   «第五十二条の四十五の二_前払を受けた対価を顧客に返還した» : Ref «第五十二条の四十五の二の代理又は媒介» → Bool
-attribute [provision "52_45_2/1", applies "323AC0000000025:37_6/3" reading "金融商品取引契約の解除があつた場合には" "特定預金等契約（銀行法第十三条の四に規定する特定預金等契約をいう。第三十九条において同じ。）の解除に伴い銀行に損害賠償その他の金銭の支払をした場合において" reading "金融商品取引契約の解除までの期間に相当する手数料、報酬その他の当該金融商品取引契約に関して顧客が支払うべき対価（次項において「対価」という。）の額として内閣府令で定める金額を超えて当該金融商品取引契約の解除" "支払" reading "又は違約金の支払を" "その他の金銭の支払を、解除をした者に対し、", term "解除に伴い銀行に損害賠償その他の金銭の支払をした" en "paid damages or other money to the bank in connection with the cancellation"] «銀行法».«第五十二条の四十五の二_第三十七条の六の事実».«第五十二条の四十五の二_解除に伴い銀行に損害賠償その他の金銭の支払をした»
+attribute [provision "52_45_2/1", applies "323AC0000000025:37_6/3" reading "金融商品取引契約の解除があつた場合には" "特定預金等契約（銀行法第十三条の四に規定する特定預金等契約をいう。第三十九条において同じ。）の解除に伴い銀行に損害賠償その他の金銭の支払をした場合において" reading "金融商品取引契約の解除までの期間に相当する手数料、報酬その他の当該金融商品取引契約に関して顧客が支払うべき対価（次項において「対価」という。）の額として内閣府令で定める金額を超えて当該金融商品取引契約の解除" "支払" reading "又は違約金の支払を" "その他の金銭の支払を、解除をした者に対し、", term "解除に伴い銀行に損害賠償その他の金銭の支払をした" context "解除に伴い銀行に損害賠償その他の金銭の支払をした場合において、当該支払" en "paid damages or other money to the bank in connection with the cancellation"] «銀行法».«第五十二条の四十五の二_第三十七条の六の事実».«第五十二条の四十五の二_解除に伴い銀行に損害賠償その他の金銭の支払をした»
 attribute [provision "52_45_2/1", applies "323AC0000000025:37_6/3" reading "金融商品取引契約の解除があつた場合には" "特定預金等契約（銀行法第十三条の四に規定する特定預金等契約をいう。第三十九条において同じ。）の解除に伴い銀行に損害賠償その他の金銭の支払をした場合において" reading "金融商品取引契約の解除までの期間に相当する手数料、報酬その他の当該金融商品取引契約に関して顧客が支払うべき対価（次項において「対価」という。）の額として内閣府令で定める金額を超えて当該金融商品取引契約の解除" "支払" reading "又は違約金の支払を" "その他の金銭の支払を、解除をした者に対し、", term "当該支払に伴う損害賠償その他の金銭の支払を、解除をした者に対し、請求する" en "demands payment of damages or other money from the person who cancelled"] «銀行法».«第五十二条の四十五の二_第三十七条の六の事実».«第五十二条の四十五の二_支払に伴う金銭の支払を解除をした者に請求した»
 attribute [provision "52_45_2/1", applies "323AC0000000025:37_6/4" reading "金融商品取引契約" "銀行法第十三条の四に規定する特定預金等契約", term "当該銀行法第十三条の四に規定する特定預金等契約に係る対価の前払を受けている" en "has received advance payment of consideration for the specified deposit contract"] «銀行法».«第五十二条の四十五の二_第三十七条の六の事実».«第五十二条の四十五の二_特定預金等契約に係る対価の前払を受けている»
 attribute [provision "52_45_2/1", applies "323AC0000000025:37_6/4", term "これを顧客に返還し" en "returned it to the customer"] «銀行法».«第五十二条の四十五の二_第三十七条の六の事実».«第五十二条の四十五の二_前払を受けた対価を顧客に返還した»

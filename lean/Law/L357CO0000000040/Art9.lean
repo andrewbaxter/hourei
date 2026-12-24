@@ -1,4 +1,5 @@
 import Horei
+import Law.L129AC0000000089.Art141
 import Law.L323AC0000000120.Organs
 import Law.L356AC0000000059.Art2
 import Law.L356AC0000000059.Art4
@@ -155,7 +156,7 @@ instance (w : «第九条の第四条の事実») (f : Ref «民法».«人») (
 def «第九条_第四条第三項の審査義務» (w : «第九条の第四条の事実») («外国銀行» : Ref «民法».«人»)
     («申請» : Ref «銀行業の免許の申請») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第九条_外国銀行による免許の申請» w «外国銀行» «申請» ∧
-      ¬ «第四条第三項ただし書の場合» w.«to銀行業の免許の事実» «申請» «外国銀行» then
+      ¬ «第四条第三項ただし書の場合» w.«to銀行業の免許の事実» (w.«to銀行業の免許の事実».«第三項の審査» «申請» «外国銀行») then
     some { obligor := .organ («権限を行う行政機関» w.«to権限の委任の事実» «第四条第一項の免許の権限» «外国銀行»)
            owedTo := .person «外国銀行», deadline := .continuing }
   else none
@@ -207,7 +208,7 @@ structure «第九条の第十三条の事実» extends «第四十七条の外�
   /-- 内閣府令で定める方法により計算した、その外国銀行（外国銀行支店に係る外国銀行）の自己資本又はこれに相当
   するものとして金融庁長官が定めるものの額（円）。 -/
   «第九条_外国銀行の自己資本又はこれに相当するものの額» : («外国銀行» : Ref «民法».«人») → Nat
-attribute [provision "9/1", term "自己資本又はこれに相当するものとして金融庁長官が定めるもの" en "equity capital or what the Commissioner of the Financial Services Agency specifies as equivalent to it"] «銀行法施行令».«第九条の第十三条の事実».«第九条_外国銀行の自己資本又はこれに相当するものの額»
+attribute [provision "9/1", term "自己資本又はこれに相当するものとして金融庁長官が定めるもの" context "第十三条第一項 ｜ 自己資本 ｜ 自己資本又はこれに相当するものとして金融庁長官が定めるもの" en "equity capital or what the Commissioner of the Financial Services Agency specifies as equivalent to it"] «銀行法施行令».«第九条の第十三条の事実».«第九条_外国銀行の自己資本又はこれに相当するものの額»
 
 /-- 表（第十三条第六項）: 第一項に規定する信用の供与等の額、自己資本又はこれに相当するものとして金融庁長官が
 定めるものの額その他同項の規定の適用に関し必要な事項は、内閣府令で定める（委任事項）。第二項（合算信用供与等
@@ -234,8 +235,8 @@ def «第九条_第十三条第一項に違反する» (w : «第九条の第十
   unless' ((«銀行の同一人に対する信用の供与等の額» w.«to第十三条の事実» k
         («第九条_外国銀行支店» w.«to第四十七条の外国銀行の事実» «外国銀行») «同一人» : Rat) >
       («第九条_第十三条_外国銀行の自己資本相当額» w «外国銀行» : Rat) * k.«第一項の政令で定める率»)
-    («第十三条第一項ただし書»
-      (w.«第一項ただし書の事情» («第九条_外国銀行支店» w.«to第四十七条の外国銀行の事実» «外国銀行») «同一人»))
+    («第十三条第一項ただし書» w.«to第十三条の事実»
+      («第九条_外国銀行支店» w.«to第四十七条の外国銀行の事実» «外国銀行») «同一人»)
 
 instance (w : «第九条の第十三条の事実») (k : «第十三条の区分») (f s : Ref «民法».«人») :
     Decidable («第九条_第十三条第一項に違反する» w k f s) := by
@@ -535,7 +536,8 @@ instance (w : «第九条の第十三条の三の二の事実») (f p : Ref «�
   term "当該外国銀行支店、当該外国銀行支店に係る外国銀行、当該銀行を所属銀行とする銀行代理業者又は当該銀行の親金融機関等若しくは子金融機関等が行う取引に伴い、当該外国銀行支店、当該外国銀行支店に係る外国銀行、当該銀行を所属銀行とする銀行代理業者又は当該外国銀行支店に係る外国銀行の子金融機関等が行う業務（銀行業、銀行代理業その他の内閣府令で定める業務に限る。）" en "business (limited to banking, bank agency and other business specified by Cabinet Office Ordinance) conducted by the branch, the foreign bank pertaining to the branch, a bank agent whose principal bank is the bank, or a subsidiary financial institution etc. of the foreign bank, in connection with transactions conducted by the branch, the foreign bank, such a bank agent, or a parent or subsidiary financial institution etc. of the bank"]
 def «第九条_第十三条の三の二第一項の対象となる取引» (w : «第九条の第十三条の三の二の事実»)
     («外国銀行» : Ref «民法».«人») (t : Ref «第十三条の三の二の取引») : Prop :=
-  (∃ k ∈ (w.«顧客の利益が害されるおそれのある業務の種類» t).toList, «第十三条の三の二第一項の内閣府令で定める業務» k) ∧
+  «第十三条の三の二第一項の業務に当たる» w.«to第十三条の三の二の事実» «外国銀行»
+    (w.«顧客の利益が害されるおそれのある業務» t) ∧
   (w.«第十三条の三の二の取引を行う者» t = «第九条_外国銀行支店» w.«to第四十七条の外国銀行の事実» «外国銀行» ∨
     w.«第十三条の三の二の取引を行う者» t = «外国銀行» ∨
     «第十三条の三の二の当該銀行を所属銀行とする銀行代理業者» w.«to第十三条の三の二の事実»
@@ -642,7 +644,8 @@ attribute [provision "9/1", term "当該事業年度" en "the business year (its
 @[provision "9/1",
   term "同日以後六月を経過した日の前日" en "the day before the day on which six months have elapsed from that day"]
 def «第九条_第十九条_中間事業年度の末日» (w : «第九条の第十九条の事実») («報告書» : Ref «第十九条の報告書») : Date :=
-  Period.endFrom (w.«第九条_外国銀行支店の事業年度の開始の日» «報告書») (.months 6)
+  «民法».«期間の末日» { «期間» := .months 6, «期間の初日» := w.«第九条_外国銀行支店の事業年度の開始の日» «報告書»,
+                        «午前零時から始まる» := true }
 
 /-- 表（第十九条第一項）: 当該事業年度が六月を超える（事業年度の末日が中間事業年度の末日より後である。）。 -/
 @[provision "9/1",
@@ -799,7 +802,7 @@ structure «第九条の第三十四条の事実» extends «第四十九条の�
   /-- その事業の譲渡又は譲受けについて、その外国銀行支店で当該事項を決議すべき機関の決議がされたか。 -/
   «第九条_当該事項を決議すべき機関の決議がされた» :
     («事業の譲渡又は譲受け» : Ref «銀行法施行令».«会社分割等») → («外国銀行支店» : Ref «民法».«人») → Bool
-attribute [provision "9/1", term "当該事項を決議すべき機関の決議" en "resolution of the body that is to resolve the matter"] «銀行法施行令».«第九条の第三十四条の事実».«第九条_当該事項を決議すべき機関の決議がされた»
+attribute [provision "9/1", term "当該事項を決議すべき機関の決議" context "執行役の決定） ｜ 当該事項を決議すべき機関の決議" en "resolution of the body that is to resolve the matter"] «銀行法施行令».«第九条の第三十四条の事実».«第九条_当該事項を決議すべき機関の決議がされた»
 
 /-- 表（第三十四条第一項）: 外国銀行支店を当事者とする事業の全部の譲渡又は譲受けについて当該事項を決議すべき機関
 の決議がされたとき。 -/
@@ -833,10 +836,14 @@ def «第九条_第三十四条第一項_官報公告義務» (w : «第九条�
   if «第九条_第三十四条第一項の決議がされたとき» w «外国銀行» «事業の譲渡又は譲受け» then
     some { obligor := .person («第九条_外国銀行支店» w.«to第四十七条の外国銀行の事実» «外国銀行»)
            owedTo := .none
-           deadline := Deadline.within
+           deadline := .between
              (w.«第三十四条_決議又は決定の日» «事業の譲渡又は譲受け»
                («第九条_外国銀行支店» w.«to第四十七条の外国銀行の事実» «外国銀行»))
-             «第三十四条第一項の公告及び催告の期間» }
+             («民法».«期間の末日»
+              { «期間» := «第三十四条第一項の公告及び催告の期間»,
+                 «期間の初日» := w.«第三十四条_決議又は決定の日» «事業の譲渡又は譲受け»
+                   («第九条_外国銀行支店» w.«to第四十七条の外国銀行の事実» «外国銀行»),
+                 «午前零時から始まる» := false }) }
   else none
 
 /-- 表（第三十四条第一項）: 官報公告の義務を果たした。 -/
@@ -893,10 +900,14 @@ def «第九条_第三十四条第一項_各別の催告義務» (w : «第九�
       ¬ «第九条_第三十四条第三項_各別の催告を要しない» w «外国銀行» «事業の譲渡又は譲受け» then
     some { obligor := .person («第九条_外国銀行支店» w.«to第四十七条の外国銀行の事実» «外国銀行»)
            owedTo := .person «債権者»
-           deadline := Deadline.within
+           deadline := .between
              (w.«第三十四条_決議又は決定の日» «事業の譲渡又は譲受け»
                («第九条_外国銀行支店» w.«to第四十七条の外国銀行の事実» «外国銀行»))
-             «第三十四条第一項の公告及び催告の期間» }
+             («民法».«期間の末日»
+              { «期間» := «第三十四条第一項の公告及び催告の期間»,
+                 «期間の初日» := w.«第三十四条_決議又は決定の日» «事業の譲渡又は譲受け»
+                   («第九条_外国銀行支店» w.«to第四十七条の外国銀行の事実» «外国銀行»),
+                 «午前零時から始まる» := false }) }
   else none
 
 /-- 表（第三十四条第一項）: 外国銀行支店のすべての債権者について各別の催告義務を果たした。 -/
@@ -951,10 +962,14 @@ def «第九条_第三十五条第一項_各別の催告義務» (w : «第九�
       ¬ «第九条_第三十四条第三項_各別の催告を要しない» w «外国銀行» «事業の譲渡又は譲受け» then
     some { obligor := .person («第九条_外国銀行支店» w.«to第四十七条の外国銀行の事実» «外国銀行»)
            owedTo := .person «債権者»
-           deadline := Deadline.within
+           deadline := .between
              (w.«第三十四条_決議又は決定の日» «事業の譲渡又は譲受け»
                («第九条_外国銀行支店» w.«to第四十七条の外国銀行の事実» «外国銀行»))
-             «第三十五条第一項の公告の期間» }
+             («民法».«期間の末日»
+              { «期間» := «第三十五条第一項の公告の期間»,
+                 «期間の初日» := w.«第三十四条_決議又は決定の日» «事業の譲渡又は譲受け»
+                   («第九条_外国銀行支店» w.«to第四十七条の外国銀行の事実» «外国銀行»),
+                 «午前零時から始まる» := false }) }
   else none
 
 /-- 表（第三十五条第一項）: 外国銀行支店のすべての債権者について各別の催告義務を果たした。 -/
@@ -1036,7 +1051,8 @@ attribute [provision "9/1", term "第四十七条第二項に規定する外国�
 @[provision "9/1", applies "356AC0000000059:37/1/1"
     reading "銀行業の廃止に係る定款の変更についての株主総会の決議"
       "第四十七条第二項に規定する外国銀行支店に係る銀行業の廃止（第四十九条第一項第四号に該当する場合を除く。）",
-  term "第四十七条第二項に規定する外国銀行支店に係る銀行業の廃止（第四十九条第一項第四号に該当する場合を除く。）" en "abolition of the banking business pertaining to a branch of a foreign bank prescribed in Article 47(2) (excluding cases falling under Article 49(1)(iv))"]
+  term "第四十七条第二項に規定する外国銀行支店に係る銀行業の廃止（第四十九条第一項第四号に該当する場合を除く。）"
+    context "株主総会の決議 ｜ 第四十七条第二項に規定する外国銀行支店に係る銀行業の廃止（第四十九条第一項第四号に該当する場合を除く。）" en "abolition of the banking business pertaining to a branch of a foreign bank prescribed in Article 47(2) (excluding cases falling under Article 49(1)(iv))"]
 def «第九条_第三十七条第一項第一号_外国銀行支店に係る銀行業の廃止» (w : «第九条の第三十七条の事実»)
     («外国銀行» : Ref «民法».«人») («事項» : Ref «第三十七条の事項») : Prop :=
   «第九条_外国銀行支店に対する法の適用» w.«to第四十七条の外国銀行の事実» «外国銀行» ∧
@@ -1073,7 +1089,8 @@ structure «第九条の第四十五条の事実» extends «第四十七条の�
 @[provision "9/1", applies "356AC0000000059:45/3"
     reading "清算銀行の" "清算する外国銀行支店（以下この項、第五項、第七項及び第八項において「清算外国銀行支店」という。）の"
     reading "清算銀行に" "清算外国銀行支店に",
-  term "清算する外国銀行支店（以下この項、第五項、第七項及び第八項において「清算外国銀行支店」という" en "branch of a foreign bank in liquidation (referred to in this paragraph and paragraphs (5), (7) and (8) as a liquidating branch)"]
+  term "清算する外国銀行支店（以下この項、第五項、第七項及び第八項において「清算外国銀行支店」という"
+    context "裁判所は、清算する外国銀行支店（以下この項、第五項、第七項及び第八項において「清算外国銀行支店」という。）の清算事務" en "branch of a foreign bank in liquidation (referred to in this paragraph and paragraphs (5), (7) and (8) as a liquidating branch)"]
 def «第九条_清算外国銀行支店» (w : «第九条の第四十五条の事実») («外国銀行» : Ref «民法».«人») : Prop :=
   «第九条_外国銀行支店に対する法の適用» w.«to第四十七条の外国銀行の事実» «外国銀行» ∧
   w.«清算をしている» («第九条_外国銀行支店» w.«to第四十七条の外国銀行の事実» «外国銀行») = true
@@ -1155,8 +1172,12 @@ def «第九条_第四十五条第七項_清算人の就任の届出義務» (w 
       «清算人» ∈ w.«清算人» («第九条_外国銀行支店» w.«to第四十七条の外国銀行の事実» «外国銀行») then
     some { obligor := .person «清算人»
            owedTo := .organ (w.«清算の監督をする裁判所» («第九条_外国銀行支店» w.«to第四十七条の外国銀行の事実» «外国銀行»))
-           deadline := Deadline.within
-             (w.«就任の日» («第九条_外国銀行支店» w.«to第四十七条の外国銀行の事実» «外国銀行») «清算人») (.weeks 2) }
+           deadline := .between
+             (w.«就任の日» («第九条_外国銀行支店» w.«to第四十七条の外国銀行の事実» «外国銀行») «清算人»)
+             («民法».«期間の末日»
+              { «期間» := .weeks 2,
+                 «期間の初日» := w.«就任の日» («第九条_外国銀行支店» w.«to第四十七条の外国銀行の事実» «外国銀行») «清算人»,
+                 «午前零時から始まる» := false }) }
   else none
 
 /-- 表（第四十五条第七項）: 届出義務を満たす（清算人の各人が、二週間以内に、第一号（読替え後）及び第二号の事項を

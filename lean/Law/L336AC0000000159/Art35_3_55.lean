@@ -86,7 +86,7 @@ structure «第三十五条の三の五十五の事実» extends «第三十五�
     Ref «民法».«人» → Bool
   /-- 第一項第四号: その者が天災その他の事由により特定信用情報提供等業務の全部又は一部を実施することが困難となつたか。 -/
   «第三十五条の三の五十五_天災その他の事由により業務を実施することが困難となつた» : Ref «民法».«人» → Bool
-attribute [provision "35_3_55/1", term "特定信用情報提供等業務の全部又は一部" en "scope (all or part) of the specified credit information provision business to be transferred"] «割賦販売法».«第三十五条の三の五十五».«第三十五条の三の五十五の事実».«第三十五条の三の五十五_範囲»
+attribute [provision "35_3_55/1", term "特定信用情報提供等業務の全部又は一部" context "特定信用情報提供等業務の全部又は一部を他の指定信用情報機関に" en "scope (all or part) of the specified credit information provision business to be transferred"] «割賦販売法».«第三十五条の三の五十五».«第三十五条の三の五十五の事実».«第三十五条の三の五十五_範囲»
 attribute [provision "35_3_55/1/1", term "前条第一項の規定により第三十五条の三の三十六第一項の規定による指定を取り消し、又は特定信用情報提供等業務の全部若しくは一部の停止を命ずる" en "revokes the designation under Article 35-3-36(1), or orders suspension of all or part of the business, under paragraph (1) of the preceding Article (the disposition made at the same time)"] «割賦販売法».«第三十五条の三の五十五».«第三十五条の三の五十五の事実».«第三十五条の三の五十五_同時にする前条第一項の処分»
 attribute [provision "35_3_55/1", term "当該指定信用情報機関に対し" en "to the designated credit information agency concerned (the addressee of the order)"] «割賦販売法».«第三十五条の三の五十五».«第三十五条の三の五十五の事実».«第三十五条の三の五十五_命令を受けた者»
 attribute [provision "35_3_55/1", term "他の指定信用情報機関" en "another designated credit information agency (to carry out the business)"] «割賦販売法».«第三十五条の三の五十五».«第三十五条の三の五十五の事実».«第三十五条の三の五十五_業務を行わせる指定信用情報機関»

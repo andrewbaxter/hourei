@@ -94,7 +94,7 @@ structure «第五十二条の七十三の紛争解決委員の資格の事実»
 attribute [provision "52_73/3/1", term "弁護士であつてその職務に従事した期間" en "number of months engaged in practice as an attorney"] «銀行法».«第五十二条の七十三の紛争解決委員の資格の事実».«弁護士の職務に従事した期間の月数»
 attribute [provision "52_73/3", term "人格が高潔で識見の高い者" en "person of high character and insight"] «銀行法».«第五十二条の七十三の紛争解決委員の資格の事実».«人格が高潔で識見の高い»
 attribute [provision "52_73/3/1", term "弁護士" en "attorney at law"] «銀行法».«第五十二条の七十三の紛争解決委員の資格の事実».«弁護士である»
-attribute [provision "52_73/3/2", term "銀行業務" en "number of months engaged in banking business"] «銀行法».«第五十二条の七十三の紛争解決委員の資格の事実».«銀行業務に従事した期間の月数»
+attribute [provision "52_73/3/2", term "銀行業務" context "場合にあつては銀行業務、" en "number of months engaged in banking business"] «銀行法».«第五十二条の七十三の紛争解決委員の資格の事実».«銀行業務に従事した期間の月数»
 attribute [provision "52_73/3/2", term "電子決済等取扱業務に従事した期間" en "number of months engaged in electronic payment handling services"] «銀行法».«第五十二条の七十三の紛争解決委員の資格の事実».«電子決済等取扱業務に従事した期間の月数»
 attribute [provision "52_73/3/3", term "消費生活に関する消費者と事業者との間に生じた苦情に係る相談その他の消費生活に関する事項について専門的な知識経験を有する者として内閣府令で定める者" en "person specified by Cabinet Office Order as having expert knowledge and experience of consumer affairs"] «銀行法».«第五十二条の七十三の紛争解決委員の資格の事実».«消費生活に関する専門的な知識経験を有する者として内閣府令で定める者»
 attribute [provision "52_73/3/4", term "同条第二項に規定する司法書士" en "judicial scrivener prescribed in paragraph 2 of that Article"] «銀行法».«第五十二条の七十三の紛争解決委員の資格の事実».«司法書士法第三条第二項に規定する司法書士である»
@@ -155,8 +155,9 @@ structure «第五十二条の七十三の紛争解決手続の事実» extends 
   «第五十二条の七十三_紛争解決手続の開始の日» : Ref «第五十二条の七十三第一項の申立て» → Option Date
   /-- 第八項: 開始前の説明をした日。していなければ none。 -/
   «第五十二条の七十三_説明の日» : Ref «第五十二条の七十三第一項の申立て» → Option Date
-  /-- 第八項: 書面の交付又は電磁的記録の提供の別。いずれもしていなければ none。 -/
-  «第五十二条の七十三_説明の方法» : Ref «第五十二条の七十三第一項の申立て» → Option «説明の方法»
+  /-- 第八項: 説明をした場合のその方法（書面の交付又は電磁的記録の提供の別）。説明をしたか（したか否かと
+  その日）は «第五十二条の七十三_説明の日» が答えるので、説明の日が none のときは読まない。 -/
+  «第五十二条の七十三_説明の方法» : Ref «第五十二条の七十三第一項の申立て» → «説明の方法»
   /-- 第八項: 内閣府令で定めるところにより説明したか（委任事項）。 -/
   «第五十二条の七十三_内閣府令で定めるところにより説明した» : Ref «第五十二条の七十三第一項の申立て» → Bool
   /-- 第八項第一号: 当該顧客が支払う料金に関する事項を記載・記録し説明したか。 -/
@@ -206,7 +207,7 @@ attribute [provision "52_73/7", term "公開し" en "opened to the public"] «�
 attribute [provision "52_73/7", term "傍聴" en "attendance (persons who attended)"] «銀行法».«第五十二条の七十三の紛争解決手続の事実».«第五十二条の七十三_傍聴した者»
 attribute [provision "52_73/7", term "当事者の同意を得" en "obtaining the consent of the parties"] «銀行法».«第五十二条の七十三の紛争解決手続の事実».«第五十二条の七十三_傍聴について当事者の同意を得た»
 attribute [provision "52_73/7", term "相当と認める" actor "紛争解決委員" en "is found appropriate by the commissioner"] «銀行法».«第五十二条の七十三の紛争解決手続の事実».«第五十二条の七十三_紛争解決委員が相当と認めた»
-attribute [provision "52_73/8", term "紛争解決手続の開始" en "commencement of the dispute resolution procedure (its date)"] «銀行法».«第五十二条の七十三の紛争解決手続の事実».«第五十二条の七十三_紛争解決手続の開始の日»
+attribute [provision "52_73/8", term "紛争解決手続の開始" context "紛争解決手続の開始に先立ち" en "commencement of the dispute resolution procedure (its date)"] «銀行法».«第五十二条の七十三の紛争解決手続の事実».«第五十二条の七十三_紛争解決手続の開始の日»
 attribute [provision "52_73/8", term "説明をし" actor "指定紛争解決機関" en "give the explanation (its date)"] «銀行法».«第五十二条の七十三の紛争解決手続の事実».«第五十二条の七十三_説明の日»
 attribute [provision "52_73/8", term "これを記載した書面を交付し、又はこれを記録した電磁的記録を提供して" en "delivering a document stating them or providing an electronic or magnetic record recording them"] «銀行法».«第五十二条の七十三の紛争解決手続の事実».«第五十二条の七十三_説明の方法»
 attribute [provision "52_73/8", term "内閣府令で定めるところ" en "manner of explanation specified by Cabinet Office Order"] «銀行法».«第五十二条の七十三の紛争解決手続の事実».«第五十二条の七十三_内閣府令で定めるところにより説明した»
@@ -234,7 +235,7 @@ def «申立てに係る手続» (w : «第五十二条の七十三の紛争解�
 
 /-- 第五十二条の六十五第二項: 当事者である銀行業関係業者が加入銀行業関係業者（申立先の指定紛争解決機関と
 手続実施基本契約を締結した相手方である銀行業関係業者）である。 -/
-@[provision "52_73/1", term "加入銀行業関係業者" en "member operator"]
+@[provision "52_73/1", term "加入銀行業関係業者" context "加入銀行業関係業者に係る" en "member operator"]
 def «加入銀行業関係業者» (w : «第五十二条の七十三の紛争解決手続の事実»)
     («申立て» : Ref «第五十二条の七十三第一項の申立て») : Prop :=
   «第五十二条の六十五第二項の加入銀行業関係業者» w.«to指定紛争解決機関の業務の事実»
@@ -267,7 +268,7 @@ instance (w : «第五十二条の七十三の紛争解決手続の事実») (q 
   unfold «司法書士法第三条第一項第七号に規定する紛争»; infer_instance
 
 /-- 第三項・第四号: 当該申立てが司法書士法第三条第一項第七号に規定する紛争に係るものである。 -/
-@[provision "52_73/3", term "当該申立てが司法書士法第三条第一項第七号に規定する紛争に係るものである"
+@[provision "52_73/3", term "当該申立てが司法書士法第三条第一項第七号に規定する紛争に係るものである" context "当該申立てが司法書士法第三条第一項第七号に規定する紛争に係るものである場合にあつては、第一号"
     en "the petition concerns a dispute prescribed in Article 3(1)(vii) of the Judicial Scriveners Act"]
 def «司法書士法第三条第一項第七号に規定する紛争に係る申立て» (w : «第五十二条の七十三の紛争解決手続の事実»)
     («申立て» : Ref «第五十二条の七十三第一項の申立て») : Prop :=
@@ -279,7 +280,7 @@ instance (w : «第五十二条の七十三の紛争解決手続の事実») (a 
 
 -- PLACEHOLDER 325AC0000000197:3/2 «司法書士法第三条第二項に規定する司法書士»
 /-- 第三項第四号: 司法書士法第三条第二項に規定する司法書士（未符号化であり入力とする。）。 -/
-@[provision "52_73/3/4", term "司法書士法第三条第二項に規定する司法書士"
+@[provision "52_73/3/4", term "同条第二項に規定する司法書士"
     en "judicial scrivener prescribed in Article 3(2) of the Judicial Scriveners Act" status "external"]
 def «司法書士法第三条第二項に規定する司法書士» (w : «第五十二条の七十三の紛争解決委員の資格の事実»)
     («者» : Ref «民法».«人») : Prop :=
@@ -351,10 +352,6 @@ def «紛争解決委員の選任義務» (w : «第五十二条の七十三の�
 
 /-! ## 第三項 紛争解決委員の資格 -/
 
--- lint: allow duty-form 52_73/3 「でなければならない」は選任される委員の構成の要件であり、行為の義務は第二項の «紛争解決委員の選任義務» が表し、要件の充足は «紛争解決委員の選任義務を満たす» が判定する
--- lint: allow reference 52_73/3/5 「前各号に掲げる者に準ずる者」は内閣府令が定める者の範囲の説明であり、前各号の該当性は要件ではない（委任事項）
--- lint: allow reference 52_73/6 第五十二条の六十七第六項（特別調停案）は紛争解決委員の行為の種類として名を挙げるだけであり、同条のモジュールは本モジュールを import するので呼べない（循環）
--- lint: allow reference 52_73/8/2 第五十二条の六十七第四項第六号（標準的な手続の進行）は説明の事項として名を挙げるだけであり、同条のモジュールは本モジュールを import するので呼べない（循環）
 
 /-- 第三項柱書: 人格が高潔で識見の高い者（不確定概念であり入力とする。）。 -/
 @[provision "52_73/3", term "人格が高潔で識見の高い者" en "person of high character and insight"
@@ -672,7 +669,7 @@ attribute [provision "52_73/6", term "参考となるべき帳簿書類その他
   «銀行法».«紛争解決委員の行為».«帳簿書類その他の物件の提出の要求»
 attribute [provision "52_73/6", term "和解案を作成して、その受諾を勧告し" en "preparing a settlement proposal and recommending its acceptance"]
   «銀行法».«紛争解決委員の行為».«和解案の受諾の勧告»
-attribute [provision "52_73/6", term "特別調停" en "special conciliation"] «銀行法».«紛争解決委員の行為».«特別調停»
+attribute [provision "52_73/6", term "特別調停" context "特別調停（第五十二条の六十七第六項に規定する" en "special conciliation"] «銀行法».«紛争解決委員の行為».«特別調停»
 
 /-- 第六項: 紛争解決委員は、当事者若しくは参考人から意見を聴取し、若しくは報告書の提出を求め、
 又は当事者から参考となるべき帳簿書類その他の物件の提出を求め、和解案を作成して、その受諾を
@@ -718,15 +715,15 @@ instance (w : «第五十二条の七十三の紛争解決手続の事実») (a 
 いずれもただし書により許された者である。 -/
 @[provision "52_73/7", term "紛争解決手続は、公開しない。ただし、紛争解決委員は、当事者の同意を得て、相当と認める者の傍聴を許すことができる"
     en "dispute resolution procedure is not open to the public; however, the commissioners may, with the consent of the parties, permit persons they find appropriate to attend"]
-def «非公開の原則に適合する» (w : «第五十二条の七十三の紛争解決手続の事実»)
+def «紛争解決手続は公開しない» (w : «第五十二条の七十三の紛争解決手続の事実»)
     («申立て» : Ref «第五十二条の七十三第一項の申立て») : Prop :=
   «紛争解決委員による紛争解決手続に付する場合» w «申立て» →
     w.«第五十二条の七十三_公開した» «申立て» = false ∧
     ∀ h ∈ w.«第五十二条の七十三_傍聴した者» «申立て», «傍聴を許すことができる» w «申立て» h
 
 instance (w : «第五十二条の七十三の紛争解決手続の事実») (a : Ref «第五十二条の七十三第一項の申立て») :
-    Decidable («非公開の原則に適合する» w a) := by
-  unfold «非公開の原則に適合する»; infer_instance
+    Decidable («紛争解決手続は公開しない» w a) := by
+  unfold «紛争解決手続は公開しない»; infer_instance
 
 /-! ## 第八項 開始前の説明 -/
 
@@ -795,7 +792,6 @@ def «開始前の説明義務を満たす» (w : «第五十二条の七十三�
     («申立て» : Ref «第五十二条の七十三第一項の申立て») : Prop :=
   ∀ d ∈ («開始前の説明義務» w «申立て»).toList,
     (∃ f ∈ (w.«第五十二条の七十三_説明の日» «申立て»).toList, d.deadline.metBy f false = true) ∧
-    (w.«第五十二条の七十三_説明の方法» «申立て»).isSome = true ∧
     «内閣府令で定めるところにより説明した» w «申立て» ∧
     «第八項第一号の事項を説明した» w «申立て» ∧
     «第八項第二号の事項を説明した» w «申立て» ∧

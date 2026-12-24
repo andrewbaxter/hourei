@@ -88,14 +88,18 @@ structure «第四条の四の同意の取得の事実» where
   «第四条の四_相手方が再び承諾をした日» : Ref «第四条の四の電磁的方法による同意の取得» → Option Date
   /-- 第二項: 同意の取得を電磁的方法によつてしたか。 -/
   «第四条の四_同意の取得を電磁的方法によつてした» : Ref «第四条の四の電磁的方法による同意の取得» → Bool
+  /-- 法第十三条の四において準用する金融商品取引法第三十四条の二第十一項の申出について、その申出に係る同意の
+  電磁的方法による取得（得ようとするものがなければ none）。 -/
+  «第四条の四_申出に係る電磁的方法による同意の取得» : Ref «銀行法».«第十三条の四_第三十四条の二の申出» → Option (Ref «第四条の四の電磁的方法による同意の取得»)
 attribute [provision "4_4/1", term "銀行" en "bank (the person intending to obtain the consent)"] «銀行法施行令».«第四条の四の同意の取得の事実».«第四条の四_同意を得ようとする者»
 attribute [provision "4_4/1", term "当該同意を得ようとする相手方" en "counterparty whose consent is to be obtained"] «銀行法施行令».«第四条の四の同意の取得の事実».«第四条の四_同意を得ようとする相手方»
 attribute [provision "4_4/1", term "準用金融商品取引法第三十四条の二第十一項又は準用金融商品取引法第三十四条の三第二項（準用金融商品取引法第三十四条の四第六項において準用する場合を含む。）の規定による書面による同意に代えて" en "in place of the written consent under Article 34-2(11) or Article 34-3(2) of the Applied FIEA (including as applied under Article 34-4(6))"] «銀行法施行令».«第四条の四の同意の取得の事実».«第四条の四_書面による同意に代えて»
-attribute [provision "4_4/1", term "同意を得ようとする" en "date of intending to obtain the consent"] «銀行法施行令».«第四条の四の同意の取得の事実».«第四条の四_電磁的方法により同意を得ようとする日»
+attribute [provision "4_4/1", term "同意を得ようとする" context "により同意を得ようとするときは" en "date of intending to obtain the consent"] «銀行法施行令».«第四条の四の同意の取得の事実».«第四条の四_電磁的方法により同意を得ようとする日»
 attribute [provision "4_4/1", term "書面又は電磁的方法による承諾を得" en "date of obtaining approval in writing or by electronic means"] «銀行法施行令».«第四条の四の同意の取得の事実».«第四条の四_相手方の承諾を得た日»
 attribute [provision "4_4/2", term "当該相手方から書面又は電磁的方法により電磁的方法による同意を行わない旨の申出があつた" en "date on which the counterparty requested, in writing or by electronic means, not to give consent by electronic means"] «銀行法施行令».«第四条の四の同意の取得の事実».«第四条の四_電磁的方法による同意を行わない旨の申出があつた日»
 attribute [provision "4_4/2", term "当該相手方が再び前項の規定による承諾をした" en "date on which the counterparty again gave approval under the preceding paragraph"] «銀行法施行令».«第四条の四の同意の取得の事実».«第四条の四_相手方が再び承諾をした日»
 attribute [provision "4_4/2", term "同意の取得を電磁的方法によつてし" en "has obtained the consent by electronic means"] «銀行法施行令».«第四条の四の同意の取得の事実».«第四条の四_同意の取得を電磁的方法によつてした»
+attribute [provision "4_4/1", term "準用金融商品取引法第三十四条の二第十一項" en "Article 34-2(11) of the Applied FIEA (the request whose consent is to be obtained)"] «銀行法施行令».«第四条の四の同意の取得の事実».«第四条の四_申出に係る電磁的方法による同意の取得»
 
 /-- 銀行が相手方の同意を電磁的方法により得る（得ようとする）場面に関する事実: 取得の事実と、種類及び内容の提示・
 銀行が使用する同意の取得（施行規則第十四条の十一の九。銀行と相手方の間の事実、銀行の事実）。 -/
@@ -151,12 +155,6 @@ instance (w : «第四条の四の事実») (x : Ref «第四条の四の電磁�
     Decidable («第四条の四_銀行が電磁的方法により同意を得ようとする» w x) := by
   unfold «第四条の四_銀行が電磁的方法により同意を得ようとする»; infer_instance
 
-/-- 第一項の期限（同意を得る者を問わない内容）: あらかじめ、すなわち電磁的方法により同意を得ようとする日に先立つて。 -/
-@[provision "4_4/1", term "あらかじめ" en "in advance"]
-def «第四条の四第一項_あらかじめ» (w : «第四条の四の同意の取得の事実»)
-    («同意の取得» : Ref «第四条の四の電磁的方法による同意の取得») : Deadline :=
-  .inAdvanceOf (w.«第四条の四_電磁的方法により同意を得ようとする日» «同意の取得»)
-
 /-- 第一項: 銀行は、準用金融商品取引法第三十四条の二第十二項の規定により、書面による同意に代えて電磁的方法により
 同意を得ようとするときは、内閣府令で定めるところにより、あらかじめ、当該同意を得ようとする相手方に対し、その
 用いる電磁的方法の種類及び内容を示し、書面又は電磁的方法による承諾を得なければならない（同意を得ようとする日に
@@ -169,7 +167,7 @@ def «第四条の四第一項_承諾を得る義務» (w : «第四条の四の
     some {
       obligor := .person (w.«第四条の四_同意を得ようとする者» «同意の取得»)
       owedTo := .person (w.«第四条の四_同意を得ようとする相手方» «同意の取得»)
-      deadline := «第四条の四第一項_あらかじめ» w.«to第四条の四の同意の取得の事実» «同意の取得» }
+      deadline := Deadline.inAdvanceOf (w.«to第四条の四の同意の取得の事実».«第四条の四_電磁的方法により同意を得ようとする日» «同意の取得») }
   else none
 
 /-- 第一項: 内閣府令で定めるところにより、当該同意を得ようとする相手方に対し、その用いる電磁的方法の種類及び内容を
@@ -192,7 +190,7 @@ def «第四条の四第一項_承諾を得た» (w : «第四条の四の事実
     («同意の取得» : Ref «第四条の四の電磁的方法による同意の取得») : Prop :=
   «第四条の四第一項_種類及び内容を示した» w «同意の取得» ∧
     ∃ c ∈ (w.«第四条の四_相手方の承諾を得た日» «同意の取得»).toList,
-      («第四条の四第一項_あらかじめ» w.«to第四条の四の同意の取得の事実» «同意の取得»).metBy c false = true
+      (Deadline.inAdvanceOf (w.«to第四条の四の同意の取得の事実».«第四条の四_電磁的方法により同意を得ようとする日» «同意の取得»)).metBy c false = true
 
 instance (w : «第四条の四の事実») (x : Ref «第四条の四の電磁的方法による同意の取得») :
     Decidable («第四条の四第一項_承諾を得た» w x) := by
@@ -285,12 +283,13 @@ instance (w : «第四条の四の事実») (x : Ref «第四条の四の電磁�
 同意の取得が禁じられていない。 -/
 @[provision "4_4/2", term "前項の規定による承諾を得た銀行" en "bank that has obtained approval under the preceding paragraph", defines part «銀行法».«第十三条の四_第三十四条の二第十二項の方法による同意»]
 def «第四条の四_政令で定めるところにより承諾を得た» (w : «第四条の四の事実»)
-    («同意の取得» : Ref «第四条の四の電磁的方法による同意の取得») : Prop :=
-  «銀行法».«銀行» w.«to銀行の事実» (w.«第四条の四_同意を得ようとする者» «同意の取得») ∧
-  «第四条の四_承諾を得て電磁的方法により同意を得ることができる» w «同意の取得»
+    («申出» : Ref «銀行法».«第十三条の四_第三十四条の二の申出») : Prop :=
+  ∃ x ∈ (w.«第四条の四_申出に係る電磁的方法による同意の取得» «申出»).toList,
+    «銀行法».«銀行» w.«to銀行の事実» (w.«第四条の四_同意を得ようとする者» x) ∧
+    «第四条の四_承諾を得て電磁的方法により同意を得ることができる» w x
 
-instance (w : «第四条の四の事実») (x : Ref «第四条の四の電磁的方法による同意の取得») :
-    Decidable («第四条の四_政令で定めるところにより承諾を得た» w x) := by
+instance (w : «第四条の四の事実») (r : Ref «銀行法».«第十三条の四_第三十四条の二の申出») :
+    Decidable («第四条の四_政令で定めるところにより承諾を得た» w r) := by
   unfold «第四条の四_政令で定めるところにより承諾を得た»; infer_instance
 
 end «銀行法施行令»

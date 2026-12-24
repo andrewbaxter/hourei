@@ -218,10 +218,11 @@ def «第十二条の二第二項の措置義務» (w : «第十二条の二の�
     some { obligor := .person «銀行», owedTo := .none, deadline := .continuing }
   else none
 
-/-- 第二項（第三項の「前項の規定（銀行がその業務を第三者に委託する場合における当該業務の的確な遂行を確保する
-ための措置に関する部分に限る。）」）: 銀行は、その業務を第三者に委託する場合における当該業務の的確な遂行を確保
-するための措置を講じなければならない。その銀行の一の委託についての義務（第三項による適用除外の前）。 -/
-@[provision "12_2/3", term "銀行がその業務を第三者に委託する場合における当該業務の的確な遂行を確保するための措置に関する部分" en "the part of the preceding paragraph concerning measures to ensure proper performance of business a bank outsources to a third party"]
+/-- 第二項: 銀行は、その業務を第三者に委託する場合における当該業務の的確な遂行を確保するための措置を講じなければ
+ならない。その銀行の一の委託についての義務（第三項による適用除外の前）。第三項はこの義務を「前項の規定（銀行が
+その業務を第三者に委託する場合における当該業務の的確な遂行を確保するための措置に関する部分に限る。）」と名指して
+適用除外する。 -/
+@[provision "12_2/2", term "その業務を第三者に委託する場合における当該業務の的確な遂行その他の健全かつ適切な運営を確保するための措置を講じ" en "must take measures to ensure proper performance of the business where it outsources its business to a third party (among the measures for sound and appropriate operation)"]
 def «第十二条の二第二項の委託業務の措置義務» (w : «第十二条の二の事実») («銀行» : Ref «民法».«人»)
     (k : Ref «第十二条の二の業務の委託») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧ k ∈ w.«第十二条の二_その業務の委託» «銀行» then
@@ -243,7 +244,7 @@ instance (w : «持株会社の事実») (h c : Ref «民法».«人») :
   unfold «第十二条の二第三項の銀行持株会社グループに属する»; infer_instance
 
 /-- 第三項各号: その委託をする会社（この状況の人のうち、その業務の委託としてその委託を挙げる者）。 -/
-@[provision "12_2/3/1", term "二以上の会社" en "the two or more companies (those making the outsourcing)"]
+@[provision "12_2/3/1", term "二以上の会社" context "に属する二以上の会社" en "the two or more companies (those making the outsourcing)"]
 def «第十二条の二第三項の委託する会社» (w : «第十二条の二の事実») (k : Ref «第十二条の二の業務の委託») :
     List (Ref «民法».«人») :=
   (w.«この状況の人».filter (fun q => (w.«第十二条の二_その業務の委託» q).contains k)).eraseDups

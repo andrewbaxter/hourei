@@ -52,8 +52,6 @@ inductive «第十三条の六の七_情報の内容の別» where
   | «保健医療»
   /-- 犯罪経歴についての情報。 -/
   | «犯罪経歴»
-  /-- その他の情報。 -/
-  | «その他»
   deriving Repr, DecidableEq
 
 /-- 第一項: 銀行が取り扱う顧客に関する一の情報。 -/
@@ -68,8 +66,9 @@ structure «第十三条の六の七の事実» extends «銀行の事実», «�
   «取り扱う顧客に関する情報» : («銀行» : Ref «民法».«人») → List (Ref «第十三条の六の七_顧客に関する情報»)
   /-- 当該情報が関する顧客（個人であるかはその人の事実で問う。）。 -/
   «第十三条の六の七_情報が関する顧客» : Ref «第十三条の六の七_顧客に関する情報» → Ref «民法».«人»
-  /-- 当該情報が何についての情報であるか。 -/
-  «第十三条の六の七_情報の内容» : Ref «第十三条の六の七_顧客に関する情報» → «第十三条の六の七_情報の内容の別»
+  /-- 当該情報が何についての情報であるか（列挙された情報のいずれでもないときは `none`。「Aその他のB」の A は B の例示で
+  あるから、「その他」の構成子は置かない。）。 -/
+  «第十三条の六の七_情報の内容» : Ref «第十三条の六の七_顧客に関する情報» → Option «第十三条の六の七_情報の内容の別»
   /-- 列挙された情報以外の情報である場合に、それらに類する特別の情報であるか（判断を要する。）。 -/
   «第十三条の六の七_その他の特別の情報である» : Ref «第十三条の六の七_顧客に関する情報» → Bool
   /-- その銀行がその業務上知り得た情報であるか。 -/
@@ -86,7 +85,6 @@ attribute [provision "13_6_7/1", term "門地" en "family origin"] «銀行法�
 attribute [provision "13_6_7/1", term "本籍地" en "registered domicile"] «銀行法施行規則».«第十三条の六の七_情報の内容の別».«本籍地»
 attribute [provision "13_6_7/1", term "保健医療" en "health care"] «銀行法施行規則».«第十三条の六の七_情報の内容の別».«保健医療»
 attribute [provision "13_6_7/1", term "犯罪経歴" en "criminal record"] «銀行法施行規則».«第十三条の六の七_情報の内容の別».«犯罪経歴»
-attribute [provision "13_6_7/1", term "その他" en "other"] «銀行法施行規則».«第十三条の六の七_情報の内容の別».«その他»
 attribute [provision "13_6_7/1", term "その取り扱う個人である顧客に関する人種、信条、門地、本籍地、保健医療又は犯罪経歴についての情報その他の特別の非公開情報" en "information on individual customers handled by the bank"] «銀行法施行規則».«第十三条の六の七の事実».«取り扱う顧客に関する情報»
 attribute [provision "13_6_7/1", term "個人である顧客に関する" en "the individual customer the information concerns"] «銀行法施行規則».«第十三条の六の七の事実».«第十三条の六の七_情報が関する顧客»
 attribute [provision "13_6_7/1", term "人種、信条、門地、本籍地、保健医療又は犯罪経歴についての情報" en "subject matter of the information (race, creed, family origin, registered domicile, health care or criminal record)"] «銀行法施行規則».«第十三条の六の七の事実».«第十三条の六の七_情報の内容»
@@ -121,8 +119,7 @@ instance (w : «第十三条の六の七の事実») (i : Ref «第十三条の�
 @[provision "13_6_7/1", term "人種、信条、門地、本籍地、保健医療又は犯罪経歴についての情報その他の特別の" en "information on race, creed, family origin, registered domicile, health care or criminal record, or other special information"]
 def «第十三条の六の七_特別の情報» (w : «第十三条の六の七の事実») (i : Ref «第十三条の六の七_顧客に関する情報») :
     Prop :=
-  if w.«第十三条の六の七_情報の内容» i = .«その他» then «第十三条の六の七_その他の特別の情報» w i
-  else True
+  (w.«第十三条の六の七_情報の内容» i).isSome = true ∨ «第十三条の六の七_その他の特別の情報» w i
 
 instance (w : «第十三条の六の七の事実») (i : Ref «第十三条の六の七_顧客に関する情報») :
     Decidable («第十三条の六の七_特別の情報» w i) := by

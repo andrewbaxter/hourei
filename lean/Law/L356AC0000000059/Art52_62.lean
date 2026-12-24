@@ -1,4 +1,5 @@
 import Horei
+import Law.L129AC0000000089.Art141
 import Law.L129AC0000000089.Persons
 import Law.L140AC0000000045.Sentences
 import Law.L416AC0000000075.Bankruptcy
@@ -74,7 +75,6 @@ import Law.L357CO0000000040.Art16_14
 引数のままとし、「内閣府令で定める者」（第四号イ）及び「内閣府令で定めるところにより」（第二項）も同様に施行規則が
 本条を import するため入力とする。 -/
 
--- lint: allow reference 52_62/3 協議の対象は第一項第五号から第七号までの要件に該当していることであり、その判断は協議の内容に属する。協議がその事項について行われたかを入力として問い、要件の充足自体は協議を経て内閣総理大臣が第一項（«指定することができる»）により判断する。
 -- lint: allow reference 52_62/1/8 第八号括弧書は異議が第五十二条の六十七第二項各号・第三項・第四項各号・第五項第一号の事項「のみに係る」かを問う。同条の定義は業務規程・契約の内容と基準の判定であり、異議の対象の事項を分類する定義を持たないので、異議の対象は入力（«業務規程の内容についての異議»。それらの事項のみに係る異議は当たらない。）とする。
 
 open Horei
@@ -92,12 +92,12 @@ structure «第五十二条の六十二第一項の指定の申請» where
   deriving Repr, DecidableEq
 
 /-- 第一項第二号・第四号ニ: 一の指定（又はこれに類する行政処分）の取消し。 -/
-@[provision "52_62/1/2", term "取消し" en "revocation (of a designation)", entity]
+@[provision "52_62/1/2", term "取消し" context "その取消しの日から五年を経過しない者でない" en "revocation (of a designation)", entity]
 structure «第五十二条の六十二の指定の取消し» where
   deriving Repr, DecidableEq
 
 /-- 第一項第二号・第四号ニ: 取り消された指定又は行政処分の根拠。 -/
-@[provision "52_62/1/2", term "規定" en "provision (under which the revocation was made)"]
+@[provision "52_62/1/2", term "規定" context "第五十二条の八十四第一項の規定により" en "provision (under which the revocation was made)"]
 inductive «取消しの根拠» where
   /-- 第五十二条の八十四第一項の規定によるこの項の規定による指定の取消し。 -/
   | «第五十二条の八十四第一項による指定の取消し»
@@ -207,7 +207,7 @@ attribute [provision "52_62/1/1", term "外国の団体" en "foreign organizatio
 attribute [provision "52_62/1/2", term "指定を取り消され" en "had the designation revoked (the revocations received)"] «銀行法».«第五十二条の六十二の事実».«受けた指定の取消し»
 attribute [provision "52_62/1/4/4", term "第五十二条の八十四第一項の規定" "この法律に相当する外国の法令の規定" "他の法律の規定" "当該他の法律に相当する外国の法令の規定" en "Article 52-84(1), provisions of foreign laws equivalent to this Act, provisions of other laws, or provisions of foreign laws equivalent to those other laws (the basis of the revocation)"] «銀行法».«第五十二条の六十二の事実».«指定の取消しの根拠»
 attribute [provision "52_62/1/2", term "他の法律の規定による指定であつて紛争解決等業務に相当する業務に係るものとして政令で定めるもの" en "designation under another law relating to business equivalent to dispute resolution services, as specified by Cabinet Order (whether the revoked designation is one)"] «銀行法».«第五十二条の六十二の事実».«取り消された他の法律の規定による指定が政令で定めるものである»
-attribute [provision "52_62/1/2", term "その取消しの日" en "the date of the revocation"] «銀行法».«第五十二条の六十二の事実».«指定の取消しの日»
+attribute [provision "52_62/1/2", term "その取消しの日" context "その取消しの日から五年を経過しない者又は" en "the date of the revocation"] «銀行法».«第五十二条の六十二の事実».«指定の取消しの日»
 attribute [provision "52_62/1/3", term "これらに相当する外国の法令" en "equivalent foreign laws and regulations"] «銀行法».«第五十二条の六十二の事実».«この法律又は弁護士法に相当する外国の法令である»
 attribute [provision "52_62/1/4/1", term "内閣府令で定める者" en "person specified by Cabinet Office Ordinance (whether the person is one)"] «銀行法».«第五十二条の六十二の事実».«紛争解決等業務に係る職務を適正に執行できない者として内閣府令で定める者に該当する»
 attribute [provision "52_62/1/5", term "紛争解決等業務を的確に実施するに足りる経理的及び技術的な基礎を有する" en "has a financial and technical basis sufficient to properly carry out dispute resolution services"] «銀行法».«第五十二条の六十二の事実».«経理的及び技術的な基礎を有する»
@@ -267,7 +267,7 @@ instance (w : «第五十二条の六十二の事実») (p : Ref «民法».«�
 
 /-- 第四号: 役員に当たる地位（銀行法はこの条の「役員」を定義しない。業務を執行する社員、取締役、執行役、会計
 参与、監査役、理事、監事と、人格のない社団又は財団の代表者又は管理人）。 -/
-@[provision "52_62/1/4", term "役員"
+@[provision "52_62/1/4", term "役員" context "役員のうちに"
     en "officer (the positions that make one an officer)"]
 def «第五十二条の六十二_役員の地位» : List «民法».«法人における地位» :=
   [.«業務を執行する社員», .«取締役», .«執行役», .«会計参与», .«監査役», .«理事», .«監事», .«代表者又は管理人»]
@@ -331,7 +331,7 @@ def «第二号の取消し» («基準日» : Date) (w : «第五十二条の�
     («取消し» : Ref «第五十二条の六十二の指定の取消し») : Prop :=
   («第五十二条の八十四第一項による指定の取消し» w «取消し» ∨
     (w.«指定の取消しの根拠» «取消し» = .«他の法律の規定による指定の取消し» ∧ «政令で定める指定» w «取消し»)) ∧
-  notYetElapsedYears (w.«指定の取消しの日» «取消し») 5 «基準日»
+  ¬ «民法».«期間が満了した» { «期間» := .years 5, «期間の初日» := w.«指定の取消しの日» «取消し», «午前零時から始まる» := false } «基準日»
 
 instance («基準日» : Date) (w : «第五十二条の六十二の事実») (c : Ref «第五十二条の六十二の指定の取消し») :
     Decidable («第二号の取消し» «基準日» w c) := by
@@ -358,7 +358,7 @@ def «第五十二条の六十二_執行を終わつた日から五年を経過�
     («刑» : Ref «刑法».«刑») : Prop :=
   match w.«刑の執行を終わり又は執行を受けることがなくなつた日» «刑» with
   | none => True
-  | some d => notYetElapsedYears d 5 «基準日»
+  | some d => ¬ «民法».«期間が満了した» { «期間» := .years 5, «期間の初日» := d, «午前零時から始まる» := false } «基準日»
 
 instance («基準日» : Date) (w : «第五十二条の六十二の事実») (k : Ref «刑法».«刑») :
     Decidable («第五十二条の六十二_執行を終わつた日から五年を経過しない» «基準日» w k) := by
@@ -370,7 +370,7 @@ instance («基準日» : Date) (w : «第五十二条の六十二の事実») (
     en "sentenced to a fine (including an equivalent foreign punishment) for violating this Act, the Attorney Act (Act No. 205 of 1949) or equivalent foreign laws"]
 def «この法律又は弁護士法の規定に違反した罰金の刑» (w : «第五十二条の六十二の事実») («刑» : Ref «刑法».«刑») :
     Prop :=
-  «刑法».«罰金の刑である» w.«to刑の事実» «刑» ∧
+  w.«to刑の事実».«刑の種類» «刑» = «刑法».«刑の種類».«罰金» ∧
   («刑法».«法令の規定に違反した刑である» w.«to刑の事実» «刑»
       [«第五十二条の六十二_この法律», «第五十二条の六十二_弁護士法»] ∨
     (w.«外国の法令による刑である» «刑» = true ∧
@@ -426,8 +426,8 @@ instance (w : «第五十二条の六十二の事実») (p : Ref «民法».«�
 @[provision "52_62/1/4/2", term "破産手続開始の決定を受けて復権を得ない者又は外国の法令上これと同様に取り扱われている者"
     en "person subject to an order commencing bankruptcy proceedings who has not been restored to rights, or a person treated likewise under foreign law"]
 def «第四号ロ_復権を得ない» («基準日» : Date) (w : «第五十二条の六十二の事実») («役員» : Ref «民法».«人») : Prop :=
-  «破産法».«破産手続開始の決定を受けて復権を得ない者又は外国の法令上これと同様に取り扱われている者»
-    w.«to破産の事実» «基準日» «役員»
+  «破産法».«破産手続開始の決定を受けて復権を得ない者» w.«to破産の事実» «基準日» «役員» ∨
+    w.«外国の法令上破産者と同様に取り扱われている» «役員» = true
 
 instance («基準日» : Date) (w : «第五十二条の六十二の事実») (p : Ref «民法».«人») :
     Decidable («第四号ロ_復権を得ない» «基準日» w p) := by
@@ -503,7 +503,7 @@ def «第四号ニ_取消しを受けた法人の役員であつた» («基準�
     («役員» : Ref «民法».«人») : Prop :=
   ∃ q ∈ w.«この状況の人», ∃ c ∈ w.«受けた指定の取消し» q,
     («第四号ニ前段の取消し» w c ∨ «第四号ニ後段の取消し» w c) ∧ «取消しの日前一月以内に役員であつた» w q «役員» c ∧
-    notYetElapsedYears (w.«指定の取消しの日» c) 5 «基準日»
+    ¬ «民法».«期間が満了した» { «期間» := .years 5, «期間の初日» := w.«指定の取消しの日» c, «午前零時から始まる» := false } «基準日»
 
 instance («基準日» : Date) (w : «第五十二条の六十二の事実») (p : Ref «民法».«人») :
     Decidable («第四号ニ_取消しを受けた法人の役員であつた» «基準日» w p) := by

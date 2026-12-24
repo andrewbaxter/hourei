@@ -158,7 +158,7 @@ attribute [provision "30_2_3/3/2", term "前号の時期に支払われるべき
 attribute [provision "30_2_3/5", term "業とする" en "carries on as a business"] «割賦販売法».«包括信用購入あつせんに係る購入等の事実».«立替払取次ぎを業として行う»
 attribute [provision "30_2_3/5", term "利用者がカード等を提示し若しくは通知して、又はそれと引換えに販売業者から商品若しくは権利を購入し、又は役務提供事業者から役務の提供を受けるときは、自己の名をもつて当該販売業者又は当該役務提供事業者に包括信用購入あつせんに係る購入又は受領の方法により購入された商品若しくは権利の代金又は受領される役務の対価に相当する額の交付（当該販売業者又は当該役務提供事業者以外の者を通じた当該販売業者又は当該役務提供事業者への交付を含む。）をする" en "when a user purchases goods or rights from a seller or receives services from a service provider by presenting or notifying a card etc. or in exchange for it, delivers in its own name to the seller or service provider an amount equivalent to the price or consideration (including delivery through another person)"] «割賦販売法».«包括信用購入あつせんに係る購入等の事実».«自己の名をもつて交付をする取引»
 attribute [provision "30_2_3/5", term "包括信用購入あつせんに係る契約" en "contract relating to comprehensive credit purchase intermediation concluded by the seller or service provider"] «割賦販売法».«包括信用購入あつせんに係る購入等の事実».«包括信用購入あつせんに係る契約を締結した相手方である»
-attribute [provision "30_2_3/5", term "包括信用購入あつせん関係立替払取次ぎに係る契約" en "contract relating to intermediary payment agency for comprehensive credit purchase intermediation"] «割賦販売法».«包括信用購入あつせんに係る購入等の事実».«包括信用購入あつせん関係立替払取次ぎに係る契約を締結した相手方である»
+attribute [provision "30_2_3/5", term "包括信用購入あつせん関係立替払取次ぎに係る契約" context "包括信用購入あつせん関係立替払取次ぎに係る契約を締結した販売業者" en "contract relating to intermediary payment agency for comprehensive credit purchase intermediation (concluded by the seller or service provider)"] «割賦販売法».«包括信用購入あつせんに係る購入等の事実».«包括信用購入あつせん関係立替払取次ぎに係る契約を締結した相手方である»
 
 /-! ## 第五項の定義（包括信用購入あつせん関係販売業者等） -/
 
@@ -325,7 +325,7 @@ instance (w : «包括信用購入あつせんに係る購入等の事実») (r 
 /-! ## 各項の事項 -/
 
 /-- 第一項から第三項まで及び第五項の各号の事項。 -/
-@[provision "30_2_3/1", term "事項" en "matters"]
+@[provision "30_2_3/1", term "事項" context "次の事項に係る情報" en "matters"]
 inductive «第三十条の二の三の事項» where
   /-- 第一項第一号: 支払総額。 -/
   | «支払総額»

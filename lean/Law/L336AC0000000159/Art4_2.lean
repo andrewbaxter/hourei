@@ -76,7 +76,7 @@ structure «第四条の二の電磁的方法による提供の事実» where
   «電磁的方法により提供した日» : Ref «第四条の二の電磁的方法による提供» → Date
   /-- 書面を遅滞なく交付すべき場合に、遅滞なく提供したか（判断を要する事実）。 -/
   «電磁的方法により遅滞なく提供した» : Ref «第四条の二の電磁的方法による提供» → Bool
-attribute [provision "4_2/1", term "割賦販売業者" en "installment seller (who provides)"] «割賦販売法».«第四条の二の電磁的方法による提供の事実».«電磁的方法による提供をした者»
+attribute [provision "4_2/1", term "割賦販売業者" en "installment seller (who provides)" context "割賦販売業者は、第三条第二項"] «割賦販売法».«第四条の二の電磁的方法による提供の事実».«電磁的方法による提供をした者»
 attribute [provision "4_2/1", term "当該利用者又は購入者若しくは役務の提供を受ける者" en "the user, purchaser or service recipient (to whom it is provided)"] «割賦販売法».«第四条の二の電磁的方法による提供の事実».«電磁的方法による提供を受けた者»
 attribute [provision "4_2/1", term "当該利用者又は購入者若しくは役務の提供を受ける者の承諾を得" en "obtained the consent of the user, purchaser or service recipient"] «割賦販売法».«第四条の二の電磁的方法による提供の事実».«承諾を得た»
 attribute [provision "4_2/1", term "政令で定めるところにより" en "in the manner specified by Cabinet Order"] «割賦販売法».«第四条の二の電磁的方法による提供の事実».«政令で定めるところにより提供した»

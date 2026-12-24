@@ -47,7 +47,6 @@ import Law.L357M50000040010.Art17_3
 -/
 
 
--- lint: allow party 17_4_3/1 本項は法第十六条の二第四項・第十三項・第十六項の「内閣府令で定める会社」を定める規定そのもの（`defines`）であり、他の定義で判断する語ではない。法第十三条第二項の «第十三条の内閣府令で定める会社»・法第五十二条の二十二第一項の «子会社等から除かれる会社» は別の委任事項（子会社から除かれる会社）である。
 
 open Horei «銀行法»
 
@@ -75,7 +74,7 @@ attribute [provision "17_4_3/1/7", term "その他成年後見人等の事務" e
 /-- 会社の営む一の業務が当てはまる各号の記述（各号の括弧書の除外は各号の定義が判断する。第三号・第五号・第六号は
 第十三条の二の五・第十七条の三の業務の事実により、第八号・第九号は関し必要となり又は附帯する業務の事実による。
 どの記述にも当てはまらない業務は記述を挙げない。）。 -/
-@[provision "17_4_3/1", term "業務" en "business"]
+@[provision "17_4_3/1"]
 inductive «第十七条の四の三_業務の記述» where
   /-- 第一号: 専ら情報通信技術を活用した業務。引数は、それが当該銀行の営む銀行業の高度化若しくは当該銀行の利用者の利便の
   向上に資する業務又はこれに資すると見込まれる業務であるか（判断）。 -/
@@ -98,7 +97,7 @@ attribute [provision "17_4_3/1/1", term "専ら情報通信技術を活用した
 attribute [provision "17_4_3/1/2", term "特定の地域において生産され、若しくは提供される商品又は提供される役務の提供を行う業務" en "business of providing goods produced or provided, or services provided, in a specific region"] «銀行法施行規則».«第十七条の四の三_業務の記述».«特定の地域の商品又は役務の提供»
 attribute [provision "17_4_3/1/4", term "電子計算機を使用することにより機能するシステムの設計、開発若しくは保守（当該銀行若しくはその子会社が単独で若しくは他の事業者等と共同して設計し、若しくは開発したシステム又はこれに準ずるものに係るものに限る。）" en "design, development or maintenance of systems that function by use of computers (limited to systems designed or developed by the bank or its subsidiary, or equivalent)"] «銀行法施行規則».«第十七条の四の三_業務の記述».«システムの設計開発又は保守»
 attribute [provision "17_4_3/1/4", term "プログラムの設計、作成、販売（プログラムの販売に伴い必要となる附属機器の販売を含む。）若しくは保守（当該銀行若しくはその子会社が単独で若しくは他の事業者等と共同して設計し、若しくは作成したプログラム又はこれに準ずるものに係るものに限る。）" en "design, creation, sale (including accessory equipment) or maintenance of programs (limited to programs designed or created by the bank or its subsidiary, or equivalent)"] «銀行法施行規則».«第十七条の四の三_業務の記述».«プログラムの設計作成販売又は保守»
-attribute [provision "17_4_3/1/7", term "を行う業務" en "business of performing (those affairs)"] «銀行法施行規則».«第十七条の四の三_業務の記述».«成年後見に係る業務»
+attribute [provision "17_4_3/1/7", term "成年後見制度に係る" en "business relating to the adult guardianship system (its content is the argument)"] «銀行法施行規則».«第十七条の四の三_業務の記述».«成年後見に係る業務»
 
 /-! ## 事実 -/
 
@@ -134,8 +133,7 @@ structure «第十七条の四の三の事実» extends «第十七条の三の�
   «障害者雇用促進法第四十五条の二第一項の認定に係る関係子会社である» : Ref «民法».«人» → Bool
   /-- 第七号: その者が成年後見制度の利用の促進に関する法律第二条第一項に規定する成年後見人等であるか。 -/
   «成年後見制度の利用の促進に関する法律第二条第一項に規定する成年後見人等である» : Ref «民法».«人» → Bool
-attribute [provision "17_4_3/1", term "営む" en "business the company conducts"] «銀行法施行規則».«第十七条の四の三の事実».«第十七条の四の三_会社が営む業務»
-attribute [provision "17_4_3/1", term "業務" en "descriptions of business (in the items) the business falls under"] «銀行法施行規則».«第十七条の四の三の事実».«第十七条の四の三_業務が該当する記述»
+attribute [provision "17_4_3/1", term "営む" context "業務を専ら営む会社" en "business the company conducts"] «銀行法施行規則».«第十七条の四の三の事実».«第十七条の四の三_会社が営む業務»
 attribute [provision "17_4_3/1/7", term "成年後見人等の事務" en "person whose affairs the business supports or performs"] «銀行法施行規則».«第十七条の四の三の事実».«第十七条の四の三_事務の主体»
 attribute [provision "17_4_3/1/8", term "前各号に掲げる業務に関し必要となる業務" en "business required in connection with the business listed in the preceding items"] «銀行法施行規則».«第十七条の四の三の事実».«第十七条の四の三_関し必要となる対象である業務»
 attribute [provision "17_4_3/1/8", term "子会社対象会社（法第十六条の二第一項に規定する子会社対象会社をいい、同項第十二号から第十五号までに掲げる会社を除く。）が営むことができるもの" en "business that a company eligible to be a subsidiary (excluding items xii to xv) may conduct"] «銀行法施行規則».«第十七条の四の三の事実».«第十七条の四の三_第十二号から第十五号までを除く子会社対象会社が営むことができる»
@@ -143,16 +141,16 @@ attribute [provision "17_4_3/1/1", term "当該銀行の営む銀行業の高度
 attribute [provision "17_4_3/1/2", term "当該銀行の業務の健全かつ適切な運営に支障を来す著しいおそれがない" en "no significant risk of hindering the sound and appropriate management of the bank's business" status "open"] «銀行法施行規則».«第十七条の四の三の事実».«第十七条の四の三_当該銀行の業務の健全かつ適切な運営に支障を来す著しいおそれがない»
 attribute [provision "17_4_3/1/4", term "当該銀行若しくはその子会社が単独で若しくは他の事業者等と共同して設計し、若しくは開発したシステム又はこれに準ずるものに係るもの" en "relating to a system designed or developed by the bank or its subsidiary alone or jointly with other business operators, etc., or an equivalent"] «銀行法施行規則».«第十七条の四の三の事実».«第十七条の四の三_当該銀行若しくはその子会社が設計し又は開発したシステム等に係る»
 attribute [provision "17_4_3/1/4", term "当該銀行若しくはその子会社が単独で若しくは他の事業者等と共同して設計し、若しくは作成したプログラム又はこれに準ずるものに係るもの" en "relating to a program designed or created by the bank or its subsidiary alone or jointly with other business operators, etc., or an equivalent"] «銀行法施行規則».«第十七条の四の三の事実».«第十七条の四の三_当該銀行若しくはその子会社が設計し又は作成したプログラム等に係る»
-attribute [provision "17_4_3/1", term "第四十四条第一項" "の認定に係る子会社" en "subsidiary covered by a certification under Article 44(1) of the Act on Employment Promotion of Persons with Disabilities"] «銀行法施行規則».«第十七条の四の三の事実».«障害者雇用促進法第四十四条第一項の認定に係る子会社である»
-attribute [provision "17_4_3/1", term "第四十五条第一項" "の認定に係る" "関係会社" en "affiliated company covered by a certification under Article 45(1) of that Act"] «銀行法施行規則».«第十七条の四の三の事実».«障害者雇用促進法第四十五条第一項の認定に係る関係会社である»
-attribute [provision "17_4_3/1", term "第四十五条の二第一項の認定に係る" "関係子会社" en "affiliated subsidiary covered by a certification under Article 45-2(1) of that Act"] «銀行法施行規則».«第十七条の四の三の事実».«障害者雇用促進法第四十五条の二第一項の認定に係る関係子会社である»
+attribute [provision "17_4_3/1", term "子会社" context "に規定する子会社、関係会社" en "subsidiary covered by a certification under Article 44(1) of the Act on Employment Promotion of Persons with Disabilities"] «銀行法施行規則».«第十七条の四の三の事実».«障害者雇用促進法第四十四条第一項の認定に係る子会社である»
+attribute [provision "17_4_3/1", term "第四十五条第一項" "に規定する" "関係会社" context "第四十五条第一項又は第四十五条の二第一項に規定する子会社、関係会社又は関係子会社をいう" en "affiliated company covered by a certification under Article 45(1) of that Act"] «銀行法施行規則».«第十七条の四の三の事実».«障害者雇用促進法第四十五条第一項の認定に係る関係会社である»
+attribute [provision "17_4_3/1", term "第四十五条の二第一項に規定する" "関係子会社" en "affiliated subsidiary covered by a certification under Article 45-2(1) of that Act"] «銀行法施行規則».«第十七条の四の三の事実».«障害者雇用促進法第四十五条の二第一項の認定に係る関係子会社である»
 attribute [provision "17_4_3/1/7", term "成年後見人等（成年後見制度の利用の促進に関する法律（平成二十八年法律第二十九号）第二条第一項に規定する成年後見人等をいう。以下この号、第三十四条の十八の二第七号及び第三十四条の十九の六第七号において同じ。）" en "adult guardians, etc. (as prescribed in Article 2(1) of the Act on Promotion of the Use of the Adult Guardianship System)"] «銀行法施行規則».«第十七条の四の三の事実».«成年後見制度の利用の促進に関する法律第二条第一項に規定する成年後見人等である»
 
 /-! ## 他の法令の定義（PLACEHOLDER） -/
 
 -- PLACEHOLDER 335AC0000000123:44/1 «障害者雇用促進法第四十四条第一項の認定に係る子会社»
 /-- 障害者雇用促進法第四十四条第一項の認定に係る子会社（同項に規定する子会社）。同法が符号化されるまでは入力とする。 -/
-@[provision "17_4_3/1", term "第四十四条第一項" "の認定に係る子会社"
+@[provision "17_4_3/1", term "子会社" context "に規定する子会社、関係会社"
     en "subsidiary covered by a certification under Article 44(1) of the Act on Employment Promotion of Persons with Disabilities"
     status "external"]
 def «障害者雇用促進法第四十四条第一項の認定に係る子会社» (w : «第十七条の四の三の事実») (c : Ref «民法».«人») : Prop :=
@@ -164,7 +162,7 @@ instance (w : «第十七条の四の三の事実») (c : Ref «民法».«人»
 
 -- PLACEHOLDER 335AC0000000123:45/1 «障害者雇用促進法第四十五条第一項の認定に係る関係会社»
 /-- 障害者雇用促進法第四十五条第一項の認定に係る関係会社（同項に規定する関係会社）。同法が符号化されるまでは入力とする。 -/
-@[provision "17_4_3/1", term "第四十五条第一項" "の認定に係る" "関係会社"
+@[provision "17_4_3/1", term "第四十五条第一項" "に規定する" "関係会社" context "第四十五条第一項又は第四十五条の二第一項に規定する子会社、関係会社又は関係子会社をいう"
     en "affiliated company covered by a certification under Article 45(1) of the Act on Employment Promotion of Persons with Disabilities"
     status "external"]
 def «障害者雇用促進法第四十五条第一項の認定に係る関係会社» (w : «第十七条の四の三の事実») (c : Ref «民法».«人») : Prop :=
@@ -177,7 +175,7 @@ instance (w : «第十七条の四の三の事実») (c : Ref «民法».«人»
 -- PLACEHOLDER 335AC0000000123:45_2/1 «障害者雇用促進法第四十五条の二第一項の認定に係る関係子会社»
 /-- 障害者雇用促進法第四十五条の二第一項の認定に係る関係子会社（同項に規定する関係子会社）。同法が符号化されるまでは
 入力とする。 -/
-@[provision "17_4_3/1", term "第四十五条の二第一項の認定に係る" "関係子会社"
+@[provision "17_4_3/1", term "第四十五条の二第一項に規定する" "関係子会社"
     en "affiliated subsidiary covered by a certification under Article 45-2(1) of the Act on Employment Promotion of Persons with Disabilities"
     status "external"]
 def «障害者雇用促進法第四十五条の二第一項の認定に係る関係子会社» (w : «第十七条の四の三の事実») (c : Ref «民法».«人») :
@@ -388,7 +386,7 @@ instance (w : «第十七条の四の三の事実») (c : Ref «民法».«人»
 （外国の会社を除く。）又は障害者雇用促進法第四十四条第一項、第四十五条第一項若しくは第四十五条の二第一項の認定に係る
 子会社、関係会社若しくは関係子会社とする。 -/
 @[provision "17_4_3/1", term "法第十六条の二第四項、第十三項及び第十六項に規定する内閣府令で定める会社は、次に掲げる業務を専ら営む会社（外国の会社を除く。）又は障害者の雇用の促進等に関する法律（昭和三十五年法律第百二十三号。以下この条、第三十四条の十八の二及び第三十四条の十九の六において「障害者雇用促進法」という。）第四十四条第一項、第四十五条第一項若しくは第四十五条の二第一項の認定に係る子会社、関係会社若しくは関係子会社（それぞれ障害者雇用促進法第四十四条第一項、第四十五条第一項又は第四十五条の二第一項に規定する子会社、関係会社又は関係子会社をいう。第三十四条の十八の二及び第三十四条の十九の六において同じ。）とする"
-    en "the company specified by Cabinet Office Order under Article 16-2(4), (13) and (16) of the Act is a company exclusively conducting the following business (excluding foreign companies), or a subsidiary, affiliated company or affiliated subsidiary covered by a certification under the Act on Employment Promotion of Persons with Disabilities", defines «銀行法».«第十六条の二第十三項の内閣府令で定める会社», «銀行法».«基準議決権数で判断する第十五号に掲げる会社»]
+    en "the company specified by Cabinet Office Order under Article 16-2(4), (13) and (16) of the Act is a company exclusively conducting the following business (excluding foreign companies), or a subsidiary, affiliated company or affiliated subsidiary covered by a certification under the Act on Employment Promotion of Persons with Disabilities", defines «銀行法».«第十六条の二第十三項の内閣府令で定める会社», «銀行法».«第四項の内閣府令で定める会社»]
 def «第十七条の四の三_一定の銀行業高度化等会社» (w : «第十七条の四の三の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
     Prop :=
   «第十七条の四の三_各号の業務を専ら営む会社» w «当該銀行» «当該会社» ∨

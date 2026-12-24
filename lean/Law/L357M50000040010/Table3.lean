@@ -58,7 +58,7 @@ inductive «別表第三の届出事項» where
 attribute [provision "別表第三/2", term "銀行代理業を廃止した" en "has abolished bank agency business"] «銀行法施行規則».«別表第三の届出事項».«銀行代理業を廃止した»
 attribute [provision "別表第三/3", term "会社分割（吸収分割）により銀行代理業の全部の承継をさせた" en "has had all of its bank agency business succeeded by company split (absorption-type split)"] «銀行法施行規則».«別表第三の届出事項».«吸収分割により銀行代理業の全部の承継をさせた»
 attribute [provision "別表第三/4", term "銀行代理業の全部の譲渡をした" en "has transferred all of its bank agency business"] «銀行法施行規則».«別表第三の届出事項».«銀行代理業の全部の譲渡をした»
-attribute [provision "別表第三/5", term "銀行代理業者である個人が死亡した" en "a bank agent who is an individual has died"] «銀行法施行規則».«別表第三の届出事項».«銀行代理業者である個人が死亡した»
+attribute [provision "別表第三/5", term "銀行代理業者である個人が死亡した" context "銀行代理業者である個人が死亡したとき" en "a bank agent who is an individual has died"] «銀行法施行規則».«別表第三の届出事項».«銀行代理業者である個人が死亡した»
 attribute [provision "別表第三/6", term "銀行代理業者である法人が合併により消滅した" en "a bank agent that is a juridical person has ceased to exist by merger"] «銀行法施行規則».«別表第三の届出事項».«銀行代理業者である法人が合併により消滅した»
 attribute [provision "別表第三/7", term "銀行代理業者である法人が破産手続開始の決定により解散した" en "a bank agent that is a juridical person has dissolved by an order commencing bankruptcy proceedings"] «銀行法施行規則».«別表第三の届出事項».«銀行代理業者である法人が破産手続開始の決定により解散した»
 attribute [provision "別表第三/8", term "銀行代理業者である法人が合併及び破産手続開始の決定以外の理由により解散した" en "a bank agent that is a juridical person has dissolved for a reason other than merger or an order commencing bankruptcy proceedings"] «銀行法施行規則».«別表第三の届出事項».«銀行代理業者である法人がその他の理由により解散した»

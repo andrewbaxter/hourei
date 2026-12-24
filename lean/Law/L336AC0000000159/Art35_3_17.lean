@@ -36,7 +36,6 @@ import Law.L336AC0000000159.Art35_3_8
   したので外した。
 -/
 
--- lint: allow reference 35_3_17/2 本項は特約の内容が前項の要件（書面による催告、二十日以上の期間、期間内の不履行）に反するかを、第五条の特約の事実（同じ要件）で判断する。前項の定義は個々の解除又は請求（実体）について判断するもので、特約には解除等がない。
 open Horei
 
 namespace «割賦販売法»
@@ -78,7 +77,7 @@ structure «第三十五条の三の十七の事実» extends «第三十五条�
 attribute [provision "35_3_17/1", term "個別信用購入あつせん関係受領契約" en "the receipt contract (to which the cancellation or claim relates)"] «割賦販売法».«第三十五条の三の十七».«第三十五条の三の十七の事実».«第三十五条の三の十七_解除等に係る受領契約»
 attribute [provision "35_3_17/1", term "個別信用購入あつせん業者" en "individual credit purchase intermediary (who made the cancellation or claim)"] «割賦販売法».«第三十五条の三の十七».«第三十五条の三の十七の事実».«第三十五条の三の十七_解除又は請求をした者»
 attribute [provision "35_3_17/1", term "その期間内" en "within that period (date of the cancellation or claim, judged against the end of the period)"] «割賦販売法».«第三十五条の三の十七».«第三十五条の三の十七の事実».«第三十五条の三の十七_解除又は請求をした日»
-attribute [provision "35_3_17/1", term "支払分" en "installments (those whose payment obligation is unperformed at the time of the cancellation or claim)"] «割賦販売法».«第三十五条の三の十七».«第三十五条の三の十七の事実».«第三十五条の三の十七_履行されていない支払分»
+attribute [provision "35_3_17/1", term "支払分" context "第三十五条の三の八第三号に定める支払分" en "installments (those whose payment obligation is unperformed at the time of the cancellation or claim)"] «割賦販売法».«第三十五条の三の十七».«第三十五条の三の十七の事実».«第三十五条の三の十七_履行されていない支払分»
 attribute [provision "35_3_17/1", term "支払分の支払の遅滞を理由として" en "on the grounds of delay in paying an installment"] «割賦販売法».«第三十五条の三の十七».«第三十五条の三の十七の事実».«第三十五条の三の十七_支払分の支払の遅滞を理由とする»
 attribute [provision "35_3_17/1", term "その支払を書面で催告し" en "demanded the payment in writing: the demands made under the contract"] «割賦販売法».«第三十五条の三の十七».«第三十五条の三の十七の事実».«第三十五条の三の十七_受領契約についてした書面による催告»
 attribute [provision "35_3_17/2", term "特約" en "special agreement (the contract it belongs to)"] «割賦販売法».«第三十五条の三の十七».«第三十五条の三の十七の事実».«第三十五条の三の十七_特約に係る受領契約»

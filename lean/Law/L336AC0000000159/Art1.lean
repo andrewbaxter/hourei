@@ -10,8 +10,8 @@ import Law.L323AC0000000120.Organs
 
 関係による符号化（`Horei.Relation`）:
 * 第二項はこの法律を運用する行政機関（経済産業大臣、内閣総理大臣その他）の義務である。一の運用（処分その他の
-  措置）は実体（`«この法律の運用»`）であり、それをする行政機関（`«運用をする行政機関»`）が義務を負う
-  （`.organ`）。義務は特定の者に対して負うものではなく（`owedTo := .none`）、期限の定めのない継続的な義務
+  措置）は実体（`«この法律の運用»`）であり、それをする行政機関は本文が名指さないので、第二項の義務の引数
+  （`«運用をする行政機関»`）とする。その機関が義務を負う（`.organ`）。義務は特定の者に対して負うものではなく（`owedTo := .none`）、期限の定めのない継続的な義務
   （`.continuing`）とする。留意したかは判断を要する、その運用についての事実とする。
 -/
 
@@ -43,26 +43,25 @@ structure «この法律の運用» where
 /-- 第一条の判断に必要な、この法律の運用に関する事実。 -/
 @[provision "1/2", situation]
 structure «第一条の事実» where
-  /-- 第二項: その運用をする行政機関（この法律を運用する者）。 -/
-  «運用をする行政機関» : Ref «この法律の運用» → Ref «国家行政組織法».«行政機関»
   /-- 第二項: 当該運用に当たつて、割賦販売等を行う中小商業者の事業の安定及び振興に留意したか（判断を要する。）。 -/
   «中小商業者の事業の安定及び振興に留意した» : Ref «この法律の運用» → Bool
-attribute [provision "1/2", term "この法律の運用にあたつては" en "in administering this Act"] «割賦販売法».«第一条».«第一条の事実».«運用をする行政機関»
 attribute [provision "1/2", term "割賦販売等を行なう中小商業者の事業の安定及び振興に留意" en "have regard to the stability and promotion of the business of small and medium-sized merchants engaged in instalment sales and the like"] «割賦販売法».«第一条».«第一条の事実».«中小商業者の事業の安定及び振興に留意した»
 
 /-! ## 第二項 -/
 
 /-- 第二項: この法律の運用にあたつては、割賦販売等を行なう中小商業者の事業の安定及び振興に留意しなければ
-ならない。その運用をする行政機関が負う、期限の定めのない継続的な義務（特定の者に対して負うものではない。）。 -/
+ならない。その運用をする行政機関（本文が名指さないので引数）が運用の間を通じて負う、期限の定めのない継続的な義務
+（特定の者に対して負うものではない。）。 -/
 @[provision "1/2", term "この法律の運用にあたつては、割賦販売等を行なう中小商業者の事業の安定及び振興に留意しなければならない" en "in administering this Act, regard must be had to the stability and promotion of the business of small and medium-sized merchants engaged in instalment sales and the like"]
-def «第二項の留意義務» (w : «第一条の事実») («運用» : Ref «この法律の運用») :
+def «第二項の留意義務» (_w : «第一条の事実») (_u : Ref «この法律の運用»)
+    («運用をする行政機関» : Ref «国家行政組織法».«行政機関») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  some { obligor := .organ (w.«運用をする行政機関» «運用»), owedTo := .none, deadline := .continuing }
+  some { obligor := .organ «運用をする行政機関», owedTo := .none, deadline := .continuing }
 
 /-- 第二項の義務を満たす: 割賦販売等を行う中小商業者の事業の安定及び振興に留意した（判断を要する。）。 -/
 @[provision "1/2"]
 def «第二項の留意義務を満たす» (w : «第一条の事実») («運用» : Ref «この法律の運用») : Prop :=
-  ∀ _d ∈ («第二項の留意義務» w «運用»).toList, w.«中小商業者の事業の安定及び振興に留意した» «運用» = true
+  w.«中小商業者の事業の安定及び振興に留意した» «運用» = true
 
 instance (w : «第一条の事実») (x : Ref «この法律の運用») : Decidable («第二項の留意義務を満たす» w x) := by
   unfold «第二項の留意義務を満たす»; infer_instance

@@ -78,8 +78,8 @@ attribute [provision "52_48/1", term "公衆の目につきやすい場所" en "
 attribute [provision "52_48/1", term "その通知を受けた内容" en "the content of the notice received"] «銀行法».«第五十二条の四十八の事実».«第五十二条の四十八_通知を受けた内容を含む»
 attribute [provision "52_48/1", term "内閣府令で定めるところにより" en "as specified by Cabinet Office Order"] «銀行法».«第五十二条の四十八の事実».«第五十二条の四十八_内閣府令で定めるところによる»
 attribute [provision "52_48/1", term "事業の規模が著しく小さい場合その他の内閣府令で定める場合" en "cases where the scale of business is extremely small or other cases specified by Cabinet Office Order"] «銀行法».«第五十二条の四十八の事実».«第五十二条の四十八_事業の規模が著しく小さい場合その他の内閣府令で定める場合に該当する»
-attribute [provision "52_48/1", term "電気通信回線に接続して行う自動公衆送信により公衆の閲覧に供し" en "make it available for public inspection by automatic public transmission (date it began)"] «銀行法».«第五十二条の四十八の事実».«第五十二条の四十八_自動公衆送信により閲覧に供し始めた日»
-attribute [provision "52_48/1", term "一月を下らない期間、" "電気通信回線に接続して行う自動公衆送信により公衆の閲覧に供し" en "made available for public inspection by automatic public transmission for the period"] «銀行法».«第五十二条の四十八の事実».«第五十二条の四十八_期間閲覧に供した»
+attribute [provision "52_48/1", term "公衆の閲覧に供し" en "made it available for public inspection (date it began)"] «銀行法».«第五十二条の四十八の事実».«第五十二条の四十八_自動公衆送信により閲覧に供し始めた日»
+attribute [provision "52_48/1", term "電気通信回線に接続して行う自動公衆送信により公衆の閲覧に供し" en "made available for public inspection by automatic public transmission (throughout the period)"] «銀行法».«第五十二条の四十八の事実».«第五十二条の四十八_期間閲覧に供した»
 
 /-! ## 第一項 要件 -/
 

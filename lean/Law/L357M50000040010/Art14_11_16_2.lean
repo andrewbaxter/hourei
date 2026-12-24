@@ -1,4 +1,5 @@
 import Horei
+import Law.L129AC0000000089.Art141
 import Law.L356AC0000000059.Art13_4
 import Law.L357M50000040010.Art14_11_12
 
@@ -46,7 +47,8 @@ instance (s e : Date) : Decidable («第十四条の十一の十六の二第一�
 より前である）場合（次号に掲げる場合を除く。）。 -/
 @[provision "14_11_16_2/1/1", term "承諾日から期限日までの期間が一年に満たない場合（次号に掲げる場合を除く。）" en "where the period from the consent date to the expiry date is less than one year (excluding the case in the next item)"]
 def «第十四条の十一の十六の二第一項第一号の場合» (s e : Date) : Prop :=
-  unless' (e < Period.endFrom s (.years 1)) («第十四条の十一の十六の二第一項第二号の場合» s e)
+  unless' (e < «民法».«期間の末日» { «期間» := .years 1, «期間の初日» := s, «午前零時から始まる» := true })
+    («第十四条の十一の十六の二第一項第二号の場合» s e)
 
 instance (s e : Date) : Decidable («第十四条の十一の十六の二第一項第一号の場合» s e) := by
   unfold «第十四条の十一の十六の二第一項第一号の場合»; infer_instance
@@ -78,21 +80,24 @@ def «第十四条の十一の十六の二第一項の期間» (s e : Date) : Pe
 申出、a はその承諾日。起算日は Art13_4 の `«第十三条の四_第三十四条の三の起算日»`（前回の期限日の翌日）。 -/
 @[provision "14_11_16_2/2", term "法第十三条の四において準用する金融商品取引法第三十四条の四第六項において準用する同法第三十四条の三第八項に規定する場合における前項の規定の適用については、同項中「承諾日」とあるのは、「前回の期限日の翌日」とする" en "for the application of the preceding paragraph in the case under Article 34-3(8) of the Financial Instruments and Exchange Act as applied mutatis mutandis, 'consent date' in that paragraph is deemed to be replaced with 'the day following the previous expiry date'"]
 def «第十四条の十一の十六の二第二項_更新申出の場合の期間» (w : «第十三条の四_第三十四条の三の申出の事実»)
-    (r : Ref «第十三条の四_特定投資家として取り扱う申出») (a : Date) : Period :=
+    («銀行» : Ref «民法».«人») (r : Ref «第十三条の四_特定投資家として取り扱う申出») (a : Date) : Period :=
   «第十四条の十一の十六の二第一項の期間» («第十三条の四_第三十四条の三の起算日» w r a)
-    («第十三条の四_第三十四条の三の期限日とすべき日» w r a)
+    («第十三条の四_第三十四条の三の期限日とすべき日» w «銀行» r a)
 
 /-! ## 法第十三条の四（金融商品取引法第三十四条の四第六項・第三十四条の三第七項）の期間 -/
 
 /-- 第一項・第二項: 法第十三条の四において準用する金融商品取引法第三十四条の四第六項において準用する同法第三十四条
 の三第七項に規定する内閣府令で定める期間（個人の申出者）。申出が更新申出によるもの（前回の期限日がある）で
-あれば第二項の読替えにより、そうでなければ承諾日 a から起算して第一項による。 -/
+あれば第二項の読替えにより（起算日は前回の期限日の翌日で、承諾日によらない。）、そうでなければその申出の承諾日
+（`«第十三条の四_特定投資家として取り扱う申出を承諾した日»`）から起算して第一項による。承諾していなければ承諾日が
+なく各号の場合は生じないので、本文の十一月。 -/
 @[provision "14_11_16_2/1", term "法第十三条の四において準用する金融商品取引法第三十四条の四第六項において準用する同法第三十四条の三第七項に規定する内閣府令で定める期間は、十一月（次の各号に掲げる場合にあつては、当該各号に定める期間）とする" en "the period specified by Cabinet Office Ordinance under Article 34-3(7) of the Financial Instruments and Exchange Act as applied mutatis mutandis is eleven months (or the period specified in the following items)",
   defines «銀行法».«第十三条の四_第三十四条の三の申出の事実».«第十三条の四_第三十四条の三第七項の内閣府令で定める期間»]
 def «第十四条の十一の十六の二_内閣府令で定める期間» (w : «第十三条の四_第三十四条の三の申出の事実»)
-    (r : Ref «第十三条の四_特定投資家として取り扱う申出») (a : Date) : Period :=
-  if (w.«第十三条の四_更新申出に係る前回の期限日» r).isSome then
-    «第十四条の十一の十六の二第二項_更新申出の場合の期間» w r a
-  else «第十四条の十一の十六の二第一項の期間» a («第十三条の四_第三十四条の三の期限日とすべき日» w r a)
+    («銀行» : Ref «民法».«人») (r : Ref «第十三条の四_特定投資家として取り扱う申出») : Period :=
+  match w.«第十三条の四_更新申出に係る前回の期限日» r, w.«第十三条の四_特定投資家として取り扱う申出を承諾した日» r with
+  | some e, _ => «第十四条の十一の十六の二第二項_更新申出の場合の期間» w «銀行» r (e.addDays 1)
+  | none, some a => «第十四条の十一の十六の二第一項の期間» a («第十三条の四_第三十四条の三の期限日とすべき日» w «銀行» r a)
+  | none, none => «第十四条の十一の十六の二第一項の原則の期間»
 
 end «銀行法施行規則»

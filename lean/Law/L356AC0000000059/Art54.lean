@@ -8,8 +8,10 @@ import Horei
 入力とする。
 
 関係による符号化（`Horei.Relation`）:
-* 内閣総理大臣がする一の処分（認可、承認、認定その他）は実体（`«処分»`）であり、その種類はその処分の事実
-  （`«処分の種類»`）とする。「認可等」はこの法律の規定による認可、承認又は認定である処分についての定義である。
+* 内閣総理大臣がする一の処分は実体（`«処分»`）であり、この法律の規定による認可、承認又は認定であるか
+  （`«この法律の規定による認可、承認又は認定である»`）と、その種類（`«処分の種類»`。認可等である処分についてのみ
+  読む。）はその処分の事実とする。「次に掲げる」式の閉じた列挙に「いずれでもない」を表す値（Option の none）は
+  置かない。「認可等」はこの法律の規定による認可、承認又は認定である処分についての定義である。
 * 内閣総理大臣が処分に付した一の条件も実体（`«条件»`）であり、どの処分に付されたか（`«条件を付した処分»`）と、
   第二項の必要最小限であるかがその条件の事実である。一の処分に複数の条件を付すことができ、各条件はそれぞれに
   判断する。条件を受ける者（銀行主要株主等）は本条では問わず、条件を用いる条（第五十二条の十三、第六十三条
@@ -35,7 +37,7 @@ inductive «処分の種類» where
   /-- この法律の規定による認定。 -/
   | «この法律の規定による認定»
   deriving Repr, DecidableEq
-attribute [provision "54/1", term "認可" en "authorization"] «銀行法».«処分の種類».«この法律の規定による認可»
+attribute [provision "54/1", term "認可" context "認可、承認又は認定" en "authorization"] «銀行法».«処分の種類».«この法律の規定による認可»
 attribute [provision "54/1", term "承認" en "approval"] «銀行法».«処分の種類».«この法律の規定による承認»
 attribute [provision "54/1", term "認定" en "certification"] «銀行法».«処分の種類».«この法律の規定による認定»
 
@@ -52,15 +54,18 @@ structure «条件» where
 /-- 第五十四条の判断に必要な、処分とそれに付された条件に関する事実。 -/
 @[provision "54", situation]
 structure «第五十四条の事実» where
-  /-- 第一項: その処分の種類（この法律の規定による認可、承認又は認定。そのいずれでもない処分は none）。 -/
-  «処分の種類» : Ref «処分» → Option «処分の種類»
+  /-- 第一項: その処分がこの法律の規定による認可、承認又は認定であるか（認可等に当たるか）。 -/
+  «この法律の規定による認可、承認又は認定である» : Ref «処分» → Bool
+  /-- 第一項: その処分の種類（認可、承認又は認定の別。認可等である処分についてのみ読む。各号に当たる文言と
+  上の事実がこれを言うので、この欄自体は文言を持たない。）。 -/
+  «処分の種類» : Ref «処分» → «処分の種類»
   /-- 第一項: その条件を付し、又は変更した処分。 -/
   «条件を付した処分» : Ref «条件» → Ref «処分»
   /-- 第二項: その条件が認可等の趣旨に照らして必要最小限のものであるか（不確定概念）。 -/
   «認可等の趣旨に照らして必要最小限» : Ref «条件» → Bool
   /-- 第二項: その条件が認可等に係る事項の確実な実施を図るため必要最小限のものであるか（不確定概念）。 -/
   «確実な実施を図るため必要最小限» : Ref «条件» → Bool
-attribute [provision "54/1", term "認可、承認又は認定" en "authorization, approval or certification"] «銀行法».«第五十四条の事実».«処分の種類»
+attribute [provision "54/1", term "この法律の規定による認可、承認又は認定" en "is an authorization, approval or certification under this Act"] «銀行法».«第五十四条の事実».«この法律の規定による認可、承認又は認定である»
 attribute [provision "54/1", term "条件を付し" actor "内閣総理大臣"
     en "attach conditions (the disposition to which the condition is attached)"] «銀行法».«第五十四条の事実».«条件を付した処分»
 attribute [provision "54/2", term "認可等の趣旨に照らして" en "in light of the purpose of the authorization etc."] «銀行法».«第五十四条の事実».«認可等の趣旨に照らして必要最小限»
@@ -69,8 +74,7 @@ attribute [provision "54/2", term "認可等に係る事項の確実な実施を
 /-- 第一項: この法律の規定による認可、承認又は認定（「認可等」）である。 -/
 @[provision "54/1", term "この法律の規定による認可、承認又は認定（次項において「認可等」という" en "authorization, approval or certification under this Act (referred to as \"authorization etc.\" in the following paragraph)"]
 def «認可等» (w : «第五十四条の事実») (s : Ref «処分») : Prop :=
-  w.«処分の種類» s ∈ [some «処分の種類».«この法律の規定による認可»,
-    some «処分の種類».«この法律の規定による承認», some «処分の種類».«この法律の規定による認定»]
+  w.«この法律の規定による認可、承認又は認定である» s = true
 
 instance (w : «第五十四条の事実») (s : Ref «処分») : Decidable («認可等» w s) := by
   unfold «認可等»; infer_instance

@@ -48,7 +48,7 @@ structure «第五十七条の三の事実» extends «第四十九条の二の�
   /-- 当該公告が会社法の規定による公告であるとき、会社法第四百四十条第一項の規定による公告（計算書類の公告）で
   あるか（その場合に限り問う。）。 -/
   «第五十七条の三_会社法第四百四十条第一項の規定による公告である» : Ref «第五十七条の二の公告» → Bool
-attribute [provision "57_3/1", term "第四百四十条第一項の規定" en "the provision of Article 440(1) (whether the notice is under it)"] «銀行法».«第五十七条の三の事実».«第五十七条の三_会社法第四百四十条第一項の規定による公告である»
+attribute [provision "57_3/1", term "第四百四十条第一項の規定" context "同条中「第四百四十条第一項の規定」とあるのは" en "the provision of Article 440(1) (whether the notice is under it)"] «銀行法».«第五十七条の三の事実».«第五十七条の三_会社法第四百四十条第一項の規定による公告である»
 
 /-! ## 読み替えた会社法第九百四十一条 -/
 
@@ -64,7 +64,7 @@ structure «第五十七条の三の適用» where
 @[provision "57_3/1", applies "417AC0000000086:941"
     reading "第四百四十条第一項の規定"
       "第四百四十条第一項の規定並びに銀行法第十六条第一項、第二十条第四項及び第五十二条の二十八第三項の規定",
-    term "第四百四十条第一項の規定並びに銀行法第十六条第一項、第二十条第四項及び第五十二条の二十八第三項の規定" en "the provisions of Article 440(1) and Articles 16(1), 20(4) and 52-28(3) of the Banking Act"]
+    term "第四百四十条第一項の規定並びに銀行法第十六条第一項、第二十条第四項及び第五十二条の二十八第三項の規定" context "「第四百四十条第一項の規定並びに銀行法第十六条第一項、第二十条第四項及び第五十二条の二十八第三項の規定」とする" en "the provisions of Article 440(1) and Articles 16(1), 20(4) and 52-28(3) of the Banking Act"]
 def «第五十七条の三_除かれる公告» (w : «第五十七条の三の事実») («公告をする者» : Ref «民法».«人»)
     («公告» : Ref «第五十七条の二の公告») : Prop :=
   match w.«第五十七条の二_公告の根拠» «公告» with

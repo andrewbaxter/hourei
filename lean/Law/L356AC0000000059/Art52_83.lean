@@ -1,4 +1,5 @@
 import Horei
+import Law.L129AC0000000089.Art141
 import Law.L323AC0000000120.Organs
 import Law.L356AC0000000059.Art2
 import Law.L356AC0000000059.Art52_65
@@ -73,11 +74,22 @@ inductive «第五十二条の八十三_届出の別» where
   /-- 後段: 当該休止をした業務を再開する旨の届出。 -/
   | «再開する旨»
   deriving Repr, DecidableEq
-attribute [provision "52_83/2", term "その旨" en "that fact (that it has suspended)"] «銀行法».«第五十二条の八十三_届出の別».«休止をした旨»
-attribute [provision "52_83/2", term "同様とする" en "the same applies (notification of resumption)"] «銀行法».«第五十二条の八十三_届出の別».«再開する旨»
+attribute [provision "52_83/2", term "紛争解決等業務の全部又は一部の休止をした" en "(notification) that it has suspended all or part of the dispute resolution services"] «銀行法».«第五十二条の八十三_届出の別».«休止をした旨»
+attribute [provision "52_83/2", term "当該休止をした当該紛争解決等業務の全部又は一部を再開する" en "(notification) that it resumes all or part of the suspended services"] «銀行法».«第五十二条の八十三_届出の別».«再開する旨»
+
+/-- 第三項: 通知の別。前段の休止又は廃止をした旨の通知か、後段（同様とする）の再開する旨の通知か。 -/
+@[provision "52_83/3", term "通知し" en "notice (which of the two notices)"]
+inductive «第五十二条の八十三_通知の別» where
+  /-- 前段: 当該休止又は廃止をした旨の通知。 -/
+  | «休止又は廃止をした旨»
+  /-- 後段: 当該休止をした業務を再開する旨の通知。 -/
+  | «再開する旨»
+  deriving Repr, DecidableEq
+attribute [provision "52_83/3", term "当該休止又は廃止をした旨" en "that it has suspended or abolished"] «銀行法».«第五十二条の八十三_通知の別».«休止又は廃止をした旨»
+attribute [provision "52_83/3", term "当該休止をした当該紛争解決等業務の全部又は一部を再開する" en "that it resumes all or part of the suspended services"] «銀行法».«第五十二条の八十三_通知の別».«再開する旨»
 
 /-- 第一項: 指定紛争解決機関の紛争解決等業務の全部又は一部の一の休止又は廃止。 -/
-@[provision "52_83/3", term "休止又は廃止" en "suspension or abolition", entity]
+@[provision "52_83/3", term "休止又は廃止" en "suspension or abolition" context "当該休止又は廃止をした旨", entity]
 structure «第五十二条の八十三の休止又は廃止» where
   deriving Repr, DecidableEq
 
@@ -96,7 +108,7 @@ structure «第五十二条の八十三第三項の手続の事実» extends «�
   «第五十二条の八十三_受けている業務の委託» :
     («指定紛争解決機関» : Ref «民法».«人») → List (Ref «第五十二条の六十六の業務の委託»)
 attribute [provision "52_83/3", term "実施されていた" en "was being conducted"] «銀行法».«第五十二条の八十三第三項の手続の事実».«第五十二条の八十三_その日に実施されていた»
-attribute [provision "52_83/3", term "当事者" en "parties"] «銀行法».«第五十二条の八十三第三項の手続の事実».«第五十二条の八十三_手続の当事者»
+attribute [provision "52_83/3", term "当事者" en "parties" context "が実施されていた当事者"] «銀行法».«第五十二条の八十三第三項の手続の事実».«第五十二条の八十三_手続の当事者»
 attribute [provision "52_83/3", term "業務の委託を受けている" en "entrustments of services received"] «銀行法».«第五十二条の八十三第三項の手続の事実».«第五十二条の八十三_受けている業務の委託»
 
 /-- 第五十二条の八十三の判断に必要な、指定紛争解決機関の紛争解決等業務の休止又は廃止に関する事実。 -/
@@ -123,25 +135,21 @@ structure «第五十二条の八十三の休廃止の事実» extends «第五�
   «届出を直ちにした» : Ref «第五十二条の八十三の休止又は廃止» → («届出の別» : «第五十二条の八十三_届出の別») → Bool
   /-- 第二項・第三項: 休止をした業務を再開する日。再開しないときは none。休止である場合に限つて問う。 -/
   «休止をした紛争解決等業務を再開する日» : Ref «第五十二条の八十三の休止又は廃止» → Option Date
-  /-- 第三項前段: その休止又は廃止をした旨をその相手方に通知した日。通知していなければ none。 -/
-  «休止又は廃止をした旨を通知した日» :
-    («休止又は廃止» : Ref «第五十二条の八十三の休止又は廃止») → («通知の相手方» : Ref «民法».«人») →
-      Option Date
-  /-- 第三項後段: 再開する旨をその相手方に通知した日。通知していなければ none。 -/
-  «再開する旨を通知した日» :
-    («休止又は廃止» : Ref «第五十二条の八十三の休止又は廃止») → («通知の相手方» : Ref «民法».«人») →
-      Option Date
+  /-- 第三項: その休止又は廃止をした旨（通知の別が再開する旨のときは後段の再開する旨）をその相手方に通知した日。
+  通知していなければ none。 -/
+  «第五十二条の八十三_通知した日» :
+    («休止又は廃止» : Ref «第五十二条の八十三の休止又は廃止») → («通知の別» : «第五十二条の八十三_通知の別») →
+      («通知の相手方» : Ref «民法».«人») → Option Date
 attribute [provision "52_83/1", term "指定紛争解決機関" en "designated dispute resolution organization"] «銀行法».«第五十二条の八十三の休廃止の事実».«第五十二条の八十三_休止又は廃止をする機関»
 attribute [provision "52_83/3", term "休止若しくは廃止" en "suspension or abolition"] «銀行法».«第五十二条の八十三の休廃止の事実».«第五十二条の八十三_休廃止の別»
 attribute [provision "52_83/2", term "天災その他のやむを得ない理由" en "natural disaster or other unavoidable reason"] «銀行法».«第五十二条の八十三の休廃止の事実».«休止が天災その他のやむを得ない理由による»
-attribute [provision "52_83/3", term "休止又は廃止の日" en "date of suspension or abolition"] «銀行法».«第五十二条の八十三の休廃止の事実».«紛争解決等業務の休止又は廃止の日»
+attribute [provision "52_83/3", term "休止又は廃止の日" en "date of suspension or abolition" context "当該休止又は廃止の日から二週間以内"] «銀行法».«第五十二条の八十三の休廃止の事実».«紛争解決等業務の休止又は廃止の日»
 attribute [provision "52_83/1", term "内閣総理大臣の認可を受け" en "obtain the approval of the Prime Minister"] «銀行法».«第五十二条の八十三の休廃止の事実».«休止又は廃止の認可を受けた日»
 attribute [provision "52_83/2", term "内閣総理大臣に届け出" en "notify the Prime Minister"] «銀行法».«第五十二条の八十三の休廃止の事実».«その旨を届け出た日»
 attribute [provision "52_83/2", term "理由を付して" en "with the reasons attached"] «銀行法».«第五十二条の八十三の休廃止の事実».«届出に理由を付した»
 attribute [provision "52_83/2", term "直ちに" en "immediately"] «銀行法».«第五十二条の八十三の休廃止の事実».«届出を直ちにした»
 attribute [provision "52_83/2", term "当該紛争解決等業務の全部又は一部を再開する" en "resumes all or part of the dispute resolution services"] «銀行法».«第五十二条の八十三の休廃止の事実».«休止をした紛争解決等業務を再開する日»
-attribute [provision "52_83/3", term "当該休止又は廃止をした旨を通知し" en "notify that it has suspended or abolished"] «銀行法».«第五十二条の八十三の休廃止の事実».«休止又は廃止をした旨を通知した日»
-attribute [provision "52_83/3", term "同様とする" en "the same applies (date of the notice of resumption)"] «銀行法».«第五十二条の八十三の休廃止の事実».«再開する旨を通知した日»
+attribute [provision "52_83/3", term "通知し" en "notify (date of the notice of the given kind)"] «銀行法».«第五十二条の八十三の休廃止の事実».«第五十二条の八十三_通知した日»
 
 /-! ## 権限 -/
 
@@ -392,8 +400,10 @@ def «第五十二条の八十三_休廃止の通知義務» (w : «第五十二
       «第五十二条の八十三_通知の相手方» w «指定紛争解決機関» «休止又は廃止» «通知の相手方» then
     some { obligor := .person «指定紛争解決機関»
            owedTo := .person «通知の相手方»
-           deadline := Deadline.within (w.«紛争解決等業務の休止又は廃止の日» «休止又は廃止»)
-             «第五十二条の八十三_通知の期間» }
+           deadline := .between (w.«紛争解決等業務の休止又は廃止の日» «休止又は廃止»)
+             («民法».«期間の末日»
+               { «期間» := «第五十二条の八十三_通知の期間», «期間の初日» := w.«紛争解決等業務の休止又は廃止の日» «休止又は廃止»,
+                 «午前零時から始まる» := false }) }
   else none
 
 /-- 第三項前段: 休止又は廃止の通知義務が果たされている（状況の人のうち通知の相手方であるすべての者に期間内に
@@ -403,7 +413,7 @@ def «第五十二条の八十三_休廃止の通知義務を満たす» (w : «
     («指定紛争解決機関» : Ref «民法».«人») («休止又は廃止» : Ref «第五十二条の八十三の休止又は廃止») : Prop :=
   ∀ p ∈ w.«この状況の人»,
     ∀ d ∈ («第五十二条の八十三_休廃止の通知義務» w «指定紛争解決機関» «休止又は廃止» p).toList,
-      ∃ f ∈ (w.«休止又は廃止をした旨を通知した日» «休止又は廃止» p).toList, d.deadline.metBy f false = true
+      ∃ f ∈ (w.«第五十二条の八十三_通知した日» «休止又は廃止» .«休止又は廃止をした旨» p).toList, d.deadline.metBy f false = true
 
 instance (w : «第五十二条の八十三の休廃止の事実») (a : Ref «民法».«人»)
     (x : Ref «第五十二条の八十三の休止又は廃止») :
@@ -423,7 +433,8 @@ def «第五十二条の八十三_再開の通知義務» (w : «第五十二条
     | some r =>
       some { obligor := .person «指定紛争解決機関»
              owedTo := .person «通知の相手方»
-             deadline := Deadline.within r «第五十二条の八十三_通知の期間» }
+             deadline := .between r («民法».«期間の末日»
+               { «期間» := «第五十二条の八十三_通知の期間», «期間の初日» := r, «午前零時から始まる» := false }) }
     | none => none
   else none
 
@@ -433,7 +444,7 @@ def «第五十二条の八十三_再開の通知義務を満たす» (w : «第
     («指定紛争解決機関» : Ref «民法».«人») («休止又は廃止» : Ref «第五十二条の八十三の休止又は廃止») : Prop :=
   ∀ p ∈ w.«この状況の人»,
     ∀ d ∈ («第五十二条の八十三_再開の通知義務» w «指定紛争解決機関» «休止又は廃止» p).toList,
-      ∃ f ∈ (w.«再開する旨を通知した日» «休止又は廃止» p).toList, d.deadline.metBy f false = true
+      ∃ f ∈ (w.«第五十二条の八十三_通知した日» «休止又は廃止» .«再開する旨» p).toList, d.deadline.metBy f false = true
 
 instance (w : «第五十二条の八十三の休廃止の事実») (a : Ref «民法».«人»)
     (x : Ref «第五十二条の八十三の休止又は廃止») :

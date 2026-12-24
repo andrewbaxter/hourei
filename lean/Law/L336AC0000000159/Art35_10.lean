@@ -68,7 +68,7 @@ structure «第三十五条の十の事実» extends «第二十条の三».«�
   «第三十五条の十_当該事業年度の事業費» : Ref «第三十五条の八の事業年度» → Nat
   /-- 責任準備金として計上した額（円）。 -/
   «第三十五条の十_計上した責任準備金の額» : Ref «第三十五条の八の事業年度» → Nat
-attribute [provision "35_10/1", term "供託委託契約" en "deposit entrustment contracts (accepted as trustee)"] «割賦販売法».«第三十五条の十の事実».«第三十五条の十_受託した供託委託契約»
+attribute [provision "35_10/1", term "供託委託契約" context "まだ経過していない供託委託契約があるとき" en "deposit entrustment contracts (accepted as trustee)"] «割賦販売法».«第三十五条の十の事実».«第三十五条の十_受託した供託委託契約»
 attribute [provision "35_10/1/1", term "契約期間" en "contract period (its last day)"] «割賦販売法».«第三十五条の十の事実».«第三十五条の十_契約期間の末日»
 attribute [provision "35_10/1/1", term "まだ経過していない期間に対応する委託手数料の総額" en "total amount of commission fees corresponding to the unexpired period"] «割賦販売法».«第三十五条の十の事実».«第三十五条の十_未経過期間に対応する委託手数料の額»
 attribute [provision "35_10/1/2", term "受領した委託手数料" en "commission fees received (per contract, in the business year)"] «割賦販売法».«第三十五条の十の事実».«第三十五条の十_当該事業年度において受領した委託手数料の額»
@@ -130,7 +130,7 @@ def «当該事業年度において受領した委託手数料の総額» (w : 
 
 /-- 第二号: 当該委託手数料に係る供託委託契約である（指定受託機関が受託者として受託した有効な供託委託契約で、当該
 事業年度にその委託手数料を受領したもの）。 -/
-@[provision "35_10/1/2", term "当該委託手数料に係る供託委託契約"
+@[provision "35_10/1/2", term "当該委託手数料に係る供託委託契約" context "当該委託手数料に係る供託委託契約に基づいて供託した"
     en "deposit entrustment contract relating to the commission fees"]
 def «当該委託手数料に係る供託委託契約» (w : «第三十五条の十の事実») («指定受託機関» : Ref «民法».«人»)
     («事業年度» : Ref «第三十五条の八の事業年度») («供託委託契約» : Ref «第十八条の三».«第十八条の三の供託委託契約») :

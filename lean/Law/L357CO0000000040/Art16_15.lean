@@ -25,6 +25,6 @@ instrument "357CO0000000040" "357CO0000000040_20260525_507CO0000000244" "政令"
 
 /-- 第十六条の十五: 法第五十二条の六十二第一項第八号に規定する政令で定める割合は、三分の一とする。 -/
 @[provision "16_15/1", term "法第五十二条の六十二第一項第八号に規定する政令で定める割合は、三分の一とする" en "the ratio specified by Cabinet Order under Article 52-62(1)(viii) of the Act is one third", defines «銀行法».«政令で定める割合»]
-def «第十六条の十五_政令で定める割合» : Rat := 1 / 3
+def «第十六条の十五_政令で定める割合» (_ : Rat) : Rat := 1 / 3
 
 end «銀行法施行令»

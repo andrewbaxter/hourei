@@ -71,7 +71,6 @@ import Law.L336AC0000000159.Art35_3_2
   それぞれ限定する。）。
 -/
 
--- lint: allow party 35_3_3/2 本項の「購入者又は役務の提供を受ける者」は、これから個別信用購入あつせん関係受領契約を締結しようとする者（調査の対象）であり、締結された受領契約の購入者等を判断する第三十五条の三の十三の «受領契約の購入者等» は本項にない受領契約を読む。
 open Horei
 
 namespace «割賦販売法»
@@ -186,7 +185,7 @@ structure «個別支払可能見込額の調査の事実» extends «個別支�
   /-- 第四項: 記録の作成・保存が経済産業省令・内閣府令で定めるところによるものであるか（委任事項）。 -/
   «個別支払可能見込額の調査の記録の作成及び保存が府令で定めるところによる» : Ref «個別支払可能見込額の調査» → Bool
 attribute [provision "35_3_3/1", term "個別信用購入あつせん業者" en "the individual credit purchase intermediary (who investigates)"] «割賦販売法».«個別支払可能見込額の調査の事実».«個別支払可能見込額の調査をした者»
-attribute [provision "35_3_3/1", term "当該購入者又は当該役務の提供を受ける者" en "the purchaser or service recipient (whose amount is investigated)"] «割賦販売法».«個別支払可能見込額の調査の事実».«個別支払可能見込額の調査の対象»
+attribute [provision "35_3_3/1", term "当該購入者又は当該役務の提供を受ける者" context "その他の当該購入者又は当該役務の提供を受ける者の個別支払可能見込額" en "the purchaser or service recipient (whose amount is investigated)"] «割賦販売法».«個別支払可能見込額の調査の事実».«個別支払可能見込額の調査の対象»
 attribute [provision "35_3_3/2", term "主として自己の居住の用に供する住宅その他の経済産業省令・内閣府令で定める資産を譲渡し、又は担保に供することなく" "購入者又は役務の提供を受ける者が個別信用購入あつせんに係る購入又は受領の方法により購入しようとする商品若しくは指定権利の代金又は受領しようとする役務の対価に相当する額の支払に充てることができると見込まれる一年間当たりの額" en "annual amount expected to be available for payments without transferring or pledging specified assets (as obtained by the investigation)"] «割賦販売法».«個別支払可能見込額の調査の事実».«個別支払可能見込額の調査により得られた支払に充てることができる金銭の見込額»
 attribute [provision "35_3_3/2", term "生活維持費に充てるべき金銭" en "money to be applied to living expenses (as obtained by the investigation)"] «割賦販売法».«個別支払可能見込額の調査の事実».«個別支払可能見込額の調査により得られた生活維持費の額»
 attribute [provision "35_3_3/3", term "使用し" en "used (the information used in the investigation)"] «割賦販売法».«個別支払可能見込額の調査の事実».«個別支払可能見込額の調査において使用した信用情報»

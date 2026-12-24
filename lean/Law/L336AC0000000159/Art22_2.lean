@@ -126,7 +126,7 @@ instance (w : «第二十二条の二の事実») (g : Ref «第十六条».«�
   unfold «有価証券をもつて供託している»; infer_instance
 
 /-- 許可割賦販売業者が自ら供託した保証金である（その者がした供託で、供託委託契約によるものでない。）。 -/
-@[provision "22_2/1", term "許可割賦販売業者" en "licensed instalment seller (that made the deposit itself)"]
+@[provision "22_2/1", term "許可割賦販売業者" context "許可割賦販売業者又は供託委託契約の受託者は" en "licensed instalment seller (that made the deposit itself)"]
 def «許可割賦販売業者が供託した» (w : «第二十二条の二の事実») («許可割賦販売業者» : Ref «民法».«人»)
     («供託» : Ref «第十六条».«営業保証金の供託») : Prop :=
   «供託» ∈ w.«第十六条_した供託» «許可割賦販売業者» ∧ (w.«第二十二条の二_供託委託契約» «供託»).isNone = true

@@ -62,6 +62,12 @@ structure «第十九条_約款の変更» where
 structure «第十九条第三項の命令» where
   deriving Repr, DecidableEq
 
+/-- 第四項: 第十二条第二項及び第三項の規定は第一項の規定による変更の届出をする場合に、同条第二項の規定は第二項の
+規定による変更の届出をする場合に準用する（一の準用の文。二つの準用の定義はこの中に入る。）。 -/
+@[provision "19/4", term "第十二条第二項及び第三項の規定は第一項の規定による変更の届出をする場合に、同条第二項の規定は第二項の規定による変更の届出をする場合に準用する" en "Article 12(2) and (3) apply mutatis mutandis to the notification of changes under paragraph (1), and Article 12(2) to the notification of changes under paragraph (2)", entity]
+structure «第十九条第四項の準用» where
+  deriving Repr, DecidableEq
+
 /-- 第十九条の判断に必要な、許可割賦販売業者とその変更・約款の変更・命令に関する事実（人ごと、変更ごと、命令
 ごと）。添付書類は第十二条、約款とその基準への適合は第十五条、届出を受ける行政機関は第四十八条の事実による。 -/
 @[provision "19", situation]
@@ -90,11 +96,11 @@ structure «第十九条の事実» extends «第十二条».«第十二条の�
 attribute [provision "19/1", term "第十二条第一項各号に掲げる事項について変更があつた" en "there has been a change in the matters listed in the items of Article 12(1)"] «割賦販売法».«第十九条».«第十九条の事実».«第十九条_あつた変更»
 attribute [provision "19/1", term "その旨を経済産業大臣に届け出" en "notify the Minister of Economy, Trade and Industry to that effect"] «割賦販売法».«第十九条».«第十九条の事実».«第十九条_変更の届出の日»
 attribute [provision "19/1", term "遅滞なく、その旨を経済産業大臣に届け出" en "notify the Minister of Economy, Trade and Industry to that effect without delay" status "open"] «割賦販売法».«第十九条».«第十九条の事実».«第十九条_変更を遅滞なく届け出た»
-attribute [provision "19/4", term "第十二条第二項及び第三項の規定は第一項の規定による変更の届出をする場合に" en "documents attached when making the notification of changes under paragraph (1), to which Article 12(2) and (3) apply"] «割賦販売法».«第十九条».«第十九条の事実».«第十九条_変更の届出の添付書類»
+attribute [provision "19/4", term "第一項の規定による変更の届出" en "documents attached to the notification of changes under paragraph (1)"] «割賦販売法».«第十九条».«第十九条の事実».«第十九条_変更の届出の添付書類»
 attribute [provision "19/2", term "前払式割賦販売契約約款を変更しようとするとき" en "when it intends to change the prepaid installment sale contract terms"] «割賦販売法».«第十九条».«第十九条の事実».«第十九条_しようとする約款の変更»
 attribute [provision "19/2", term "その旨を経済産業大臣に届け出" en "notify the Minister of Economy, Trade and Industry to that effect"] «割賦販売法».«第十九条».«第十九条の事実».«第十九条_約款の変更の届出の日»
 attribute [provision "19/2", term "変更" en "change"] «割賦販売法».«第十九条».«第十九条の事実».«第十九条_約款の変更の日»
-attribute [provision "19/4", term "同条第二項の規定は第二項の規定による変更の届出をする場合に準用する" en "documents attached when making the notification of changes under paragraph (2), to which Article 12(2) applies mutatis mutandis"] «割賦販売法».«第十九条».«第十九条の事実».«第十九条_約款の変更の届出の添付書類»
+attribute [provision "19/4", term "第二項の規定による変更の届出" en "documents attached to the notification of changes under paragraph (2)"] «割賦販売法».«第十九条».«第十九条の事実».«第十九条_約款の変更の届出の添付書類»
 attribute [provision "19/3", term "変更後の前払式割賦販売契約約款" en "contract terms after the change"] «割賦販売法».«第十九条».«第十九条の事実».«第十九条_変更後の約款»
 attribute [provision "19/3", term "当該許可割賦販売業者に対し" en "to the licensed installment seller concerned"] «割賦販売法».«第十九条».«第十九条の事実».«第十九条_受けた第三項の命令»
 

@@ -1,5 +1,6 @@
 import Horei
 import Law.L129AC0000000089.Persons
+import Law.L129AC0000000089.Art141
 import Law.L356AC0000000059.Art2
 import Law.L356AC0000000059.Art59
 
@@ -51,15 +52,14 @@ import Law.L356AC0000000059.Art59
   外国の会社であること）と、各号の変更をしようとすることの事実で判断する。
 * 第七項・第十三項・第十五項の準用は、文全体を項の準用（属性のない実体）とし、`applies` を持つ義務がその中に
   入る。第二項の柱書（用語の意義）も同様に一の実体とする。
+* 第一項第二号から第四号の二まで・第二項各号の「内閣府令で定める業務」は業務（`Ref «業務»`）ごとの委任事項とし
+  （その銀行を参照する号は `(«銀行» : Ref 人) → Ref «業務» → Bool`）、「専ら…営む」「…のために営む」の量化は
+  本条が `«営む業務»` の一覧の上で行う。第十二号から第十四号までの内閣府令で定める会社の該当性は判断の日に
+  よるので、該当性の事実と、子会社対象会社・各号の会社及びそれらを読む定義は最後に
+  `(«判断の日» : Date)` を取る（文に日のない参加者は引数。義務は状況の日（子会社としようとする日・子会社と
+  なつた日 …）を結ぶ。）。
 -/
 
--- lint: allow reference 16_2/1/2_2 「同条第二項」は資金決済に関する法律第二条第二項（資金移動業）を指し、本条第二項ではない。
--- lint: allow reference 16_2/2/1 第二項第一号の従属業務は内閣府令で定める業務の類型であり、第一項第二号から第十号までの会社の該当性は府令の定めに含まれる（委任事項として入力に含めて問う）。
--- lint: allow party 16_2/4 「内閣府令で定める会社」は第一項第十五号に掲げる会社のうち内閣府令で除かれるもの（«基準議決権数で判断する第十五号に掲げる会社» が «第四項の内閣府令で定める会社に該当する» で問う委任事項）であり、第十三条第二項の子会社から除かれる内閣府令で定める会社とは別の委任である。
--- lint: allow party 16_2/5 「前項に規定する内閣府令で定める会社」は第四項の第一項第十五号に掲げる会社から除かれる会社（«基準議決権数で判断する第十五号に掲げる会社» の除外）を指し、第十三条第二項の内閣府令で定める会社ではない。
--- lint: allow party 16_2/16 「第一項第十五号に掲げる会社（内閣府令で定める会社を除く。）」は第四項と同じ第十五号の会社からの除外（«基準議決権数で判断する第十五号に掲げる会社»）であり、第十三条第二項の内閣府令で定める会社ではない。
--- lint: allow party 16_2/3 「当該銀行の子会社」は第二条第八項の «子会社» で判断している。提示された «第一号の要件» は施行令第四条の二の特定関係者の要件であり、下位法令の定義で本法から呼べず、本項の子会社の意味でもない。
--- lint: allow party 16_2/12 「当該銀行の子会社」は第二条第八項の «子会社» で判断している。提示された «第一号の要件» は施行令第四条の二の特定関係者の要件であり、下位法令の定義で本法から呼べず、本項の子会社の意味でもない。
 
 open Horei
 
@@ -70,7 +70,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第一項第四号イ〜ニ: 金融商品仲介業として営む一の行為が、イからニまでのどの行為に当たるか。 -/
-@[provision "16_2/1/4", term "行為" en "act"]
+@[provision "16_2/1/4", term "行為" context "次に掲げる行為のいずれかを営む業務" en "act"]
 structure «金融商品仲介業の行為» where
   /-- イ: 金融商品取引法第二条第十一項第一号に掲げる行為であるか。 -/
   «第二条第十一項第一号に掲げる行為» : Bool
@@ -87,7 +87,7 @@ attribute [provision "16_2/1/4/3", term "金融商品取引法第二十八条第
 attribute [provision "16_2/1/4/4", term "金融商品取引法第二条第十一項第三号に掲げる行為" en "act listed in Article 2(11)(iii) of the Financial Instruments and Exchange Act"] «銀行法».«金融商品仲介業の行為».«第二条第十一項第三号に掲げる行為»
 
 /-- 第一項第四号の二イ〜ハ: 有価証券等仲介業務として行う一の行為が、イからハまでのどの行為に当たるか。 -/
-@[provision "16_2/1/4_2", term "行為" en "act"]
+@[provision "16_2/1/4_2", term "行為" context "次に掲げる行為のいずれかを行う業務" en "act"]
 structure «有価証券等仲介業務の行為» where
   /-- イ: 金融サービスの提供及び利用環境の整備等に関する法律第十一条第四項第一号に掲げる行為であるか。 -/
   «第十一条第四項第一号に掲げる行為» : Bool
@@ -110,46 +110,19 @@ attribute [provision "16_2/1/4_2/2", term "前号ロ又はハに掲げる行為"
     entity]
 structure «第十六条の二第二項の用語の意義» where
   deriving Repr, DecidableEq
-
-/-- 会社の営む一の業務（その会社の事実が挙げる。他の人を含まない。）。第二項各号・第四項の内閣府令で定める業務に
-当たるかを業務ごとに問う（委任事項）。 -/
-@[provision "16_2/2/1", term "会社の営む業務" en "business conducted by a company"]
-structure «会社の営む業務» where
-  /-- 第二項第一号: 銀行又は第一項第二号から第十号までに掲げる会社の営む業務に従属する業務として内閣府令で
-  定めるものに当たるか。 -/
-  «従属する業務として内閣府令で定めるもの» : Bool
-  /-- 第二項第二号: 銀行業、有価証券関連業、保険業又は信託業に付随し、又は関連する業務として内閣府令で定める
-  ものに当たるか。 -/
-  «付随し又は関連する業務として内閣府令で定めるもの» : Bool
-  /-- 第二項第三号: 専ら有価証券関連業に付随し、又は関連する業務として内閣府令で定めるものに当たるか。 -/
-  «専ら有価証券関連業に付随し又は関連する業務として内閣府令で定めるもの» : Bool
-  /-- 第二項第四号: 専ら保険業に付随し、又は関連する業務として内閣府令で定めるものに当たるか。 -/
-  «専ら保険業に付随し又は関連する業務として内閣府令で定めるもの» : Bool
-  /-- 第二項第五号: 専ら信託業に付随し、又は関連する業務として内閣府令で定めるものに当たるか。 -/
-  «専ら信託業に付随し又は関連する業務として内閣府令で定めるもの» : Bool
-  /-- 第四項: 銀行業に付随し、又は関連する業務として内閣府令で定めるものに当たるか。 -/
-  «銀行業に付随し又は関連する業務として内閣府令で定めるものに該当する» : Bool
-  deriving Repr, DecidableEq
-attribute [provision "16_2/2/1", term "銀行又は前項第二号から第十号までに掲げる会社の営む業務に従属する業務として内閣府令で定めるもの" en "business specified by Cabinet Office Order as subordinate to the business of a bank or a company listed in items (ii) to (x) of the preceding paragraph" status "delegated"] «銀行法».«会社の営む業務».«従属する業務として内閣府令で定めるもの»
-attribute [provision "16_2/2/2", term "銀行業、有価証券関連業、保険業又は信託業に付随し、又は関連する業務として内閣府令で定めるもの" en "business specified by Cabinet Office Order as incidental or related to banking, securities-related business, insurance business or trust business" status "delegated"] «銀行法».«会社の営む業務».«付随し又は関連する業務として内閣府令で定めるもの»
-attribute [provision "16_2/2/3", term "専ら有価証券関連業に付随し、又は関連する業務として内閣府令で定めるもの" en "business specified by Cabinet Office Order as exclusively incidental or related to securities-related business" status "delegated"] «銀行法».«会社の営む業務».«専ら有価証券関連業に付随し又は関連する業務として内閣府令で定めるもの»
-attribute [provision "16_2/2/4", term "専ら保険業に付随し、又は関連する業務として内閣府令で定めるもの" en "business specified by Cabinet Office Order as exclusively incidental or related to insurance business" status "delegated"] «銀行法».«会社の営む業務».«専ら保険業に付随し又は関連する業務として内閣府令で定めるもの»
-attribute [provision "16_2/2/5", term "専ら信託業に付随し、又は関連する業務として内閣府令で定めるもの" en "business specified by Cabinet Office Order as exclusively incidental or related to trust business" status "delegated"] «銀行法».«会社の営む業務».«専ら信託業に付随し又は関連する業務として内閣府令で定めるもの»
-attribute [provision "16_2/4", term "銀行業に付随し、若しくは関連する業務として内閣府令で定めるもの" en "business specified by Cabinet Office Order as incidental or related to banking" status "delegated"] «銀行法».«会社の営む業務».«銀行業に付随し又は関連する業務として内閣府令で定めるものに該当する»
-
 /-- 第三項・第五項・第十二項: 会社が銀行の子会社となつた事由の別。 -/
-@[provision "16_2/3", term "事由" en "ground"]
+@[provision "16_2/3", term "事由" context "事由により当該銀行の子会社となる" en "ground"]
 inductive «子会社となつた事由の別» where
   /-- 銀行又はその子会社の担保権の実行による株式等の取得。 -/
   | «担保権の実行による株式等の取得»
   /-- 銀行又はその子会社による第一項第十二号から第十四号までに掲げる会社の株式等の取得。 -/
   | «第十二号から第十四号までに掲げる会社の株式等の取得»
-  /-- その他の事由（内閣府令で定める事由に当たるかは別に問う。銀行が子会社としようとして子会社とした場合を含む。）。 -/
+  /-- その他内閣府令で定める事由（各項が定める内閣府令の事由に当たるかは、その項の委任事項の事実で別に問う。銀行が子会社としようとして子会社とした場合もこの別とし、委任事項の事実が偽となる。）。 -/
   | «その他の事由»
   deriving Repr, DecidableEq
 attribute [provision "16_2/3", term "銀行又はその子会社の担保権の実行による株式等の取得" en "acquisition of shares, etc. through the enforcement of a security interest by the bank or its subsidiary"] «銀行法».«子会社となつた事由の別».«担保権の実行による株式等の取得»
-attribute [provision "16_2/3", term "銀行又はその子会社による同項第十二号から第十四号までに掲げる会社の株式等の取得" en "acquisition by the bank or its subsidiary of shares, etc. of a company listed in items (xii) to (xiv) of that paragraph"] «銀行法».«子会社となつた事由の別».«第十二号から第十四号までに掲げる会社の株式等の取得»
-attribute [provision "16_2/3", term "その他" en "other (grounds)"] «銀行法».«子会社となつた事由の別».«その他の事由»
+attribute [provision "16_2/3", term "銀行又はその子会社による同項第十二号から第十四号までに掲げる会社の株式等の取得" context "銀行又はその子会社による同項第十二号から第十四号までに掲げる会社の株式等の取得その他内閣府令で定める事由により" en "acquisition by the bank or its subsidiary of shares, etc. of a company listed in items (xii) to (xiv) of that paragraph"] «銀行法».«子会社となつた事由の別».«第十二号から第十四号までに掲げる会社の株式等の取得»
+attribute [provision "16_2/3", term "その他内閣府令で定める事由" context "その他内閣府令で定める事由により" en "other grounds specified by Cabinet Office Order"] «銀行法».«子会社となつた事由の別».«その他の事由»
 
 /-- 第十六条の二の判断に必要な事実。会社だけについての事実は会社の
 事実、銀行とその会社の間の事実は二人の事実とする。銀行、会社、子会社、持株会社の判断は第二条の事実
@@ -160,28 +133,36 @@ structure «第十六条の二の事実» extends «持株会社の事実», «�
   «長期信用銀行である» : Ref «民法».«人» → Bool
   /-- 第二号の二: 資金決済に関する法律第二条第三項に規定する資金移動業者であるか。 -/
   «資金移動業者である» : Ref «民法».«人» → Bool
-  /-- 第二号の二: 資金移動業その他内閣府令で定める業務を専ら営むか（委任事項）。 -/
-  «資金移動業その他内閣府令で定める業務を専ら営む» : Ref «民法».«人» → Bool
+  /-- 第二号の二: その業務が資金移動業であるか。 -/
+  «資金移動業である» : Ref «業務» → Bool
+  /-- 第二号の二: その業務が、当該銀行について、資金移動業のほかその他内閣府令で定める業務に当たるか（委任事項）。 -/
+  «第二号の二の内閣府令で定める業務に該当する» : («銀行» : Ref «民法».«人») → Ref «業務» → Bool
   /-- 第三号: 金融商品取引法第二条第九項に規定する金融商品取引業者であるか。 -/
   «金融商品取引業者である» : Ref «民法».«人» → Bool
-  /-- 第三号: 有価証券関連業のほか、金融商品取引法第三十五条第一項第一号から第八号までに掲げる
-  行為を行う業務その他の内閣府令で定める業務を専ら営むか（委任事項）。 -/
-  «有価証券関連業のほか内閣府令で定める業務を専ら営む» : Ref «民法».«人» → Bool
+  /-- 第三号: その業務が有価証券関連業であるか。 -/
+  «有価証券関連業である» : Ref «業務» → Bool
+  /-- 第三号: その業務が、当該銀行について、金融商品取引法第三十五条第一項第一号から第八号までに掲げる
+  行為を行う業務その他の内閣府令で定める業務に当たるか（委任事項）。 -/
+  «第三号の内閣府令で定める業務に該当する» : («銀行» : Ref «民法».«人») → Ref «業務» → Bool
   /-- 第四号: 金融商品取引法第二条第十二項に規定する金融商品仲介業者であるか。 -/
   «金融商品仲介業者である» : Ref «民法».«人» → Bool
   /-- 第四号: 金融商品仲介業として営む行為（すべてを挙げる。）。 -/
   «金融商品仲介業として営む行為» : Ref «民法».«人» → List «金融商品仲介業の行為»
-  /-- 第四号: 金融商品仲介業のほか、金融商品仲介業に付随する業務その他の内閣府令で定める業務を
-  専ら営むか（委任事項）。 -/
-  «金融商品仲介業のほか内閣府令で定める業務を専ら営む» : Ref «民法».«人» → Bool
+  /-- 第四号: その業務が金融商品仲介業であるか。 -/
+  «金融商品仲介業である» : Ref «業務» → Bool
+  /-- 第四号: その業務が、当該銀行について、金融商品仲介業に付随する業務その他の内閣府令で定める業務に
+  当たるか（委任事項）。 -/
+  «第四号の内閣府令で定める業務に該当する» : («銀行» : Ref «民法».«人») → Ref «業務» → Bool
   /-- 第四号の二: 金融サービスの提供及び利用環境の整備等に関する法律第十一条第六項に規定する
   金融サービス仲介業者であるか。 -/
   «金融サービス仲介業者である» : Ref «民法».«人» → Bool
   /-- 第四号の二: 有価証券等仲介業務として行う行為（すべてを挙げる。）。 -/
   «有価証券等仲介業務として行う行為» : Ref «民法».«人» → List «有価証券等仲介業務の行為»
-  /-- 第四号の二: 有価証券等仲介業務のほか、有価証券等仲介業務に付随する業務その他の内閣府令で
-  定める業務を専ら営むか（委任事項）。 -/
-  «有価証券等仲介業務のほか内閣府令で定める業務を専ら営む» : Ref «民法».«人» → Bool
+  /-- 第四号の二: その業務が有価証券等仲介業務であるか。 -/
+  «有価証券等仲介業務である» : Ref «業務» → Bool
+  /-- 第四号の二: その業務が、当該銀行について、有価証券等仲介業務に付随する業務その他の内閣府令で定める
+  業務に当たるか（委任事項）。 -/
+  «第四号の二の内閣府令で定める業務に該当する» : («銀行» : Ref «民法».«人») → Ref «業務» → Bool
   /-- 第五号: 保険業法第二条第二項に規定する保険会社であるか。 -/
   «保険会社である» : Ref «民法».«人» → Bool
   /-- 第五号の二: 保険業法第二条第十八項に規定する少額短期保険業者であるか。 -/
@@ -198,31 +179,52 @@ structure «第十六条の二の事実» extends «持株会社の事実», «�
   «保険業を営む» : Ref «民法».«人» → Bool
   /-- 第十号: 信託業（信託業法第二条第一項）を営むか。 -/
   «信託業を営む» : Ref «民法».«人» → Bool
-  /-- 第十一号・第四項: その会社の営む業務（すべてを挙げる。）。 -/
-  «営む業務» : Ref «民法».«人» → List «会社の営む業務»
-  /-- 第十一号括弧書: その会社が、イに掲げる業務を、当該銀行、その子会社（第一号から第二号の二まで及び第七号に
-  掲げる会社に限る。）その他これらに類する者として内閣府令で定めるものの営む業務のために営んでいるか。 -/
-  «銀行その他内閣府令で定めるものの営む業務のために営んでいる» :
-    («銀行» : Ref «民法».«人») → («会社» : Ref «民法».«人») → Bool
+  /-- 第十一号・第四項: その会社の営む業務（法第二条の実体 `«業務»`。すべてを挙げる。）。 -/
+  «営む業務» : Ref «民法».«人» → List (Ref «業務»)
+  /-- 第二項第一号: その業務が、銀行又は第一項第二号から第十号までに掲げる会社の営む業務に従属する業務として
+  内閣府令で定めるものに当たるか（委任事項）。 -/
+  «従属する業務として内閣府令で定めるもの» : Ref «業務» → Bool
+  /-- 第二項第二号: その業務が、銀行業、有価証券関連業、保険業又は信託業に付随し、又は関連する業務として内閣府令で
+  定めるものに当たるか（委任事項）。 -/
+  «付随し又は関連する業務として内閣府令で定めるもの» : Ref «業務» → Bool
+  /-- 第二項第三号: その業務が、専ら有価証券関連業に付随し、又は関連する業務として内閣府令で定めるものに当たるか
+  （委任事項）。 -/
+  «専ら有価証券関連業に付随し又は関連する業務として内閣府令で定めるもの» : Ref «業務» → Bool
+  /-- 第二項第四号: その業務が、専ら保険業に付随し、又は関連する業務として内閣府令で定めるものに当たるか（委任事項）。 -/
+  «専ら保険業に付随し又は関連する業務として内閣府令で定めるもの» : Ref «業務» → Bool
+  /-- 第二項第五号: その業務が、専ら信託業に付随し、又は関連する業務として内閣府令で定めるものに当たるか（委任事項）。 -/
+  «専ら信託業に付随し又は関連する業務として内閣府令で定めるもの» : Ref «業務» → Bool
+  /-- 第四項: その業務が、銀行業に付随し、又は関連する業務として内閣府令で定めるものに当たるか（委任事項）。 -/
+  «銀行業に付随し又は関連する業務として内閣府令で定めるものに該当する» : Ref «業務» → Bool
+  /-- 第十一号括弧書: その会社が、その業務を、その者の営む業務のために営んでいる相手（すべてを挙げる。）。 -/
+  «その営む業務のためにその業務を営んでいる者» : («会社» : Ref «民法».«人») → List (Ref «民法».«人»)
+  /-- 第十一号括弧書: その者が、当該銀行及びその子会社に類する者として内閣府令で定めるものに当たるか（委任事項。
+  当該銀行について問う。）。 -/
+  «これらに類する者として内閣府令で定めるものに該当する» :
+    («銀行» : Ref «民法».«人») → («者» : Ref «民法».«人») → Bool
   /-- 第十二号: 前号に掲げる会社で内閣府令で定めるもの（特定子会社）に該当するか（委任事項）。 -/
   «特定子会社として内閣府令で定めるものに該当する» : Ref «民法».«人» → Bool
   /-- 第十二号: 新たな事業分野を開拓する会社として内閣府令で定める会社に該当するか（委任事項）。 -/
-  «新たな事業分野を開拓する会社として内閣府令で定める会社に該当する» : Ref «民法».«人» → Bool
+  «新たな事業分野を開拓する会社として内閣府令で定める会社に該当する» :
+    («銀行» «会社» : Ref «民法».«人») → («判断の日» : Date) → Bool
   /-- 第十三号: 経営の向上に相当程度寄与すると認められる新たな事業活動を行う会社として内閣府令で
   定める会社に該当するか（委任事項）。 -/
-  «経営の向上に寄与する新たな事業活動を行う会社として内閣府令で定める会社に該当する» : Ref «民法».«人» → Bool
+  «経営の向上に寄与する新たな事業活動を行う会社として内閣府令で定める会社に該当する» :
+    («銀行» «会社» : Ref «民法».«人») → («判断の日» : Date) → Bool
   /-- 第十三号括弧書: その事業に係る計画又は当該計画に基づく措置について内閣府令で定める要件に
   該当するか（委任事項）。 -/
-  «事業に係る計画又は措置が内閣府令で定める要件に該当する» : Ref «民法».«人» → Bool
+  «事業に係る計画又は措置が内閣府令で定める要件に該当する» :
+    («銀行» «会社» : Ref «民法».«人») → («判断の日» : Date) → Bool
   /-- 第十四号: 地域の活性化に資すると認められる事業活動を行う会社として内閣府令で定める会社に
   該当するか（委任事項）。 -/
-  «地域の活性化に資する事業活動を行う会社として内閣府令で定める会社に該当する» : Ref «民法».«人» → Bool
+  «地域の活性化に資する事業活動を行う会社として内閣府令で定める会社に該当する» :
+    («銀行» «会社» : Ref «民法».«人») → («判断の日» : Date) → Bool
   /-- 第十五号: その会社が、情報通信技術その他の技術を活用した当該銀行の営む銀行業の高度化若しくは当該銀行の
   利用者の利便の向上に資する業務若しくは地域の活性化、産業の生産性の向上その他の持続可能な社会の
   構築に資する業務又はこれらに資すると見込まれる業務を営むか（判断を要する事項）。 -/
   «銀行業の高度化等に資する業務を営む» : («銀行» : Ref «民法».«人») → («会社» : Ref «民法».«人») → Bool
   /-- 第十六号: 持株会社で内閣府令で定めるものに該当するか（委任事項）。 -/
-  «第十六号の内閣府令で定める持株会社に該当する» : Ref «民法».«人» → Bool
+  «第十六号の内閣府令で定める持株会社に該当する» : («銀行» «会社» : Ref «民法».«人») → Bool
   /-- 第十六号: 持株会社になることを予定している会社であるか。 -/
   «持株会社になることを予定している» : Ref «民法».«人» → Bool
   /-- 第六項・第十七号: 外国の会社であつて、持株会社と同種のもの又は持株会社に類似するものであるか。 -/
@@ -230,11 +232,11 @@ structure «第十六条の二の事実» extends «持株会社の事実», «�
   /-- 第十七号: 持株会社と同種のもの又は持株会社に類似するものになることを予定している会社であるか。 -/
   «持株会社と同種又は類似のものになることを予定している» : Ref «民法».«人» → Bool
   /-- 第四項・第五項: 第一項第十五号に掲げる会社のうち内閣府令で定める会社に該当するか（委任事項）。 -/
-  «第四項の内閣府令で定める会社に該当する» : Ref «民法».«人» → Bool
+  «第四項の内閣府令で定める会社に該当する» : («銀行» «会社» : Ref «民法».«人») → Bool
   /-- 第十三項: その業務により当該銀行又は第一項第十五号に掲げる会社の業務に係る顧客の利益が不当に
   害される著しいおそれがあると認められないことその他の要件を満たす会社として内閣府令で定める会社に
   該当するか（委任事項）。 -/
-  «第十三項の内閣府令で定める会社に該当する» : Ref «民法».«人» → Bool
+  «第十三項の内閣府令で定める会社に該当する» : («銀行» «会社» : Ref «民法».«人») → Bool
   /-- 第六項: 金融関連業務のうち内閣府令で定めるものを主として営むか（委任事項）。 -/
   «内閣府令で定める金融関連業務を主として営む» : Ref «民法».«人» → Bool
   /-- 第三項・第五項・第六項・第十二項: その会社が当該銀行の子会社となつた日。子会社となつていなければ none。 -/
@@ -332,15 +334,25 @@ structure «第十六条の二の事実» extends «持株会社の事実», «�
   «第十六項の認可を受けた» : («銀行» : Ref «民法».«人») → («会社» : Ref «民法».«人») → Bool
 attribute [provision "16_2/1/2", term "長期信用銀行" en "is a long-term credit bank"] «銀行法».«第十六条の二の事実».«長期信用銀行である»
 attribute [provision "16_2/1/2_2", term "資金決済に関する法律（平成二十一年法律第五十九号）第二条第三項（定義）に規定する資金移動業者" en "is a funds transfer service provider prescribed in Article 2(3) of the Payment Services Act"] «銀行法».«第十六条の二の事実».«資金移動業者である»
-attribute [provision "16_2/1/2_2", term "資金移動業（同条第二項に規定する資金移動業をいう。）その他内閣府令で定める業務を専ら営む" en "exclusively conducts funds transfer business or other business specified by Cabinet Office Order" status "delegated"] «銀行法».«第十六条の二の事実».«資金移動業その他内閣府令で定める業務を専ら営む»
 attribute [provision "16_2/1/3", term "金融商品取引業者" en "is a financial instruments business operator"] «銀行法».«第十六条の二の事実».«金融商品取引業者である»
-attribute [provision "16_2/1/3", term "有価証券関連業（金融商品取引法第二十八条第八項（通則）に規定する有価証券関連業をいう。以下同じ。）のほか、同法第三十五条第一項第一号から第八号まで（第一種金融商品取引業又は投資運用業を行う者の業務の範囲）に掲げる行為を行う業務その他の内閣府令で定める業務を専ら営む" en "exclusively conducts securities-related business and, in addition, business of conducting the acts listed in Article 35(1)(i) to (viii) of that Act or other business specified by Cabinet Office Order" status "delegated"] «銀行法».«第十六条の二の事実».«有価証券関連業のほか内閣府令で定める業務を専ら営む»
 attribute [provision "16_2/1/4", term "金融商品取引法第二条第十二項（定義）に規定する金融商品仲介業者" en "is a financial instruments intermediary service provider prescribed in Article 2(12) of the Financial Instruments and Exchange Act"] «銀行法».«第十六条の二の事実».«金融商品仲介業者である»
-attribute [provision "16_2/1/4", term "金融商品仲介業（同条第十一項に規定する金融商品仲介業をいい、次に掲げる行為のいずれかを営む業務に係るものに限る。以下この号において同じ。）" en "acts conducted in its financial instruments intermediary service (limited to business of conducting any of the following acts)"] «銀行法».«第十六条の二の事実».«金融商品仲介業として営む行為»
-attribute [provision "16_2/1/4", term "金融商品仲介業に付随する業務その他の内閣府令で定める業務を専ら営む" en "exclusively conducts business incidental to financial instruments intermediary service or other business specified by Cabinet Office Order" status "delegated"] «銀行法».«第十六条の二の事実».«金融商品仲介業のほか内閣府令で定める業務を専ら営む»
+attribute [provision "16_2/1/4", term "次に掲げる行為のいずれかを営む業務に係るものに限る" en "acts it conducts in its financial instruments intermediary service (limited to business of conducting any of the following acts)"] «銀行法».«第十六条の二の事実».«金融商品仲介業として営む行為»
 attribute [provision "16_2/1/4_2", term "金融サービスの提供及び利用環境の整備等に関する法律（平成十二年法律第百一号）第十一条第六項（定義）に規定する金融サービス仲介業者" en "is a financial service intermediary prescribed in Article 11(6) of the Act on the Provision of Financial Services"] «銀行法».«第十六条の二の事実».«金融サービス仲介業者である»
-attribute [provision "16_2/1/4_2", term "有価証券等仲介業務（同条第四項に規定する有価証券等仲介業務をいい、次に掲げる行為のいずれかを行う業務に係るものに限る。以下この号において同じ。）" en "acts conducted in its securities, etc. intermediary business (limited to business of conducting any of the following acts)"] «銀行法».«第十六条の二の事実».«有価証券等仲介業務として行う行為»
-attribute [provision "16_2/1/4_2", term "有価証券等仲介業務に付随する業務その他の内閣府令で定める業務を専ら営む" en "exclusively conducts business incidental to securities, etc. intermediary business or other business specified by Cabinet Office Order" status "delegated"] «銀行法».«第十六条の二の事実».«有価証券等仲介業務のほか内閣府令で定める業務を専ら営む»
+attribute [provision "16_2/1/4_2", term "次に掲げる行為のいずれかを行う業務に係るものに限る" en "acts it conducts in its securities, etc. intermediary business (limited to business of conducting any of the following acts)"] «銀行法».«第十六条の二の事実».«有価証券等仲介業務として行う行為»
+attribute [provision "16_2/1/2_2", term "資金移動業（同条第二項に規定する資金移動業をいう。）" en "the business is funds transfer service (as prescribed in Article 2(2) of that Act)"] «銀行法».«第十六条の二の事実».«資金移動業である»
+attribute [provision "16_2/1/2_2", term "その他内閣府令で定める業務" en "the business falls under other business specified by Cabinet Office Order (for the bank)" status "delegated"] «銀行法».«第十六条の二の事実».«第二号の二の内閣府令で定める業務に該当する»
+attribute [provision "16_2/1/3", term "有価証券関連業（金融商品取引法第二十八条第八項（通則）に規定する有価証券関連業をいう。以下同じ。）" en "the business is securities-related business (as prescribed in Article 28(8) of the Financial Instruments and Exchange Act)"] «銀行法».«第十六条の二の事実».«有価証券関連業である»
+attribute [provision "16_2/1/3", term "同法第三十五条第一項第一号から第八号まで（第一種金融商品取引業又は投資運用業を行う者の業務の範囲）に掲げる行為を行う業務その他の内閣府令で定める業務" en "the business falls under business of performing the acts listed in Article 35(1)(i) to (viii) of that Act or other business specified by Cabinet Office Order (for the bank)" status "delegated"] «銀行法».«第十六条の二の事実».«第三号の内閣府令で定める業務に該当する»
+attribute [provision "16_2/1/4", term "金融商品仲介業（同条第十一項に規定する金融商品仲介業をいい、次に掲げる行為のいずれかを営む業務に係るものに限る。以下この号において同じ。）" en "the business is financial instruments intermediary service (as prescribed in Article 2(11) of that Act, limited to business of conducting any of the following acts)"] «銀行法».«第十六条の二の事実».«金融商品仲介業である»
+attribute [provision "16_2/1/4", term "金融商品仲介業に付随する業務その他の内閣府令で定める業務" en "the business falls under business incidental to financial instruments intermediary service or other business specified by Cabinet Office Order (for the bank)" status "delegated"] «銀行法».«第十六条の二の事実».«第四号の内閣府令で定める業務に該当する»
+attribute [provision "16_2/1/4_2", term "有価証券等仲介業務（同条第四項に規定する有価証券等仲介業務をいい、次に掲げる行為のいずれかを行う業務に係るものに限る。以下この号において同じ。）" en "the business is securities, etc. intermediary business (as prescribed in Article 11(4) of that Act, limited to business of conducting any of the following acts)"] «銀行法».«第十六条の二の事実».«有価証券等仲介業務である»
+attribute [provision "16_2/1/4_2", term "有価証券等仲介業務に付随する業務その他の内閣府令で定める業務" en "the business falls under business incidental to securities, etc. intermediary business or other business specified by Cabinet Office Order (for the bank)" status "delegated"] «銀行法».«第十六条の二の事実».«第四号の二の内閣府令で定める業務に該当する»
+attribute [provision "16_2/2/1", term "銀行又は前項第二号から第十号までに掲げる会社の営む業務に従属する業務として内閣府令で定めるもの" en "the business is specified by Cabinet Office Order as subordinate to the business of a bank or of a company listed in items (ii) to (x) of the preceding paragraph" status "delegated"] «銀行法».«第十六条の二の事実».«従属する業務として内閣府令で定めるもの»
+attribute [provision "16_2/2/2", term "銀行業、有価証券関連業、保険業又は信託業に付随し、又は関連する業務として内閣府令で定めるもの" en "the business is specified by Cabinet Office Order as incidental or related to banking, securities-related business, insurance business or trust business" status "delegated"] «銀行法».«第十六条の二の事実».«付随し又は関連する業務として内閣府令で定めるもの»
+attribute [provision "16_2/2/3", term "専ら有価証券関連業に付随し、又は関連する業務として内閣府令で定めるもの" en "the business is specified by Cabinet Office Order as incidental or related exclusively to securities-related business" status "delegated"] «銀行法».«第十六条の二の事実».«専ら有価証券関連業に付随し又は関連する業務として内閣府令で定めるもの»
+attribute [provision "16_2/2/4", term "専ら保険業に付随し、又は関連する業務として内閣府令で定めるもの" en "the business is specified by Cabinet Office Order as incidental or related exclusively to insurance business" status "delegated"] «銀行法».«第十六条の二の事実».«専ら保険業に付随し又は関連する業務として内閣府令で定めるもの»
+attribute [provision "16_2/2/5", term "専ら信託業に付随し、又は関連する業務として内閣府令で定めるもの" en "the business is specified by Cabinet Office Order as incidental or related exclusively to trust business" status "delegated"] «銀行法».«第十六条の二の事実».«専ら信託業に付随し又は関連する業務として内閣府令で定めるもの»
+attribute [provision "16_2/4", term "銀行業に付随し、若しくは関連する業務として内閣府令で定めるもの" en "the business is specified by Cabinet Office Order as incidental or related to banking" status "delegated"] «銀行法».«第十六条の二の事実».«銀行業に付随し又は関連する業務として内閣府令で定めるものに該当する»
 attribute [provision "16_2/1/5", term "保険会社" en "is an insurance company"] «銀行法».«第十六条の二の事実».«保険会社である»
 attribute [provision "16_2/1/5_2", term "保険業法第二条第十八項（定義）に規定する少額短期保険業者（第十一号ロ並びに第五十二条の二十三第一項第四号の二及び第十号ロにおいて「少額短期保険業者」という" en "is a small-amount and short-term insurance provider prescribed in Article 2(18) of the Insurance Business Act (referred to as a \"small-amount and short-term insurance provider\")"] «銀行法».«第十六条の二の事実».«少額短期保険業者である»
 attribute [provision "16_2/1/6", term "信託業法（平成十六年法律第百五十四号）第二条第二項（定義）に規定する信託会社" en "is a trust company prescribed in Article 2(2) of the Trust Business Act"] «銀行法».«第十六条の二の事実».«信託会社である»
@@ -349,8 +361,9 @@ attribute [provision "16_2/1/11/2", term "兼営法第一条第一項の認可�
 attribute [provision "16_2/1/8", term "有価証券関連業を営む" en "conducts securities-related business"] «銀行法».«第十六条の二の事実».«有価証券関連業を営む»
 attribute [provision "16_2/1/9", term "保険業（保険業法第二条第一項に規定する保険業をいう。以下同じ。）を営む" en "conducts insurance business (as prescribed in Article 2(1) of the Insurance Business Act)"] «銀行法».«第十六条の二の事実».«保険業を営む»
 attribute [provision "16_2/1/10", term "信託業（信託業法第二条第一項に規定する信託業をいう。以下同じ。）を営む" en "conducts trust business (as prescribed in Article 2(1) of the Trust Business Act)"] «銀行法».«第十六条の二の事実».«信託業を営む»
-attribute [provision "16_2/1/11", term "業務を営む" en "businesses it conducts"] «銀行法».«第十六条の二の事実».«営む業務»
-attribute [provision "16_2/1/11", term "当該銀行、その子会社（第一号から第二号の二まで及び第七号に掲げる会社に限る。）その他これらに類する者として内閣府令で定めるものの営む業務のためにその業務を営んでいる" en "conducts that business for the business of the bank, its subsidiaries (limited to companies listed in items (i) to (ii)-2 and (vii)) or other similar persons specified by Cabinet Office Order"] «銀行法».«第十六条の二の事実».«銀行その他内閣府令で定めるものの営む業務のために営んでいる»
+attribute [provision "16_2/1/11", term "業務を営む" context "イに掲げる業務を営む会社" en "businesses it conducts"] «銀行法».«第十六条の二の事実».«営む業務»
+attribute [provision "16_2/1/11", term "営む業務のためにその業務を営んでいる" en "the persons for whose business the company conducts its business"] «銀行法».«第十六条の二の事実».«その営む業務のためにその業務を営んでいる者»
+attribute [provision "16_2/1/11", term "これらに類する者として内閣府令で定めるもの" en "the person is one specified by Cabinet Office Order as similar to the bank and its subsidiaries" status "delegated"] «銀行法».«第十六条の二の事実».«これらに類する者として内閣府令で定めるものに該当する»
 attribute [provision "16_2/1/12", term "前号に掲げる会社で内閣府令で定めるもの" en "falls under the companies listed in the preceding item specified by Cabinet Office Order" status "delegated"] «銀行法».«第十六条の二の事実».«特定子会社として内閣府令で定めるものに該当する»
 attribute [provision "16_2/1/12", term "新たな事業分野を開拓する会社として内閣府令で定める会社" en "is a company specified by Cabinet Office Order as developing new business fields" status "delegated"] «銀行法».«第十六条の二の事実».«新たな事業分野を開拓する会社として内閣府令で定める会社に該当する»
 attribute [provision "16_2/1/13", term "経営の向上に相当程度寄与すると認められる新たな事業活動を行う会社として内閣府令で定める会社" en "is a company specified by Cabinet Office Order as conducting new business activities found to contribute considerably to management improvement" status "delegated"] «銀行法».«第十六条の二の事実».«経営の向上に寄与する新たな事業活動を行う会社として内閣府令で定める会社に該当する»
@@ -371,7 +384,7 @@ attribute [provision "16_2/3", term "内閣府令で定める事由" context "�
 attribute [provision "16_2/5", term "内閣府令で定める事由" en "grounds specified by Cabinet Office Order" status "delegated"] «銀行法».«第十六条の二の事実».«第五項の内閣府令で定める事由に該当する»
 attribute [provision "16_2/4", term "子会社としようとする" en "date on which the bank intends to make it a subsidiary"] «銀行法».«第十六条の二の事実».«子会社としようとする日»
 attribute [provision "16_2/4", term "合算してその基準議決権数を超える議決権を取得し、又は保有しようとする" en "date on which the bank or its subsidiaries intend to acquire or hold, in aggregate, voting rights exceeding the base number of voting rights"] «銀行法».«第十六条の二の事実».«基準議決権数を超える議決権を取得し又は保有しようとする日»
-attribute [provision "16_2/13", term "子会社としようとする" en "date on which the bank intends to make the change"] «銀行法».«第十六条の二の事実».«変更しようとする日»
+attribute [provision "16_2/13", term "子会社としようとする" context "子会社としようとするとき及び" en "date on which the bank intends to make the change"] «銀行法».«第十六条の二の事実».«変更しようとする日»
 attribute [provision "16_2/4", term "内閣総理大臣の認可を受け" en "date of receiving the authorization of the Prime Minister"] «銀行法».«第十六条の二の事実».«第四項の認可を受けた日»
 attribute [provision "16_2/4", term "第三十条第一項から第三項まで" en "receives authorization for a merger, company split or business acquisition under Article 30(1) to (3)"] «銀行法».«第十六条の二の事実».«第三十条第一項から第三項までの認可を受ける»
 attribute [provision "16_2/4", term "金融機関の合併及び転換に関する法律（昭和四十三年法律第八十六号）第五条第一項（認可）" en "receives authorization for a merger under Article 5(1) of the Act on Mergers and Conversions of Financial Institutions"] «銀行法».«第十六条の二の事実».«合併転換法第五条第一項の認可を受ける»
@@ -386,7 +399,7 @@ attribute [provision "16_2/8", term "当該承認に係る子会社対象会社�
 attribute [provision "16_2/10", term "当該銀行の申請" en "has applied (application by the bank)"] «銀行法».«第十六条の二の事実».«第十項の延長を申請した»
 attribute [provision "16_2/10/1", term "やむを得ない事情があると認められる" en "unavoidable circumstances are found" status "open"] «銀行法».«第十六条の二の事実».«措置を講ずることができないやむを得ない事情がある»
 attribute [provision "16_2/10/2", term "引き続き子会社とすることについてやむを得ない事情があると認められる" en "unavoidable circumstances for keeping it as a subsidiary are found" status "open"] «銀行法».«第十六条の二の事実».«事業の遂行のため引き続き子会社とするやむを得ない事情がある»
-attribute [provision "16_2/10", term "この項の規定により延長された期間" en "number of times the period has been extended under this paragraph"] «銀行法».«第十六条の二の事実».«第十項により延長された回数»
+attribute [provision "16_2/10", term "この項の規定により延長された期間" context "第六項の期間又はこの項の規定により延長された期間を延長する" en "number of times the period has been extended under this paragraph"] «銀行法».«第十六条の二の事実».«第十項により延長された回数»
 attribute [provision "16_2/11", term "内閣総理大臣の認可を受け" en "has received the authorization of the Prime Minister"] «銀行法».«第十六条の二の事実».«第十一項の認可を受けた»
 attribute [provision "16_2/14/1", term "現に子会社としている第一項第十一号に掲げる会社を外国特定金融関連業務会社としようとする" en "intends to turn an item (xi) company it currently holds as a subsidiary into a foreign specified finance-related company"] «銀行法».«第十六条の二の事実».«第十一号に掲げる会社を外国特定金融関連業務会社としようとする»
 attribute [provision "16_2/14/2", term "現に子会社としている外国の会社（子会社対象会社に限る。）を子会社対象会社以外の外国の会社としようとする" en "intends to turn a foreign company it currently holds as a subsidiary (limited to an eligible subsidiary company) into a foreign company other than an eligible subsidiary company"] «銀行法».«第十六条の二の事実».«子会社対象会社を子会社対象会社以外の外国の会社としようとする»
@@ -498,7 +511,7 @@ instance (w : «第十六条の二の事実») (c : Ref «民法».«人») : De
 
 -- PLACEHOLDER 407AC0000000105:2/18 «少額短期保険業者»
 /-- 第一項第五号の二: 保険業法第二条第十八項に規定する少額短期保険業者。 -/
-@[provision "16_2/1/5_2", term "少額短期保険業者" en "small-amount and short-term insurance provider"
+@[provision "16_2/1/5_2", term "少額短期保険業者" context "に規定する少額短期保険業者" en "small-amount and short-term insurance provider"
     status "external"]
 def «少額短期保険業者» (w : «第十六条の二の事実») (c : Ref «民法».«人») : Prop :=
   w.«少額短期保険業者である» c = true
@@ -517,7 +530,7 @@ instance (w : «第十六条の二の事実») (c : Ref «民法».«人») : De
 -- PLACEHOLDER 318AC0000000043:1/1 «信託業務»
 /-- 第一項第六号: 信託業務（金融機関の信託業務の兼営等に関する法律第一条第一項に規定する信託業務）を
 専ら営む。 -/
-@[provision "16_2/1/6", term "信託業務" en "trust business" status "external"]
+@[provision "16_2/1/6", term "信託業務" context "信託業務（" en "trust business" status "external"]
 def «信託業務を専ら営む» (w : «第十六条の二の事実») (c : Ref «民法».«人») : Prop :=
   w.«信託業務を専ら営む» c = true
 
@@ -546,7 +559,7 @@ instance (w : «第十六条の二の事実») (c : Ref «民法».«人») : De
 
 -- PLACEHOLDER 407AC0000000105:2/1 «保険業»
 /-- 第一項第九号: 保険業（保険業法第二条第一項）を営む。 -/
-@[provision "16_2/1/9", term "保険業" en "insurance business" status "external"]
+@[provision "16_2/1/9", term "保険業" context "保険業（" en "insurance business" status "external"]
 def «保険業を営む» (w : «第十六条の二の事実») (c : Ref «民法».«人») : Prop := w.«保険業を営む» c = true
 
 instance (w : «第十六条の二の事実») (c : Ref «民法».«人») : Decidable («保険業を営む» w c) := by
@@ -554,7 +567,7 @@ instance (w : «第十六条の二の事実») (c : Ref «民法».«人») : De
 
 -- PLACEHOLDER 416AC0000000154:2/1 «信託業»
 /-- 第一項第十号: 信託業（信託業法第二条第一項）を営む。 -/
-@[provision "16_2/1/10", term "信託業" en "trust business" status "external"]
+@[provision "16_2/1/10", term "信託業" context "信託業（" en "trust business" status "external"]
 def «信託業を営む» (w : «第十六条の二の事実») (c : Ref «民法».«人») : Prop := w.«信託業を営む» c = true
 
 instance (w : «第十六条の二の事実») (c : Ref «民法».«人») : Decidable («信託業を営む» w c) := by
@@ -630,45 +643,47 @@ instance (a : «有価証券等仲介業務の行為») : Decidable («第十六
 /-- 第二項第一号: 従属業務（銀行又は前項第二号から第十号までに掲げる会社の営む業務に従属する業務として
 内閣府令で定めるもの）。 -/
 @[provision "16_2/2/1", term "従属業務" en "subordinate business" status "delegated"]
-def «従属業務» (u : «会社の営む業務») : Prop := u.«従属する業務として内閣府令で定めるもの» = true
+def «従属業務» (w : «第十六条の二の事実») (u : Ref «業務») : Prop :=
+  w.«従属する業務として内閣府令で定めるもの» u = true
 
-instance (u : «会社の営む業務») : Decidable («従属業務» u) := by
+instance (w : «第十六条の二の事実») (u : Ref «業務») : Decidable («従属業務» w u) := by
   unfold «従属業務»; infer_instance
 
 /-- 第二項第二号: 金融関連業務（銀行業、有価証券関連業、保険業又は信託業に付随し、又は関連する業務として
 内閣府令で定めるもの）。第三号から第五号までの業務を含む。 -/
 @[provision "16_2/2/2", term "金融関連業務" en "finance-related business" status "delegated"]
-def «金融関連業務» (u : «会社の営む業務») : Prop := u.«付随し又は関連する業務として内閣府令で定めるもの» = true
+def «金融関連業務» (w : «第十六条の二の事実») (u : Ref «業務») : Prop :=
+  w.«付随し又は関連する業務として内閣府令で定めるもの» u = true
 
-instance (u : «会社の営む業務») : Decidable («金融関連業務» u) := by
+instance (w : «第十六条の二の事実») (u : Ref «業務») : Decidable («金融関連業務» w u) := by
   unfold «金融関連業務»; infer_instance
 
 /-- 第二項第三号: 証券専門関連業務（専ら有価証券関連業に付随し、又は関連する業務として内閣府令で定める
 もの）。 -/
 @[provision "16_2/2/3", term "証券専門関連業務" en "securities-specialized related business"
     status "delegated"]
-def «証券専門関連業務» (u : «会社の営む業務») : Prop :=
-  u.«専ら有価証券関連業に付随し又は関連する業務として内閣府令で定めるもの» = true
+def «証券専門関連業務» (w : «第十六条の二の事実») (u : Ref «業務») : Prop :=
+  w.«専ら有価証券関連業に付随し又は関連する業務として内閣府令で定めるもの» u = true
 
-instance (u : «会社の営む業務») : Decidable («証券専門関連業務» u) := by
+instance (w : «第十六条の二の事実») (u : Ref «業務») : Decidable («証券専門関連業務» w u) := by
   unfold «証券専門関連業務»; infer_instance
 
 /-- 第二項第四号: 保険専門関連業務（専ら保険業に付随し、又は関連する業務として内閣府令で定めるもの）。 -/
 @[provision "16_2/2/4", term "保険専門関連業務" en "insurance-specialized related business"
     status "delegated"]
-def «保険専門関連業務» (u : «会社の営む業務») : Prop :=
-  u.«専ら保険業に付随し又は関連する業務として内閣府令で定めるもの» = true
+def «保険専門関連業務» (w : «第十六条の二の事実») (u : Ref «業務») : Prop :=
+  w.«専ら保険業に付随し又は関連する業務として内閣府令で定めるもの» u = true
 
-instance (u : «会社の営む業務») : Decidable («保険専門関連業務» u) := by
+instance (w : «第十六条の二の事実») (u : Ref «業務») : Decidable («保険専門関連業務» w u) := by
   unfold «保険専門関連業務»; infer_instance
 
 /-- 第二項第五号: 信託専門関連業務（専ら信託業に付随し、又は関連する業務として内閣府令で定めるもの）。 -/
 @[provision "16_2/2/5", term "信託専門関連業務" en "trust-specialized related business"
     status "delegated"]
-def «信託専門関連業務» (u : «会社の営む業務») : Prop :=
-  u.«専ら信託業に付随し又は関連する業務として内閣府令で定めるもの» = true
+def «信託専門関連業務» (w : «第十六条の二の事実») (u : Ref «業務») : Prop :=
+  w.«専ら信託業に付随し又は関連する業務として内閣府令で定めるもの» u = true
 
-instance (u : «会社の営む業務») : Decidable («信託専門関連業務» u) := by
+instance (w : «第十六条の二の事実») (u : Ref «業務») : Decidable («信託専門関連業務» w u) := by
   unfold «信託専門関連業務»; infer_instance
 
 /-! ## 基準議決権数 -/
@@ -719,25 +734,80 @@ instance (w : «第十六条の二の事実») (c : Ref «民法».«人») :
     Decidable («第十六条の二第一項第七号に掲げる会社» w c) := by
   unfold «第十六条の二第一項第七号に掲げる会社»; infer_instance
 
+/-- 第一項第二号の二: 資金移動業のほか、その他内閣府令で定める業務（委任事項。業務ごとに、当該銀行について問う。）。 -/
+@[provision "16_2/1/2_2", term "その他内閣府令で定める業務" en "other business specified by Cabinet Office Order"
+    status "delegated"]
+def «第十六条の二第一項第二号の二の内閣府令で定める業務» (w : «第十六条の二の事実») («当該銀行» : Ref «民法».«人»)
+    (u : Ref «業務») : Prop :=
+  w.«第二号の二の内閣府令で定める業務に該当する» «当該銀行» u = true
+
+instance (w : «第十六条の二の事実») (b : Ref «民法».«人») (u : Ref «業務») :
+    Decidable («第十六条の二第一項第二号の二の内閣府令で定める業務» w b u) := by
+  unfold «第十六条の二第一項第二号の二の内閣府令で定める業務»; infer_instance
+
+/-- 第一項第三号: 有価証券関連業のほか、金融商品取引法第三十五条第一項第一号から第八号までに掲げる行為を行う業務
+その他の内閣府令で定める業務（委任事項。業務ごとに、当該銀行について問う。）。 -/
+@[provision "16_2/1/3", term "同法第三十五条第一項第一号から第八号まで（第一種金融商品取引業又は投資運用業を行う者の業務の範囲）に掲げる行為を行う業務その他の内閣府令で定める業務"
+    en "business of performing the acts listed in Article 35(1)(i) to (viii) of that Act or other business specified by Cabinet Office Order"
+    status "delegated"]
+def «第十六条の二第一項第三号の内閣府令で定める業務» (w : «第十六条の二の事実») («当該銀行» : Ref «民法».«人»)
+    (u : Ref «業務») : Prop :=
+  w.«第三号の内閣府令で定める業務に該当する» «当該銀行» u = true
+
+instance (w : «第十六条の二の事実») (b : Ref «民法».«人») (u : Ref «業務») :
+    Decidable («第十六条の二第一項第三号の内閣府令で定める業務» w b u) := by
+  unfold «第十六条の二第一項第三号の内閣府令で定める業務»; infer_instance
+
+/-- 第一項第四号: 金融商品仲介業のほか、金融商品仲介業に付随する業務その他の内閣府令で定める業務（委任事項。業務ごとに、
+当該銀行について問う。）。 -/
+@[provision "16_2/1/4", term "金融商品仲介業に付随する業務その他の内閣府令で定める業務"
+    en "business incidental to financial instruments intermediary service or other business specified by Cabinet Office Order"
+    status "delegated"]
+def «第十六条の二第一項第四号の内閣府令で定める業務» (w : «第十六条の二の事実») («当該銀行» : Ref «民法».«人»)
+    (u : Ref «業務») : Prop :=
+  w.«第四号の内閣府令で定める業務に該当する» «当該銀行» u = true
+
+instance (w : «第十六条の二の事実») (b : Ref «民法».«人») (u : Ref «業務») :
+    Decidable («第十六条の二第一項第四号の内閣府令で定める業務» w b u) := by
+  unfold «第十六条の二第一項第四号の内閣府令で定める業務»; infer_instance
+
+/-- 第一項第四号の二: 有価証券等仲介業務のほか、有価証券等仲介業務に付随する業務その他の内閣府令で定める業務
+（委任事項。業務ごとに、当該銀行について問う。）。 -/
+@[provision "16_2/1/4_2", term "有価証券等仲介業務に付随する業務その他の内閣府令で定める業務"
+    en "business incidental to securities, etc. intermediary business or other business specified by Cabinet Office Order"
+    status "delegated"]
+def «第十六条の二第一項第四号の二の内閣府令で定める業務» (w : «第十六条の二の事実») («当該銀行» : Ref «民法».«人»)
+    (u : Ref «業務») : Prop :=
+  w.«第四号の二の内閣府令で定める業務に該当する» «当該銀行» u = true
+
+instance (w : «第十六条の二の事実») (b : Ref «民法».«人») (u : Ref «業務») :
+    Decidable («第十六条の二第一項第四号の二の内閣府令で定める業務» w b u) := by
+  unfold «第十六条の二第一項第四号の二の内閣府令で定める業務»; infer_instance
+
 /-- 第一項第二号の二: 資金移動業者（第七号に掲げる会社に該当するものを除く。）のうち、資金移動業その他
-内閣府令で定める業務を専ら営むもの（資金移動専門会社）。 -/
+内閣府令で定める業務を専ら営むもの（資金移動専門会社）。営む業務のすべてが資金移動業又は内閣府令で定める業務で
+あることとして判断する。 -/
 @[provision "16_2/1/2_2", term "資金決済に関する法律（平成二十一年法律第五十九号）第二条第三項（定義）に規定する資金移動業者（第七号に掲げる会社に該当するものを除く。）のうち、資金移動業（同条第二項に規定する資金移動業をいう。）その他内閣府令で定める業務を専ら営むもの（第五十二条の二十三第一項第一号の二において「資金移動専門会社」という"
     en "specialized funds transfer company"]
-def «資金移動専門会社» (w : «第十六条の二の事実») (c : Ref «民法».«人») : Prop :=
+def «資金移動専門会社» (w : «第十六条の二の事実») («当該銀行» c : Ref «民法».«人») : Prop :=
   unless' («資金移動業者» w c) («第十六条の二第一項第七号に掲げる会社» w c) ∧
-  w.«資金移動業その他内閣府令で定める業務を専ら営む» c = true
+  w.«営む業務» c ≠ [] ∧
+  ∀ u ∈ w.«営む業務» c,
+    w.«資金移動業である» u = true ∨ «第十六条の二第一項第二号の二の内閣府令で定める業務» w «当該銀行» u
 
-instance (w : «第十六条の二の事実») (c : Ref «民法».«人») : Decidable («資金移動専門会社» w c) := by
+instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») : Decidable («資金移動専門会社» w b c) := by
   unfold «資金移動専門会社»; infer_instance
 
 /-- 第一項第三号: 金融商品取引業者のうち、有価証券関連業のほか、内閣府令で定める業務を専ら営むもの
 （証券専門会社）。 -/
 @[provision "16_2/1/3", term "金融商品取引業者のうち、有価証券関連業（金融商品取引法第二十八条第八項（通則）に規定する有価証券関連業をいう。以下同じ。）のほか、同法第三十五条第一項第一号から第八号まで（第一種金融商品取引業又は投資運用業を行う者の業務の範囲）に掲げる行為を行う業務その他の内閣府令で定める業務を専ら営むもの（第十一号ロ並びに第五十二条の二十三第一項第二号及び第十号ロにおいて「証券専門会社」という"
     en "specialized securities company"]
-def «証券専門会社» (w : «第十六条の二の事実») (c : Ref «民法».«人») : Prop :=
-  «金融商品取引業者» w c ∧ w.«有価証券関連業のほか内閣府令で定める業務を専ら営む» c = true
+def «証券専門会社» (w : «第十六条の二の事実») («当該銀行» c : Ref «民法».«人») : Prop :=
+  «金融商品取引業者» w c ∧ w.«営む業務» c ≠ [] ∧
+  ∀ u ∈ w.«営む業務» c,
+    w.«有価証券関連業である» u = true ∨ «第十六条の二第一項第三号の内閣府令で定める業務» w «当該銀行» u
 
-instance (w : «第十六条の二の事実») (c : Ref «民法».«人») : Decidable («証券専門会社» w c) := by
+instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») : Decidable («証券専門会社» w b c) := by
   unfold «証券専門会社»; infer_instance
 
 /-- 第一項第四号: 金融商品仲介業として営む行為がイからニまでに掲げる行為のいずれかである。 -/
@@ -753,27 +823,31 @@ instance (a : «金融商品仲介業の行為») : Decidable («第十六条の
 係るものに限る。）のほか、内閣府令で定める業務を専ら営むもの（証券仲介専門会社）。 -/
 @[provision "16_2/1/4", term "金融商品取引法第二条第十二項（定義）に規定する金融商品仲介業者のうち、金融商品仲介業（同条第十一項に規定する金融商品仲介業をいい、次に掲げる行為のいずれかを営む業務に係るものに限る。以下この号において同じ。）のほか、金融商品仲介業に付随する業務その他の内閣府令で定める業務を専ら営むもの（第十一号ロ並びに第五十二条の二十三第一項第三号及び第十号ロにおいて「証券仲介専門会社」という"
     en "specialized securities intermediary company"]
-def «証券仲介専門会社» (w : «第十六条の二の事実») (c : Ref «民法».«人») : Prop :=
+def «証券仲介専門会社» (w : «第十六条の二の事実») («当該銀行» c : Ref «民法».«人») : Prop :=
   «金融商品仲介業者» w c ∧
   (∀ a ∈ w.«金融商品仲介業として営む行為» c, «第十六条の二第一項第四号イからニまでの行為» a) ∧
-  w.«金融商品仲介業のほか内閣府令で定める業務を専ら営む» c = true
+  w.«営む業務» c ≠ [] ∧
+  ∀ u ∈ w.«営む業務» c,
+    w.«金融商品仲介業である» u = true ∨ «第十六条の二第一項第四号の内閣府令で定める業務» w «当該銀行» u
 
-instance (w : «第十六条の二の事実») (c : Ref «民法».«人») : Decidable («証券仲介専門会社» w c) := by
+instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») : Decidable («証券仲介専門会社» w b c) := by
   unfold «証券仲介専門会社»; infer_instance
 
 /-- 第一項第四号の二: 金融サービス仲介業者のうち、有価証券等仲介業務（イからハまでに掲げる行為の
 いずれかを行う業務に係るものに限る。）のほか、内閣府令で定める業務を専ら営むもの。 -/
 @[provision "16_2/1/4_2", term "金融サービスの提供及び利用環境の整備等に関する法律（平成十二年法律第百一号）第十一条第六項（定義）に規定する金融サービス仲介業者のうち、有価証券等仲介業務（同条第四項に規定する有価証券等仲介業務をいい、次に掲げる行為のいずれかを行う業務に係るものに限る。以下この号において同じ。）のほか、有価証券等仲介業務に付随する業務その他の内閣府令で定める業務を専ら営むもの"
     en "financial service intermediary exclusively conducting securities, etc. intermediary business and incidental business specified by Cabinet Office Order"]
-def «第十六条の二第一項第四号の二に掲げる会社» (w : «第十六条の二の事実») (c : Ref «民法».«人») : Prop :=
+def «第十六条の二第一項第四号の二に掲げる会社» (w : «第十六条の二の事実») («当該銀行» c : Ref «民法».«人») : Prop :=
   «金融サービス仲介業者» w c ∧
   (∀ a ∈ w.«有価証券等仲介業務として行う行為» c,
     «第十六条の二第一項第四号の二イの行為» a ∨ «第十六条の二第一項第四号の二ロの行為» a ∨
     «第十六条の二第一項第四号の二ハの行為» a) ∧
-  w.«有価証券等仲介業務のほか内閣府令で定める業務を専ら営む» c = true
+  w.«営む業務» c ≠ [] ∧
+  ∀ u ∈ w.«営む業務» c,
+    w.«有価証券等仲介業務である» u = true ∨ «第十六条の二第一項第四号の二の内閣府令で定める業務» w «当該銀行» u
 
-instance (w : «第十六条の二の事実») (c : Ref «民法».«人») :
-    Decidable («第十六条の二第一項第四号の二に掲げる会社» w c) := by
+instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («第十六条の二第一項第四号の二に掲げる会社» w b c) := by
   unfold «第十六条の二第一項第四号の二に掲げる会社»; infer_instance
 
 /-- 第一項第六号: 信託会社のうち、信託業務を専ら営むもの（信託専門会社）。 -/
@@ -822,7 +896,7 @@ instance (w : «第十六条の二の事実») (c : Ref «民法».«人») :
     en "the bank holds none of specialized securities companies, specialized securities intermediary companies and foreign companies conducting securities-related business as subsidiaries"]
 def «証券専門会社等を子会社としていない» (w : «第十六条の二の事実») («当該銀行» : Ref «民法».«人») : Prop :=
   ∀ d ∈ «子会社の一覧» w.«to子会社の事実» «当該銀行»,
-    ¬ («証券専門会社» w d ∨ «証券仲介専門会社» w d ∨
+    ¬ («証券専門会社» w «当該銀行» d ∨ «証券仲介専門会社» w «当該銀行» d ∨
       («外国の会社» w.«to人及び法人の事実» d ∧ «有価証券関連業を営む» w d))
 
 instance (w : «第十六条の二の事実») (b : Ref «民法».«人») :
@@ -874,9 +948,9 @@ instance (w : «第十六条の二の事実») (b : Ref «民法».«人») :
 
 /-- 第一項第十一号イ: 従属業務。 -/
 @[provision "16_2/1/11/1", term "従属業務" en "subordinate business"]
-def «第十六条の二第一項第十一号イの業務» (u : «会社の営む業務») : Prop := «従属業務» u
+def «第十六条の二第一項第十一号イの業務» (w : «第十六条の二の事実») (u : Ref «業務») : Prop := «従属業務» w u
 
-instance (u : «会社の営む業務») : Decidable («第十六条の二第一項第十一号イの業務» u) := by
+instance (w : «第十六条の二の事実») (u : Ref «業務») : Decidable («第十六条の二第一項第十一号イの業務» w u) := by
   unfold «第十六条の二第一項第十一号イの業務»; infer_instance
 
 /-- 第一項第十一号ロ: 金融関連業務（当該銀行が証券専門会社等のいずれをも子会社としていない場合にあつては
@@ -886,15 +960,47 @@ instance (u : «会社の営む業務») : Decidable («第十六条の二第一
 @[provision "16_2/1/11/2", term "金融関連業務（当該銀行が証券専門会社、証券仲介専門会社及び有価証券関連業を営む外国の会社のいずれをも子会社としていない場合にあつては証券専門関連業務を、当該銀行が保険会社、少額短期保険業者及び保険業を営む外国の会社のいずれをも子会社としていない場合にあつては保険専門関連業務を、当該銀行が信託兼営銀行（兼営法第一条第一項の認可を受けて信託業務を営む銀行をいう。以下このロ及び第五十二条の二十三第一項第十号ロにおいて同じ。）、信託専門会社及び信託業を営む外国の会社のいずれをも子会社としていない場合（当該銀行が信託兼営銀行である場合を除く。）にあつては信託専門関連業務を、それぞれ除く。）"
     en "finance-related business (excluding the specialized related businesses where the bank holds none of the corresponding companies as subsidiaries)"]
 def «第十六条の二第一項第十一号ロの業務» (w : «第十六条の二の事実») («当該銀行» : Ref «民法».«人»)
-    (u : «会社の営む業務») : Prop :=
-  «金融関連業務» u ∧
-  ¬ («証券専門関連業務» u ∧ «証券専門会社等を子会社としていない» w «当該銀行») ∧
-  ¬ («保険専門関連業務» u ∧ «保険会社等を子会社としていない» w «当該銀行») ∧
-  ¬ («信託専門関連業務» u ∧ «信託兼営銀行等を子会社としていない» w «当該銀行»)
+    (u : Ref «業務») : Prop :=
+  «金融関連業務» w u ∧
+  ¬ («証券専門関連業務» w u ∧ «証券専門会社等を子会社としていない» w «当該銀行») ∧
+  ¬ («保険専門関連業務» w u ∧ «保険会社等を子会社としていない» w «当該銀行») ∧
+  ¬ («信託専門関連業務» w u ∧ «信託兼営銀行等を子会社としていない» w «当該銀行»)
 
-instance (w : «第十六条の二の事実») (b : Ref «民法».«人») (u : «会社の営む業務») :
+instance (w : «第十六条の二の事実») (b : Ref «民法».«人») (u : Ref «業務») :
     Decidable («第十六条の二第一項第十一号ロの業務» w b u) := by
   unfold «第十六条の二第一項第十一号ロの業務»; infer_instance
+
+/-- 第一項第十一号括弧書: その者が、当該銀行及びその子会社に類する者として内閣府令で定めるものである（委任事項。
+施行規則第十七条の二第四項が `defines` で定める。）。 -/
+@[provision "16_2/1/11", term "これらに類する者として内閣府令で定めるもの" en "person specified by Cabinet Office Order as similar to the bank and its subsidiaries"
+    status "delegated"]
+def «第十六条の二第一項第十一号のこれらに類する者として内閣府令で定めるもの» (w : «第十六条の二の事実»)
+    («当該銀行» d : Ref «民法».«人») : Prop :=
+  w.«これらに類する者として内閣府令で定めるものに該当する» «当該銀行» d = true
+
+instance (w : «第十六条の二の事実») (b d : Ref «民法».«人») :
+    Decidable («第十六条の二第一項第十一号のこれらに類する者として内閣府令で定めるもの» w b d) := by
+  unfold «第十六条の二第一項第十一号のこれらに類する者として内閣府令で定めるもの»; infer_instance
+
+/-- 第一項第十一号括弧書: その会社が、当該銀行、その子会社（第一号から第二号の二まで及び第七号に掲げる会社に限る。）
+その他これらに類する者として内閣府令で定めるものの営む業務のためにその業務を営んでいる（そのために営む相手があり、
+そのすべてがこれらの者である。子会社であるかは第二条第八項の `«子会社»` で、各号の会社であるかはその号の定義で
+判断する。）。 -/
+@[provision "16_2/1/11", term "当該銀行、その子会社（第一号から第二号の二まで及び第七号に掲げる会社に限る。）その他これらに類する者として内閣府令で定めるものの営む業務のためにその業務を営んでいる"
+    en "conducts its business for the business of the bank, its subsidiaries (limited to companies listed in items (i) to (ii)-2 and (vii)) or other persons specified by Cabinet Office Order as similar to them"]
+def «第十六条の二第一項第十一号_当該銀行その他の者の営む業務のためにその業務を営んでいる» (w : «第十六条の二の事実»)
+    («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
+  w.«その営む業務のためにその業務を営んでいる者» «当該会社» ≠ [] ∧
+  ∀ d ∈ w.«その営む業務のためにその業務を営んでいる者» «当該会社»,
+    d = «当該銀行» ∨
+    («子会社» w.«to子会社の事実» «当該銀行» d ∧
+      («第十六条の二第一項第一号に掲げる会社» w.«to銀行の事実» d ∨ «長期信用銀行» w d ∨
+        «資金移動専門会社» w «当該銀行» d ∨ «第十六条の二第一項第七号に掲げる会社» w d)) ∨
+    «第十六条の二第一項第十一号のこれらに類する者として内閣府令で定めるもの» w «当該銀行» d
+
+instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («第十六条の二第一項第十一号_当該銀行その他の者の営む業務のためにその業務を営んでいる» w b c) := by
+  unfold «第十六条の二第一項第十一号_当該銀行その他の者の営む業務のためにその業務を営んでいる»; infer_instance
 
 /-- 第一項第十一号: 次に掲げる業務（イ・ロ）を専ら営む会社（イに掲げる業務を営む会社にあつては、当該
 銀行、その子会社（第一号から第二号の二まで及び第七号に掲げる会社に限る。）その他これらに類する者として
@@ -905,9 +1011,9 @@ def «第十六条の二第一項第十一号に掲げる会社» (w : «第十�
     Prop :=
   w.«営む業務» «当該会社» ≠ [] ∧
   (∀ u ∈ w.«営む業務» «当該会社»,
-    «第十六条の二第一項第十一号イの業務» u ∨ «第十六条の二第一項第十一号ロの業務» w «当該銀行» u) ∧
-  ((∃ u ∈ w.«営む業務» «当該会社», «第十六条の二第一項第十一号イの業務» u) →
-    w.«銀行その他内閣府令で定めるものの営む業務のために営んでいる» «当該銀行» «当該会社» = true)
+    «第十六条の二第一項第十一号イの業務» w u ∨ «第十六条の二第一項第十一号ロの業務» w «当該銀行» u) ∧
+  ((∃ u ∈ w.«営む業務» «当該会社», «第十六条の二第一項第十一号イの業務» w u) →
+    «第十六条の二第一項第十一号_当該銀行その他の者の営む業務のためにその業務を営んでいる» w «当該銀行» «当該会社»)
 
 instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
     Decidable («第十六条の二第一項第十一号に掲げる会社» w b c) := by
@@ -948,23 +1054,25 @@ instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
 /-- 第十二号: 新たな事業分野を開拓する会社として内閣府令で定める会社（委任事項）。 -/
 @[provision "16_2/1/12", term "新たな事業分野を開拓する会社として内閣府令で定める会社"
     en "company specified by Cabinet Office Order as developing new business fields" status "delegated"]
-def «新たな事業分野を開拓する会社» (w : «第十六条の二の事実») (c : Ref «民法».«人») : Prop :=
-  w.«新たな事業分野を開拓する会社として内閣府令で定める会社に該当する» c = true
+def «新たな事業分野を開拓する会社» («判断の日» : Date) (w : «第十六条の二の事実») («当該銀行» c : Ref «民法».«人») :
+    Prop :=
+  w.«新たな事業分野を開拓する会社として内閣府令で定める会社に該当する» «当該銀行» c «判断の日» = true
 
-instance (w : «第十六条の二の事実») (c : Ref «民法».«人») : Decidable («新たな事業分野を開拓する会社» w c) := by
+instance (d : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («新たな事業分野を開拓する会社» d w b c) := by
   unfold «新たな事業分野を開拓する会社»; infer_instance
 
 /-- 第一項第十二号: 新たな事業分野を開拓する会社として内閣府令で定める会社（当該銀行又はその特定子会社
 以外の子会社が、合算してその基準議決権数を超える議決権を保有していないものに限る。）。 -/
 @[provision "16_2/1/12", term "新たな事業分野を開拓する会社として内閣府令で定める会社（当該銀行又はその子会社のうち前号に掲げる会社で内閣府令で定めるもの（次号及び第十四号並びに第十六条の四第七項及び第八項において「特定子会社」という。）以外の子会社が、合算してその基準議決権数（同条第一項に規定する基準議決権数をいう。以下この条において同じ。）を超える議決権を保有していないものに限る。）"
     en "company developing new business fields specified by Cabinet Office Order (limited to one in which the bank and its non-specified subsidiaries do not hold, in aggregate, voting rights exceeding the base number)"]
-def «第十六条の二第一項第十二号に掲げる会社» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
+def «第十六条の二第一項第十二号に掲げる会社» («判断の日» : Date) (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
     Prop :=
-  «新たな事業分野を開拓する会社» w «当該会社» ∧
+  «新たな事業分野を開拓する会社» «判断の日» w «当該銀行» «当該会社» ∧
   ¬ «特定子会社以外の子会社が合算して基準議決権数を超えて保有する» w «当該銀行» «当該会社»
 
-instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
-    Decidable («第十六条の二第一項第十二号に掲げる会社» w b c) := by
+instance (d : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («第十六条の二第一項第十二号に掲げる会社» d w b c) := by
   unfold «第十六条の二第一項第十二号に掲げる会社»; infer_instance
 
 /-- 第十三号: 経営の向上に相当程度寄与すると認められる新たな事業活動を行う会社として内閣府令で定める会社
@@ -972,31 +1080,32 @@ instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
 @[provision "16_2/1/13", term "経営の向上に相当程度寄与すると認められる新たな事業活動を行う会社として内閣府令で定める会社"
     en "company specified by Cabinet Office Order as conducting new business activities contributing considerably to management improvement"
     status "delegated"]
-def «経営の向上に寄与する新たな事業活動を行う会社» (w : «第十六条の二の事実») (c : Ref «民法».«人») : Prop :=
-  w.«経営の向上に寄与する新たな事業活動を行う会社として内閣府令で定める会社に該当する» c = true
+def «経営の向上に寄与する新たな事業活動を行う会社» («判断の日» : Date) (w : «第十六条の二の事実») («当該銀行» c : Ref «民法».«人») : Prop :=
+  w.«経営の向上に寄与する新たな事業活動を行う会社として内閣府令で定める会社に該当する» «当該銀行» c «判断の日» = true
 
-instance (w : «第十六条の二の事実») (c : Ref «民法».«人») :
-    Decidable («経営の向上に寄与する新たな事業活動を行う会社» w c) := by
+instance (d : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («経営の向上に寄与する新たな事業活動を行う会社» d w b c) := by
   unfold «経営の向上に寄与する新たな事業活動を行う会社»; infer_instance
 
 /-- 第十三号括弧書: その事業に係る計画又は当該計画に基づく措置について内閣府令で定める要件に該当する
 （委任事項）。 -/
 @[provision "16_2/1/13", term "その事業に係る計画又は当該計画に基づく措置について内閣府令で定める要件に該当し" en "its business plan or the measures under the plan meet the requirements specified by Cabinet Office Order" status "delegated"]
-def «計画又は措置が内閣府令で定める要件に該当する» (w : «第十六条の二の事実») (c : Ref «民法».«人») : Prop :=
-  w.«事業に係る計画又は措置が内閣府令で定める要件に該当する» c = true
+def «計画又は措置が内閣府令で定める要件に該当する» («判断の日» : Date) (w : «第十六条の二の事実») («当該銀行» c : Ref «民法».«人») : Prop :=
+  w.«事業に係る計画又は措置が内閣府令で定める要件に該当する» «当該銀行» c «判断の日» = true
 
-instance (w : «第十六条の二の事実») (c : Ref «民法».«人») :
-    Decidable («計画又は措置が内閣府令で定める要件に該当する» w c) := by
+instance (d : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («計画又は措置が内閣府令で定める要件に該当する» d w b c) := by
   unfold «計画又は措置が内閣府令で定める要件に該当する»; infer_instance
 
 /-- 第十三号括弧書: 特別事業再生会社（第十三号の会社のうち、その事業に係る計画又は当該計画に基づく措置に
 ついて内閣府令で定める要件に該当しない会社）。 -/
 @[provision "16_2/1/13", term "その事業に係る計画又は当該計画に基づく措置について内閣府令で定める要件に該当しない会社（第十六条の四第一項及び第七項において「特別事業再生会社」という"
     en "special business revitalization company"]
-def «特別事業再生会社» (w : «第十六条の二の事実») (c : Ref «民法».«人») : Prop :=
-  «経営の向上に寄与する新たな事業活動を行う会社» w c ∧ ¬ «計画又は措置が内閣府令で定める要件に該当する» w c
+def «特別事業再生会社» («判断の日» : Date) (w : «第十六条の二の事実») («当該銀行» c : Ref «民法».«人») : Prop :=
+  «経営の向上に寄与する新たな事業活動を行う会社» «判断の日» w «当該銀行» c ∧
+  ¬ «計画又は措置が内閣府令で定める要件に該当する» «判断の日» w «当該銀行» c
 
-instance (w : «第十六条の二の事実») (c : Ref «民法».«人») : Decidable («特別事業再生会社» w c) := by
+instance (d : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») : Decidable («特別事業再生会社» d w b c) := by
   unfold «特別事業再生会社»; infer_instance
 
 /-- 第一項第十三号: 経営の向上に相当程度寄与すると認められる新たな事業活動を行う会社として内閣府令で
@@ -1004,25 +1113,25 @@ instance (w : «第十六条の二の事実») (c : Ref «民法».«人») : De
 議決権数を超える議決権を保有していないものに限る。）。 -/
 @[provision "16_2/1/13", term "経営の向上に相当程度寄与すると認められる新たな事業活動を行う会社として内閣府令で定める会社（その事業に係る計画又は当該計画に基づく措置について内閣府令で定める要件に該当しない会社（第十六条の四第一項及び第七項において「特別事業再生会社」という。）にあつては、当該銀行又はその特定子会社以外の子会社が、合算してその基準議決権数を超える議決権を保有していないものに限る。）"
     en "company conducting new business activities contributing to management improvement specified by Cabinet Office Order (for a special business revitalization company, limited to one in which the bank and its non-specified subsidiaries do not hold voting rights exceeding the base number)"]
-def «第十六条の二第一項第十三号に掲げる会社» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
+def «第十六条の二第一項第十三号に掲げる会社» («判断の日» : Date) (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
     Prop :=
-  «経営の向上に寄与する新たな事業活動を行う会社» w «当該会社» ∧
-  («特別事業再生会社» w «当該会社» →
+  «経営の向上に寄与する新たな事業活動を行う会社» «判断の日» w «当該銀行» «当該会社» ∧
+  («特別事業再生会社» «判断の日» w «当該銀行» «当該会社» →
     ¬ «特定子会社以外の子会社が合算して基準議決権数を超えて保有する» w «当該銀行» «当該会社»)
 
-instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
-    Decidable («第十六条の二第一項第十三号に掲げる会社» w b c) := by
+instance (d : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («第十六条の二第一項第十三号に掲げる会社» d w b c) := by
   unfold «第十六条の二第一項第十三号に掲げる会社»; infer_instance
 
 /-- 第十四号: 地域の活性化に資すると認められる事業活動を行う会社として内閣府令で定める会社（委任事項）。 -/
 @[provision "16_2/1/14", term "地域の活性化に資すると認められる事業活動を行う会社として内閣府令で定める会社"
     en "company specified by Cabinet Office Order as conducting business activities contributing to regional revitalization"
     status "delegated"]
-def «地域の活性化に資する事業活動を行う会社» (w : «第十六条の二の事実») (c : Ref «民法».«人») : Prop :=
-  w.«地域の活性化に資する事業活動を行う会社として内閣府令で定める会社に該当する» c = true
+def «地域の活性化に資する事業活動を行う会社» («判断の日» : Date) (w : «第十六条の二の事実») («当該銀行» c : Ref «民法».«人») : Prop :=
+  w.«地域の活性化に資する事業活動を行う会社として内閣府令で定める会社に該当する» «当該銀行» c «判断の日» = true
 
-instance (w : «第十六条の二の事実») (c : Ref «民法».«人») :
-    Decidable («地域の活性化に資する事業活動を行う会社» w c) := by
+instance (d : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («地域の活性化に資する事業活動を行う会社» d w b c) := by
   unfold «地域の活性化に資する事業活動を行う会社»; infer_instance
 
 /-- 第一項第十四号: 地域の活性化に資すると認められる事業活動を行う会社として内閣府令で定める会社（当該
@@ -1030,32 +1139,33 @@ instance (w : «第十六条の二の事実») (c : Ref «民法».«人») :
 限る。）。 -/
 @[provision "16_2/1/14", term "地域の活性化に資すると認められる事業活動を行う会社として内閣府令で定める会社（当該銀行又はその特定子会社以外の子会社が、合算してその基準議決権数を超える議決権を保有していないものに限る。）"
     en "company conducting business activities contributing to regional revitalization specified by Cabinet Office Order (limited to one in which the bank and its non-specified subsidiaries do not hold voting rights exceeding the base number)"]
-def «第十六条の二第一項第十四号に掲げる会社» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
+def «第十六条の二第一項第十四号に掲げる会社» («判断の日» : Date) (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
     Prop :=
-  «地域の活性化に資する事業活動を行う会社» w «当該会社» ∧
+  «地域の活性化に資する事業活動を行う会社» «判断の日» w «当該銀行» «当該会社» ∧
   ¬ «特定子会社以外の子会社が合算して基準議決権数を超えて保有する» w «当該銀行» «当該会社»
 
-instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
-    Decidable («第十六条の二第一項第十四号に掲げる会社» w b c) := by
+instance (d : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («第十六条の二第一項第十四号に掲げる会社» d w b c) := by
   unfold «第十六条の二第一項第十四号に掲げる会社»; infer_instance
 
 /-- 第一項第一号から第十四号まで（第十五号の「前各号に掲げる会社」）: その会社がそのいずれかに掲げる会社である。 -/
 @[provision "16_2/1/15", term "前各号に掲げる会社" en "companies listed in the preceding items"]
-def «第十六条の二第一項第一号から第十四号までに掲げる会社» (w : «第十六条の二の事実»)
+def «第十六条の二第一項第一号から第十四号までに掲げる会社» («判断の日» : Date) (w : «第十六条の二の事実»)
     («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
   «第十六条の二第一項第一号に掲げる会社» w.«to銀行の事実» «当該会社» ∨ «長期信用銀行» w «当該会社» ∨
-  «資金移動専門会社» w «当該会社» ∨ «証券専門会社» w «当該会社» ∨ «証券仲介専門会社» w «当該会社» ∨
-  «第十六条の二第一項第四号の二に掲げる会社» w «当該会社» ∨ «保険会社» w «当該会社» ∨
+  «資金移動専門会社» w «当該銀行» «当該会社» ∨ «証券専門会社» w «当該銀行» «当該会社» ∨
+  «証券仲介専門会社» w «当該銀行» «当該会社» ∨
+  «第十六条の二第一項第四号の二に掲げる会社» w «当該銀行» «当該会社» ∨ «保険会社» w «当該会社» ∨
   «少額短期保険業者» w «当該会社» ∨ «信託専門会社» w «当該会社» ∨
   «第十六条の二第一項第七号に掲げる会社» w «当該会社» ∨ «第十六条の二第一項第八号に掲げる会社» w «当該会社» ∨
   «第十六条の二第一項第九号に掲げる会社» w «当該会社» ∨ «第十六条の二第一項第十号に掲げる会社» w «当該会社» ∨
   «第十六条の二第一項第十一号に掲げる会社» w «当該銀行» «当該会社» ∨
-  «第十六条の二第一項第十二号に掲げる会社» w «当該銀行» «当該会社» ∨
-  «第十六条の二第一項第十三号に掲げる会社» w «当該銀行» «当該会社» ∨
-  «第十六条の二第一項第十四号に掲げる会社» w «当該銀行» «当該会社»
+  «第十六条の二第一項第十二号に掲げる会社» «判断の日» w «当該銀行» «当該会社» ∨
+  «第十六条の二第一項第十三号に掲げる会社» «判断の日» w «当該銀行» «当該会社» ∨
+  «第十六条の二第一項第十四号に掲げる会社» «判断の日» w «当該銀行» «当該会社»
 
-instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
-    Decidable («第十六条の二第一項第一号から第十四号までに掲げる会社» w b c) := by
+instance (d : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («第十六条の二第一項第一号から第十四号までに掲げる会社» d w b c) := by
   unfold «第十六条の二第一項第一号から第十四号までに掲げる会社»; infer_instance
 
 /-- 第十五号: 情報通信技術その他の技術を活用した当該銀行の営む銀行業の高度化若しくは当該銀行の利用者の
@@ -1073,34 +1183,34 @@ instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
 /-- 第一項第十五号: 前各号に掲げる会社のほか、銀行業の高度化等に資する業務を営む会社。 -/
 @[provision "16_2/1/15", term "前各号に掲げる会社のほか、情報通信技術その他の技術を活用した当該銀行の営む銀行業の高度化若しくは当該銀行の利用者の利便の向上に資する業務若しくは地域の活性化、産業の生産性の向上その他の持続可能な社会の構築に資する業務又はこれらに資すると見込まれる業務を営む会社"
     en "company, other than those listed in the preceding items, conducting business contributing to the advancement of banking or a sustainable society"]
-def «第十六条の二第一項第十五号に掲げる会社» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
+def «第十六条の二第一項第十五号に掲げる会社» («判断の日» : Date) (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
     Prop :=
   unless' («銀行業の高度化等に資する業務を営む» w «当該銀行» «当該会社»)
-    («第十六条の二第一項第一号から第十四号までに掲げる会社» w «当該銀行» «当該会社»)
+    («第十六条の二第一項第一号から第十四号までに掲げる会社» «判断の日» w «当該銀行» «当該会社»)
 
-instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
-    Decidable («第十六条の二第一項第十五号に掲げる会社» w b c) := by
+instance (d : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («第十六条の二第一項第十五号に掲げる会社» d w b c) := by
   unfold «第十六条の二第一項第十五号に掲げる会社»; infer_instance
 
 /-- 第十六号: 持株会社で内閣府令で定めるもの（委任事項）。 -/
 @[provision "16_2/1/16", term "持株会社で内閣府令で定めるもの"
     en "holding company specified by Cabinet Office Ordinance" status "delegated"]
-def «第十六号の内閣府令で定める持株会社» (w : «第十六条の二の事実») (c : Ref «民法».«人») : Prop :=
-  w.«第十六号の内閣府令で定める持株会社に該当する» c = true
+def «第十六号の内閣府令で定める持株会社» (w : «第十六条の二の事実») («当該銀行» c : Ref «民法».«人») : Prop :=
+  w.«第十六号の内閣府令で定める持株会社に該当する» «当該銀行» c = true
 
-instance (w : «第十六条の二の事実») (c : Ref «民法».«人») :
-    Decidable («第十六号の内閣府令で定める持株会社» w c) := by
+instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («第十六号の内閣府令で定める持株会社» w b c) := by
   unfold «第十六号の内閣府令で定める持株会社»; infer_instance
 
 /-- 第十六号: 持株会社（当該持株会社になることを予定している会社を含む。）であつて、内閣府令で定めるもの。 -/
 @[provision "16_2/1/16", term "持株会社で内閣府令で定めるもの（当該持株会社になることを予定している会社を含む。）"
     en "holding company specified by Cabinet Office Ordinance (including a company planning to become such a holding company)"]
-def «第十六条の二第一項第十六号の持株会社の形態» (w : «第十六条の二の事実») (c : Ref «民法».«人») : Prop :=
+def «第十六条の二第一項第十六号の持株会社の形態» (w : «第十六条の二の事実») («当該銀行» c : Ref «民法».«人») : Prop :=
   («持株会社» w.«to持株会社の事実» c ∨ w.«持株会社になることを予定している» c = true) ∧
-  «第十六号の内閣府令で定める持株会社» w c
+  «第十六号の内閣府令で定める持株会社» w «当該銀行» c
 
-instance (w : «第十六条の二の事実») (c : Ref «民法».«人») :
-    Decidable («第十六条の二第一項第十六号の持株会社の形態» w c) := by
+instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («第十六条の二第一項第十六号の持株会社の形態» w b c) := by
   unfold «第十六条の二第一項第十六号の持株会社の形態»; infer_instance
 
 /-- 第十七号: 外国の会社であつて、持株会社と同種のもの又は持株会社に類似するもの（当該会社になることを
@@ -1108,79 +1218,81 @@ instance (w : «第十六条の二の事実») (c : Ref «民法».«人») :
 除く。）。 -/
 @[provision "16_2/1/17", term "外国の会社であつて、持株会社と同種のもの又は持株会社に類似するもの（当該会社になることを予定している会社を含み、前号に掲げる会社に該当するものを除く。）"
     en "foreign company of the same kind as or similar to a holding company (including one planning to become such a company and excluding item (xvi) companies)"]
-def «第十六条の二第一項第十七号の外国の会社の形態» (w : «第十六条の二の事実») (c : Ref «民法».«人») : Prop :=
+def «第十六条の二第一項第十七号の外国の会社の形態» (w : «第十六条の二の事実») («当該銀行» c : Ref «民法».«人») : Prop :=
   unless'
     («外国の会社» w.«to人及び法人の事実» c ∧
       (w.«持株会社と同種のもの又は持株会社に類似するもの» c = true ∨
         w.«持株会社と同種又は類似のものになることを予定している» c = true))
-    («第十六条の二第一項第十六号の持株会社の形態» w c)
+    («第十六条の二第一項第十六号の持株会社の形態» w «当該銀行» c)
 
-instance (w : «第十六条の二の事実») (c : Ref «民法».«人») :
-    Decidable («第十六条の二第一項第十七号の外国の会社の形態» w c) := by
+instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («第十六条の二第一項第十七号の外国の会社の形態» w b c) := by
   unfold «第十六条の二第一項第十七号の外国の会社の形態»; infer_instance
 
 /-- 第一項: その会社が当該銀行の子会社対象会社（次に掲げる会社）であるか。第十六号・第十七号の「子会社対象会社
 のみを子会社とする」は子会社対象会社であることを再帰的に問うので、段階（子会社の連鎖の深さの上限）を設けて
 計算する。第一号から第十五号までは会社であることを要する。 -/
 @[provision "16_2/1", term "次に掲げる会社" en "the following companies"]
-def «子会社対象会社であるか» (w : «第十六条の二の事実») («当該銀行» : Ref «民法».«人») («段階» : Nat)
+def «子会社対象会社であるか» («判断の日» : Date) (w : «第十六条の二の事実») («当該銀行» : Ref «民法».«人») («段階» : Nat)
     («当該会社» : Ref «民法».«人») : Bool :=
   match «段階» with
   | 0 =>
     decide («会社» w.«to人及び法人の事実» «当該会社» ∧
-      («第十六条の二第一項第一号から第十四号までに掲げる会社» w «当該銀行» «当該会社» ∨
-        «第十六条の二第一項第十五号に掲げる会社» w «当該銀行» «当該会社»))
+      («第十六条の二第一項第一号から第十四号までに掲げる会社» «判断の日» w «当該銀行» «当該会社» ∨
+        «第十六条の二第一項第十五号に掲げる会社» «判断の日» w «当該銀行» «当該会社»))
   | n + 1 =>
     decide («会社» w.«to人及び法人の事実» «当該会社» ∧
-      («第十六条の二第一項第一号から第十四号までに掲げる会社» w «当該銀行» «当該会社» ∨
-        «第十六条の二第一項第十五号に掲げる会社» w «当該銀行» «当該会社»)) ||
-      ((decide («第十六条の二第一項第十六号の持株会社の形態» w «当該会社») ||
-          decide («第十六条の二第一項第十七号の外国の会社の形態» w «当該会社»)) &&
+      («第十六条の二第一項第一号から第十四号までに掲げる会社» «判断の日» w «当該銀行» «当該会社» ∨
+        «第十六条の二第一項第十五号に掲げる会社» «判断の日» w «当該銀行» «当該会社»)) ||
+      ((decide («第十六条の二第一項第十六号の持株会社の形態» w «当該銀行» «当該会社») ||
+          decide («第十六条の二第一項第十七号の外国の会社の形態» w «当該銀行» «当該会社»)) &&
         («子会社の一覧» w.«to子会社の事実» «当該会社»).all
-          (fun d => «子会社対象会社であるか» w «当該銀行» n d))
+          (fun d => «子会社対象会社であるか» «判断の日» w «当該銀行» n d))
 
 /-- 第一項: 「子会社対象会社」とは、次に掲げる会社をいう。その会社は当該銀行の子会社対象会社である
 （子会社の子会社は子会社とみなされるので、連鎖の深さはその会社の子会社の数を超えない。）。 -/
 @[provision "16_2/1", term "次に掲げる会社（以下この条及び次条第一項において「子会社対象会社」という"
     en "company eligible to be a subsidiary"]
-def «子会社対象会社» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
-  «子会社対象会社であるか» w «当該銀行» ((«子会社の一覧» w.«to子会社の事実» «当該会社»).length + 1) «当該会社» = true
+def «子会社対象会社» («判断の日» : Date) (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
+  «子会社対象会社であるか» «判断の日» w «当該銀行» ((«子会社の一覧» w.«to子会社の事実» «当該会社»).length + 1) «当該会社» = true
 
-instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») : Decidable («子会社対象会社» w b c) := by
+instance («判断の日» : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») : Decidable («子会社対象会社» «判断の日» w b c) := by
   unfold «子会社対象会社»; infer_instance
 
 /-- 第十六号・第十七号: 子会社対象会社のみを子会社とする。 -/
 @[provision "16_2/1/16", term "子会社対象会社のみを子会社とする" en "holding only eligible subsidiary companies as subsidiaries"]
-def «子会社対象会社のみを子会社とする» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
+def «子会社対象会社のみを子会社とする» («判断の日» : Date) (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
     Prop :=
-  ∀ d ∈ «子会社の一覧» w.«to子会社の事実» «当該会社», «子会社対象会社» w «当該銀行» d
+  ∀ d ∈ «子会社の一覧» w.«to子会社の事実» «当該会社», «子会社対象会社» «判断の日» w «当該銀行» d
 
-instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
-    Decidable («子会社対象会社のみを子会社とする» w b c) := by
+instance («判断の日» : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («子会社対象会社のみを子会社とする» «判断の日» w b c) := by
   unfold «子会社対象会社のみを子会社とする»; infer_instance
 
 /-- 第一項第十六号: 子会社対象会社のみを子会社とする持株会社で内閣府令で定めるもの（当該持株会社に
 なることを予定している会社を含む。）。 -/
 @[provision "16_2/1/16", term "子会社対象会社のみを子会社とする持株会社で内閣府令で定めるもの（当該持株会社になることを予定している会社を含む。）"
     en "holding company specified by Cabinet Office Ordinance holding only eligible subsidiary companies (including a company planning to become one)"]
-def «第十六条の二第一項第十六号に掲げる会社» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
+def «第十六条の二第一項第十六号に掲げる会社» («判断の日» : Date) (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
     Prop :=
-  «第十六条の二第一項第十六号の持株会社の形態» w «当該会社» ∧ «子会社対象会社のみを子会社とする» w «当該銀行» «当該会社»
+  «第十六条の二第一項第十六号の持株会社の形態» w «当該銀行» «当該会社» ∧
+  «子会社対象会社のみを子会社とする» «判断の日» w «当該銀行» «当該会社»
 
-instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
-    Decidable («第十六条の二第一項第十六号に掲げる会社» w b c) := by
+instance («判断の日» : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («第十六条の二第一項第十六号に掲げる会社» «判断の日» w b c) := by
   unfold «第十六条の二第一項第十六号に掲げる会社»; infer_instance
 
 /-- 第一項第十七号: 子会社対象会社のみを子会社とする外国の会社であつて、持株会社と同種のもの又は持株会社に
 類似するもの（当該会社になることを予定している会社を含み、前号に掲げる会社に該当するものを除く。）。 -/
 @[provision "16_2/1/17", term "子会社対象会社のみを子会社とする外国の会社であつて、持株会社と同種のもの又は持株会社に類似するもの（当該会社になることを予定している会社を含み、前号に掲げる会社に該当するものを除く。）"
     en "foreign company holding only eligible subsidiary companies that is of the same kind as or similar to a holding company"]
-def «第十六条の二第一項第十七号に掲げる会社» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
+def «第十六条の二第一項第十七号に掲げる会社» («判断の日» : Date) (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
     Prop :=
-  «第十六条の二第一項第十七号の外国の会社の形態» w «当該会社» ∧ «子会社対象会社のみを子会社とする» w «当該銀行» «当該会社»
+  «第十六条の二第一項第十七号の外国の会社の形態» w «当該銀行» «当該会社» ∧
+  «子会社対象会社のみを子会社とする» «判断の日» w «当該銀行» «当該会社»
 
-instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
-    Decidable («第十六条の二第一項第十七号に掲げる会社» w b c) := by
+instance («判断の日» : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («第十六条の二第一項第十七号に掲げる会社» «判断の日» w b c) := by
   unfold «第十六条の二第一項第十七号に掲げる会社»; infer_instance
 
 /-! ## 第四項 子会社対象銀行等 -/
@@ -1192,7 +1304,7 @@ instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
 def «従属業務又は銀行業に付随する業務を専ら営む会社» (w : «第十六条の二の事実») (c : Ref «民法».«人») : Prop :=
   w.«営む業務» c ≠ [] ∧
   ∀ u ∈ w.«営む業務» c,
-    «従属業務» u ∨ u.«銀行業に付随し又は関連する業務として内閣府令で定めるものに該当する» = true
+    «従属業務» w u ∨ w.«銀行業に付随し又は関連する業務として内閣府令で定めるものに該当する» u = true
 
 instance (w : «第十六条の二の事実») (c : Ref «民法».«人») :
     Decidable («従属業務又は銀行業に付随する業務を専ら営む会社» w c) := by
@@ -1202,22 +1314,23 @@ instance (w : «第十六条の二の事実») (c : Ref «民法».«人») :
 （第十二号から第十四号までのみに掲げる会社は含まない。）。 -/
 @[provision "16_2/4", term "第一項第一号から第十一号まで又は第十五号から第十七号までに掲げる会社"
     en "companies listed in items (i) to (xi) or items (xv) to (xvii) of paragraph 1"]
-def «第十六条の二第一項第一号から第十一号まで又は第十五号から第十七号までに掲げる会社»
+def «第十六条の二第一項第一号から第十一号まで又は第十五号から第十七号までに掲げる会社» («判断の日» : Date)
     (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
   «会社» w.«to人及び法人の事実» «当該会社» ∧
   («第十六条の二第一項第一号に掲げる会社» w.«to銀行の事実» «当該会社» ∨ «長期信用銀行» w «当該会社» ∨
-    «資金移動専門会社» w «当該会社» ∨ «証券専門会社» w «当該会社» ∨ «証券仲介専門会社» w «当該会社» ∨
-    «第十六条の二第一項第四号の二に掲げる会社» w «当該会社» ∨ «保険会社» w «当該会社» ∨
+    «資金移動専門会社» w «当該銀行» «当該会社» ∨ «証券専門会社» w «当該銀行» «当該会社» ∨
+    «証券仲介専門会社» w «当該銀行» «当該会社» ∨
+    «第十六条の二第一項第四号の二に掲げる会社» w «当該銀行» «当該会社» ∨ «保険会社» w «当該会社» ∨
     «少額短期保険業者» w «当該会社» ∨ «信託専門会社» w «当該会社» ∨
     «第十六条の二第一項第七号に掲げる会社» w «当該会社» ∨ «第十六条の二第一項第八号に掲げる会社» w «当該会社» ∨
     «第十六条の二第一項第九号に掲げる会社» w «当該会社» ∨ «第十六条の二第一項第十号に掲げる会社» w «当該会社» ∨
     «第十六条の二第一項第十一号に掲げる会社» w «当該銀行» «当該会社» ∨
-    «第十六条の二第一項第十五号に掲げる会社» w «当該銀行» «当該会社» ∨
-    «第十六条の二第一項第十六号に掲げる会社» w «当該銀行» «当該会社» ∨
-    «第十六条の二第一項第十七号に掲げる会社» w «当該銀行» «当該会社»)
+    «第十六条の二第一項第十五号に掲げる会社» «判断の日» w «当該銀行» «当該会社» ∨
+    «第十六条の二第一項第十六号に掲げる会社» «判断の日» w «当該銀行» «当該会社» ∨
+    «第十六条の二第一項第十七号に掲げる会社» «判断の日» w «当該銀行» «当該会社»)
 
-instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
-    Decidable («第十六条の二第一項第一号から第十一号まで又は第十五号から第十七号までに掲げる会社» w b c) := by
+instance («判断の日» : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («第十六条の二第一項第一号から第十一号まで又は第十五号から第十七号までに掲げる会社» «判断の日» w b c) := by
   unfold «第十六条の二第一項第一号から第十一号まで又は第十五号から第十七号までに掲げる会社»; infer_instance
 
 /-- 第四項: 「子会社対象銀行等」とは、第一項第一号から第十一号まで又は第十五号から第十七号までに掲げる
@@ -1225,24 +1338,32 @@ instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
 をいう。 -/
 @[provision "16_2/4", term "第一項第一号から第十一号まで又は第十五号から第十七号までに掲げる会社（従属業務（第二項第一号に規定する従属業務をいう。）又は銀行業に付随し、若しくは関連する業務として内閣府令で定めるものを専ら営む会社を除く。以下この条、第十六条の四第四項第一号、第五十三条第一項第三号及び第六十五条第六号において「子会社対象銀行等」という"
     en "banks, etc. eligible to be subsidiaries"]
-def «子会社対象銀行等» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
-  unless' («第十六条の二第一項第一号から第十一号まで又は第十五号から第十七号までに掲げる会社» w «当該銀行» «当該会社»)
+def «子会社対象銀行等» («判断の日» : Date) (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
+  unless' («第十六条の二第一項第一号から第十一号まで又は第十五号から第十七号までに掲げる会社» «判断の日» w «当該銀行» «当該会社»)
     («従属業務又は銀行業に付随する業務を専ら営む会社» w «当該会社»)
 
-instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») : Decidable («子会社対象銀行等» w b c) := by
+instance («判断の日» : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») : Decidable («子会社対象銀行等» «判断の日» w b c) := by
   unfold «子会社対象銀行等»; infer_instance
+
+/-- 第四項括弧書: 第一項第十五号に掲げる会社のうち内閣府令で定める会社（委任事項。当該銀行について問う。）。 -/
+@[provision "16_2/4", term "内閣府令で定める会社" en "company specified by Cabinet Office Order" status "delegated"]
+def «第四項の内閣府令で定める会社» (w : «第十六条の二の事実») («当該銀行» c : Ref «民法».«人») : Prop :=
+  w.«第四項の内閣府令で定める会社に該当する» «当該銀行» c = true
+
+instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») : Decidable («第四項の内閣府令で定める会社» w b c) := by
+  unfold «第四項の内閣府令で定める会社»; infer_instance
 
 /-- 第四項括弧書: 第一項第十五号に掲げる会社（内閣府令で定める会社を除く。）。この会社については、
 子会社としようとするときに代えて、当該銀行又はその子会社が合算してその基準議決権数を超える議決権を取得し、
 又は保有しようとするときに認可を要する。 -/
 @[provision "16_2/4", term "第一項第十五号に掲げる会社（内閣府令で定める会社を除く。）" en "item (xv) company (excluding companies specified by Cabinet Office Order)"]
-def «基準議決権数で判断する第十五号に掲げる会社» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
+def «基準議決権数で判断する第十五号に掲げる会社» («判断の日» : Date) (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
     Prop :=
-  «第十六条の二第一項第十五号に掲げる会社» w «当該銀行» «当該会社» ∧
-  ¬ w.«第四項の内閣府令で定める会社に該当する» «当該会社» = true
+  «第十六条の二第一項第十五号に掲げる会社» «判断の日» w «当該銀行» «当該会社» ∧
+  ¬ «第四項の内閣府令で定める会社» w «当該銀行» «当該会社»
 
-instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
-    Decidable («基準議決権数で判断する第十五号に掲げる会社» w b c) := by
+instance («判断の日» : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («基準議決権数で判断する第十五号に掲げる会社» «判断の日» w b c) := by
   unfold «基準議決権数で判断する第十五号に掲げる会社»; infer_instance
 
 -- Kept as a placeholder: Art30 is not migrated; whether the authorization under Art30 is received is asked of the bank and the company.
@@ -1337,14 +1458,14 @@ instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») : 
 なる場合には、適用しない。 -/
 @[provision "16_2/3", term "第一項の規定は、子会社対象会社以外の国内の会社が、銀行又はその子会社の担保権の実行による株式等の取得、銀行又はその子会社による同項第十二号から第十四号までに掲げる会社の株式等の取得その他内閣府令で定める事由により当該銀行の子会社となる場合には、適用しない"
     en "paragraph 1 does not apply where a domestic company other than an eligible subsidiary company becomes a subsidiary of the bank on those grounds"]
-def «第十六条の二第三項により第一項を適用しない» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
+def «第十六条の二第三項により第一項を適用しない» («判断の日» : Date) (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
     Prop :=
-  «国内の会社» w.«to人及び法人の事実» «当該会社» ∧ ¬ «子会社対象会社» w «当該銀行» «当該会社» ∧
+  «国内の会社» w.«to人及び法人の事実» «当該会社» ∧ ¬ «子会社対象会社» «判断の日» w «当該銀行» «当該会社» ∧
   «子会社» w.«to子会社の事実» «当該銀行» «当該会社» ∧
   «第十六条の二第三項の事由により子会社となつた» w «当該銀行» «当該会社»
 
-instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
-    Decidable («第十六条の二第三項により第一項を適用しない» w b c) := by
+instance («判断の日» : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («第十六条の二第三項により第一項を適用しない» «判断の日» w b c) := by
   unfold «第十六条の二第三項により第一項を適用しない»; infer_instance
 
 /-- 第三項ただし書: 当該銀行は、その子会社となつた会社が当該事由（第十二号から第十四号までに掲げる会社の
@@ -1354,11 +1475,13 @@ instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
     en "however, the bank must take the necessary measures so that the company ceases to be its subsidiary within one year from the day on which the ground arose"]
 def «第十六条の二第三項ただし書の措置義務» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «銀行» w.«to銀行の事実» «当該銀行» ∧ «第十六条の二第三項により第一項を適用しない» w «当該銀行» «当該会社» ∧
-      ¬ «ただし書から除かれる事由» w «当該銀行» «当該会社» then
-    (w.«子会社となつた日» «当該銀行» «当該会社»).map fun d =>
-      { obligor := .person «当該銀行», owedTo := .none, deadline := Deadline.within d (.years 1) }
-  else none
+  match w.«子会社となつた日» «当該銀行» «当該会社» with
+  | some d =>
+    if «銀行» w.«to銀行の事実» «当該銀行» ∧ «第十六条の二第三項により第一項を適用しない» d w «当該銀行» «当該会社» ∧
+        ¬ «ただし書から除かれる事由» w «当該銀行» «当該会社» then
+      some { obligor := .person «当該銀行», owedTo := .none, deadline := .between d («民法».«期間の末日» { «期間» := .years 1, «期間の初日» := d, «午前零時から始まる» := false }) }
+    else none
+  | none => none
 
 /-- 第三項ただし書の義務を満たす: 一年を経過する日までに子会社でなくなつた。 -/
 @[provision "16_2/3"]
@@ -1395,16 +1518,16 @@ instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») : 
 議決権を保有する会社）となる場合には、適用しない。 -/
 @[provision "16_2/5", term "前項の規定は、子会社対象銀行等が、銀行又はその子会社の担保権の実行による株式等の取得その他の内閣府令で定める事由により当該銀行の子会社（第一項第十五号に掲げる会社（前項に規定する内閣府令で定める会社を除く。）にあつては、当該銀行又はその子会社が、合算してその基準議決権数を超える議決権を保有する会社。以下この項において同じ。）となる場合には、適用しない"
     en "the preceding paragraph does not apply where an eligible bank, etc. becomes a subsidiary of the bank on those grounds"]
-def «第十六条の二第五項により第四項を適用しない» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
+def «第十六条の二第五項により第四項を適用しない» («判断の日» : Date) (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
     Prop :=
-  «子会社対象銀行等» w «当該銀行» «当該会社» ∧ «第十六条の二第五項の事由» w «当該銀行» «当該会社» ∧
-  (if «基準議決権数で判断する第十五号に掲げる会社» w «当該銀行» «当該会社» then
+  «子会社対象銀行等» «判断の日» w «当該銀行» «当該会社» ∧ «第十六条の二第五項の事由» w «当該銀行» «当該会社» ∧
+  (if «基準議決権数で判断する第十五号に掲げる会社» «判断の日» w «当該銀行» «当該会社» then
     «合算して基準議決権数を超える議決権を保有する» w.«to子会社の事実»
       («当該銀行又はその子会社» w.«to子会社の事実» «当該銀行») «当該会社»
   else «子会社» w.«to子会社の事実» «当該銀行» «当該会社»)
 
-instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
-    Decidable («第十六条の二第五項により第四項を適用しない» w b c) := by
+instance («判断の日» : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («第十六条の二第五項により第四項を適用しない» «判断の日» w b c) := by
   unfold «第十六条の二第五項により第四項を適用しない»; infer_instance
 
 /-- 第五項ただし書: 当該銀行は、その子会社となつた子会社対象銀行等を引き続き子会社とすることについて内閣
@@ -1414,19 +1537,22 @@ instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
     en "however, unless authorized to keep it, the bank must take the necessary measures so that the eligible bank, etc. ceases to be its subsidiary within one year"]
 def «第十六条の二第五項ただし書の措置義務» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «銀行» w.«to銀行の事実» «当該銀行» ∧ «第十六条の二第五項により第四項を適用しない» w «当該銀行» «当該会社» ∧
-      ¬ w.«第五項ただし書の認可を受けた» «当該銀行» «当該会社» = true then
-    (w.«子会社となつた日» «当該銀行» «当該会社»).map fun d =>
-      { obligor := .person «当該銀行», owedTo := .none, deadline := Deadline.within d (.years 1) }
-  else none
+  match w.«子会社となつた日» «当該銀行» «当該会社» with
+  | some d =>
+    if «銀行» w.«to銀行の事実» «当該銀行» ∧ «第十六条の二第五項により第四項を適用しない» d w «当該銀行» «当該会社» ∧
+        ¬ w.«第五項ただし書の認可を受けた» «当該銀行» «当該会社» = true then
+      some { obligor := .person «当該銀行», owedTo := .none, deadline := .between d («民法».«期間の末日» { «期間» := .years 1, «期間の初日» := d, «午前零時から始まる» := false }) }
+    else none
+  | none => none
 
 /-- 第五項ただし書の義務を満たす: 一年を経過する日までに子会社（第十五号に掲げる会社にあつては、基準議決権数を
 超える議決権を保有する会社）でなくなつた。 -/
 @[provision "16_2/5"]
 def «第十六条の二第五項ただし書の措置義務を満たす» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
     Prop :=
+  ∀ «子会社となつた日» ∈ (w.«子会社となつた日» «当該銀行» «当該会社»).toList,
   ∀ d ∈ («第十六条の二第五項ただし書の措置義務» w «当該銀行» «当該会社»).toList,
-    ∃ e ∈ (if «基準議決権数で判断する第十五号に掲げる会社» w «当該銀行» «当該会社» then
+    ∃ e ∈ (if «基準議決権数で判断する第十五号に掲げる会社» «子会社となつた日» w «当該銀行» «当該会社» then
         w.«基準議決権数を超える議決権を保有する会社でなくなつた日» «当該銀行» «当該会社»
       else w.«子会社でなくなつた日» «当該銀行» «当該会社»).toList,
       d.deadline.metBy e false = true
@@ -1446,16 +1572,20 @@ instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
     en "a bank intending to make an eligible bank, etc. its subsidiary must obtain the authorization of the Prime Minister in advance"]
 def «第十六条の二第四項の認可を受ける義務» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «銀行» w.«to銀行の事実» «当該銀行» ∧ «子会社対象銀行等» w «当該銀行» «当該会社» ∧
-      ¬ «合併等の認可を受ける場合» w «当該銀行» «当該会社» ∧
-      ¬ «第十六条の二第五項により第四項を適用しない» w «当該銀行» «当該会社» then
-    (if «基準議決権数で判断する第十五号に掲げる会社» w «当該銀行» «当該会社» then
-      w.«基準議決権数を超える議決権を取得し又は保有しようとする日» «当該銀行» «当該会社»
-    else w.«子会社としようとする日» «当該銀行» «当該会社»).map fun d =>
-      { obligor := .person «当該銀行»
-        owedTo := .organ («権限を行う行政機関» w.«to権限の委任の事実» «第十六条の二第四項の認可の権限» «当該銀行»)
-        deadline := Deadline.inAdvanceOf d }
-  else none
+  match (w.«子会社としようとする日» «当該銀行» «当該会社»).orElse
+      (fun _ => w.«基準議決権数を超える議決権を取得し又は保有しようとする日» «当該銀行» «当該会社») with
+  | some «判断の日» =>
+    if «銀行» w.«to銀行の事実» «当該銀行» ∧ «子会社対象銀行等» «判断の日» w «当該銀行» «当該会社» ∧
+        ¬ «合併等の認可を受ける場合» w «当該銀行» «当該会社» ∧
+        ¬ «第十六条の二第五項により第四項を適用しない» «判断の日» w «当該銀行» «当該会社» then
+      (if «基準議決権数で判断する第十五号に掲げる会社» «判断の日» w «当該銀行» «当該会社» then
+        w.«基準議決権数を超える議決権を取得し又は保有しようとする日» «当該銀行» «当該会社»
+      else w.«子会社としようとする日» «当該銀行» «当該会社»).map fun d =>
+        { obligor := .person «当該銀行»
+          owedTo := .organ («権限を行う行政機関» w.«to権限の委任の事実» «第十六条の二第四項の認可の権限» «当該銀行»)
+          deadline := Deadline.inAdvanceOf d }
+    else none
+  | none => none
 
 /-- 第四項（第七項・第十三項において準用する場合を含む。）の義務を満たす: その義務の期限（`«期限»`、義務がなければ
 none）までに、あらかじめ認可を受けた。 -/
@@ -1474,27 +1604,27 @@ instance («期限» : Option Deadline) (w : «第十六条の二の事実»)
 /-- 第六項第一号: 特例持株会社（持株会社であつて、子会社対象会社を子会社としているもの）。 -/
 @[provision "16_2/6/1", term "持株会社（子会社対象会社を子会社としている会社に限る。第十六条の四第一項において「特例持株会社」という"
     en "special holding company"]
-def «特例持株会社» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
+def «特例持株会社» («判断の日» : Date) (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
   «持株会社» w.«to持株会社の事実» «当該会社» ∧
-  ∃ e ∈ «子会社の一覧» w.«to子会社の事実» «当該会社», «子会社対象会社» w «当該銀行» e
+  ∃ e ∈ «子会社の一覧» w.«to子会社の事実» «当該会社», «子会社対象会社» «判断の日» w «当該銀行» e
 
-instance (w : «第十六条の二の事実») (b d : Ref «民法».«人») : Decidable («特例持株会社» w b d) := by
+instance («判断の日» : Date) (w : «第十六条の二の事実») (b d : Ref «民法».«人») : Decidable («特例持株会社» «判断の日» w b d) := by
   unfold «特例持株会社»; infer_instance
 
 /-- 第六項第一号・第九項第一号: 第一項第七号から第十一号まで及び第十五号に掲げる会社（第十一号及び第十五号に
 掲げる会社にあつては、外国の会社に限る。）。 -/
 @[provision "16_2/6/1", term "第一項第七号から第十一号まで及び第十五号に掲げる会社（同項第十一号及び第十五号に掲げる会社にあつては、外国の会社に限る。）"
     en "companies listed in items (vii) to (xi) and (xv) of paragraph 1 (limited to foreign companies for items (xi) and (xv))"]
-def «第十六条の二第一項第七号から第十一号まで及び第十五号に掲げる外国の会社等» (w : «第十六条の二の事実»)
+def «第十六条の二第一項第七号から第十一号まで及び第十五号に掲げる外国の会社等» («判断の日» : Date) (w : «第十六条の二の事実»)
     («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
   «第十六条の二第一項第七号に掲げる会社» w «当該会社» ∨ «第十六条の二第一項第八号に掲げる会社» w «当該会社» ∨
   «第十六条の二第一項第九号に掲げる会社» w «当該会社» ∨ «第十六条の二第一項第十号に掲げる会社» w «当該会社» ∨
   («外国の会社» w.«to人及び法人の事実» «当該会社» ∧
     («第十六条の二第一項第十一号に掲げる会社» w «当該銀行» «当該会社» ∨
-      «第十六条の二第一項第十五号に掲げる会社» w «当該銀行» «当該会社»))
+      «第十六条の二第一項第十五号に掲げる会社» «判断の日» w «当該銀行» «当該会社»))
 
-instance (w : «第十六条の二の事実») (b d : Ref «民法».«人») :
-    Decidable («第十六条の二第一項第七号から第十一号まで及び第十五号に掲げる外国の会社等» w b d) := by
+instance («判断の日» : Date) (w : «第十六条の二の事実») (b d : Ref «民法».«人») :
+    Decidable («第十六条の二第一項第七号から第十一号まで及び第十五号に掲げる外国の会社等» «判断の日» w b d) := by
   unfold «第十六条の二第一項第七号から第十一号まで及び第十五号に掲げる外国の会社等»; infer_instance
 
 /-- 第六項第一号: 「子会社対象外国会社」とは、第一項第七号から第十一号まで及び第十五号に掲げる会社（同項
@@ -1503,16 +1633,16 @@ instance (w : «第十六条の二の事実») (b d : Ref «民法».«人») :
 除く。）をいう。 -/
 @[provision "16_2/6/1", term "子会社対象外国会社（第一項第七号から第十一号まで及び第十五号に掲げる会社（同項第十一号及び第十五号に掲げる会社にあつては、外国の会社に限る。）、持株会社（子会社対象会社を子会社としている会社に限る。第十六条の四第一項において「特例持株会社」という。）又は外国の会社であつて持株会社と同種のもの若しくは持株会社に類似するもの（子会社対象会社を子会社としているものに限り、持株会社を除く。）をいう。以下この条において同じ。）"
     en "eligible foreign subsidiary company"]
-def «子会社対象外国会社» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
-  «第十六条の二第一項第七号から第十一号まで及び第十五号に掲げる外国の会社等» w «当該銀行» «当該会社» ∨
-  «特例持株会社» w «当該銀行» «当該会社» ∨
+def «子会社対象外国会社» («判断の日» : Date) (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
+  «第十六条の二第一項第七号から第十一号まで及び第十五号に掲げる外国の会社等» «判断の日» w «当該銀行» «当該会社» ∨
+  «特例持株会社» «判断の日» w «当該銀行» «当該会社» ∨
   (unless'
       («外国の会社» w.«to人及び法人の事実» «当該会社» ∧
         w.«持株会社と同種のもの又は持株会社に類似するもの» «当該会社» = true)
       («持株会社» w.«to持株会社の事実» «当該会社») ∧
-    ∃ e ∈ «子会社の一覧» w.«to子会社の事実» «当該会社», «子会社対象会社» w «当該銀行» e)
+    ∃ e ∈ «子会社の一覧» w.«to子会社の事実» «当該会社», «子会社対象会社» «判断の日» w «当該銀行» e)
 
-instance (w : «第十六条の二の事実») (b d : Ref «民法».«人») : Decidable («子会社対象外国会社» w b d) := by
+instance («判断の日» : Date) (w : «第十六条の二の事実») (b d : Ref «民法».«人») : Decidable («子会社対象外国会社» «判断の日» w b d) := by
   unfold «子会社対象外国会社»; infer_instance
 
 /-- 第六項第一号: 金融関連業務のうち内閣府令で定めるものを主として営む（委任事項）。 -/
@@ -1537,13 +1667,13 @@ instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
   unfold «外国特定金融関連業務会社»; infer_instance
 
 /-- 子会社対象会社以外の外国の会社。 -/
-@[provision "16_2/6", term "子会社対象会社以外の外国の会社" en "foreign company other than an eligible subsidiary company"]
-def «子会社対象会社以外の外国の会社» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
+@[provision "16_2/6", term "子会社対象会社以外の外国の会社" context "子会社対象会社以外の外国の会社が子会社となつた日" en "foreign company other than an eligible subsidiary company"]
+def «子会社対象会社以外の外国の会社» («判断の日» : Date) (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
     Prop :=
-  «外国の会社» w.«to人及び法人の事実» «当該会社» ∧ ¬ «子会社対象会社» w «当該銀行» «当該会社»
+  «外国の会社» w.«to人及び法人の事実» «当該会社» ∧ ¬ «子会社対象会社» «判断の日» w «当該銀行» «当該会社»
 
-instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
-    Decidable («子会社対象会社以外の外国の会社» w b c) := by
+instance («判断の日» : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («子会社対象会社以外の外国の会社» «判断の日» w b c) := by
   unfold «子会社対象会社以外の外国の会社»; infer_instance
 
 /-- 第六項第一号・第十一項: その会社を、当該銀行が現に子会社としている子会社対象外国会社又は外国特定金融関連
@@ -1551,57 +1681,56 @@ instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
 金融関連業務会社がある。）。 -/
 @[provision "16_2/6/1", term "現に子会社対象会社以外の外国の会社を子会社としている子会社対象外国会社（第一項第七号から第十一号まで及び第十五号に掲げる会社（同項第十一号及び第十五号に掲げる会社にあつては、外国の会社に限る。）、持株会社（子会社対象会社を子会社としている会社に限る。第十六条の四第一項において「特例持株会社」という。）又は外国の会社であつて持株会社と同種のもの若しくは持株会社に類似するもの（子会社対象会社を子会社としているものに限り、持株会社を除く。）をいう。以下この条において同じ。）又は外国特定金融関連業務会社（金融関連業務（第二項第二号に規定する金融関連業務をいう。第九項及び第五十二条の二十三において同じ。）のうち内閣府令で定めるものを主として営む外国の会社をいい、第一項第十一号に掲げる会社を除く。以下この条及び次条第一項において同じ。）を子会社とすることにより子会社対象会社以外の外国の会社を子会社とする"
     en "makes a foreign company other than an eligible subsidiary company its subsidiary by holding an eligible foreign subsidiary company or foreign specified finance-related company that holds it"]
-def «子会社対象外国会社等を通じて子会社とする» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
+def «子会社対象外国会社等を通じて子会社とする» («判断の日» : Date) (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
     Prop :=
   ∃ d ∈ «子会社の一覧» w.«to子会社の事実» «当該銀行», d ≠ «当該会社» ∧
     «子会社» w.«to子会社の事実» d «当該会社» ∧
-    («子会社対象外国会社» w «当該銀行» d ∨ «外国特定金融関連業務会社» w «当該銀行» d)
+    («子会社対象外国会社» «判断の日» w «当該銀行» d ∨ «外国特定金融関連業務会社» w «当該銀行» d)
 
-instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
-    Decidable («子会社対象外国会社等を通じて子会社とする» w b c) := by
+instance («判断の日» : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («子会社対象外国会社等を通じて子会社とする» «判断の日» w b c) := by
   unfold «子会社対象外国会社等を通じて子会社とする»; infer_instance
 
 /-- 第六項第一号: 当該銀行が、現に子会社対象会社以外の外国の会社を子会社としている子会社対象外国会社又は
 外国特定金融関連業務会社を子会社とすることにより子会社対象会社以外の外国の会社を子会社とする場合。 -/
 @[provision "16_2/6/1", term "当該銀行が、現に子会社対象会社以外の外国の会社を子会社としている子会社対象外国会社（第一項第七号から第十一号まで及び第十五号に掲げる会社（同項第十一号及び第十五号に掲げる会社にあつては、外国の会社に限る。）、持株会社（子会社対象会社を子会社としている会社に限る。第十六条の四第一項において「特例持株会社」という。）又は外国の会社であつて持株会社と同種のもの若しくは持株会社に類似するもの（子会社対象会社を子会社としているものに限り、持株会社を除く。）をいう。以下この条において同じ。）又は外国特定金融関連業務会社（金融関連業務（第二項第二号に規定する金融関連業務をいう。第九項及び第五十二条の二十三において同じ。）のうち内閣府令で定めるものを主として営む外国の会社をいい、第一項第十一号に掲げる会社を除く。以下この条及び次条第一項において同じ。）を子会社とすることにより子会社対象会社以外の外国の会社を子会社とする場合"
     en "where the bank makes a foreign company other than an eligible subsidiary company its subsidiary through an eligible foreign subsidiary company or foreign specified finance-related company"]
-def «第十六条の二第六項第一号の場合» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
-  «子会社対象会社以外の外国の会社» w «当該銀行» «当該会社» ∧
-  «子会社対象外国会社等を通じて子会社とする» w «当該銀行» «当該会社»
+def «第十六条の二第六項第一号の場合» («判断の日» : Date) (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
+  «子会社対象会社以外の外国の会社» «判断の日» w «当該銀行» «当該会社» ∧
+  «子会社対象外国会社等を通じて子会社とする» «判断の日» w «当該銀行» «当該会社»
 
-instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
-    Decidable («第十六条の二第六項第一号の場合» w b c) := by
+instance («判断の日» : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («第十六条の二第六項第一号の場合» «判断の日» w b c) := by
   unfold «第十六条の二第六項第一号の場合»; infer_instance
 
 /-- 第六項第二号: 当該子会社対象会社以外の外国の会社が外国特定金融関連業務会社である場合（前号に掲げる場合を
 除く。）。 -/
 @[provision "16_2/6/2", term "当該子会社対象会社以外の外国の会社が外国特定金融関連業務会社である場合（前号に掲げる場合を除く。）"
     en "where the foreign company is a foreign specified finance-related company (excluding the case in the preceding item)"]
-def «第十六条の二第六項第二号の場合» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
-  unless' («子会社対象会社以外の外国の会社» w «当該銀行» «当該会社» ∧
+def «第十六条の二第六項第二号の場合» («判断の日» : Date) (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
+  unless' («子会社対象会社以外の外国の会社» «判断の日» w «当該銀行» «当該会社» ∧
       «外国特定金融関連業務会社» w «当該銀行» «当該会社»)
-    («第十六条の二第六項第一号の場合» w «当該銀行» «当該会社»)
+    («第十六条の二第六項第一号の場合» «判断の日» w «当該銀行» «当該会社»)
 
-instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
-    Decidable («第十六条の二第六項第二号の場合» w b c) := by
+instance («判断の日» : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («第十六条の二第六項第二号の場合» «判断の日» w b c) := by
   unfold «第十六条の二第六項第二号の場合»; infer_instance
 
 /-- 第六項各号: 次の各号のいずれかに該当する場合。 -/
 @[provision "16_2/6", term "次の各号のいずれかに該当する場合" en "where any of the following items applies"]
-def «第十六条の二第六項各号の場合» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
-  «第十六条の二第六項第一号の場合» w «当該銀行» «当該会社» ∨ «第十六条の二第六項第二号の場合» w «当該銀行» «当該会社»
+def «第十六条の二第六項各号の場合» («判断の日» : Date) (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
+  «第十六条の二第六項第一号の場合» «判断の日» w «当該銀行» «当該会社» ∨ «第十六条の二第六項第二号の場合» «判断の日» w «当該銀行» «当該会社»
 
-instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
-    Decidable («第十六条の二第六項各号の場合» w b c) := by
+instance («判断の日» : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («第十六条の二第六項各号の場合» «判断の日» w b c) := by
   unfold «第十六条の二第六項各号の場合»; infer_instance
 
 /-- 第六項・第十項: 子会社となつた日 d から十年を経過する日（第十項の規定により延長されたときは、一回に
 つき一年を加えた日）。 -/
 @[provision "16_2/6", term "子会社となつた日から十年を経過する日"
     en "the day on which ten years elapse from becoming a subsidiary"]
-def «第十六条の二第六項の期間の末日» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人»)
-    (d : Date) : Date :=
-  (Period.lastDay d (.years 10)).addYears (w.«第十項により延長された回数» «当該銀行» «当該会社»)
+def «第十六条の二第六項の期間の末日» (d : Date) (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») : Date :=
+  («民法».«期間の末日» { «期間» := .years 10, «期間の初日» := d, «午前零時から始まる» := false }).addYears (w.«第十項により延長された回数» «当該銀行» «当該会社»)
 
 /-- 第六項: 銀行は、次の各号のいずれかに該当する場合には、第一項の規定にかかわらず、子会社対象会社以外の
 外国の会社が子会社となつた日から十年を経過する日までの間（第十項により延長された期間を含む。）、当該会社を
@@ -1610,9 +1739,9 @@ def «第十六条の二第六項の期間の末日» (w : «第十六条の二�
     en "a bank may, notwithstanding paragraph 1, hold the foreign company as a subsidiary until ten years elapse from the day it became a subsidiary, where any of the following items applies"]
 def «第十六条の二第六項により子会社とすることができる» («基準日» : Date) (w : «第十六条の二の事実»)
     («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
-  «銀行» w.«to銀行の事実» «当該銀行» ∧ «第十六条の二第六項各号の場合» w «当該銀行» «当該会社» ∧
+  «銀行» w.«to銀行の事実» «当該銀行» ∧ «第十六条の二第六項各号の場合» «基準日» w «当該銀行» «当該会社» ∧
   ∃ d ∈ (w.«子会社となつた日» «当該銀行» «当該会社»).toList,
-    «基準日» ≤ «第十六条の二第六項の期間の末日» w «当該銀行» «当該会社» d
+    «基準日» ≤ «第十六条の二第六項の期間の末日» d w «当該銀行» «当該会社»
 
 instance («基準日» : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
     Decidable («第十六条の二第六項により子会社とすることができる» «基準日» w b c) := by
@@ -1633,14 +1762,14 @@ structure «第十六条の二第七項の準用» where
 子会社としているものがある。）。 -/
 @[provision "16_2/7", term "当該銀行が子会社対象銀行等又は他の外国特定金融関連業務会社を子会社としようとする場合における当該子会社対象銀行等又は他の外国特定金融関連業務会社が現に子会社としているもの"
     en "one currently held as a subsidiary by an eligible bank, etc. or other foreign specified finance-related company that the bank intends to make its subsidiary"]
-def «子会社としようとする子会社対象銀行等又は他の外国特定金融関連業務会社が現に子会社としている»
+def «子会社としようとする子会社対象銀行等又は他の外国特定金融関連業務会社が現に子会社としている» («判断の日» : Date)
     (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
   ∃ d ∈ w.«この状況の人», d ≠ «当該会社» ∧ (w.«子会社としようとする日» «当該銀行» d).isSome ∧
-    («子会社対象銀行等» w «当該銀行» d ∨ «外国特定金融関連業務会社» w «当該銀行» d) ∧
+    («子会社対象銀行等» «判断の日» w «当該銀行» d ∨ «外国特定金融関連業務会社» w «当該銀行» d) ∧
     «子会社» w.«to子会社の事実» d «当該会社»
 
-instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
-    Decidable («子会社としようとする子会社対象銀行等又は他の外国特定金融関連業務会社が現に子会社としている» w b c) := by
+instance («判断の日» : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («子会社としようとする子会社対象銀行等又は他の外国特定金融関連業務会社が現に子会社としている» «判断の日» w b c) := by
   unfold «子会社としようとする子会社対象銀行等又は他の外国特定金融関連業務会社が現に子会社としている»; infer_instance
 
 /-- 第七項（第四項の準用）: 銀行は、外国特定金融関連業務会社（当該銀行が子会社対象銀行等又は他の外国特定
@@ -1650,15 +1779,17 @@ instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
 @[provision "16_2/7", applies "16_2/4", term "あらかじめ、内閣総理大臣の認可を受けなければならない" en "must obtain the authorization of the Prime Minister in advance (making a foreign specified finance-related company a subsidiary)"]
 def «第十六条の二第七項において準用する第四項の認可を受ける義務» (w : «第十六条の二の事実»)
     («当該銀行» «当該会社» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «銀行» w.«to銀行の事実» «当該銀行» ∧ «外国特定金融関連業務会社» w «当該銀行» «当該会社» ∧
-      ¬ «子会社としようとする子会社対象銀行等又は他の外国特定金融関連業務会社が現に子会社としている» w
-        «当該銀行» «当該会社» ∧
-      ¬ «合併等の認可を受ける場合» w «当該銀行» «当該会社» then
-    (w.«子会社としようとする日» «当該銀行» «当該会社»).map fun d =>
-      { obligor := .person «当該銀行»
-        owedTo := .organ («権限を行う行政機関» w.«to権限の委任の事実» «第十六条の二第四項の認可の権限» «当該銀行»)
-        deadline := Deadline.inAdvanceOf d }
-  else none
+  match w.«子会社としようとする日» «当該銀行» «当該会社» with
+  | some d =>
+    if «銀行» w.«to銀行の事実» «当該銀行» ∧ «外国特定金融関連業務会社» w «当該銀行» «当該会社» ∧
+        ¬ «子会社としようとする子会社対象銀行等又は他の外国特定金融関連業務会社が現に子会社としている» d w
+          «当該銀行» «当該会社» ∧
+        ¬ «合併等の認可を受ける場合» w «当該銀行» «当該会社» then
+      some { obligor := .person «当該銀行»
+             owedTo := .organ («権限を行う行政機関» w.«to権限の委任の事実» «第十六条の二第四項の認可の権限» «当該銀行»)
+             deadline := Deadline.inAdvanceOf d }
+    else none
+  | none => none
 
 /-! ## 第八項〜第十項 -/
 
@@ -1667,13 +1798,13 @@ def «第十六条の二第七項において準用する第四項の認可を�
 ことができる。 -/
 @[provision "16_2/8", term "銀行は、第六項各号のいずれかに該当する場合において、内閣総理大臣の承認を受けたときは、第一項の規定にかかわらず、第六項の期間を超えて当該承認に係る子会社対象会社以外の外国の会社を引き続き子会社とすることができる"
     en "a bank that has received the approval of the Prime Minister may keep the foreign company as a subsidiary beyond the period under paragraph 6"]
-def «第十六条の二第八項により引き続き子会社とすることができる» (w : «第十六条の二の事実»)
+def «第十六条の二第八項により引き続き子会社とすることができる» («判断の日» : Date) (w : «第十六条の二の事実»)
     («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
-  «銀行» w.«to銀行の事実» «当該銀行» ∧ «第十六条の二第六項各号の場合» w «当該銀行» «当該会社» ∧
+  «銀行» w.«to銀行の事実» «当該銀行» ∧ «第十六条の二第六項各号の場合» «判断の日» w «当該銀行» «当該会社» ∧
   w.«第八項の承認を受けた» «当該銀行» «当該会社» = true
 
-instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
-    Decidable («第十六条の二第八項により引き続き子会社とすることができる» w b c) := by
+instance («判断の日» : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («第十六条の二第八項により引き続き子会社とすることができる» «判断の日» w b c) := by
   unfold «第十六条の二第八項により引き続き子会社とすることができる»; infer_instance
 
 /-- 第九項第一号: 銀行が現に子会社としている子会社対象外国会社（第一項第七号から第十一号まで及び第十五号に
@@ -1682,15 +1813,15 @@ instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
 られる場合。 -/
 @[provision "16_2/9/1", term "銀行が現に子会社としている子会社対象外国会社（第一項第七号から第十一号まで及び第十五号に掲げる会社に限る。次号において同じ。）又は外国特定金融関連業務会社の競争力（外国特定金融関連業務会社にあつては、当該外国特定金融関連業務会社の営む金融関連業務における競争力に限る。同号において同じ。）の確保その他の事情に照らして、当該銀行が子会社対象会社以外の外国の会社（外国特定金融関連業務会社を除く。）を引き続き子会社とすることが必要であると認められる場合"
     en "where, in light of securing the competitiveness of its foreign subsidiaries, it is found necessary for the bank to keep the foreign company as a subsidiary"]
-def «第十六条の二第九項第一号の場合» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
+def «第十六条の二第九項第一号の場合» («判断の日» : Date) (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
   (∃ d ∈ «子会社の一覧» w.«to子会社の事実» «当該銀行», «子会社» w.«to子会社の事実» «当該銀行» d ∧
-    («第十六条の二第一項第七号から第十一号まで及び第十五号に掲げる外国の会社等» w «当該銀行» d ∨
+    («第十六条の二第一項第七号から第十一号まで及び第十五号に掲げる外国の会社等» «判断の日» w «当該銀行» d ∨
       «外国特定金融関連業務会社» w «当該銀行» d)) ∧
   ¬ «外国特定金融関連業務会社» w «当該銀行» «当該会社» ∧
   w.«引き続き子会社とすることが必要であると認められる» «当該銀行» «当該会社» = true
 
-instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
-    Decidable («第十六条の二第九項第一号の場合» w b c) := by
+instance («判断の日» : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («第十六条の二第九項第一号の場合» «判断の日» w b c) := by
   unfold «第十六条の二第九項第一号の場合»; infer_instance
 
 /-- 第九項第二号: 銀行が現に子会社としている子会社対象外国会社又は外国特定金融関連業務会社の競争力の確保
@@ -1698,46 +1829,46 @@ instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
 認められる場合。 -/
 @[provision "16_2/9/2", term "銀行が現に子会社としている子会社対象外国会社又は外国特定金融関連業務会社の競争力の確保その他の事情に照らして、外国特定金融関連業務会社が引き続き金融関連業務以外の業務を営むことが必要であると認められる場合"
     en "where, in light of securing competitiveness, it is found necessary for the foreign specified finance-related company to continue business other than finance-related business"]
-def «第十六条の二第九項第二号の場合» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
+def «第十六条の二第九項第二号の場合» («判断の日» : Date) (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
   (∃ d ∈ «子会社の一覧» w.«to子会社の事実» «当該銀行», «子会社» w.«to子会社の事実» «当該銀行» d ∧
-    («子会社対象外国会社» w «当該銀行» d ∨ «外国特定金融関連業務会社» w «当該銀行» d)) ∧
+    («子会社対象外国会社» «判断の日» w «当該銀行» d ∨ «外国特定金融関連業務会社» w «当該銀行» d)) ∧
   «外国特定金融関連業務会社» w «当該銀行» «当該会社» ∧
   w.«引き続き金融関連業務以外の業務を営むことが必要であると認められる» «当該銀行» «当該会社» = true
 
-instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
-    Decidable («第十六条の二第九項第二号の場合» w b c) := by
+instance («判断の日» : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («第十六条の二第九項第二号の場合» «判断の日» w b c) := by
   unfold «第十六条の二第九項第二号の場合»; infer_instance
 
 /-- 第九項: 次の各号のいずれかに該当する場合。 -/
 @[provision "16_2/9", term "次の各号のいずれかに該当する場合" en "where any of the following items applies"]
-def «第十六条の二第九項各号の場合» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
-  «第十六条の二第九項第一号の場合» w «当該銀行» «当該会社» ∨ «第十六条の二第九項第二号の場合» w «当該銀行» «当該会社»
+def «第十六条の二第九項各号の場合» («判断の日» : Date) (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
+  «第十六条の二第九項第一号の場合» «判断の日» w «当該銀行» «当該会社» ∨ «第十六条の二第九項第二号の場合» «判断の日» w «当該銀行» «当該会社»
 
-instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
-    Decidable («第十六条の二第九項各号の場合» w b c) := by
+instance («判断の日» : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («第十六条の二第九項各号の場合» «判断の日» w b c) := by
   unfold «第十六条の二第九項各号の場合»; infer_instance
 
 /-- 第九項: 内閣総理大臣は、次の各号のいずれかに該当する場合には、前項の承認をするものとする。当該承認に係る
 会社（第八項）について生ずる。義務を負うのは第八項の承認の権限を行う行政機関（第五十九条）であり、銀行に対して負う。期限の定めはないので `.continuing`
 とする。 -/
 @[provision "16_2/9", term "内閣総理大臣は、次の各号のいずれかに該当する場合には、前項の承認をするものとする" actor "内閣総理大臣" en "the Prime Minister is to grant the approval under the preceding paragraph where any of the following items applies"]
-def «第十六条の二第八項の承認をする義務» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
+def «第十六条の二第八項の承認をする義務» («判断の日» : Date) (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行» w.«to銀行の事実» «当該銀行» ∧ w.«第八項の承認に係る» «当該銀行» «当該会社» = true ∧
-      «第十六条の二第六項各号の場合» w «当該銀行» «当該会社» ∧ «第十六条の二第九項各号の場合» w «当該銀行» «当該会社» then
+      «第十六条の二第六項各号の場合» «判断の日» w «当該銀行» «当該会社» ∧ «第十六条の二第九項各号の場合» «判断の日» w «当該銀行» «当該会社» then
     some { obligor := .organ («権限を行う行政機関» w.«to権限の委任の事実» «第十六条の二第八項の承認の権限» «当該銀行»)
            owedTo := .person «当該銀行», deadline := .continuing }
   else none
 
 /-- 第九項の義務を満たす: 承認をした。 -/
 @[provision "16_2/9"]
-def «第十六条の二第八項の承認をする義務を満たす» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
+def «第十六条の二第八項の承認をする義務を満たす» («判断の日» : Date) (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
     Prop :=
-  ∀ _d ∈ («第十六条の二第八項の承認をする義務» w «当該銀行» «当該会社»).toList,
+  ∀ _d ∈ («第十六条の二第八項の承認をする義務» «判断の日» w «当該銀行» «当該会社»).toList,
     w.«第八項の承認を受けた» «当該銀行» «当該会社» = true
 
-instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
-    Decidable («第十六条の二第八項の承認をする義務を満たす» w b c) := by
+instance («判断の日» : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («第十六条の二第八項の承認をする義務を満たす» «判断の日» w b c) := by
   unfold «第十六条の二第八項の承認をする義務を満たす»; infer_instance
 
 /-- 第十項第一号: 金融市場又は資本市場の状況その他の事情に照らして、期間の末日までに子会社でなくなるよう所要の
@@ -1758,13 +1889,13 @@ instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
 事情があると認められる場合。 -/
 @[provision "16_2/10/1", term "当該銀行が、現に子会社としている子会社対象会社以外の外国の会社又は当該会社を現に子会社としている子会社対象外国会社の本店又は主たる事務所の所在する国の金融市場又は資本市場の状況その他の事情に照らして、第六項の期間又はこの項の規定により延長された期間の末日までに当該子会社対象会社以外の外国の会社が子会社でなくなるよう、所要の措置を講ずることができないことについてやむを得ない事情があると認められる場合"
     en "where unavoidable circumstances are found that prevent the bank from taking the measures by the end of the period, in light of the state of the financial or capital markets"]
-def «第十六条の二第十項第一号の場合» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
+def «第十六条の二第十項第一号の場合» («判断の日» : Date) (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
   «銀行» w.«to銀行の事実» «当該銀行» ∧ «子会社» w.«to子会社の事実» «当該銀行» «当該会社» ∧
-  «子会社対象会社以外の外国の会社» w «当該銀行» «当該会社» ∧
+  «子会社対象会社以外の外国の会社» «判断の日» w «当該銀行» «当該会社» ∧
   «措置を講ずることができないやむを得ない事情» w «当該銀行» «当該会社»
 
-instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
-    Decidable («第十六条の二第十項第一号の場合» w b c) := by
+instance («判断の日» : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («第十六条の二第十項第一号の場合» «判断の日» w b c) := by
   unfold «第十六条の二第十項第一号の場合»; infer_instance
 
 /-- 第十項第二号: 当該銀行が子会社とした子会社対象外国会社又は外国特定金融関連業務会社の事業の遂行のため、
@@ -1784,26 +1915,26 @@ instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
 事情があると認められる場合。 -/
 @[provision "16_2/10/2", term "当該銀行が子会社とした子会社対象外国会社又は外国特定金融関連業務会社の事業の遂行のため、当該銀行が現に子会社としている子会社対象会社以外の外国の会社を引き続き子会社とすることについてやむを得ない事情があると認められる場合"
     en "where unavoidable circumstances are found for keeping the foreign company as a subsidiary for the conduct of business of its foreign subsidiaries"]
-def «第十六条の二第十項第二号の場合» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
+def «第十六条の二第十項第二号の場合» («判断の日» : Date) (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
   «銀行» w.«to銀行の事実» «当該銀行» ∧ «子会社» w.«to子会社の事実» «当該銀行» «当該会社» ∧
-  «子会社対象会社以外の外国の会社» w «当該銀行» «当該会社» ∧
+  «子会社対象会社以外の外国の会社» «判断の日» w «当該銀行» «当該会社» ∧
   «事業の遂行のため引き続き子会社とするやむを得ない事情» w «当該銀行» «当該会社»
 
-instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
-    Decidable («第十六条の二第十項第二号の場合» w b c) := by
+instance («判断の日» : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («第十六条の二第十項第二号の場合» «判断の日» w b c) := by
   unfold «第十六条の二第十項第二号の場合»; infer_instance
 
 /-- 第十項: 内閣総理大臣は、銀行につき次の各号のいずれかに該当する場合には、当該銀行の申請により、一年を
 限り、第六項の期間又はこの項の規定により延長された期間を延長することができる。 -/
 @[provision "16_2/10", term "内閣総理大臣は、銀行につき次の各号のいずれかに該当する場合には、当該銀行の申請により、一年を限り、第六項の期間又はこの項の規定により延長された期間を延長することができる" actor "内閣総理大臣" en "the Prime Minister may, on the application of the bank, extend the period by up to one year where any of the following items applies"]
-def «第十六条の二第十項により延長することができる» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
+def «第十六条の二第十項により延長することができる» («判断の日» : Date) (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
     Prop :=
-  «銀行» w.«to銀行の事実» «当該銀行» ∧ «第十六条の二第六項各号の場合» w «当該銀行» «当該会社» ∧
+  «銀行» w.«to銀行の事実» «当該銀行» ∧ «第十六条の二第六項各号の場合» «判断の日» w «当該銀行» «当該会社» ∧
   w.«第十項の延長を申請した» «当該銀行» «当該会社» = true ∧
-  («第十六条の二第十項第一号の場合» w «当該銀行» «当該会社» ∨ «第十六条の二第十項第二号の場合» w «当該銀行» «当該会社»)
+  («第十六条の二第十項第一号の場合» «判断の日» w «当該銀行» «当該会社» ∨ «第十六条の二第十項第二号の場合» «判断の日» w «当該銀行» «当該会社»)
 
-instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
-    Decidable («第十六条の二第十項により延長することができる» w b c) := by
+instance («判断の日» : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («第十六条の二第十項により延長することができる» «判断の日» w b c) := by
   unfold «第十六条の二第十項により延長することができる»; infer_instance
 
 /-! ## 第十一項・第十二項 -/
@@ -1813,15 +1944,15 @@ instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
 認可を受けたときは、第一項の規定にかかわらず、当該認可に係る会社を子会社とすることができる。 -/
 @[provision "16_2/11", term "銀行は、現に子会社としている子会社対象外国会社又は外国特定金融関連業務会社が、子会社対象会社以外の外国の会社（外国特定金融関連業務会社を除く。以下この項において同じ。）をその子会社としようとする場合において、内閣総理大臣の認可を受けたときは、第一項の規定にかかわらず、当該認可に係る子会社対象会社以外の外国の会社を子会社とすることができる"
     en "a bank may, with the authorization of the Prime Minister, hold as a subsidiary a foreign company that its foreign subsidiary intends to make its subsidiary"]
-def «第十六条の二第十一項により子会社とすることができる» (w : «第十六条の二の事実»)
+def «第十六条の二第十一項により子会社とすることができる» («判断の日» : Date) (w : «第十六条の二の事実»)
     («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
-  «銀行» w.«to銀行の事実» «当該銀行» ∧ «子会社対象会社以外の外国の会社» w «当該銀行» «当該会社» ∧
+  «銀行» w.«to銀行の事実» «当該銀行» ∧ «子会社対象会社以外の外国の会社» «判断の日» w «当該銀行» «当該会社» ∧
   ¬ «外国特定金融関連業務会社» w «当該銀行» «当該会社» ∧
-  «子会社対象外国会社等を通じて子会社とする» w «当該銀行» «当該会社» ∧
+  «子会社対象外国会社等を通じて子会社とする» «判断の日» w «当該銀行» «当該会社» ∧
   w.«第十一項の認可を受けた» «当該銀行» «当該会社» = true
 
-instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
-    Decidable («第十六条の二第十一項により子会社とすることができる» w b c) := by
+instance («判断の日» : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («第十六条の二第十一項により子会社とすることができる» «判断の日» w b c) := by
   unfold «第十六条の二第十一項により子会社とすることができる»; infer_instance
 
 /-- 第十二項本文: 第一項、第六項、第七項及び第十一項の規定は、子会社対象会社以外の外国の会社が、第三項の事由
@@ -1829,27 +1960,27 @@ instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
 定める事由）により当該銀行の子会社となる場合には、適用しない。 -/
 @[provision "16_2/12", term "第一項、第六項、第七項及び前項の規定は、子会社対象会社以外の外国の会社が、銀行又はその子会社の担保権の実行による株式等の取得、銀行又はその子会社による第一項第十二号から第十四号までに掲げる会社の株式等の取得その他内閣府令で定める事由により当該銀行の子会社となる場合には、適用しない"
     en "paragraphs 1, 6, 7 and the preceding paragraph do not apply where a foreign company other than an eligible subsidiary company becomes a subsidiary of the bank on those grounds"]
-def «第十六条の二第十二項により適用しない» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
+def «第十六条の二第十二項により適用しない» («判断の日» : Date) (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
     Prop :=
-  «子会社対象会社以外の外国の会社» w «当該銀行» «当該会社» ∧ «子会社» w.«to子会社の事実» «当該銀行» «当該会社» ∧
+  «子会社対象会社以外の外国の会社» «判断の日» w «当該銀行» «当該会社» ∧ «子会社» w.«to子会社の事実» «当該銀行» «当該会社» ∧
   «第十六条の二第三項の事由により子会社となつた» w «当該銀行» «当該会社»
 
-instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
-    Decidable («第十六条の二第十二項により適用しない» w b c) := by
+instance («判断の日» : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («第十六条の二第十二項により適用しない» «判断の日» w b c) := by
   unfold «第十六条の二第十二項により適用しない»; infer_instance
 
 /-- 第十二項ただし書括弧書: その会社が、当該銀行の子会社となつた子会社対象銀行等又は他の外国特定金融関連業務会社が
 現に子会社としているものである。 -/
 @[provision "16_2/12", term "当該銀行の子会社となつた子会社対象銀行等又は他の外国特定金融関連業務会社が現に子会社としている"
     en "currently held as a subsidiary by an eligible bank, etc. or other foreign specified finance-related company that became a subsidiary of the bank"]
-def «子会社となつた子会社対象銀行等又は他の外国特定金融関連業務会社が現に子会社としている»
+def «子会社となつた子会社対象銀行等又は他の外国特定金融関連業務会社が現に子会社としている» («判断の日» : Date)
     (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
   ∃ d ∈ «子会社の一覧» w.«to子会社の事実» «当該銀行», d ≠ «当該会社» ∧
-    («子会社対象銀行等» w «当該銀行» d ∨ «外国特定金融関連業務会社» w «当該銀行» d) ∧
+    («子会社対象銀行等» «判断の日» w «当該銀行» d ∨ «外国特定金融関連業務会社» w «当該銀行» d) ∧
     «子会社» w.«to子会社の事実» d «当該会社»
 
-instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
-    Decidable («子会社となつた子会社対象銀行等又は他の外国特定金融関連業務会社が現に子会社としている» w b c) := by
+instance («判断の日» : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («子会社となつた子会社対象銀行等又は他の外国特定金融関連業務会社が現に子会社としている» «判断の日» w b c) := by
   unfold «子会社となつた子会社対象銀行等又は他の外国特定金融関連業務会社が現に子会社としている»; infer_instance
 
 /-- 第十二項ただし書: 当該銀行は、その子会社となつた子会社対象会社以外の外国の会社（当該銀行の子会社となつた
@@ -1861,15 +1992,17 @@ instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
     en "however, unless authorized to keep it, the bank must take the necessary measures so that the foreign company ceases to be its subsidiary within one year"]
 def «第十六条の二第十二項ただし書の措置義務» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «銀行» w.«to銀行の事実» «当該銀行» ∧ «第十六条の二第十二項により適用しない» w «当該銀行» «当該会社» ∧
-      ¬ («外国特定金融関連業務会社» w «当該銀行» «当該会社» ∧
-        «子会社となつた子会社対象銀行等又は他の外国特定金融関連業務会社が現に子会社としている» w
-          «当該銀行» «当該会社») ∧
-      ¬ w.«第十二項ただし書の認可を受けた» «当該銀行» «当該会社» = true ∧
-      ¬ «ただし書から除かれる事由» w «当該銀行» «当該会社» then
-    (w.«子会社となつた日» «当該銀行» «当該会社»).map fun d =>
-      { obligor := .person «当該銀行», owedTo := .none, deadline := Deadline.within d (.years 1) }
-  else none
+  match w.«子会社となつた日» «当該銀行» «当該会社» with
+  | some d =>
+    if «銀行» w.«to銀行の事実» «当該銀行» ∧ «第十六条の二第十二項により適用しない» d w «当該銀行» «当該会社» ∧
+        ¬ («外国特定金融関連業務会社» w «当該銀行» «当該会社» ∧
+          «子会社となつた子会社対象銀行等又は他の外国特定金融関連業務会社が現に子会社としている» d w
+            «当該銀行» «当該会社») ∧
+        ¬ w.«第十二項ただし書の認可を受けた» «当該銀行» «当該会社» = true ∧
+        ¬ «ただし書から除かれる事由» w «当該銀行» «当該会社» then
+      some { obligor := .person «当該銀行», owedTo := .none, deadline := .between d («民法».«期間の末日» { «期間» := .years 1, «期間の初日» := d, «午前零時から始まる» := false }) }
+    else none
+  | none => none
 
 /-- 第十二項ただし書の義務を満たす: 一年を経過する日までに子会社でなくなつた。 -/
 @[provision "16_2/12"]
@@ -1894,39 +2027,39 @@ structure «第十六条の二第十三項の準用» where
 /-- 第十三項: その会社が第一項各号のどれに掲げる会社であるかを号の順に並べたもの（第一号、第二号、
 第二号の二、第三号、第四号、第四号の二、第五号、第五号の二、第六号から第十七号まで）。 -/
 @[provision "16_2/13", term "第一項各号に掲げる会社" en "companies listed in the items of paragraph 1"]
-def «第十六条の二第一項各号への該当» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
+def «第十六条の二第一項各号への該当» («判断の日» : Date) (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
     List Bool :=
   [decide («第十六条の二第一項第一号に掲げる会社» w.«to銀行の事実» «当該会社»),
-    decide («長期信用銀行» w «当該会社»), decide («資金移動専門会社» w «当該会社»),
-    decide («証券専門会社» w «当該会社»), decide («証券仲介専門会社» w «当該会社»),
-    decide («第十六条の二第一項第四号の二に掲げる会社» w «当該会社»),
+    decide («長期信用銀行» w «当該会社»), decide («資金移動専門会社» w «当該銀行» «当該会社»),
+    decide («証券専門会社» w «当該銀行» «当該会社»), decide («証券仲介専門会社» w «当該銀行» «当該会社»),
+    decide («第十六条の二第一項第四号の二に掲げる会社» w «当該銀行» «当該会社»),
     decide («保険会社» w «当該会社»), decide («少額短期保険業者» w «当該会社»), decide («信託専門会社» w «当該会社»),
     decide («第十六条の二第一項第七号に掲げる会社» w «当該会社»),
     decide («第十六条の二第一項第八号に掲げる会社» w «当該会社»),
     decide («第十六条の二第一項第九号に掲げる会社» w «当該会社»),
     decide («第十六条の二第一項第十号に掲げる会社» w «当該会社»),
     decide («第十六条の二第一項第十一号に掲げる会社» w «当該銀行» «当該会社»),
-    decide («第十六条の二第一項第十二号に掲げる会社» w «当該銀行» «当該会社»),
-    decide («第十六条の二第一項第十三号に掲げる会社» w «当該銀行» «当該会社»),
-    decide («第十六条の二第一項第十四号に掲げる会社» w «当該銀行» «当該会社»),
-    decide («第十六条の二第一項第十五号に掲げる会社» w «当該銀行» «当該会社»),
-    decide («第十六条の二第一項第十六号に掲げる会社» w «当該銀行» «当該会社»),
-    decide («第十六条の二第一項第十七号に掲げる会社» w «当該銀行» «当該会社»)]
+    decide («第十六条の二第一項第十二号に掲げる会社» «判断の日» w «当該銀行» «当該会社»),
+    decide («第十六条の二第一項第十三号に掲げる会社» «判断の日» w «当該銀行» «当該会社»),
+    decide («第十六条の二第一項第十四号に掲げる会社» «判断の日» w «当該銀行» «当該会社»),
+    decide («第十六条の二第一項第十五号に掲げる会社» «判断の日» w «当該銀行» «当該会社»),
+    decide («第十六条の二第一項第十六号に掲げる会社» «判断の日» w «当該銀行» «当該会社»),
+    decide («第十六条の二第一項第十七号に掲げる会社» «判断の日» w «当該銀行» «当該会社»)]
 
 /-- 第十三項前段: 現に子会社としている第一項各号に掲げる会社を当該各号のうち他の号に掲げる会社（子会社対象
 銀行等に限る。）に該当する子会社としようとするとき。現在の状況 `w` と変更後の状況 `«変更後»` を比べる。 -/
 @[provision "16_2/13", term "現に子会社としている第一項各号に掲げる会社を当該各号のうち他の号に掲げる会社（子会社対象銀行等に限る。）に該当する子会社としようとする"
     en "intends to turn a company listed in an item of paragraph 1 that it holds into a subsidiary falling under another item (limited to an eligible bank, etc.)"]
-def «他の号に掲げる会社に該当する子会社としようとする» (w «変更後» : «第十六条の二の事実»)
+def «他の号に掲げる会社に該当する子会社としようとする» («判断の日» : Date) (w «変更後» : «第十六条の二の事実»)
     («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
-  «子会社» w.«to子会社の事実» «当該銀行» «当該会社» ∧ «子会社対象会社» w «当該銀行» «当該会社» ∧
-  «子会社対象銀行等» «変更後» «当該銀行» «当該会社» ∧
-  ((«第十六条の二第一項各号への該当» w «当該銀行» «当該会社»).zip
-      («第十六条の二第一項各号への該当» «変更後» «当該銀行» «当該会社»)).any
+  «子会社» w.«to子会社の事実» «当該銀行» «当該会社» ∧ «子会社対象会社» «判断の日» w «当該銀行» «当該会社» ∧
+  «子会社対象銀行等» «判断の日» «変更後» «当該銀行» «当該会社» ∧
+  ((«第十六条の二第一項各号への該当» «判断の日» w «当該銀行» «当該会社»).zip
+      («第十六条の二第一項各号への該当» «判断の日» «変更後» «当該銀行» «当該会社»)).any
     (fun q => !q.1 && q.2) = true
 
-instance (w w' : «第十六条の二の事実») (b c : Ref «民法».«人») :
-    Decidable («他の号に掲げる会社に該当する子会社としようとする» w w' b c) := by
+instance («判断の日» : Date) (w w' : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («他の号に掲げる会社に該当する子会社としようとする» «判断の日» w w' b c) := by
   unfold «他の号に掲げる会社に該当する子会社としようとする»; infer_instance
 
 /-- 第十三項: その業務により当該銀行又は第一項第十五号に掲げる会社の業務に係る顧客の利益が不当に害される
@@ -1934,27 +2067,27 @@ instance (w w' : «第十六条の二の事実») (b c : Ref «民法».«人»)
 @[provision "16_2/13", term "その業務により当該銀行又は当該同号に掲げる会社の業務に係る顧客の利益が不当に害される著しいおそれがあると認められないことその他の要件を満たす会社として内閣府令で定める会社"
     en "company specified by Cabinet Office Order as meeting requirements including that there is no significant risk of unjust harm to customers"
     status "delegated"]
-def «第十六条の二第十三項の内閣府令で定める会社» (w : «第十六条の二の事実») (c : Ref «民法».«人») : Prop :=
-  w.«第十三項の内閣府令で定める会社に該当する» c = true
+def «第十六条の二第十三項の内閣府令で定める会社» (w : «第十六条の二の事実») («当該銀行» c : Ref «民法».«人») : Prop :=
+  w.«第十三項の内閣府令で定める会社に該当する» «当該銀行» c = true
 
-instance (w : «第十六条の二の事実») (c : Ref «民法».«人») :
-    Decidable («第十六条の二第十三項の内閣府令で定める会社» w c) := by
+instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («第十六条の二第十三項の内閣府令で定める会社» w b c) := by
   unfold «第十六条の二第十三項の内閣府令で定める会社»; infer_instance
 
 /-- 第十三項後段: 現に子会社としている同項第十五号に掲げる会社（内閣府令で定める会社に限る。）を同号に掲げる
 会社（当該内閣府令で定める会社を除く。）に該当する子会社としようとするとき。 -/
 @[provision "16_2/13", term "現に子会社としている同項第十五号に掲げる会社（その業務により当該銀行又は当該同号に掲げる会社の業務に係る顧客の利益が不当に害される著しいおそれがあると認められないことその他の要件を満たす会社として内閣府令で定める会社に限る。）を同号に掲げる会社（当該内閣府令で定める会社を除く。）に該当する子会社としようとする"
     en "intends to turn an item (xv) company specified by Cabinet Office Order that it holds into an item (xv) subsidiary other than one so specified"]
-def «第十六条の二第一項第十五号の会社の区分を変更しようとする» (w «変更後» : «第十六条の二の事実»)
+def «第十六条の二第一項第十五号の会社の区分を変更しようとする» («判断の日» : Date) (w «変更後» : «第十六条の二の事実»)
     («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
   «子会社» w.«to子会社の事実» «当該銀行» «当該会社» ∧
-  «第十六条の二第一項第十五号に掲げる会社» w «当該銀行» «当該会社» ∧
-  «第十六条の二第十三項の内閣府令で定める会社» w «当該会社» ∧
-  «第十六条の二第一項第十五号に掲げる会社» «変更後» «当該銀行» «当該会社» ∧
-  ¬ «第十六条の二第十三項の内閣府令で定める会社» «変更後» «当該会社»
+  «第十六条の二第一項第十五号に掲げる会社» «判断の日» w «当該銀行» «当該会社» ∧
+  «第十六条の二第十三項の内閣府令で定める会社» w «当該銀行» «当該会社» ∧
+  «第十六条の二第一項第十五号に掲げる会社» «判断の日» «変更後» «当該銀行» «当該会社» ∧
+  ¬ «第十六条の二第十三項の内閣府令で定める会社» «変更後» «当該銀行» «当該会社»
 
-instance (w w' : «第十六条の二の事実») (b c : Ref «民法».«人») :
-    Decidable («第十六条の二第一項第十五号の会社の区分を変更しようとする» w w' b c) := by
+instance («判断の日» : Date) (w w' : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («第十六条の二第一項第十五号の会社の区分を変更しようとする» «判断の日» w w' b c) := by
   unfold «第十六条の二第一項第十五号の会社の区分を変更しようとする»; infer_instance
 
 /-- 第十三項（第四項の準用）: 銀行は、前段又は後段の変更をしようとするときは、合併等の認可を受ける場合を
@@ -1962,15 +2095,17 @@ instance (w w' : «第十六条の二の事実») (b c : Ref «民法».«人»)
 @[provision "16_2/13", applies "16_2/4", term "あらかじめ、内閣総理大臣の認可を受けなければならない" en "must obtain the authorization of the Prime Minister in advance (changing the item of a subsidiary)"]
 def «第十六条の二第十三項において準用する第四項の認可を受ける義務» (w «変更後» : «第十六条の二の事実»)
     («当該銀行» «当該会社» : Ref «民法».«人») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «銀行» w.«to銀行の事実» «当該銀行» ∧
-      («他の号に掲げる会社に該当する子会社としようとする» w «変更後» «当該銀行» «当該会社» ∨
-        «第十六条の二第一項第十五号の会社の区分を変更しようとする» w «変更後» «当該銀行» «当該会社») ∧
-      ¬ «合併等の認可を受ける場合» «変更後» «当該銀行» «当該会社» then
-    (w.«変更しようとする日» «当該銀行» «当該会社»).map fun d =>
-      { obligor := .person «当該銀行»
-        owedTo := .organ («権限を行う行政機関» w.«to権限の委任の事実» «第十六条の二第四項の認可の権限» «当該銀行»)
-        deadline := Deadline.inAdvanceOf d }
-  else none
+  match w.«変更しようとする日» «当該銀行» «当該会社» with
+  | some d =>
+    if «銀行» w.«to銀行の事実» «当該銀行» ∧
+        («他の号に掲げる会社に該当する子会社としようとする» d w «変更後» «当該銀行» «当該会社» ∨
+          «第十六条の二第一項第十五号の会社の区分を変更しようとする» d w «変更後» «当該銀行» «当該会社») ∧
+        ¬ «合併等の認可を受ける場合» «変更後» «当該銀行» «当該会社» then
+      some { obligor := .person «当該銀行»
+             owedTo := .organ («権限を行う行政機関» w.«to権限の委任の事実» «第十六条の二第四項の認可の権限» «当該銀行»)
+             deadline := Deadline.inAdvanceOf d }
+    else none
+  | none => none
 
 /-! ## 第十四項・第十五項 -/
 
@@ -1991,40 +2126,40 @@ instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
 除く。）。 -/
 @[provision "16_2/14/2", term "現に子会社としている外国の会社（子会社対象会社に限る。）を子会社対象会社以外の外国の会社としようとする場合（第六項第二号に掲げる場合、第十一項及び第十二項本文に規定する場合並びに前号に掲げる場合を除く。）"
     en "where the bank intends to turn an eligible foreign subsidiary into a foreign company other than an eligible subsidiary company (with exceptions)"]
-def «第十六条の二第十四項第二号の場合» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
+def «第十六条の二第十四項第二号の場合» («判断の日» : Date) (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
   unless'
     (w.«子会社対象会社を子会社対象会社以外の外国の会社としようとする» «当該銀行» «当該会社» = true)
-    («第十六条の二第六項第二号の場合» w «当該銀行» «当該会社» ∨
-      («子会社対象外国会社等を通じて子会社とする» w «当該銀行» «当該会社» ∧
+    («第十六条の二第六項第二号の場合» «判断の日» w «当該銀行» «当該会社» ∨
+      («子会社対象外国会社等を通じて子会社とする» «判断の日» w «当該銀行» «当該会社» ∧
         ¬ «外国特定金融関連業務会社» w «当該銀行» «当該会社») ∨
-      «第十六条の二第十二項により適用しない» w «当該銀行» «当該会社» ∨
+      «第十六条の二第十二項により適用しない» «判断の日» w «当該銀行» «当該会社» ∨
       «第十六条の二第十四項第一号の場合» w «当該銀行» «当該会社»)
 
-instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
-    Decidable («第十六条の二第十四項第二号の場合» w b c) := by
+instance («判断の日» : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («第十六条の二第十四項第二号の場合» «判断の日» w b c) := by
   unfold «第十六条の二第十四項第二号の場合»; infer_instance
 
 /-- 第十四項各号: 次の各号のいずれかに該当する場合。 -/
 @[provision "16_2/14", term "次の各号のいずれかに該当する場合" en "where any of the following items applies"]
-def «第十六条の二第十四項各号の場合» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
-  «子会社» w.«to子会社の事実» «当該銀行» «当該会社» ∧ «子会社対象会社以外の外国の会社» w «当該銀行» «当該会社» ∧
-  («第十六条の二第十四項第一号の場合» w «当該銀行» «当該会社» ∨ «第十六条の二第十四項第二号の場合» w «当該銀行» «当該会社»)
+def «第十六条の二第十四項各号の場合» («判断の日» : Date) (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
+  «子会社» w.«to子会社の事実» «当該銀行» «当該会社» ∧ «子会社対象会社以外の外国の会社» «判断の日» w «当該銀行» «当該会社» ∧
+  («第十六条の二第十四項第一号の場合» w «当該銀行» «当該会社» ∨ «第十六条の二第十四項第二号の場合» «判断の日» w «当該銀行» «当該会社»)
 
-instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
-    Decidable («第十六条の二第十四項各号の場合» w b c) := by
+instance («判断の日» : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («第十六条の二第十四項各号の場合» «判断の日» w b c) := by
   unfold «第十六条の二第十四項各号の場合»; infer_instance
 
 /-- 第十四項: 銀行は、次の各号のいずれかに該当する場合において、内閣総理大臣の承認を受けたときは、第一項の
 規定にかかわらず、当該承認に係る子会社対象会社以外の外国の会社を引き続き子会社とすることができる。 -/
 @[provision "16_2/14", term "銀行は、次の各号のいずれかに該当する場合において、内閣総理大臣の承認を受けたときは、第一項の規定にかかわらず、当該承認に係る子会社対象会社以外の外国の会社を引き続き子会社とすることができる"
     en "a bank that has received the approval of the Prime Minister may keep the foreign company as a subsidiary where any of the following items applies"]
-def «第十六条の二第十四項により引き続き子会社とすることができる» (w : «第十六条の二の事実»)
+def «第十六条の二第十四項により引き続き子会社とすることができる» («判断の日» : Date) (w : «第十六条の二の事実»)
     («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
-  «銀行» w.«to銀行の事実» «当該銀行» ∧ «第十六条の二第十四項各号の場合» w «当該銀行» «当該会社» ∧
+  «銀行» w.«to銀行の事実» «当該銀行» ∧ «第十六条の二第十四項各号の場合» «判断の日» w «当該銀行» «当該会社» ∧
   w.«第十四項の承認を受けた» «当該銀行» «当該会社» = true
 
-instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
-    Decidable («第十六条の二第十四項により引き続き子会社とすることができる» w b c) := by
+instance («判断の日» : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («第十六条の二第十四項により引き続き子会社とすることができる» «判断の日» w b c) := by
   unfold «第十六条の二第十四項により引き続き子会社とすることができる»; infer_instance
 
 /-- 第十五項: 第九項の規定は、前項の承認について準用する。準用する文の全体。 -/
@@ -2037,23 +2172,23 @@ structure «第十六条の二第十五項の準用» where
 とする。当該承認に係る会社（第十四項）について生ずる。義務を負うのは第十四項の承認の権限を行う行政機関（第五十九条）であり、銀行に対して負う。期限の定めは
 ないので `.continuing` とする。 -/
 @[provision "16_2/15", applies "16_2/9", term "内閣総理大臣は、次の各号のいずれかに該当する場合には、前項の承認をするものとする" actor "内閣総理大臣" en "the Prime Minister is to grant the approval under paragraph 14 where any of the items of paragraph 9 applies"]
-def «第十六条の二第十四項の承認をする義務» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
+def «第十六条の二第十四項の承認をする義務» («判断の日» : Date) (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行» w.«to銀行の事実» «当該銀行» ∧ w.«第十四項の承認に係る» «当該銀行» «当該会社» = true ∧
-      «第十六条の二第十四項各号の場合» w «当該銀行» «当該会社» ∧ «第十六条の二第九項各号の場合» w «当該銀行» «当該会社» then
+      «第十六条の二第十四項各号の場合» «判断の日» w «当該銀行» «当該会社» ∧ «第十六条の二第九項各号の場合» «判断の日» w «当該銀行» «当該会社» then
     some { obligor := .organ («権限を行う行政機関» w.«to権限の委任の事実» «第十六条の二第十四項の承認の権限» «当該銀行»)
            owedTo := .person «当該銀行», deadline := .continuing }
   else none
 
 /-- 第十五項の義務を満たす: 承認をした。 -/
 @[provision "16_2/15"]
-def «第十六条の二第十四項の承認をする義務を満たす» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
+def «第十六条の二第十四項の承認をする義務を満たす» («判断の日» : Date) (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
     Prop :=
-  ∀ _d ∈ («第十六条の二第十四項の承認をする義務» w «当該銀行» «当該会社»).toList,
+  ∀ _d ∈ («第十六条の二第十四項の承認をする義務» «判断の日» w «当該銀行» «当該会社»).toList,
     w.«第十四項の承認を受けた» «当該銀行» «当該会社» = true
 
-instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
-    Decidable («第十六条の二第十四項の承認をする義務を満たす» w b c) := by
+instance («判断の日» : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («第十六条の二第十四項の承認をする義務を満たす» «判断の日» w b c) := by
   unfold «第十六条の二第十四項の承認をする義務を満たす»; infer_instance
 
 /-! ## 第十六項 -/
@@ -2061,12 +2196,12 @@ instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
 /-- 第十六項: 第一項第十五号に掲げる会社（内閣府令で定める会社を除く。）となつたことその他内閣府令で定める
 事実。 -/
 @[provision "16_2/16", term "同号に掲げる会社となつたことその他内閣府令で定める事実" en "becoming an item (xv) company or other facts specified by Cabinet Office Ordinance"]
-def «第十六条の二第十六項の事実» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
-  «基準議決権数で判断する第十五号に掲げる会社» w «当該銀行» «当該会社» ∨
+def «第十六条の二第十六項の事実» («判断の日» : Date) (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») : Prop :=
+  «基準議決権数で判断する第十五号に掲げる会社» «判断の日» w «当該銀行» «当該会社» ∨
   w.«第十六項の内閣府令で定める事実に該当する» «当該銀行» «当該会社» = true
 
-instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
-    Decidable («第十六条の二第十六項の事実» w b c) := by
+instance («判断の日» : Date) (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
+    Decidable («第十六条の二第十六項の事実» «判断の日» w b c) := by
   unfold «第十六条の二第十六項の事実»; infer_instance
 
 /-- 第十六項: 銀行は、当該銀行又はその子会社が合算してその基準議決権数を超える議決権を保有している子会社
@@ -2079,14 +2214,16 @@ instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
     en "a bank that learns that a company in which it holds voting rights exceeding the base number has become an item (xv) company must take the necessary measures within one year to reduce its holdings"]
 def «第十六条の二第十六項の措置義務» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «銀行» w.«to銀行の事実» «当該銀行» ∧ ¬ «子会社» w.«to子会社の事実» «当該銀行» «当該会社» ∧
+  match w.«第十六項の事実を知つた日» «当該銀行» «当該会社» with
+  | some d =>
+    if «銀行» w.«to銀行の事実» «当該銀行» ∧ ¬ «子会社» w.«to子会社の事実» «当該銀行» «当該会社» ∧
       «合算して基準議決権数を超える議決権を保有する» w.«to子会社の事実»
         («当該銀行又はその子会社» w.«to子会社の事実» «当該銀行») «当該会社» ∧
-      «第十六条の二第十六項の事実» w «当該銀行» «当該会社» ∧
+      «第十六条の二第十六項の事実» d w «当該銀行» «当該会社» ∧
       ¬ w.«第十六項の認可を受けた» «当該銀行» «当該会社» = true then
-    (w.«第十六項の事実を知つた日» «当該銀行» «当該会社»).map fun d =>
-      { obligor := .person «当該銀行», owedTo := .none, deadline := Deadline.within d (.years 1) }
-  else none
+      some { obligor := .person «当該銀行», owedTo := .none, deadline := .between d («民法».«期間の末日» { «期間» := .years 1, «期間の初日» := d, «午前零時から始まる» := false }) }
+    else none
+  | none => none
 
 /-- 第十六項の義務を満たす: 一年を経過する日までに基準議決権数を超える議決権を保有する会社でなくなつた。 -/
 @[provision "16_2/16"]
@@ -2111,13 +2248,13 @@ def «第十六条の二第一項に違反して子会社としている» («�
     («当該銀行» : Ref «民法».«人») : Prop :=
   «銀行» w.«to銀行の事実» «当該銀行» ∧
   ∃ c ∈ «子会社の一覧» w.«to子会社の事実» «当該銀行»,
-    ¬ «子会社対象会社» w «当該銀行» c ∧
-    ¬ («第十六条の二第三項により第一項を適用しない» w «当該銀行» c ∨
+    ¬ «子会社対象会社» «基準日» w «当該銀行» c ∧
+    ¬ («第十六条の二第三項により第一項を適用しない» «基準日» w «当該銀行» c ∨
       «第十六条の二第六項により子会社とすることができる» «基準日» w «当該銀行» c ∨
-      «第十六条の二第八項により引き続き子会社とすることができる» w «当該銀行» c ∨
-      «第十六条の二第十一項により子会社とすることができる» w «当該銀行» c ∨
-      «第十六条の二第十二項により適用しない» w «当該銀行» c ∨
-      «第十六条の二第十四項により引き続き子会社とすることができる» w «当該銀行» c)
+      «第十六条の二第八項により引き続き子会社とすることができる» «基準日» w «当該銀行» c ∨
+      «第十六条の二第十一項により子会社とすることができる» «基準日» w «当該銀行» c ∨
+      «第十六条の二第十二項により適用しない» «基準日» w «当該銀行» c ∨
+      «第十六条の二第十四項により引き続き子会社とすることができる» «基準日» w «当該銀行» c)
 
 instance («基準日» : Date) (w : «第十六条の二の事実») (b : Ref «民法».«人») :
     Decidable («第十六条の二第一項に違反して子会社としている» «基準日» w b) := by

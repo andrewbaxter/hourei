@@ -164,6 +164,21 @@ initialize entityAttr : TagAttribute ←
 initialize situationAttr : TagAttribute ←
   registerTagAttribute `situation "a situation: a structure whose fields are facts, functions of entities (`Ref`)"
 
+/-- `@[plumbing "why"]`: a declaration that states nothing of the law — it only combines, indexes or
+enumerates what cited declarations already say (wiring between two paragraphs' declarations, an index
+whose span another declaration holds, a value domain). It cites no provision and carries no term; the
+reason says why no wording is behind it. -/
+syntax (name := plumbing) "plumbing " str : attr
+
+initialize plumbingAttr : ParametricAttribute String ←
+  registerParametricAttribute {
+    name := `plumbing
+    descr := "plumbing: a declaration with no legal content of its own (the string says why)"
+    getParam := fun _ stx => match stx with
+      | `(attr| plumbing $why:str) => pure why.getString
+      | _ => throwError "unexpected plumbing attribute syntax"
+  }
+
 syntax (name := applies) "applies " str ("reading " str str)* : attr
 
 initialize appliesAttr : ParametricAttribute Application ←
@@ -209,6 +224,8 @@ def annotatedConstants (env : Environment) : Array (Name × Option Provision × 
   env.constants.fold (init := #[]) fun acc n _ =>
     let p := provisionAttr.getParam? env n
     let t := termAttr.getParam? env n
-    if p.isSome || t.isSome || (definesAttr.getParam? env n).isSome then acc.push (n, p, t) else acc
+    if p.isSome || t.isSome || (definesAttr.getParam? env n).isSome || (plumbingAttr.getParam? env n).isSome then
+      acc.push (n, p, t)
+    else acc
 
 end Horei

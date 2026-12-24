@@ -1,4 +1,5 @@
 import Horei
+import Law.L129AC0000000089.Art141
 import Law.L323AC0000000120.Organs
 import Law.L356AC0000000059.Art2
 import Law.L356AC0000000059.Art52_62
@@ -47,7 +48,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 事実 -/
 
 /-- 第一項: 開催する一の説明会。 -/
-@[provision "34_66/1", term "説明会" en "briefing session", entity]
+@[provision "34_66/1", term "説明会" en "briefing session" context "説明会を開催して", entity]
 structure «第三十四条の六十六の説明会» where
   deriving Repr, DecidableEq
 
@@ -138,7 +139,7 @@ structure «第三十四条の六十六の事実» extends «第五十二条の�
   «第三十四条の六十六_第八号の異議に該当しない旨及びその理由» : Ref «第五十二条の六十二第一項の指定の申請» → Bool
   /-- 第三項: 銀行業関係業者から提出を受けた全ての意見書を添付したか。 -/
   «第三十四条の六十六_全ての意見書を添付した» : Ref «第五十二条の六十二第一項の指定の申請» → Bool
-attribute [provision "34_66/1/2", term "説明会の開催日" en "date of the briefing session"] «銀行法施行規則».«第三十四条の六十六の事実».«第三十四条の六十六_説明会の開催日»
+attribute [provision "34_66/1/2", term "説明会の開催日" en "date of the briefing session" context "説明会の開催日（二以上の説明会を開催する場合には、その最初"] «銀行法施行規則».«第三十四条の六十六の事実».«第三十四条の六十六_説明会の開催日»
 attribute [provision "34_66/1", term "説明会を開催し" en "briefing sessions held"] «銀行法施行規則».«第三十四条の六十六の事実».«第三十四条の六十六_開催した説明会»
 attribute [provision "34_66/1/1", term "全ての銀行業関係業者の参集の便を考慮して定め" en "fixed taking into account the convenience of all bank-related business operators in attending"] «銀行法施行規則».«第三十四条の六十六の事実».«第三十四条の六十六_日時及び場所が参集の便を考慮して定められた»
 attribute [provision "34_66/1/2", term "銀行業関係業者に対し" en "deliveries or sendings made to the bank-related business operator"] «銀行法施行規則».«第三十四条の六十六の事実».«第三十四条の六十六_業務規程等の交付»
@@ -147,7 +148,7 @@ attribute [provision "34_66/4", term "業務規程等の交付若しくは送付
 attribute [provision "34_66/1/2/1", term "当該申請をしようとする者の商号又は名称、主たる営業所又は事務所の所在地及び電話番号その他の連絡先" en "the trade name or name of the applicant, the location of its principal business office or other office, and its telephone number and other contact details"] «銀行法施行規則».«第三十四条の六十六の事実».«第三十四条の六十六_商号名称所在地及び連絡先の記載がある»
 attribute [provision "34_66/1/2/2", term "説明会の開催年月日時及び場所" en "the date, time and place of the briefing session"] «銀行法施行規則».«第三十四条の六十六の事実».«第三十四条の六十六_説明会の開催年月日時及び場所の記載がある»
 attribute [provision "34_66/1/2/3", term "銀行業関係業者は当該申請をしようとする者に対し説明会の開催日（二以上の説明会を開催する場合には、その最後の説明会の開催日）から一定の期間内に意見書を提出しなければならない旨" en "that bank-related business operators must submit written opinions to the applicant within a certain period from the date of the (last) briefing session"] «銀行法施行規則».«第三十四条の六十六の事実».«第三十四条の六十六_一定の期間内に意見書を提出すべき旨の記載がある»
-attribute [provision "34_66/1/2", term "業務規程" en "operational rules"] «銀行法施行規則».«第三十四条の六十六の事実».«第三十四条の六十六_業務規程を含む»
+attribute [provision "34_66/1/2", term "業務規程" en "operational rules" context "書面及び業務規程"] «銀行法施行規則».«第三十四条の六十六の事実».«第三十四条の六十六_業務規程を含む»
 attribute [provision "34_66/4", term "当該業務規程等" "が電磁的記録で作成されている" en "the operational rules etc. are prepared as an electronic or magnetic record"] «銀行法施行規則».«第三十四条の六十六の事実».«第三十四条の六十六_業務規程等が電磁的記録で作成されている»
 attribute [provision "34_66/3", term "銀行業関係業者から提出を受けた全ての意見書" en "all written opinions submitted by the bank-related business operator"] «銀行法施行規則».«第三十四条の六十六の事実».«第三十四条の六十六_提出を受けた意見書»
 attribute [provision "34_66/4", term "意見書の提出" en "submission of the written opinion (method)"] «銀行法施行規則».«第三十四条の六十六の事実».«第三十四条の六十六_意見書の提出の方法»
@@ -317,7 +318,8 @@ instance (w : «第三十四条の六十六の事実») (p : Ref «民法».«�
 def «第三号_提出期間が二週間を下らない» (w : «第三十四条の六十六の事実»)
     («申請» : Ref «第五十二条の六十二第一項の指定の申請») : Prop :=
   ∀ e ∈ («最後の説明会の開催日» w «申請»).toList,
-    Period.lastDay e (.weeks 2) ≤ Period.lastDay e (w.«第三十四条の六十六_意見書の提出期間» «申請»)
+    «民法».«期間の末日» { «期間» := .weeks 2, «期間の初日» := e, «午前零時から始まる» := false }
+      ≤ «民法».«期間の末日» { «期間» := w.«第三十四条の六十六_意見書の提出期間» «申請», «期間の初日» := e, «午前零時から始まる» := false }
 
 instance (w : «第三十四条の六十六の事実») (a : Ref «第五十二条の六十二第一項の指定の申請») :
     Decidable («第三号_提出期間が二週間を下らない» w a) := by

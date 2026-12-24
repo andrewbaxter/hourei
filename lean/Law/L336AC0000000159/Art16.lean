@@ -41,7 +41,7 @@ namespace «第十六条»
 /-! ## 事実 -/
 
 /-- 一の営業保証金の供託。 -/
-@[provision "16/1", term "供託" en "deposit", entity]
+@[provision "16/1", term "供託" context "に供託しなければならない" en "deposit", entity]
 structure «営業保証金の供託» where
   deriving Repr, DecidableEq
 
@@ -65,16 +65,17 @@ structure «第十六条の事実» extends «前払式割賦販売の事実», 
   /-- 第三項: 前払式割賦販売の営業を開始した日（開始していなければ none）。 -/
   «第十六条_営業を開始した日» : Ref «民法».«人» → Option Date
 attribute [provision "16/1", term "許可割賦販売業者は、営業保証金を主たる営業所のもよりの供託所に供託" en "deposits made by the permitted operator (of the business security deposit)"] «割賦販売法».«第十六条».«第十六条の事実».«第十六条_した供託»
-attribute [provision "16/1", term "供託" en "date of depositing"] «割賦販売法».«第十六条».«第十六条の事実».«第十六条_供託の日»
+attribute [provision "16/1", term "供託" context "に供託しなければならない" en "date of depositing"] «割賦販売法».«第十六条».«第十六条の事実».«第十六条_供託の日»
 attribute [provision "16/1", term "主たる営業所のもよりの供託所に供託" en "deposited at the deposit office nearest to the principal business office"] «割賦販売法».«第十六条».«第十六条の事実».«第十六条_主たる営業所のもよりの供託所に供託した»
 attribute [provision "16/2", term "供託物" en "deposited property"] «割賦販売法».«第十六条».«第十六条の事実».«第十六条_供託物»
 attribute [provision "16/2", term "その旨を経済産業大臣に届け出" en "date of notifying the Minister of Economy, Trade and Industry thereof"] «割賦販売法».«第十六条».«第十六条の事実».«第十六条_営業保証金の供託の届出の日»
 attribute [provision "16/2", term "供託物受入れの記載のある供託書の写しを添附し" en "has attached a copy of the deposit certificate stating the receipt of the deposited property"] «割賦販売法».«第十六条».«第十六条の事実».«第十六条_供託書の写しを添附した»
 attribute [provision "16/3", term "前払式割賦販売の営業を開始し" en "date of commencing the prepaid installment sale business"] «割賦販売法».«第十六条».«第十六条の事実».«第十六条_営業を開始した日»
 
-/-- 第二項: 営業保証金の供託の届出を受ける経済産業大臣の権限。 -/
-@[provision "16/2", term "経済産業大臣"
-    en "Minister of Economy, Trade and Industry (authority to receive the notification of the deposit)"]
+/-- 第二項: 営業保証金の供託の届出を受ける経済産業大臣の権限（届出が経済産業大臣に対してされることを定める
+「経済産業大臣に届け出」の文言が与える。）。 -/
+@[provision "16/2", term "経済産業大臣に届け出" actor "経済産業大臣"
+    en "notify the Minister of Economy, Trade and Industry (the Minister's authority to receive the notification of the deposit)"]
 def «第十六条第二項の届出の受理の権限» : Ref «第四十八条の権限» := named% "割賦販売法第十六条第二項の届出の受理"
 
 /-! ## 第一項 -/
@@ -165,15 +166,15 @@ instance («日» : Date) (w : «第十六条の事実») (p : Ref «民法».«
 /-- 第三項: 許可割賦販売業者は、前項の規定による届出をした後でなければ、前払式割賦販売の営業を開始しては
 ならない。営業を開始した日に、その届出をした後でなかつた（第二十三条第二項第一号）。 -/
 @[provision "16/3", term "許可割賦販売業者は、前項の規定による届出をした後でなければ、前払式割賦販売の営業を開始してはならない" en "a permitted installment sale business operator shall not commence prepaid installment sale business until after making the notification under the preceding paragraph"]
-def «第三項の規定に違反して営業を開始した» (w : «第十六条の事実») («許可割賦販売業者» : Ref «民法».«人») :
+def «第三項の禁止に違反する» (w : «第十六条の事実») («許可割賦販売業者» : Ref «民法».«人») :
     Prop :=
   «割賦販売法».«許可割賦販売業者» w.«to前払式割賦販売の事実» «許可割賦販売業者» ∧
   ∃ s ∈ (w.«第十六条_営業を開始した日» «許可割賦販売業者»).toList,
     ¬ «第二項の届出をした» s w «許可割賦販売業者»
 
 instance (w : «第十六条の事実») (p : Ref «民法».«人») :
-    Decidable («第三項の規定に違反して営業を開始した» w p) := by
-  unfold «第三項の規定に違反して営業を開始した»; infer_instance
+    Decidable («第三項の禁止に違反する» w p) := by
+  unfold «第三項の禁止に違反する»; infer_instance
 
 end «第十六条»
 

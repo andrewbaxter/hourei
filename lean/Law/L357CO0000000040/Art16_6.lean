@@ -1,4 +1,5 @@
 import Horei
+import Law.L129AC0000000089.Art141
 import Law.L129AC0000000089.Persons
 import Law.L323AC0000000120.Organs
 import Law.L356AC0000000059.Art2
@@ -70,9 +71,10 @@ instance (w : «第五十二条の二十八の事実») (p : Ref «民法».«�
 /-- 第一項（法第五十二条の二十八第三項・第五項の読替え）: 期間の末日（中間事業年度又は事業年度の末日）の経過後
 六月以内（末日の翌日から六月の期間）。 -/
 @[provision "16_6/1", applies "356AC0000000059:52_28/3" reading "三月以内" "六月以内",
-  term "経過後六月以内" en "within six months after the end of"]
+  term "経過後六月以内" en "within six months after the end of"
+  context "その事業年度経過後六月以内に連結"]
 def «第十六条の六_経過後六月以内» («末日» : Date) : Deadline :=
-  .between («末日».addDays 1) (Period.lastDay «末日» (.months 6))
+  .between («末日».addDays 1) («民法».«期間の末日» { «期間» := .months 6, «期間の初日» := «末日», «午前零時から始まる» := false })
 
 /-- 第一項（法第五十二条の二十八第三項の読替え）: 公告の期限。ただし書（やむを得ない理由により当該六月以内に
 公告をすることができない場合の、内閣総理大臣の承認を受けた延期）により延期したときは延期後の期日まで、そうで

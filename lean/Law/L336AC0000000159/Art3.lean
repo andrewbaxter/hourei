@@ -74,8 +74,6 @@ import Law.L336AC0000000159.Art29_2
   第八条の事実は取引ごと・人ごとの事実であるので、販売条件（取引）ごとに判断する。
 -/
 
--- lint: allow duplicate-definition 3/2 本条第二項の「経済産業省令・内閣府令で定めるところ」は第二十九条の二の委任とは別の委任事項で、同条の書面の事実（その書面を省令で定めるところにより交付したか）を再利用して読むので本体が同じになる
--- lint: allow duplicate-definition 3/3 本条第三項の「経済産業省令・内閣府令で定めるところ」は第二十九条の二の委任とは別の委任事項で、同条の書面の事実を再利用して読むので本体が同じになる
 
 open Horei
 
@@ -104,17 +102,25 @@ instance (w : «割賦販売業者の事実») (p : Ref «民法».«人») : De
 事実（取引ごと）。 -/
 @[provision "3/1", situation]
 structure «割賦販売の価格の事実» extends «取引の事実» where
-  /-- 第一項第一号: 商品の引渡し又は権利の移転と同時にその代金の全額を受領する場合の価格（役務
-  にあつては、役務を提供する契約の締結と同時にその対価の全額を受領する場合の価格）（円）。 -/
-  «代金の全額を同時に受領する場合の価格» : Ref «取引» → Nat
-  /-- 第一項第二号: 割賦販売の方法により商品若しくは権利を販売し、又は役務を提供する場合の価格
-  （円）。 -/
-  «割賦販売の方法により販売し又は提供する場合の価格» : Ref «取引» → Nat
-attribute [provision "3/1/1", term "商品の引渡し又は権利の移転と同時にその代金の全額を受領する場合の価格" "役務を提供する契約の締結と同時にその対価の全額を受領する場合の価格" en "price when the full price is received at the same time as delivery of the goods or transfer of the right, or the full consideration at the same time as conclusion of the contract to provide the services"] «割賦販売法».«割賦販売の価格の事実».«代金の全額を同時に受領する場合の価格»
-attribute [provision "3/1/2", term "割賦販売の方法により商品又は権利を販売する場合の価格" "割賦販売の方法により役務を提供する場合の価格" en "price when selling goods or rights, or providing services, by the installment sale method"] «割賦販売法».«割賦販売の価格の事実».«割賦販売の方法により販売し又は提供する場合の価格»
+  /-- 第一項第一号: 現金販売価格の額（商品の引渡し又は権利の移転と同時にその代金の全額を受領する場合の
+  価格。円。商品又は権利の取引について読む。）。 -/
+  «現金販売価格の額» : Ref «取引» → Nat
+  /-- 第一項第一号: 現金提供価格の額（役務を提供する契約の締結と同時にその対価の全額を受領する場合の
+  価格。円。役務の取引について読む。）。 -/
+  «現金提供価格の額» : Ref «取引» → Nat
+  /-- 第一項第二号: 割賦販売価格の額（割賦販売の方法により商品又は権利を販売する場合の価格。円。商品又は
+  権利の取引について読む。）。 -/
+  «割賦販売価格の額» : Ref «取引» → Nat
+  /-- 第一項第二号: 割賦提供価格の額（割賦販売の方法により役務を提供する場合の価格。円。役務の取引に
+  ついて読む。）。 -/
+  «割賦提供価格の額» : Ref «取引» → Nat
+attribute [provision "3/1/1", term "商品の引渡し又は権利の移転と同時にその代金の全額を受領する場合の価格" en "the price when the full price is received at the same time as delivery of the goods or transfer of the right"] «割賦販売法».«割賦販売の価格の事実».«現金販売価格の額»
+attribute [provision "3/1/1", term "役務を提供する契約の締結と同時にその対価の全額を受領する場合の価格" en "the price when the full consideration is received at the same time as conclusion of the contract to provide the services"] «割賦販売法».«割賦販売の価格の事実».«現金提供価格の額»
+attribute [provision "3/1/2", term "割賦販売の方法により商品又は権利を販売する場合の価格" en "the price when selling goods or rights by the installment sale method"] «割賦販売法».«割賦販売の価格の事実».«割賦販売価格の額»
+attribute [provision "3/1/2", term "割賦販売の方法により役務を提供する場合の価格" en "the price when providing services by the installment sale method"] «割賦販売法».«割賦販売の価格の事実».«割賦提供価格の額»
 
 /-- 第一項第一号・第二号: 取引の目的物が（商品若しくは権利でなく）役務である。 -/
-@[provision "3/1/1", term "役務" en "services"]
+@[provision "3/1/1", term "役務" en "services" context "又は役務の現金提供価格"]
 def «割賦販売の目的物が役務である» (w : «取引の事実») (t : Ref «取引») : Prop :=
   match w.«取引の目的物» t with
   | .«役務» _ => True
@@ -128,14 +134,14 @@ instance (w : «取引の事実») (t : Ref «取引») : Decidable («割賦販
 @[provision "3/1/1", term "現金販売価格" en "cash sale price"]
 def «現金販売価格» (w : «割賦販売の価格の事実») (t : Ref «取引») : Option Nat :=
   if «割賦販売の目的物が役務である» w.«to取引の事実» t then none
-  else some (w.«代金の全額を同時に受領する場合の価格» t)
+  else some (w.«現金販売価格の額» t)
 
 /-- 第一項第一号: 役務の現金提供価格（役務を提供する契約の締結と同時にその対価の全額を受領する
 場合の価格をいう。以下同じ。）。商品又は権利の取引では none。 -/
 @[provision "3/1/1", term "現金提供価格" en "cash service price"]
 def «現金提供価格» (w : «割賦販売の価格の事実») (t : Ref «取引») : Option Nat :=
   if «割賦販売の目的物が役務である» w.«to取引の事実» t then
-    some (w.«代金の全額を同時に受領する場合の価格» t)
+    some (w.«現金提供価格の額» t)
   else none
 
 /-- 第一項第二号: 商品若しくは権利の割賦販売価格（割賦販売の方法により商品又は権利を販売する場合
@@ -143,14 +149,14 @@ def «現金提供価格» (w : «割賦販売の価格の事実») (t : Ref «�
 @[provision "3/1/2", term "割賦販売価格" en "installment sale price"]
 def «割賦販売価格» (w : «割賦販売の価格の事実») (t : Ref «取引») : Option Nat :=
   if «割賦販売の目的物が役務である» w.«to取引の事実» t then none
-  else some (w.«割賦販売の方法により販売し又は提供する場合の価格» t)
+  else some (w.«割賦販売価格の額» t)
 
 /-- 第一項第二号: 役務の割賦提供価格（割賦販売の方法により役務を提供する場合の価格をいう。以下
 同じ。）。商品又は権利の取引では none。 -/
 @[provision "3/1/2", term "割賦提供価格" en "installment service price"]
 def «割賦提供価格» (w : «割賦販売の価格の事実») (t : Ref «取引») : Option Nat :=
   if «割賦販売の目的物が役務である» w.«to取引の事実» t then
-    some (w.«割賦販売の方法により販売し又は提供する場合の価格» t)
+    some (w.«割賦提供価格の額» t)
   else none
 
 namespace «第三条»
@@ -590,7 +596,7 @@ instance (w : «第三条の事実») (a : Ref «第二十九条の二の広告�
 
 /-- 第四項: 第一項の割賦販売の方法による販売条件又は提供条件についての広告である（広告に係る販売条件の
 いずれかが同項の方法による。第八条の適用除外に当たる販売条件を除く。）。 -/
-@[provision "3/4", term "第一項" "の割賦販売の方法により指定商品若しくは指定権利を販売する場合の販売条件又は指定役務を提供する場合の提供条件について広告" en "an advertisement of conditions of sale or provision by the installment sale method of paragraph (1)"]
+@[provision "3/4", term "第一項" "の割賦販売の方法により指定商品若しくは指定権利を販売する場合の販売条件又は指定役務を提供する場合の提供条件について広告" en "an advertisement of conditions of sale or provision by the installment sale method of paragraph (1)" context "第一項、第二項又は前項の"]
 def «第一項の方法による販売条件の広告» (w : «第三条の事実») (a : Ref «第二十九条の二の広告») : Prop :=
   ∃ t ∈ w.«広告に係る販売条件» a,
     ¬ «第八条の適用除外» w.«to適用除外に係る事実» t ∧ «第一項の方法による» w.«to取引の事実» t
@@ -601,7 +607,7 @@ instance (w : «第三条の事実») (a : Ref «第二十九条の二の広告�
 
 /-- 第四項: 第二項の割賦販売の方法による販売条件又は提供条件についての広告である（第八条の適用除外に
 当たる販売条件を除く。）。 -/
-@[provision "3/4", term "第二項" "の割賦販売の方法により指定商品若しくは指定権利を販売する場合の販売条件又は指定役務を提供する場合の提供条件について広告" en "an advertisement of conditions of sale or provision by the installment sale method of paragraph (2)"]
+@[provision "3/4", term "第二項" "の割賦販売の方法により指定商品若しくは指定権利を販売する場合の販売条件又は指定役務を提供する場合の提供条件について広告" en "an advertisement of conditions of sale or provision by the installment sale method of paragraph (2)" context "第二項又は前項の割賦販売"]
 def «第二項の方法による販売条件の広告» (w : «第三条の事実») (a : Ref «第二十九条の二の広告») : Prop :=
   ∃ t ∈ w.«広告に係る販売条件» a,
     ¬ «第八条の適用除外» w.«to適用除外に係る事実» t ∧ «第二項の方法による» w.«to取引の事実» t

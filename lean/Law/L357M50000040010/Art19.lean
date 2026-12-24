@@ -50,10 +50,11 @@ namespace «銀行法施行規則»
 
 instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省令" "銀行法施行規則"
 
+
 /-! ## 事実 -/
 
 /-- 第一項・第二項・第六項: 別紙様式（及びその第一・第二の別）。様式の内容は e-Gov に本文データがない。 -/
-@[provision "19/1", term "別紙様式" en "annexed form"]
+@[provision "19/1", term "別紙様式" en "annexed form" context "別紙様式第六号第一（"]
 inductive «第十九条_別紙様式» where
   /-- 別紙様式第六号第一。 -/
   | «第六号第一»
@@ -146,7 +147,7 @@ attribute [provision "19/7/1/2", term "送信者の使用に係る電子計算�
 attribute [provision "19/7/2", term "電磁的記録媒体をもつて調製するファイルに情報を記録したものを交付する方法" en "a method of delivering information recorded in a file prepared with an electronic or magnetic recording medium"] «銀行法施行規則».«第十九条第七項_方法».«第二号の方法»
 
 /-- 第九項: 措置に使用する一の装置。 -/
-@[provision "19/9", term "装置" en "device", entity]
+@[provision "19/9", term "装置" en "device" context "有する装置をいう", entity]
 structure «第十九条第九項の装置» where
   deriving Repr, DecidableEq
 
@@ -201,6 +202,9 @@ structure «第十九条の事実» extends «第二十条の事実», «第十�
     Ref «第二十条の書類» → Bool
   /-- 第九項: その書類について法第二十条第六項の措置に使用した装置（措置をとつた場合に限り問う。）。 -/
   «第十九条_措置に使用した装置» : Ref «第二十条の書類» → Ref «第十九条第九項の装置»
+  /-- 第三項: その書類が電磁的記録として記録されたファイルの別（電子計算機に備えられたファイル又は電磁的記録媒体を
+  もつて調製するファイル。いずれでもないとき（書面など）は none）。 -/
+  «第十九条_書類を記録したファイルの別» : Ref «第二十条の書類» → Option «第十九条第三項_記録の別»
 attribute [provision "19/1", term "により作成し" en "form by which the document was prepared"] «銀行法施行規則».«第十九条の事実».«第十九条_書類を作成した様式»
 attribute [provision "19/6", term "に定めるもの" en "form in which the publicly notified summary is specified"] «銀行法施行規則».«第十九条の事実».«第十九条_公告した要旨を定めた様式»
 attribute [provision "19/4", term "法第二十条第四項ただし書の規定による公告の延期の承認を受けようとする" actor "銀行" en "seeks approval of postponement of public notice under the proviso to Article 20, paragraph 4 of the Act"] «銀行法施行規則».«第十九条の事実».«第十九条_公告の延期の承認を受けようとする»
@@ -213,6 +217,7 @@ attribute [provision "19/8", term "前項各号に掲げる方法" en "used one 
 attribute [provision "19/7", term "情報通信の技術を利用する方法" en "method using information and communications technology"] «銀行法施行規則».«第十九条の事実».«第十九条_用いる情報通信の技術を利用する方法»
 attribute [provision "19/8", term "受信者がファイルへの記録を出力することにより書面を作成することができる" en "allows the recipient to create a document by outputting the record in the file"] «銀行法施行規則».«第十九条の事実».«第十九条_受信者がファイルへの記録を出力することにより書面を作成することができる»
 attribute [provision "19/9", term "インターネットに接続された自動公衆送信装置（公衆の用に供する電気通信回線に接続することにより、その記録媒体のうち自動公衆送信の用に供する部分に記録され、又は当該装置に入力される情報を自動公衆送信する機能を有する装置をいう。以下同じ。）を使用する" en "device used (uses an automatic public transmission server connected to the Internet)"] «銀行法施行規則».«第十九条の事実».«第十九条_措置に使用した装置»
+attribute [provision "19/3", term "情報を記録したもの" en "information recorded (the file in which the document is recorded)"] «銀行法施行規則».«第十九条の事実».«第十九条_書類を記録したファイルの別»
 
 /-- 第四項: 法第二十条第四項ただし書（同条第五項において準用する場合を含む。）の公告の延期の承認の権限（内閣
 総理大臣の権限。法第五十九条により委任される。）。 -/
@@ -308,11 +313,13 @@ instance (w : «第十九条の事実») (p : Ref «民法».«人») (d : Ref �
 /-- 第三項: 法第二十条第三項に規定する内閣府令で定めるものは、電子計算機に備えられたファイル又は電磁的記録媒体を
 もつて調製するファイルに情報を記録したものとする。 -/
 @[provision "19/3", term "法第二十条第三項に規定する内閣府令で定めるものは、電子計算機に備えられたファイル又は電磁的記録媒体をもつて調製するファイルに情報を記録したものとする" en "What is specified by Cabinet Office Order under Article 20(3) of the Act is information recorded in a file kept in a computer or in a file prepared with an electronic or magnetic recording medium", defines «銀行法».«第二十条第三項_電磁的記録»]
-def «第十九条第三項_内閣府令で定める電磁的記録» (k : «第十九条第三項_記録の別») : Prop :=
-  k ∈ [.«電子計算機に備えられたファイルに情報を記録したもの»,
-    .«電磁的記録媒体をもつて調製するファイルに情報を記録したもの»]
+def «第十九条第三項_内閣府令で定める電磁的記録» (w : «第十九条の事実») («書類» : Ref «第二十条の書類») : Prop :=
+  ∃ k ∈ (w.«第十九条_書類を記録したファイルの別» «書類»).toList,
+    k ∈ [.«電子計算機に備えられたファイルに情報を記録したもの»,
+      .«電磁的記録媒体をもつて調製するファイルに情報を記録したもの»]
 
-instance (k : «第十九条第三項_記録の別») : Decidable («第十九条第三項_内閣府令で定める電磁的記録» k) := by
+instance (w : «第十九条の事実») (d : Ref «第二十条の書類») :
+    Decidable («第十九条第三項_内閣府令で定める電磁的記録» w d) := by
   unfold «第十九条第三項_内閣府令で定める電磁的記録»; infer_instance
 
 /-! ## 第四項 -/
@@ -326,18 +333,14 @@ def «第十九条第四項_承認申請書提出義務» (w : «第十九条の
     («書類» : Ref «第二十条の書類») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行法».«銀行» w.«to第二十条の事実».«to銀行の事実» «銀行» ∧
       ¬ «第二十条第七項_前各項の規定を適用しない» w.«to第二十条の事実» «銀行» ∧
-      (match w.«第二十条_書類の別» «書類» with
-        | .«中間貸借対照表等» => «第二十条第四項_中間貸借対照表等の公告義務» w.«to第二十条の事実» «銀行» «書類»
-        | .«貸借対照表等» => «第二十条第四項_貸借対照表等の公告義務» w.«to第二十条の事実» «銀行» «書類»
-        | .«中間連結貸借対照表等» =>
-            «第二十条第四項_中間連結貸借対照表等の公告義務» w.«to第二十条の事実» «銀行» «書類»
-        | .«連結貸借対照表等» =>
-            «第二十条第四項_連結貸借対照表等の公告義務» w.«to第二十条の事実» «銀行» «書類»).isSome = true ∧
+      («第二十条第四項_公告義務» w.«to第二十条の事実» «銀行» «書類»).isSome = true ∧
       w.«第十九条_公告の延期の承認を受けようとする» «書類» = true then
     some { obligor := .person «銀行»
            owedTo := .organ («権限を行う行政機関» w.«to権限の委任の事実» «第二十条第四項の承認の権限» «銀行»)
-           deadline := .inAdvanceOf
-             (Period.lastDay («第二十条第四項_期間の末日» w.«to第二十条の事実» «書類») (.months 3)) }
+           deadline :=
+             match «第二十条第四項_経過後三月以内の期限» w.«to第二十条の事実» «書類» with
+             | .between _ last => .inAdvanceOf last
+             | d => d }
   else none
 
 /-- 第四項の義務を満たす: 期限内に、理由書を添付した承認申請書を金融庁長官等に提出した（義務が生じない場合を

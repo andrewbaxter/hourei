@@ -41,7 +41,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 実体 -/
 
 /-- 第十三条の六の五の二: 銀行が取り扱う情報に生じた一の事態。 -/
-@[provision "13_6_5_2/1", term "事態" en "incident", entity]
+@[provision "13_6_5_2/1", term "事態" context "おそれがある事態" en "incident", entity]
 structure «第十三条の六の五の二_漏えい等の事態» where
   deriving Repr, DecidableEq
 

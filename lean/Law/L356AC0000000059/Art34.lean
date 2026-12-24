@@ -5,6 +5,7 @@ import Law.L356AC0000000059.Art2
 import Law.L356AC0000000059.Art30
 import Law.L356AC0000000059.Art33
 import Law.L356AC0000000059.Art57
+import Law.L129AC0000000089.Art141
 
 /-! # 銀行法 第三十四条（事業の譲渡又は譲受けの場合の債権者の異議の催告等）
 
@@ -47,8 +48,6 @@ import Law.L356AC0000000059.Art57
 * 信託会社（信託業法）及び信託業務を営む金融機関（金融機関の信託業務の兼営等に関する法律）
   （`«第三十四条第五項の信託会社又は信託業務を営む他の金融機関»`）。 -/
 
--- lint: allow party 34/1 「当該銀行」は事業の全部の譲渡又は譲受けの当事者である同項冒頭の銀行を指し返すだけで、«第三十七条_事項に係る銀行»（第三十七条の認可事項の決議・合併の当事者である銀行）とは無関係。
--- lint: allow party 34/5 「当該銀行」は第一項の事業の全部の譲渡又は譲受けの当事者である銀行を指し返すだけで、«第三十七条_事項に係る銀行»（第三十七条の認可事項の決議・合併の当事者である銀行）とは無関係。
 
 open Horei
 
@@ -59,7 +58,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第一項: 事業の譲渡又は譲受けについての決議又は決定の別（決議又は決定をした機関による。）。 -/
-@[provision "34/1", term "決議又は決定" en "resolution or decision"]
+@[provision "34/1", term "決議又は決定" en "resolution or decision" context "当該決議又は決定の日"]
 inductive «第三十四条_決議又は決定の機関» where
   /-- 株主総会の決議。 -/
   | «株主総会»
@@ -141,7 +140,7 @@ attribute [provision "34/1", term "官報に公告し" en "gave public notice in
 attribute [provision "34/1", term "当該決議又は決定の要旨及び当該事業の全部の譲渡又は譲受けに異議のある債権者は一定の期間内に異議を述べるべき旨" en "the gist of the resolution or decision and that creditors objecting to the transfer or acquisition of the entire business should state their objections within a certain period (stated in the notice)"] «銀行法».«第三十四条の事実».«第三十四条_公告に決議又は決定の要旨及び異議を述べるべき旨を掲げた»
 attribute [provision "34/1", term "一定の期間" en "a certain period (its last day)"] «銀行法».«第三十四条の事実».«第三十四条_異議を述べるべき期間の末日»
 attribute [provision "34/3", term "同項の規定による公告を、官報のほか、第五十七条の規定による定款の定めに従い、同条各号に掲げる公告方法によりする" en "gives the notice under that paragraph, in addition to the Official Gazette, by a method of public notice listed in the items of Article 57 in accordance with the articles of incorporation (the methods so used)"] «銀行法».«第三十四条の事実».«第三十四条_官報のほかに公告をした方法»
-attribute [provision "34/4", term "債権者" en "creditor (of the bank)"] «銀行法».«第三十四条の事実».«第三十四条_債権者»
+attribute [provision "34/4", term "債権者" en "creditor (of the bank)" context "債権者が第一項の期間内に異議を述べなかつた"] «銀行法».«第三十四条の事実».«第三十四条_債権者»
 attribute [provision "34/1", term "知れている債権者" en "known creditor"] «銀行法».«第三十四条の事実».«第三十四条_知れている債権者である»
 attribute [provision "34/1", term "各別にこれを催告し" en "gave individual notice of it (its date)"] «銀行法».«第三十四条の事実».«第三十四条_各別に催告した日»
 attribute [provision "34/4", term "異議を述べ" en "stated an objection (its date)"] «銀行法».«第三十四条の事実».«第三十四条_異議を述べた日»
@@ -220,8 +219,11 @@ def «第三十四条第一項_官報公告義務» (w : «第三十四条の事
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第三十四条第一項の決議又は決定がされたとき» w «銀行» «事業の譲渡又は譲受け» then
     some { obligor := .person «銀行», owedTo := .none,
-           deadline := Deadline.within (w.«第三十四条_決議又は決定の日» «事業の譲渡又は譲受け» «銀行»)
-             «第三十四条第一項の公告及び催告の期間» }
+           deadline := .between (w.«第三十四条_決議又は決定の日» «事業の譲渡又は譲受け» «銀行»)
+             («民法».«期間の末日»
+               { «期間» := «第三十四条第一項の公告及び催告の期間»,
+                 «期間の初日» := w.«第三十四条_決議又は決定の日» «事業の譲渡又は譲受け» «銀行»,
+                 «午前零時から始まる» := false }) }
   else none
 
 /-- 第一項: 官報公告の義務を果たした（期限内に、所定の事項を掲げて官報に公告した。）。 -/
@@ -275,7 +277,7 @@ instance (w : «第三十四条の事実») (b : Ref «民法».«人») (x : Re
 def «第三十四条第一項_各別に催告すべき債権者» (w : «第三十四条の事実»)
     («銀行» «債権者» : Ref «民法».«人») : Prop :=
   w.«第三十四条_知れている債権者である» «銀行» «債権者» = true ∧
-  ¬ «預金者等その他政令で定める債権者» w.«to第三十三条の債権者の事実» «債権者»
+  ¬ «預金者等その他政令で定める債権者» w.«to第三十三条の債権者の事実» «銀行» «債権者»
 
 instance (w : «第三十四条の事実») (b c : Ref «民法».«人») :
     Decidable («第三十四条第一項_各別に催告すべき債権者» w b c) := by
@@ -293,8 +295,11 @@ def «第三十四条第一項_各別の催告義務» (w : «第三十四条の
       «第三十四条第一項_各別に催告すべき債権者» w «銀行» «債権者» ∧
       ¬ «第三十四条第三項_各別の催告を要しない» w «銀行» «事業の譲渡又は譲受け» then
     some { obligor := .person «銀行», owedTo := .person «債権者»,
-           deadline := Deadline.within (w.«第三十四条_決議又は決定の日» «事業の譲渡又は譲受け» «銀行»)
-             «第三十四条第一項の公告及び催告の期間» }
+           deadline := .between (w.«第三十四条_決議又は決定の日» «事業の譲渡又は譲受け» «銀行»)
+             («民法».«期間の末日»
+               { «期間» := «第三十四条第一項の公告及び催告の期間»,
+                 «期間の初日» := w.«第三十四条_決議又は決定の日» «事業の譲渡又は譲受け» «銀行»,
+                 «午前零時から始まる» := false }) }
   else none
 
 /-- 第一項: 当該債権者について各別の催告の義務を果たした。 -/
@@ -325,11 +330,11 @@ def «第三十四条第二項_期間が一月を下らない» (w : «第三十
     («銀行» : Ref «民法».«人») («事業の譲渡又は譲受け» : Ref «銀行法施行令».«会社分割等») : Prop :=
   «第三十四条第一項の決議又は決定がされたとき» w «銀行» «事業の譲渡又は譲受け» →
     (∀ f ∈ (w.«第三十四条_官報に公告した日» «事業の譲渡又は譲受け» «銀行»).toList,
-      Period.lastDay f «第三十四条第二項の最短期間» ≤
+      «民法».«期間の末日» { «期間» := «第三十四条第二項の最短期間», «期間の初日» := f, «午前零時から始まる» := false } ≤
         w.«第三十四条_異議を述べるべき期間の末日» «事業の譲渡又は譲受け» «銀行») ∧
     (∀ c ∈ w.«第三十四条_債権者» «銀行»,
       ∀ f ∈ (w.«第三十四条_各別に催告した日» «事業の譲渡又は譲受け» «銀行» c).toList,
-        Period.lastDay f «第三十四条第二項の最短期間» ≤
+        «民法».«期間の末日» { «期間» := «第三十四条第二項の最短期間», «期間の初日» := f, «午前零時から始まる» := false } ≤
           w.«第三十四条_異議を述べるべき期間の末日» «事業の譲渡又は譲受け» «銀行»)
 
 instance (w : «第三十四条の事実») (b : Ref «民法».«人») (x : Ref «銀行法施行令».«会社分割等») :

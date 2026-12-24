@@ -12,7 +12,8 @@ import Law.L356AC0000000059.Art59
 読み方（関係による符号化。`Horei.Relation`）:
 
 * 第一項の一の命令（改善計画の提出の求めを含む。）は実体（`«銀行主要株主に対する命令»`）であり、その内容、
-  命令の日、判断の基礎とした状況、内閣総理大臣の認定等はその命令の事実として問う。規定は、命令の相手方である
+  判断の基礎とした状況、内閣総理大臣の認定等はその命令の事実として問う（命令の日は本条のどの規定も読まないので
+  置かない。）。規定は、命令の相手方である
   銀行主要株主と業務の健全かつ適切な運営の確保が問題となる当該銀行を `Ref «民法».«人»` として、命令を `Ref`
   として受け取る（旧符号化では命令の事実の中に関係者の全体と相手方・当該銀行の記録を持っていた。）。
 * 銀行主要株主は第二条第十項の `«銀行主要株主»`、「総株主の議決権の百分の五十を超える議決権の保有者」は
@@ -56,8 +57,8 @@ inductive «第五十二条の十四第一項の判断の基礎» where
   財産の状況（その会社は命令の事実として問う。）。 -/
   | «特殊の関係のある会社の財産の状況»
   deriving Repr, DecidableEq
-attribute [provision "52_14/1", term "業務" "の状況" en "business condition"] «銀行法».«第五十二条の十四第一項の判断の基礎».«銀行主要株主の業務の状況»
-attribute [provision "52_14/1", term "財産の状況" en "financial condition"] «銀行法».«第五十二条の十四第一項の判断の基礎».«銀行主要株主の財産の状況»
+attribute [provision "52_14/1", term "業務" "の状況" context "業務又は財産の状況" en "business condition"] «銀行法».«第五十二条の十四第一項の判断の基礎».«銀行主要株主の業務の状況»
+attribute [provision "52_14/1", term "財産の状況" context "業務又は財産の状況" en "financial condition"] «銀行法».«第五十二条の十四第一項の判断の基礎».«銀行主要株主の財産の状況»
 attribute [provision "52_14/1", term "当該銀行主要株主の子会社その他の当該銀行主要株主と内閣府令で定める特殊の関係のある会社の財産の状況" en "financial condition of a subsidiary or other company having a special relationship"] «銀行法».«第五十二条の十四第一項の判断の基礎».«特殊の関係のある会社の財産の状況»
 
 /-- 第一項: 命令の内容。 -/
@@ -93,8 +94,6 @@ structure «第五十二条の十四の命令の事実» extends «銀行主要�
   と認めるか（判断を要する事項）。 -/
   «第五十二条の十四_業務の健全かつ適切な運営を確保するため特に必要があると認める» :
     Ref «銀行主要株主に対する命令» → Bool
-  /-- 命令の日。 -/
-  «第五十二条の十四の命令の日» : Ref «銀行主要株主に対する命令» → Date
   /-- 命令の内容。 -/
   «第五十二条の十四の命令の内容» : Ref «銀行主要株主に対する命令» → «第五十二条の十四第一項の命令»
   /-- 改善計画の提出を求めるとき、措置を講ずべき事項を示したか。 -/
@@ -117,11 +116,10 @@ attribute [provision "52_14/1", term "当該銀行主要株主と内閣府令で
 attribute [provision "52_14/1", term "業務又は財産の状況（銀行主要株主が会社その他の法人である場合にあつては、当該銀行主要株主の子会社その他の当該銀行主要株主と内閣府令で定める特殊の関係のある会社の財産の状況を含む。）" en "business or financial condition relied on"] «銀行法».«第五十二条の十四の命令の事実».«第五十二条の十四の判断の基礎とした状況»
 attribute [provision "52_14/1", term "会社" context "特殊の関係のある会社の財産" en "company (whose financial condition was relied on)"] «銀行法».«第五十二条の十四の命令の事実».«第五十二条の十四_財産の状況を判断の基礎とした会社»
 attribute [provision "52_14/1", term "当該銀行の業務の健全かつ適切な運営を確保するため特に必要があると認めるとき" actor "内閣総理大臣" en "when deemed particularly necessary to ensure the sound and appropriate management of the bank's business" status "open"] «銀行法».«第五十二条の十四の命令の事実».«第五十二条の十四_業務の健全かつ適切な運営を確保するため特に必要があると認める»
-attribute [provision "52_14/2", term "前項の規定による命令をした" actor "内閣総理大臣" en "has issued an order under the preceding paragraph (date)"] «銀行法».«第五十二条の十四の命令の事実».«第五十二条の十四の命令の日»
 attribute [provision "52_14/1", term "当該銀行の経営の健全性を確保するための改善計画の提出を求め、若しくは提出された改善計画の変更を命じ、又はその必要の限度において監督上必要な措置を命ずる" en "content of the order"] «銀行法».«第五十二条の十四の命令の事実».«第五十二条の十四の命令の内容»
 attribute [provision "52_14/1", term "措置を講ずべき事項" "を示し" actor "内閣総理大臣" en "indicating the matters on which measures are to be taken"] «銀行法».«第五十二条の十四の命令の事実».«第五十二条の十四_措置を講ずべき事項を示した»
 attribute [provision "52_14/1", term "提出された改善計画" en "a submitted improvement plan"] «銀行法».«第五十二条の十四の命令の事実».«第五十二条の十四_改善計画が提出されている»
-attribute [provision "52_14/1", term "その必要の限度において" en "to the extent necessary" status "open"] «銀行法».«第五十二条の十四の命令の事実».«第五十二条の十四_その必要の限度においてする»
+attribute [provision "52_14/1", term "その必要の限度において" context "その必要の限度において、当該銀行主要株主に対し" en "to the extent necessary" status "open"] «銀行法».«第五十二条の十四の命令の事実».«第五十二条の十四_その必要の限度においてする»
 attribute [provision "52_14/1", term "監督上必要な措置" en "measures necessary for supervision" status "open"] «銀行法».«第五十二条の十四の命令の事実».«第五十二条の十四_命ずる措置が監督上必要である»
 attribute [provision "52_14/2", term "当該命令に係る措置の実施の状況に照らして必要があると認めるとき" actor "内閣総理大臣" en "when deemed necessary in light of the implementation of the measures under the order" status "open"] «銀行法».«第五十二条の十四の命令の事実».«第五十二条の十四第二項_措置の実施の状況に照らして必要があると認める»
 attribute [provision "52_14/2", term "業務の健全かつ適切な運営を確保するために必要な措置" en "measures necessary to ensure the sound and appropriate management of its business" status "open"] «銀行法».«第五十二条の十四の命令の事実».«第五十二条の十四第二項_命ずる措置が業務の健全かつ適切な運営を確保するために必要である»
@@ -153,15 +151,15 @@ instance (w : «銀行主要株主の事実») (h b : Ref «民法».«人») :
     Decidable («第五十二条の十四の銀行主要株主» w h b) := by
   unfold «第五十二条の十四の銀行主要株主»; infer_instance
 
-/-- 第一項括弧書: 銀行主要株主が会社その他の法人である場合に、その会社が当該銀行主要株主と内閣府令で定める
-特殊の関係のある会社である（委任事項）。 -/
+/-- 第一項括弧書: その会社が当該銀行主要株主と内閣府令で定める特殊の関係のある会社である（委任事項。銀行主要株主が
+会社その他の法人である場合に限ることは、これを用いる `«第五十二条の十四_子会社その他の特殊の関係のある会社»` が
+確かめる。）。 -/
 @[provision "52_14/1", term "銀行主要株主と内閣府令で定める特殊の関係のある会社"
     en "company having a special relationship with the bank major shareholder specified by Cabinet Office Order"
     status "delegated"]
 def «第五十二条の十四_内閣府令で定める特殊の関係のある会社» (w : «第五十二条の十四の命令の事実»)
     («銀行主要株主» «会社» : Ref «民法».«人») : Prop :=
-  «民法».«法人» (w.«人としての事実» «銀行主要株主») ∧
-    w.«第五十二条の十四_内閣府令で定める特殊の関係のある会社である» «銀行主要株主» «会社» = true
+  w.«第五十二条の十四_内閣府令で定める特殊の関係のある会社である» «銀行主要株主» «会社» = true
 
 instance (w : «第五十二条の十四の命令の事実») (h c : Ref «民法».«人») :
     Decidable («第五十二条の十四_内閣府令で定める特殊の関係のある会社» w h c) := by
@@ -213,7 +211,7 @@ instance (w : «第五十二条の十四の命令の事実») (h b : Ref «民�
   unfold «第五十二条の十四_特に必要があると認めるとき»; infer_instance
 
 /-- 第一項: その必要の限度において（判断を要する事項）。 -/
-@[provision "52_14/1", term "その必要の限度において"
+@[provision "52_14/1", term "その必要の限度において" context "その必要の限度において、当該銀行主要株主に対し"
     en "to the extent necessary" status "open"]
 def «第五十二条の十四_その必要の限度» (w : «第五十二条の十四の命令の事実»)
     («命令» : Ref «銀行主要株主に対する命令») : Prop :=
@@ -238,7 +236,8 @@ instance (w : «第五十二条の十四の命令の事実») (o : Ref «銀行�
 確保するため特に必要があると認めるときは、その必要の限度において、当該銀行主要株主に対し、措置を講ずべき事項
 及び期限を示して、当該銀行の経営の健全性を確保するための改善計画の提出を求め、若しくは提出された改善計画の
 変更を命じ、又はその必要の限度において監督上必要な措置を命ずることができる。いずれもその必要の限度において
-すること。改善計画の提出の求めは措置を講ずべき事項及び期限（命令の日以後）を示してすること、変更の命令は提出
+すること。改善計画の提出の求めは措置を講ずべき事項及び期限を示してすること（期限と命令の日の先後は文言になく
+問わない。）、変更の命令は提出
 された改善計画についてすること、監督上必要な措置の命令は監督上必要な措置を命ずること。 -/
 @[provision "52_14/1", term "内閣総理大臣は、銀行主要株主（銀行の総株主の議決権の百分の五十を超える議決権の保有者に限る。以下この条において同じ。）の業務又は財産の状況（銀行主要株主が会社その他の法人である場合にあつては、当該銀行主要株主の子会社その他の当該銀行主要株主と内閣府令で定める特殊の関係のある会社の財産の状況を含む。）に照らして、当該銀行の業務の健全かつ適切な運営を確保するため特に必要があると認めるときは、その必要の限度において、当該銀行主要株主に対し、措置を講ずべき事項及び期限を示して、当該銀行の経営の健全性を確保するための改善計画の提出を求め、若しくは提出された改善計画の変更を命じ、又はその必要の限度において監督上必要な措置を命ずることができる"
     en "the Prime Minister may, when, in light of the business or financial condition of a bank major shareholder (limited to holders of more than half of the voting rights), deemed particularly necessary to ensure the sound and appropriate management of the bank's business, to the extent necessary, indicating the matters on which measures are to be taken and the deadline, request the bank major shareholder to submit an improvement plan to ensure the soundness of the bank's management, order changes to a submitted improvement plan, or, to the extent necessary, order measures necessary for supervision"]
@@ -248,7 +247,7 @@ def «第五十二条の十四第一項の命令をすることができる» (w
   «第五十二条の十四_その必要の限度» w «命令» ∧
   match w.«第五十二条の十四の命令の内容» «命令» with
   | .«改善計画の提出の求め» t =>
-    w.«第五十二条の十四_措置を講ずべき事項を示した» «命令» = true ∧ w.«第五十二条の十四の命令の日» «命令» ≤ t
+    w.«第五十二条の十四_措置を講ずべき事項を示した» «命令» = true
   | .«改善計画の変更の命令» => w.«第五十二条の十四_改善計画が提出されている» «命令» = true
   | .«監督上必要な措置の命令» => «第五十二条の十四_監督上必要な措置» w «命令»
 

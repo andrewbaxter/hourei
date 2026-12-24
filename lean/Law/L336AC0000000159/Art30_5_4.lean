@@ -20,7 +20,8 @@ import Law.L336AC0000000159.Art30_5_3
   （`«第三十条の六第一項の命令»`）は実体であり、その事実は状況 `«第三十条の五の四の事実»`（前条の事実を拡張する。）
   の欄とする。参照符号化は申請の記録に申請者（`«包括信用購入あつせんをする者»` の記録）を値として持ち、一の業者の
   認定・変更・命令・取消しを一の記録にまとめていた。本条では、認定を受けた日、基準日における方法及び体制、した変更、
-  受けた命令、不正の手段、認定を取り消された日は業者（人）の事実である。
+  受けた命令、不正の手段、認定を取り消された日は業者（人）の事実である。算定をした日は本条が読まず、第三十条の五の五
+  第一項（算定義務の期限）が初めて要するので、同条の事実（`«第三十条の五の五_算定をした日»`）とする。
 * 算定の方法と体制が第一項各号の基準に適合するか（`«利用者支払可能見込額の算定の方法及び体制»`）は人を持たない記録
   であり、申請、変更（変更後）、業者（基準日）の事実の値とする。
 * 第三十条の六は本条を import するので、同条第一項の命令の実体（`«第三十条の六第一項の命令»`）と、第五項第三号が
@@ -64,7 +65,7 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 /-! ## 実体と事実 -/
 
 /-- 第一項括弧書: 一の利用者についての一の利用者支払可能見込額の算定。 -/
-@[provision "30_5_4/1", term "算定" en "calculation", entity]
+@[provision "30_5_4/1", term "算定" en "calculation" context "）の算定を行おうとする場合", entity]
 structure «利用者支払可能見込額の算定» where
   deriving Repr, DecidableEq
 
@@ -125,8 +126,6 @@ structure «第三十条の五の四の事実» extends «第三十条の五の�
   «第三十条の五の四_算定をした者» : Ref «利用者支払可能見込額の算定» → Ref «民法».«人»
   /-- 第一項括弧書: その算定の対象である利用者。 -/
   «第三十条の五の四_算定の対象である利用者» : Ref «利用者支払可能見込額の算定» → Ref «民法».«人»
-  /-- 第一項: 算定をした日（算定していなければ none）。 -/
-  «第三十条の五の四_算定をした日» : Ref «利用者支払可能見込額の算定» → Option Date
   /-- 第三項: 第一項の認定に係る同項第一号の方法により算定したか。 -/
   «第三十条の五の四_認定に係る方法により算定した» : Ref «利用者支払可能見込額の算定» → Bool
   /-- 第一項括弧書: 算定した額（円）。最低限度の生活の維持に支障を生ずることなく、利用者が包括信用購入あつせんに
@@ -165,13 +164,12 @@ structure «第三十条の五の四の事実» extends «第三十条の五の�
   «第三十条の五の四_不正の手段により認定を受けた» : Ref «民法».«人» → Bool
   /-- 第五項: その業者が認定を取り消された日（取り消されていなければ none）。 -/
   «第三十条の五の四_認定を取り消された日» : Ref «民法».«人» → Option Date
-attribute [provision "30_5_4/1", term "利用者支払可能見込額（最低限度の生活の維持に支障を生ずることなく、利用者が包括信用購入あつせんに係る購入又は受領の方法により購入しようとする商品若しくは指定権利の代金又は受領しようとする役務の対価に相当する額の支払に充てることができると見込まれる額をいう。以下同じ。）の算定を行" en "performs the calculation of the user estimated payable amount (who made the calculation)"] «割賦販売法».«第三十条の五の四の事実».«第三十条の五の四_算定をした者»
-attribute [provision "30_5_4/1", term "利用者" en "user (whom the calculation concerns)"] «割賦販売法».«第三十条の五の四の事実».«第三十条の五の四_算定の対象である利用者»
-attribute [provision "30_5_4/1", term "算定を行" en "performed the calculation (date)"] «割賦販売法».«第三十条の五の四の事実».«第三十条の五の四_算定をした日»
+attribute [provision "30_5_4/1", term "利用者支払可能見込額（最低限度の生活の維持に支障を生ずることなく、利用者が包括信用購入あつせんに係る購入又は受領の方法により購入しようとする商品若しくは指定権利の代金又は受領しようとする役務の対価に相当する額の支払に充てることができると見込まれる額をいう。以下同じ。）の算定" en "the calculation of the user's estimated payable amount (who made it)"] «割賦販売法».«第三十条の五の四の事実».«第三十条の五の四_算定をした者»
+attribute [provision "30_5_4/1", term "利用者" en "user (whom the calculation concerns)" context "利用者が包括信用購入あつせんに係る"] «割賦販売法».«第三十条の五の四の事実».«第三十条の五の四_算定の対象である利用者»
 attribute [provision "30_5_4/3", term "当該認定に係る同項第一号の方法" en "(calculated by) the method under item 1 of that paragraph covered by the certification"] «割賦販売法».«第三十条の五の四の事実».«第三十条の五の四_認定に係る方法により算定した»
 attribute [provision "30_5_4/1", term "包括信用購入あつせん業者" en "comprehensive credit purchase intermediary (who applies)"] «割賦販売法».«第三十条の五の四の事実».«第三十条の五の四_申請をする者»
 attribute [provision "30_5_4/1", term "包括支払可能見込額に代えて、利用者支払可能見込額（最低限度の生活の維持に支障を生ずることなく、利用者が包括信用購入あつせんに係る購入又は受領の方法により購入しようとする商品若しくは指定権利の代金又は受領しようとする役務の対価に相当する額の支払に充てることができると見込まれる額をいう。以下同じ。）の算定を行おうとする" en "intends to calculate the user's estimated payable amount instead of the comprehensive estimated payable amount"] «割賦販売法».«第三十条の五の四の事実».«第三十条の五の四_利用者支払可能見込額の算定を行おうとする»
-attribute [provision "30_5_4/1/1", term "当該算定の方法" en "the method of the calculation (with the system for performing it, of the application)"] «割賦販売法».«第三十条の五の四の事実».«第三十条の五の四_申請に係る方法及び体制»
+attribute [provision "30_5_4/1", term "次の各号" en "the following items (the application's calculation method and system they judge)"] «割賦販売法».«第三十条の五の四の事実».«第三十条の五の四_申請に係る方法及び体制»
 attribute [provision "30_5_4/1", term "利用者支払可能見込額（最低限度の生活の維持に支障を生ずることなく、利用者が包括信用購入あつせんに係る購入又は受領の方法により購入しようとする商品若しくは指定権利の代金又は受領しようとする役務の対価に相当する額の支払に充てることができると見込まれる額をいう。以下同じ。）" en "user's estimated payable amount (the amount calculated)"] «割賦販売法».«第三十条の五の四の事実».«第三十条の五の四_算定した額»
 attribute [provision "30_5_4/3", term "経済産業省令で定めるところにより" en "as specified by METI Order (certification of change)"] «割賦販売法».«第三十条の五の四の事実».«第三十条の五の四_府令で定めるところにより変更の認定を受けた»
 attribute [provision "30_5_4/3", term "第一項の認定を受けた" en "received the certification under paragraph 1 (date)"] «割賦販売法».«第三十条の五の四の事実».«第三十条の五の四_認定を受けた日»
@@ -180,9 +178,9 @@ attribute [provision "30_5_4/5/2", term "第一項第一号の方法又は同項
 attribute [provision "30_5_4/5/2", term "変更した" en "changed (date)"] «割賦販売法».«第三十条の五の四の事実».«第三十条の五の四_変更の日»
 attribute [provision "30_5_4/3", term "変更しようとする" en "intends to change (the method and system after the change)"] «割賦販売法».«第三十条の五の四の事実».«第三十条の五の四_変更後の方法及び体制»
 attribute [provision "30_5_4/3", term "経済産業大臣の認定を受け" en "received the certification of the Minister of Economy, Trade and Industry (date)"] «割賦販売法».«第三十条の五の四の事実».«第三十条の五の四_変更の認定を受けた日»
-attribute [provision "30_5_4/5/3", term "の規定による命令" en "order under the provision (orders received)"] «割賦販売法».«第三十条の五の四の事実».«第三十条の五の四_受けた命令»
+attribute [provision "30_5_4/5/3", term "の規定による命令" en "orders under the provision (orders received)"] «割賦販売法».«第三十条の五の四の事実».«第三十条の五の四_受けた命令»
 attribute [provision "30_5_4/5/3", term "次条第一項本文、第二項及び第三項並びに第三十条の五の六本文に係る部分" en "the part (of Article 30-6(1)) concerning the following article's paragraph (1) main clause, (2) and (3) and Article 30-5-6 main clause (the parts the order relates to)"] «割賦販売法».«第三十条の五の四の事実».«第三十条の六第一項の命令に係る規定»
-attribute [provision "30_5_4/5/3", term "に違反した" en "violated (the order)"] «割賦販売法».«第三十条の五の四の事実».«第三十条の六第一項の命令に違反した»
+attribute [provision "30_5_4/5/3", term "第三十条の六第一項（次条第一項本文、第二項及び第三項並びに第三十条の五の六本文に係る部分に限る。）の規定による命令に違反した" en "violated an order under Article 30-6(1) (limited to the part concerning the following article paragraphs (1) main clause, (2) and (3) and Article 30-5-6 main clause)"] «割賦販売法».«第三十条の五の四の事実».«第三十条の六第一項の命令に違反した»
 attribute [provision "30_5_4/5/4", term "不正の手段により第一項の認定又は第三項の変更の認定を受けた" en "has obtained the certification under paragraph 1 or the certification of a change under paragraph 3 by wrongful means"] «割賦販売法».«第三十条の五の四の事実».«第三十条の五の四_不正の手段により認定を受けた»
 attribute [provision "30_5_4/5", term "認定を取り消す" en "revoked the certification (date)"] «割賦販売法».«第三十条の五の四の事実».«第三十条の五の四_認定を取り消された日»
 
@@ -404,7 +402,7 @@ instance («基準日» : Date) (w : «第三十条の五の四の事実») (p :
 /-- 第六項: 第三十条の二の規定は、認定包括信用購入あつせん業者については、適用しない。同条の規定（第一項本文の調査
 義務、第三項の特定信用情報の使用義務、第四項の記録の作成・保存義務）は、基準日（交付等又は増額の日）に認定包括
 信用購入あつせん業者であるときは生じない（`除外後` は生じない場合の値、`規定` は同条の規定による値）。 -/
-@[provision "30_5_4/6", term "第三十条の二" en "Article 30-2 (as excluded)"]
+@[provision "30_5_4/6", term "第三十条の二" en "Article 30-2 (as excluded)" context "第三十条の二、"]
 def «第六項適用後の第三十条の二» {α : Type} («基準日» : Date) (w : «第三十条の五の四の事実»)
     («包括信用購入あつせん業者» : Ref «民法».«人») («除外後» «規定» : α) : α :=
   if «第六項により適用しない» «基準日» w «包括信用購入あつせん業者» then «除外後» else «規定»

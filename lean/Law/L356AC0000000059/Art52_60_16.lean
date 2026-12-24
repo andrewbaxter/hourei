@@ -35,7 +35,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 電子決済等取扱業者が電子決済等取扱業に関してした一の行為（顧客への告知、契約の締結の媒介など）。 -/
-@[provision "52_60_16/1", term "行為" en "act", entity]
+@[provision "52_60_16/1", term "行為" context "次に掲げる行為" en "act", entity]
 structure «第五十二条の六十の十六の行為» where
   deriving Repr, DecidableEq
 
@@ -164,7 +164,7 @@ instance (w : «第五十二条の六十の十六の事実») (x : Ref «第五�
 /-- 第一項: 電子決済等取扱業者は、電子決済等取扱業に関し、次に掲げる行為（特定預金等契約に係る電子決済等
 関連預金媒介業務に関しては、第三号に掲げる行為を除く。）をしてはならない。当該行為がこれに違反する。 -/
 @[provision "52_60_16/1", term "電子決済等取扱業者は、電子決済等取扱業に関し、次に掲げる行為（特定預金等契約に係る電子決済等関連預金媒介業務に関しては、第三号に掲げる行為を除く。）をしてはならない" en "an electronic payment handling service provider must not, in relation to electronic payment handling services, do the following acts (for electronic payment-related deposit intermediary services pertaining to specified deposit contracts, excluding the act in item 3)"]
-def «第五十二条の六十の十六の禁止行為に該当する» (w : «第五十二条の六十の十六の事実»)
+def «第五十二条の六十の十六_次に掲げる行為をしてはならない» (w : «第五十二条の六十の十六の事実»)
     (x : Ref «第五十二条の六十の十六の行為») : Prop :=
   «行為をした者が電子決済等取扱業者である» w x ∧ «電子決済等取扱業に関する行為» w x ∧
   («第五十二条の六十の十六第一号_虚偽のことを告げる行為» w x ∨
@@ -173,7 +173,7 @@ def «第五十二条の六十の十六の禁止行為に該当する» (w : «�
       («特定預金等契約に係る電子決済等関連預金媒介業務に関する行為» w x))
 
 instance (w : «第五十二条の六十の十六の事実») (x : Ref «第五十二条の六十の十六の行為») :
-    Decidable («第五十二条の六十の十六の禁止行為に該当する» w x) := by
-  unfold «第五十二条の六十の十六の禁止行為に該当する»; infer_instance
+    Decidable («第五十二条の六十の十六_次に掲げる行為をしてはならない» w x) := by
+  unfold «第五十二条の六十の十六_次に掲げる行為をしてはならない»; infer_instance
 
 end «銀行法»

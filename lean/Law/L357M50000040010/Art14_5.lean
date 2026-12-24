@@ -19,7 +19,7 @@ import Law.L357M50000040010.Art14_4
 * 第一項の控除後の額は自然数の差（負にならない。）とする。
 * 第四項の自己資本の純合計額は、法第十四条の二第二号に掲げる基準（告示。同条では入力）に従い算出される自己資本の額
   （入力）に金融庁長官が定める調整（告示への委任。符号付きの額）を加えた額（負となるときは零）とする。
-* 本条は法第十三条第六項の委任（`«銀行法».«第十三条の信用の供与等の額»`、`«銀行法».«第十三条の自己資本の純合計額»`）
+* 本条は法第十三条第六項の委任（`«銀行法».«第十三条第二項の信用の供与等の額»`、`«銀行法».«第十三条の自己資本の純合計額»`）
   に答える（`defines part` / `defines`）。
 
 関係による符号化（`Horei.Relation`）:
@@ -39,9 +39,6 @@ import Law.L357M50000040010.Art14_4
 -/
 
 
--- lint: allow reference 14_5/2 「前項に規定する」は合算信用供与等総額の語が前項で用いられる箇所を指すだけであり、前項の額は本項の総額から計算される（本項から前項を呼ぶと循環する。）。
--- lint: allow reference 14_5/3 「第一項に規定する」は調整対象額の語が第一項で用いられる箇所を指すだけであり、第一項の額は本項の調整対象額から計算される（本項から第一項を呼ぶと循環する。）。
--- lint: allow reference 14_5/4 法第十四条の二第二号の基準は告示に委ねられ、同条の符号化には基準に従い算出される自己資本の額の定義がない。その額を入力とする。
 
 open Horei «銀行法»
 
@@ -100,13 +97,13 @@ def «第十四条の五_子会社等の一覧» (w : «第十四条の五の事
 /-- 第三項: 取引が、その子会社等のする当該同一人に対する資金の貸付けである（相手方は法第十三条第五項により規定を適用する
 相手方。当該同一人と政令で定める特殊の関係のある者を含む。）。 -/
 @[provision "14_5/3", term "当該子会社等（法第十三条第二項前段に規定する子会社等をいう。以下この条において同じ。）のする資金の貸付け" en "loan of funds made by the subsidiary company, etc."]
-def «第十四条の五第三項_子会社等の同一人に対する貸付け» (w : «第十四条の五の事実») («同一人» : Ref «民法».«人»)
+def «第十四条の五第三項_子会社等の同一人に対する貸付け» (w : «第十四条の五の事実») («銀行» «同一人» : Ref «民法».«人»)
     («資金の貸付け» : Ref «第十三条の取引») : Prop :=
   w.«第十四条の五_資金の貸付けである» «資金の貸付け» = true ∧
-  «施行規則第十四条の二_同一人に係る» w.«to第十四条の二の事実» «同一人» «資金の貸付け»
+  «施行規則第十四条の二_同一人に係る» w.«to第十四条の二の事実» «銀行» «同一人» «資金の貸付け»
 
-instance (w : «第十四条の五の事実») (s : Ref «民法».«人») (t : Ref «第十三条の取引») :
-    Decidable («第十四条の五第三項_子会社等の同一人に対する貸付け» w s t) := by
+instance (w : «第十四条の五の事実») (b s : Ref «民法».«人») (t : Ref «第十三条の取引») :
+    Decidable («第十四条の五第三項_子会社等の同一人に対する貸付け» w b s t) := by
   unfold «第十四条の五第三項_子会社等の同一人に対する貸付け»; infer_instance
 
 /-- 第三項: 子会社等 c のする資金の貸付けを保証している者のうち、当該銀行又は他の子会社等（c 以外の子会社等）。 -/
@@ -134,7 +131,7 @@ def «第十四条の五第三項_金融庁長官が定める額» (w : «第十
 def «第十四条の五_調整対象額» (w : «第十四条の五の事実») («銀行» «同一人» : Ref «民法».«人») : Nat :=
   ((«第十四条の五_子会社等の一覧» w «銀行»).map (fun c =>
     (((w.«行つた信用の供与等» c).eraseDups.filter
-        (fun t => decide («第十四条の五第三項_子会社等の同一人に対する貸付け» w «同一人» t))).map
+        (fun t => decide («第十四条の五第三項_子会社等の同一人に対する貸付け» w «銀行» «同一人» t))).map
       («第十四条の五第三項_保証している額» w «銀行» c)).sum)).sum +
   «第十四条の五第三項_金融庁長官が定める額» w «銀行» «同一人»
 
@@ -142,7 +139,7 @@ def «第十四条の五_調整対象額» (w : «第十四条の五の事実»)
 
 /-- 第一項: 法第十三条第二項前段に規定する当該銀行及び当該子会社等又は当該子会社等の同一人に対する信用の供与等の額は、
 合算信用供与等総額から当該同一人に係る調整対象額を控除して計算するものとする（負となるときは零）。 -/
-@[provision "14_5/1", term "法第十三条第二項前段に規定する当該銀行及び当該子会社等又は当該子会社等の同一人に対する信用の供与等の額は、合算信用供与等総額から当該同一人に係る調整対象額を控除して計算するものとする" en "the amount of credit extension, etc. by the bank and its subsidiary companies, etc. or by its subsidiary companies, etc. to the same person prescribed in the first sentence of Article 13(2) of the Act is calculated by deducting the adjustment amount for that same person from the aggregate total amount of credit extension, etc.", defines part «銀行法».«第十三条の信用の供与等の額»]
+@[provision "14_5/1", term "法第十三条第二項前段に規定する当該銀行及び当該子会社等又は当該子会社等の同一人に対する信用の供与等の額は、合算信用供与等総額から当該同一人に係る調整対象額を控除して計算するものとする" en "the amount of credit extension, etc. by the bank and its subsidiary companies, etc. or by its subsidiary companies, etc. to the same person prescribed in the first sentence of Article 13(2) of the Act is calculated by deducting the adjustment amount for that same person from the aggregate total amount of credit extension, etc.", defines «銀行法».«第十三条第二項の信用の供与等の額»]
 def «第十四条の五_銀行及び子会社等の同一人に対する信用の供与等の額» (w : «第十四条の五の事実»)
     («銀行» «同一人» : Ref «民法».«人») : Nat :=
   «第十四条の五_合算信用供与等総額» w «銀行» «同一人» - «第十四条の五_調整対象額» w «銀行» «同一人»

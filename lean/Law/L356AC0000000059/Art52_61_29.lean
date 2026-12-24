@@ -68,7 +68,7 @@ structure «第五十二条の六十一の二十九の情報提供の事実» ex
   «第五十二条の六十一の二十九_認定業務に資するものとして内閣府令で定める情報に当たる» :
     Ref «第五十二条の六十一の二十九の情報» → Bool
 attribute [provision "52_61_29/1", term "認定電子決済等代行事業者協会の求め" en "request made by the certified association"] «銀行法».«第五十二条の六十一の二十九の情報提供の事実».«第五十二条の六十一の二十九_した情報の提供の求め»
-attribute [provision "52_61_29/1", term "認定業務" en "the business the association conducts with the information is certified business"] «銀行法».«第五十二条の六十一の二十九の情報提供の事実».«第五十二条の六十一の二十九_情報を用いて行う協会の業務が認定業務である»
+attribute [provision "52_61_29/1", term "認定業務" context "認定業務を適正に行う" en "the business the association conducts with the information is certified business"] «銀行法».«第五十二条の六十一の二十九の情報提供の事実».«第五十二条の六十一の二十九_情報を用いて行う協会の業務が認定業務である»
 attribute [provision "52_61_29/1", term "認定電子決済等代行事業者協会の求めに応じ、認定電子決済等代行事業者協会が認定業務を適正に行うために必要な限度において、電子決済等代行業者に関する情報であつて認定業務に資するものとして内閣府令で定める情報を提供することができる" en "information requested by the association that may be provided in response to the request"] «銀行法».«第五十二条の六十一の二十九の情報提供の事実».«第五十二条の六十一の二十九_求められた情報»
 attribute [provision "52_61_29/1", term "認定電子決済等代行事業者協会が認定業務を適正に行うために必要な限度において" en "to the extent necessary for the certified association to properly conduct certified business" status "open"] «銀行法».«第五十二条の六十一の二十九の情報提供の事実».«第五十二条の六十一の二十九_認定業務を適正に行うために必要な限度においてのものである»
 attribute [provision "52_61_29/1", term "電子決済等代行業者に関する情報" en "information on an electronic payment intermediary service provider (whom the information concerns)"] «銀行法».«第五十二条の六十一の二十九の情報提供の事実».«第五十二条の六十一の二十九_情報が関する者»

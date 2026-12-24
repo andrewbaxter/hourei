@@ -1,4 +1,5 @@
 import Horei
+import Law.L129AC0000000089.Art141
 import Law.L129AC0000000089.Persons
 import Law.L356AC0000000059.Art2
 import Law.L356AC0000000059.Art10
@@ -37,7 +38,7 @@ import Law.L356AC0000000059.Art13_4
   契約（法第十三条の四の実体 `«第十三条の四の契約»`。申出者の事実 `«第十四条の十一の十四_申出者が締結した契約»`
   がすべてを挙げる。）のうち、当該銀行を当事者とし申出者を相手方とする特定預金等契約のいずれかについて、
   締結の日（法第十三条の四の `«第十三条の四_特定預金等契約を締結した日»`）を初日に算入した一年の末日
-  （`Period.endFrom`）が申出をした日より前であることとする（最初の契約について経過していることと同値）。
+  （民法第百四十条・第百四十一条の `«民法».«期間の末日»`、初日を算入する。）が申出をした日より前であることとする（最初の契約について経過していることと同値）。
   当該銀行が銀行であることは法第二条の `«銀行»` で判断する。
 * 金融商品取引法第三十四条の四第二項の申出者が個人であることは、法第十三条の四（同条第一項の準用）が判断する。
 * 外国銀行代理業務についての同旨の規定（第三十四条の二の十四）は、資産の実体とその事実を本条から用い、
@@ -138,24 +139,24 @@ attribute [provision "14_11_14/1/1", term "負債の合計額" en "total liabili
 attribute [provision "14_11_14/1/2/1", term "有価証券" en "securities"] «銀行法施行規則».«第十四条の十一の十四の事実».«第十四条の十一の十四_資産である有価証券等»
 attribute [provision "14_11_14/1/2/2", term "デリバティブ取引（金融商品取引法第二条第二十項に規定するデリバティブ取引をいう。）に係る権利" en "rights relating to derivative transactions (as defined in Article 2(20) of the FIEA)"] «銀行法施行規則».«第十四条の十一の十四の事実».«第十四条の十一の十四_資産である権利に係る取引»
 attribute [provision "14_11_14/1/2/3", term "法第十三条の四に規定する特定預金等" en "specified deposits, etc. provided in Article 13-4 of the Act"] «銀行法施行規則».«第十四条の十一の十四の事実».«第十四条の十一の十四_銀行に受け入れられた預金又は定期積金等»
-attribute [provision "14_11_14/1/2/3", term "農業協同組合法第十一条の五に規定する特定貯金等" en "specified savings, etc. provided in Article 11-5 of the Agricultural Cooperatives Act"] «銀行法施行規則».«第十四条の十一の十四の事実».«第十四条の十一の十四_農業協同組合法の特定貯金等である»
-attribute [provision "14_11_14/1/2/3", term "水産業協同組合法第十一条の十一に規定する特定貯金等" en "specified savings, etc. provided in Article 11-11 of the Fisheries Cooperatives Act"] «銀行法施行規則».«第十四条の十一の十四の事実».«第十四条の十一の十四_水産業協同組合法の特定貯金等である»
-attribute [provision "14_11_14/1/2/3", term "協同組合による金融事業に関する法律（昭和二十四年法律第百八十三号）第六条の五の十一第一項に規定する特定預金等" en "specified deposits, etc. provided in Article 6-5-11(1) of the Act on Financial Businesses by Cooperatives"] «銀行法施行規則».«第十四条の十一の十四の事実».«第十四条の十一の十四_協同組合による金融事業に関する法律の特定預金等である»
-attribute [provision "14_11_14/1/2/3", term "信用金庫法（昭和二十六年法律第二百三十八号）第八十九条の二第一項に規定する特定預金等" en "specified deposits, etc. provided in Article 89-2(1) of the Shinkin Bank Act"] «銀行法施行規則».«第十四条の十一の十四の事実».«第十四条の十一の十四_信用金庫法の特定預金等である»
-attribute [provision "14_11_14/1/2/3", term "長期信用銀行法第十七条の二に規定する特定預金等" en "specified deposits, etc. provided in Article 17-2 of the Long-Term Credit Bank Act"] «銀行法施行規則».«第十四条の十一の十四の事実».«第十四条の十一の十四_長期信用銀行法の特定預金等である»
-attribute [provision "14_11_14/1/2/3", term "労働金庫法（昭和二十八年法律第二百二十七号）第九十四条の二に規定する特定預金等" en "specified deposits, etc. provided in Article 94-2 of the Labor Bank Act"] «銀行法施行規則».«第十四条の十一の十四の事実».«第十四条の十一の十四_労働金庫法の特定預金等である»
-attribute [provision "14_11_14/1/2/3", term "農林中央金庫法（平成十三年法律第九十三号）第五十九条の三に規定する特定預金等" en "specified deposits, etc. provided in Article 59-3 of the Norinchukin Bank Act"] «銀行法施行規則».«第十四条の十一の十四の事実».«第十四条の十一の十四_農林中央金庫法の特定預金等である»
-attribute [provision "14_11_14/1/2/3", term "株式会社商工組合中央金庫法（平成十九年法律第七十四号）第二十九条に規定する特定預金等" en "specified deposits, etc. provided in Article 29 of the Shoko Chukin Bank Limited Act"] «銀行法施行規則».«第十四条の十一の十四の事実».«第十四条の十一の十四_株式会社商工組合中央金庫法の特定預金等である»
-attribute [provision "14_11_14/1/2/4", term "農業協同組合法第十一条の二十七に規定する特定共済契約" en "specified mutual aid contracts provided in Article 11-27 of the Agricultural Cooperatives Act"] «銀行法施行規則».«第十四条の十一の十四の事実».«第十四条の十一の十四_農業協同組合法の特定共済契約に基づく権利である»
-attribute [provision "14_11_14/1/2/4", term "消費生活協同組合法（昭和二十三年法律第二百号）第十二条の三第一項に規定する特定共済契約" en "specified mutual aid contracts provided in Article 12-3(1) of the Consumer Cooperatives Act"] «銀行法施行規則».«第十四条の十一の十四の事実».«第十四条の十一の十四_消費生活協同組合法の特定共済契約に基づく権利である»
-attribute [provision "14_11_14/1/2/4", term "水産業協同組合法第十五条の十二に規定する特定共済契約" en "specified mutual aid contracts provided in Article 15-12 of the Fisheries Cooperatives Act"] «銀行法施行規則».«第十四条の十一の十四の事実».«第十四条の十一の十四_水産業協同組合法の特定共済契約に基づく権利である»
-attribute [provision "14_11_14/1/2/4", term "中小企業等協同組合法（昭和二十四年法律第百八十一号）第九条の七の五第二項に規定する特定共済契約" en "specified mutual aid contracts provided in Article 9-7-5(2) of the Small and Medium-Sized Enterprise Cooperatives Act"] «銀行法施行規則».«第十四条の十一の十四の事実».«第十四条の十一の十四_中小企業等協同組合法の特定共済契約に基づく権利である»
-attribute [provision "14_11_14/1/2/4", term "保険業法第三百条の二に規定する特定保険契約" en "specified insurance contracts provided in Article 300-2 of the Insurance Business Act"] «銀行法施行規則».«第十四条の十一の十四の事実».«第十四条の十一の十四_保険業法の特定保険契約に基づく権利である»
+attribute [provision "14_11_14/1/2/3", term "農業協同組合法第十一条の五に規定する特定貯金等" en "specified savings, etc. provided in Article 11-5 of the Agricultural Cooperatives Act" status "external"] «銀行法施行規則».«第十四条の十一の十四の事実».«第十四条の十一の十四_農業協同組合法の特定貯金等である»
+attribute [provision "14_11_14/1/2/3", term "水産業協同組合法第十一条の十一に規定する特定貯金等" en "specified savings, etc. provided in Article 11-11 of the Fisheries Cooperatives Act" status "external"] «銀行法施行規則».«第十四条の十一の十四の事実».«第十四条の十一の十四_水産業協同組合法の特定貯金等である»
+attribute [provision "14_11_14/1/2/3", term "協同組合による金融事業に関する法律（昭和二十四年法律第百八十三号）第六条の五の十一第一項に規定する特定預金等" en "specified deposits, etc. provided in Article 6-5-11(1) of the Act on Financial Businesses by Cooperatives" status "external"] «銀行法施行規則».«第十四条の十一の十四の事実».«第十四条の十一の十四_協同組合による金融事業に関する法律の特定預金等である»
+attribute [provision "14_11_14/1/2/3", term "信用金庫法（昭和二十六年法律第二百三十八号）第八十九条の二第一項に規定する特定預金等" en "specified deposits, etc. provided in Article 89-2(1) of the Shinkin Bank Act" status "external"] «銀行法施行規則».«第十四条の十一の十四の事実».«第十四条の十一の十四_信用金庫法の特定預金等である»
+attribute [provision "14_11_14/1/2/3", term "長期信用銀行法第十七条の二に規定する特定預金等" en "specified deposits, etc. provided in Article 17-2 of the Long-Term Credit Bank Act" status "external"] «銀行法施行規則».«第十四条の十一の十四の事実».«第十四条の十一の十四_長期信用銀行法の特定預金等である»
+attribute [provision "14_11_14/1/2/3", term "労働金庫法（昭和二十八年法律第二百二十七号）第九十四条の二に規定する特定預金等" en "specified deposits, etc. provided in Article 94-2 of the Labor Bank Act" status "external"] «銀行法施行規則».«第十四条の十一の十四の事実».«第十四条の十一の十四_労働金庫法の特定預金等である»
+attribute [provision "14_11_14/1/2/3", term "農林中央金庫法（平成十三年法律第九十三号）第五十九条の三に規定する特定預金等" en "specified deposits, etc. provided in Article 59-3 of the Norinchukin Bank Act" status "external"] «銀行法施行規則».«第十四条の十一の十四の事実».«第十四条の十一の十四_農林中央金庫法の特定預金等である»
+attribute [provision "14_11_14/1/2/3", term "株式会社商工組合中央金庫法（平成十九年法律第七十四号）第二十九条に規定する特定預金等" en "specified deposits, etc. provided in Article 29 of the Shoko Chukin Bank Limited Act" status "external"] «銀行法施行規則».«第十四条の十一の十四の事実».«第十四条の十一の十四_株式会社商工組合中央金庫法の特定預金等である»
+attribute [provision "14_11_14/1/2/4", term "農業協同組合法第十一条の二十七に規定する特定共済契約" en "specified mutual aid contracts provided in Article 11-27 of the Agricultural Cooperatives Act" status "external"] «銀行法施行規則».«第十四条の十一の十四の事実».«第十四条の十一の十四_農業協同組合法の特定共済契約に基づく権利である»
+attribute [provision "14_11_14/1/2/4", term "消費生活協同組合法（昭和二十三年法律第二百号）第十二条の三第一項に規定する特定共済契約" en "specified mutual aid contracts provided in Article 12-3(1) of the Consumer Cooperatives Act" status "external"] «銀行法施行規則».«第十四条の十一の十四の事実».«第十四条の十一の十四_消費生活協同組合法の特定共済契約に基づく権利である»
+attribute [provision "14_11_14/1/2/4", term "水産業協同組合法第十五条の十二に規定する特定共済契約" en "specified mutual aid contracts provided in Article 15-12 of the Fisheries Cooperatives Act" status "external"] «銀行法施行規則».«第十四条の十一の十四の事実».«第十四条の十一の十四_水産業協同組合法の特定共済契約に基づく権利である»
+attribute [provision "14_11_14/1/2/4", term "中小企業等協同組合法（昭和二十四年法律第百八十一号）第九条の七の五第二項に規定する特定共済契約" en "specified mutual aid contracts provided in Article 9-7-5(2) of the Small and Medium-Sized Enterprise Cooperatives Act" status "external"] «銀行法施行規則».«第十四条の十一の十四の事実».«第十四条の十一の十四_中小企業等協同組合法の特定共済契約に基づく権利である»
+attribute [provision "14_11_14/1/2/4", term "保険業法第三百条の二に規定する特定保険契約" en "specified insurance contracts provided in Article 300-2 of the Insurance Business Act" status "external"] «銀行法施行規則».«第十四条の十一の十四の事実».«第十四条の十一の十四_保険業法の特定保険契約に基づく権利である»
 attribute [provision "14_11_14/1/2/5", term "信託業法（平成十六年法律第百五十四号）第二十四条の二に規定する特定信託契約に係る信託受益権" en "trust beneficial interests under specified trust contracts provided in Article 24-2 of the Trust Business Act"] «銀行法施行規則».«第十四条の十一の十四の事実».«第十四条の十一の十四_特定信託契約に係る信託受益権である»
 attribute [provision "14_11_14/1/2/6", term "不動産特定共同事業法（平成六年法律第七十七号）第二条第三項に規定する不動産特定共同事業契約に基づく権利" en "rights under real estate specified joint enterprise contracts provided in Article 2(3) of the Real Estate Specified Joint Enterprise Act"] «銀行法施行規則».«第十四条の十一の十四の事実».«第十四条の十一の十四_不動産特定共同事業契約に基づく権利である»
-attribute [provision "14_11_14/1/2/7", term "商品市場における取引（商品先物取引法第二条第十項に規定する商品市場における取引をいう。）" en "transactions on a commodity market (as defined in Article 2(10) of the Commodity Derivatives Act)"] «銀行法施行規則».«第十四条の十一の十四の事実».«第十四条の十一の十四_商品市場における取引に係る権利である»
-attribute [provision "14_11_14/1/2/7", term "外国商品市場取引（同条第十三項に規定する外国商品市場取引をいう。）" en "foreign commodity market transactions (as defined in paragraph (13) of that Article)"] «銀行法施行規則».«第十四条の十一の十四の事実».«第十四条の十一の十四_外国商品市場取引に係る権利である»
-attribute [provision "14_11_14/1/2/7", term "店頭商品デリバティブ取引（同条第十四項に規定する店頭商品デリバティブ取引をいう。）" en "over-the-counter commodity derivatives transactions (as defined in paragraph (14) of that Article)"] «銀行法施行規則».«第十四条の十一の十四の事実».«第十四条の十一の十四_店頭商品デリバティブ取引に係る権利である»
+attribute [provision "14_11_14/1/2/7", term "商品市場における取引（商品先物取引法第二条第十項に規定する商品市場における取引をいう。）" en "transactions on a commodity market (as defined in Article 2(10) of the Commodity Derivatives Act)" status "external"] «銀行法施行規則».«第十四条の十一の十四の事実».«第十四条の十一の十四_商品市場における取引に係る権利である»
+attribute [provision "14_11_14/1/2/7", term "外国商品市場取引（同条第十三項に規定する外国商品市場取引をいう。）" en "foreign commodity market transactions (as defined in paragraph (13) of that Article)" status "external"] «銀行法施行規則».«第十四条の十一の十四の事実».«第十四条の十一の十四_外国商品市場取引に係る権利である»
+attribute [provision "14_11_14/1/2/7", term "店頭商品デリバティブ取引（同条第十四項に規定する店頭商品デリバティブ取引をいう。）" en "over-the-counter commodity derivatives transactions (as defined in paragraph (14) of that Article)" status "external"] «銀行法施行規則».«第十四条の十一の十四の事実».«第十四条の十一の十四_店頭商品デリバティブ取引に係る権利である»
 attribute [provision "14_11_14/1/2/8", term "電子決済手段等取引業者に関する内閣府令（令和五年内閣府令第四十八号）第四十三条各号に掲げるもの" en "items listed in the items of Article 43 of the Cabinet Office Order on Electronic Payment Instruments Exchange Service Providers"] «銀行法施行規則».«第十四条の十一の十四の事実».«第十四条の十一の十四_電子決済手段等取引業者府令第四十三条各号に掲げるものである»
 attribute [provision "14_11_14/1/3", term "申出者が最初に当該銀行との間で特定預金等契約を締結した" en "the applicant first concluded a specified deposit contract with the bank"] «銀行法施行規則».«第十四条の十一の十四の事実».«第十四条の十一の十四_申出者が締結した契約»
 
@@ -295,7 +296,7 @@ instance (w : «第十四条の十一の十四の事実») (a : Ref «第十四�
 規定する特定預金等、農林中央金庫法第五十九条の三に規定する特定預金等及び株式会社商工組合中央金庫法第二十九条
 に規定する特定預金等（これらの法律が符号化されるまでは資産ごとの入力とする。）。 -/
 @[provision "14_11_14/1/2/3", term "農業協同組合法第十一条の五に規定する特定貯金等、水産業協同組合法第十一条の十一に規定する特定貯金等、協同組合による金融事業に関する法律（昭和二十四年法律第百八十三号）第六条の五の十一第一項に規定する特定預金等、信用金庫法（昭和二十六年法律第二百三十八号）第八十九条の二第一項に規定する特定預金等、長期信用銀行法第十七条の二に規定する特定預金等、労働金庫法（昭和二十八年法律第二百二十七号）第九十四条の二に規定する特定預金等、農林中央金庫法（平成十三年法律第九十三号）第五十九条の三に規定する特定預金等及び株式会社商工組合中央金庫法（平成十九年法律第七十四号）第二十九条に規定する特定預金等"
-    en "specified savings or deposits, etc. provided in the Agricultural Cooperatives Act, the Fisheries Cooperatives Act and the other Acts listed" status "external"]
+    en "specified savings or deposits, etc. provided in the Agricultural Cooperatives Act, the Fisheries Cooperatives Act and the other Acts listed"]
 def «第十四条の十一の十四_他の法律に規定する特定預金等又は特定貯金等» (w : «第十四条の十一の十四の事実»)
     (a : Ref «第十四条の十一の十四の申出者の資産») : Prop :=
   w.«第十四条の十一の十四_農業協同組合法の特定貯金等である» a = true ∨
@@ -332,8 +333,7 @@ instance (w : «第十四条の十一の十四の事実») (a : Ref «第十四�
 五第二項に規定する特定共済契約及び保険業法第三百条の二に規定する特定保険契約に基づく保険金、共済金、返戻金
 その他の給付金に係る権利（これらの法律が符号化されるまでは契約の種類ごとの資産の入力とする。）。 -/
 @[provision "14_11_14/1/2/4", term "農業協同組合法第十一条の二十七に規定する特定共済契約、消費生活協同組合法（昭和二十三年法律第二百号）第十二条の三第一項に規定する特定共済契約、水産業協同組合法第十五条の十二に規定する特定共済契約、中小企業等協同組合法（昭和二十四年法律第百八十一号）第九条の七の五第二項に規定する特定共済契約及び保険業法第三百条の二に規定する特定保険契約に基づく保険金、共済金、返戻金その他の給付金に係る権利"
-    en "rights to insurance proceeds, mutual aid benefits, refunds and other benefits under the specified mutual aid contracts and specified insurance contracts listed"
-    status "external"]
+    en "rights to insurance proceeds, mutual aid benefits, refunds and other benefits under the specified mutual aid contracts and specified insurance contracts listed"]
 def «第十四条の十一の十四_特定共済契約等に基づく給付金に係る権利» (w : «第十四条の十一の十四の事実»)
     (a : Ref «第十四条の十一の十四の申出者の資産») : Prop :=
   w.«第十四条の十一の十四_農業協同組合法の特定共済契約に基づく権利である» a = true ∨
@@ -363,8 +363,7 @@ instance (w : «第十四条の十一の十四の事実») (a : Ref «第十四�
 /-- 第二号ト: 商品市場における取引（商品先物取引法第二条第十項）、外国商品市場取引（同条第十三項）及び店頭
 商品デリバティブ取引（同条第十四項）に係る権利（同法が符号化されるまでは取引の種類ごとの資産の入力とする。）。 -/
 @[provision "14_11_14/1/2/7", term "商品市場における取引（商品先物取引法第二条第十項に規定する商品市場における取引をいう。）、外国商品市場取引（同条第十三項に規定する外国商品市場取引をいう。）及び店頭商品デリバティブ取引（同条第十四項に規定する店頭商品デリバティブ取引をいう。）に係る権利"
-    en "rights relating to commodity market transactions, foreign commodity market transactions and over-the-counter commodity derivatives transactions"
-    status "external"]
+    en "rights relating to commodity market transactions, foreign commodity market transactions and over-the-counter commodity derivatives transactions"]
 def «第十四条の十一の十四_商品市場における取引等に係る権利» (w : «第十四条の十一の十四の事実»)
     (a : Ref «第十四条の十一の十四の申出者の資産») : Prop :=
   w.«第十四条の十一の十四_商品市場における取引に係る権利である» a = true ∨
@@ -433,7 +432,7 @@ def «第十四条の十一の十四第三号の要件» (w : «第十四条の�
       «第十三条の四の特定預金等契約»
         w.«to第十三条の四_第三十四条の三の申出の事実».«to第十三条の四の顧客の事実».«to第十三条の四の特定預金等契約の事実» c ∧
       ∃ e, w.«第十三条の四_特定預金等契約を締結した日» c = some e ∧
-        Period.endFrom e «第十四条の十一の十四第三号の期間» <
+        «民法».«期間の末日» { «期間» := «第十四条の十一の十四第三号の期間», «期間の初日» := e, «午前零時から始まる» := true } <
           w.«第十三条の四_特定投資家として取り扱う申出をした日» r
 
 instance (w : «第十四条の十一の十四の事実») (p b : Ref «民法».«人») :
@@ -444,15 +443,16 @@ instance (w : «第十四条の十一の十四の事実») (p b : Ref «民法»
 
 /-- 柱書: 法第十三条の四において準用する金融商品取引法第三十四条の四第一項第二号に規定する内閣府令で定める
 要件（その知識、経験及び財産の状況に照らして特定投資家に相当する者として内閣府令で定める要件）は、次に掲げる
-要件の全てに該当することとする。 -/
+要件の全てに該当することとする。法第十三条の四の委任事項（申出者ごとの事実）に答えるので申出者だけを受け取り、
+第三号の「当該銀行」は申出者がその銀行にした申出として挙げられている銀行（この状況の人から探す。）とする。 -/
 @[provision "14_11_14/1", term "法第十三条の四において準用する金融商品取引法第三十四条の四第一項第二号に規定する内閣府令で定める要件は、次に掲げる要件の全てに該当することとする" en "the requirements specified by Cabinet Office Ordinance under Article 34-4(1)(ii) of the FIEA as applied mutatis mutandis under Article 13-4 of the Act are that all of the following requirements are met", defines «銀行法».«第十三条の四_第三十四条の四第一項第二号の個人»]
 def «第十四条の十一の十四の特定投資家に相当する者の要件» (w : «第十四条の十一の十四の事実»)
-    («申出者» «当該銀行» : Ref «民法».«人») : Prop :=
+    («申出者» : Ref «民法».«人») : Prop :=
   «第十四条の十一の十四第一号の要件» w «申出者» ∧ «第十四条の十一の十四第二号の要件» w «申出者» ∧
-  «第十四条の十一の十四第三号の要件» w «申出者» «当該銀行»
+  ∃ «当該銀行» ∈ w.«この状況の人», «第十四条の十一の十四第三号の要件» w «申出者» «当該銀行»
 
-instance (w : «第十四条の十一の十四の事実») (p b : Ref «民法».«人») :
-    Decidable («第十四条の十一の十四の特定投資家に相当する者の要件» w p b) := by
+instance (w : «第十四条の十一の十四の事実») (p : Ref «民法».«人») :
+    Decidable («第十四条の十一の十四の特定投資家に相当する者の要件» w p) := by
   unfold «第十四条の十一の十四の特定投資家に相当する者の要件»; infer_instance
 
 end «銀行法施行規則»

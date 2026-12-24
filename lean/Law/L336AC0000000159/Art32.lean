@@ -176,7 +176,7 @@ attribute [provision "32/1/2", term "国内における主たる営業所" en "p
 attribute [provision "32/2", term "前項の申請書には" en "to the application under the preceding paragraph"] «割賦販売法».«第三十二条の登録の申請の事実».«第三十二条_申請書の添付書類»
 attribute [provision "32/2", term "定款" en "articles of incorporation"] «割賦販売法».«第三十二条の登録の申請の事実».«第三十二条_定款の添付»
 attribute [provision "32/3", term "定款" en "articles of incorporation"] «割賦販売法».«第三十二条の登録の申請の事実».«第三十二条_定款の記録»
-attribute [provision "32/2", term "登記事項証明書" en "certificate of registered matters"] «割賦販売法».«第三十二条の登録の申請の事実».«第三十二条_登記事項証明書を添付した»
+attribute [provision "32/2", term "登記事項証明書" en "certificate of registered matters" context "定款、登記事項証明書その他"] «割賦販売法».«第三十二条の登録の申請の事実».«第三十二条_登記事項証明書を添付した»
 attribute [provision "32/3", term "経済産業省令で定めるもの" en "one specified by METI Order"] «割賦販売法».«第三十二条の登録の申請の事実».«添付した電磁的記録が経済産業省令で定めるものに該当する»
 attribute [provision "32/2", term "経済産業省令で定める場合" en "cases specified by METI Order"] «割賦販売法».«第三十二条の登録の申請の事実».«登記事項証明書の添付を省略できる経済産業省令で定める場合に該当する»
 attribute [provision "32/2", term "経済産業省令で定める書類" en "documents specified by METI Order"] «割賦販売法».«第三十二条の登録の申請の事実».«第三十二条_経済産業省令で定める書類を添付した»

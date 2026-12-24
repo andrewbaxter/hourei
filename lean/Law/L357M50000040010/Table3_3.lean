@@ -291,7 +291,7 @@ attribute [provision "別表第三の三/1", term "記載事項" en "matters sta
 attribute [provision "別表第三の三/1", term "添付書類" en "attached documents"] «銀行法施行規則».«別表第三の三の届出の事実».«別表第三の三_添付した書類»
 attribute [provision "別表第三の三/8", term "外国に主たる営業所を有する" en "has its principal business office in a foreign country"] «銀行法施行規則».«別表第三の三の届出の事実».«別表第三の三_外国に主たる営業所を有する»
 attribute [provision "別表第三の三/11", term "顧客からの申込みの受付方法の変更" en "change in the method of accepting applications from customers"] «銀行法施行規則».«別表第三の三の届出の事実».«別表第三の三_顧客からの申込みの受付方法の変更である»
-attribute [provision "別表第三の三/9", term "就任する役員" en "officers assuming office"] «銀行法施行規則».«別表第三の三の届出の事実».«別表第三の三_就任する役員»
+attribute [provision "別表第三の三/9", term "就任する役員" context "就任する役員に係る次に掲げる書面" en "officers assuming office"] «銀行法施行規則».«別表第三の三の届出の事実».«別表第三の三_就任する役員»
 attribute [provision "別表第三の三/9", term "就任する役員に係る次に掲げる書面" en "the following documents concerning the officer assuming office (attached)"] «銀行法施行規則».«別表第三の三の届出の事実».«別表第三の三_添付した役員に係る書面»
 attribute [provision "別表第三の三/9", term "旧氏及び名を、氏名に併せて第三十四条の六十三の八第二項の届出書に記載した" en "has stated the former surname and given name together with the full name in the notification"] «銀行法施行規則».«別表第三の三の届出の事実».«別表第三の三_旧氏及び名を氏名に併せて届出書に記載した»
 attribute [provision "別表第三の三/9", term "ロに掲げる書面が当該旧氏及び名を証するもの" en "the document listed in (b) is one certifying that former surname and given name"] «銀行法施行規則».«別表第三の三の届出の事実».«別表第三の三_ロに掲げる書面が旧氏及び名を証する»

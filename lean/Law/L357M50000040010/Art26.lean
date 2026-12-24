@@ -76,8 +76,9 @@ instance (w : «第二十六条の事実») (x : Ref «第三十七条の事項�
     Decidable («第二十六条第一項_金融庁長官が定める業務に係る取引の処理の方針を示した» w x) := by
   unfold «第二十六条第一項_金融庁長官が定める業務に係る取引の処理の方針を示した»; infer_instance
 
-/-- 第一項: 預金等その他金融庁長官が定める業務に係る取引の処理の方針を示した。 -/
-@[provision "26/1", term "預金等その他金融庁長官が定める業務に係る取引の処理の方針を示す" en "indicate the policy for handling transactions relating to deposits, etc. and other business specified by the Commissioner of the Financial Services Agency"]
+/-- 第一項: 預金等その他金融庁長官が定める業務に係る取引の処理の方針を示した（法第三十八条第一項の「内閣府令で定めるところにより」の
+公告・掲示の内容の部分に答える。）。 -/
+@[provision "26/1", term "預金等その他金融庁長官が定める業務に係る取引の処理の方針を示す" en "indicate the policy for handling transactions relating to deposits, etc. and other business specified by the Commissioner of the Financial Services Agency", defines part «銀行法».«第三十八条第一項の内閣府令で定めるところによる»]
 def «第二十六条第一項_取引の処理の方針を示した» (w : «第二十六条の事実») («事項» : Ref «第三十七条の事項») :
     Prop :=
   w.«第二十六条_預金等に係る取引の処理の方針を示した» «事項» = true ∧
@@ -95,17 +96,6 @@ def «第二十六条第一項_方針を示す義務» (w : «第二十六条の
   if «第二十六条第一項_公告及び掲示をするとき» w «銀行» «事項» then
     some { obligor := .person «銀行», owedTo := .none, deadline := .continuing }
   else none
-
-/-- 第一項の義務を満たす: 公告及び掲示をするときは、取引の処理の方針を示している。 -/
-@[provision "26/1", defines part «銀行法».«第三十八条第一項の内閣府令で定めるところによる»]
-def «第二十六条第一項_方針を示す義務を満たす» (w : «第二十六条の事実») («銀行» : Ref «民法».«人»)
-    («事項» : Ref «第三十七条の事項») : Prop :=
-  ∀ _d ∈ («第二十六条第一項_方針を示す義務» w «銀行» «事項»).toList,
-    «第二十六条第一項_取引の処理の方針を示した» w «事項»
-
-instance (w : «第二十六条の事実») (b : Ref «民法».«人») (x : Ref «第三十七条の事項») :
-    Decidable («第二十六条第一項_方針を示す義務を満たす» w b x) := by
-  unfold «第二十六条第一項_方針を示す義務を満たす»; infer_instance
 
 /-! ## 第二項 -/
 
@@ -131,15 +121,15 @@ def «第二十六条第二項_ウェブサイト掲載義務» (w : «第二十
     some { obligor := .person «銀行», owedTo := .none, deadline := .continuing }
   else none
 
-/-- 第二項の義務を満たす: 閲覧に供する措置を当該銀行のウェブサイトに掲載する方法によりした。 -/
-@[provision "26/2", defines «銀行法».«第三十八条第二項の内閣府令で定めるところによる閲覧»]
-def «第二十六条第二項_ウェブサイト掲載義務を満たす» (w : «第二十六条の事実») («銀行» : Ref «民法».«人»)
+/-- 第二項: その事項についての閲覧に供する措置を当該銀行のウェブサイトに掲載する方法によりした（法第三十八条第二項の
+「内閣府令で定めるところにより」に答える。）。 -/
+@[provision "26/2", term "当該銀行のウェブサイトに掲載する方法" en "by the method of posting on the bank's website", defines «銀行法».«第三十八条第二項の内閣府令で定めるところによる閲覧»]
+def «第二十六条第二項_当該銀行のウェブサイトに掲載する方法により閲覧に供した» (w : «第二十六条の事実»)
     («事項» : Ref «第三十七条の事項») : Prop :=
-  ∀ _d ∈ («第二十六条第二項_ウェブサイト掲載義務» w «銀行» «事項»).toList,
-    w.«第二十六条_当該銀行のウェブサイトに掲載する方法により閲覧に供した» «事項» = true
+  w.«第二十六条_当該銀行のウェブサイトに掲載する方法により閲覧に供した» «事項» = true
 
-instance (w : «第二十六条の事実») (b : Ref «民法».«人») (x : Ref «第三十七条の事項») :
-    Decidable («第二十六条第二項_ウェブサイト掲載義務を満たす» w b x) := by
-  unfold «第二十六条第二項_ウェブサイト掲載義務を満たす»; infer_instance
+instance (w : «第二十六条の事実») (x : Ref «第三十七条の事項») :
+    Decidable («第二十六条第二項_当該銀行のウェブサイトに掲載する方法により閲覧に供した» w x) := by
+  unfold «第二十六条第二項_当該銀行のウェブサイトに掲載する方法により閲覧に供した»; infer_instance
 
 end «銀行法施行規則»

@@ -63,9 +63,7 @@ namespace «銀行法»
 
 instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律" "銀行法"
 
--- lint: allow party 52_60_8/2 第二項の「代表者」は読み替え後の「日本における代表者を含む」という役員の範囲の括弧書の中にあるだけで、本項が地位を判断する者ではない。«代表者»（銀行法施行規則第三十四条の七十二第一項第四号の代表者の関係）は別の規定の関係で当てはまらない。
 
--- lint: allow reference 52_60_8/3 第三項は第五十二条の六十一の三第二項第三号に「掲げる書類」を届出の書類として指すだけで、同号の定義は登録申請書（«登録申請書»）への添付を問うものであり、届出には当てはまらない
 
 /-! ## 事実 -/
 
@@ -120,7 +118,7 @@ attribute [provision "52_60_8/2", term "必要な技術的読替え" en "necessa
 /-! ## 第一項 -/
 
 /-- 第一項: 当該者が電子決済等取扱業者である。 -/
-@[provision "52_60_8/1", term "電子決済等取扱業者" en "electronic payment handling service provider"]
+@[provision "52_60_8/1", term "電子決済等取扱業者" context "電子決済等取扱業者は、第五十二条の六十一の五" en "electronic payment handling service provider"]
 def «第五十二条の六十の八_電子決済等取扱業者である» (w : «第五十二条の六十の八の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   «銀行法».«電子決済等取扱業者» w.«to電子決済等取扱業の事実» «電子決済等取扱業者»
@@ -158,7 +156,7 @@ instance («基準日» : Date) (w : «第五十二条の六十の八の事実»
 
 /-- 第一項: その銀行が、当該電子決済等取扱業者の営業として行う第二条第十七項第一号の行為のいずれかに係る委託銀行で
 ある。 -/
-@[provision "52_60_8/1", term "委託銀行" en "entrusting bank"]
+@[provision "52_60_8/1", term "委託銀行" context "委託銀行に預金の口座を開設している" en "entrusting bank"]
 def «第五十二条の六十の八_委託銀行である» (w : «第五十二条の六十の八の事実»)
     («電子決済等取扱業者» «銀行» : Ref «民法».«人») : Prop :=
   ∃ t ∈ w.«営業として行う預金債権の額の増減に係る行為» «電子決済等取扱業者»,
@@ -269,11 +267,11 @@ inductive «第五十二条の六十の八第二項_適用する規定» where
   /-- これらの規定に係る第九章の規定。 -/
   | «これらの規定に係る第九章の規定»
   deriving Repr, DecidableEq
-attribute [provision "52_60_8/2", term "第五十二条の六十一の四" en "Article 52-61-4"] «銀行法».«第五十二条の六十の八第二項_適用する規定».«第五十二条の六十一の四»
-attribute [provision "52_60_8/2", term "第五十二条の六十一の六" en "Article 52-61-6"] «銀行法».«第五十二条の六十の八第二項_適用する規定».«第五十二条の六十一の六»
+attribute [provision "52_60_8/2", term "第五十二条の六十一の四" context "第五十二条の六十一の四、第五十二条の六十一の六" en "Article 52-61-4"] «銀行法».«第五十二条の六十の八第二項_適用する規定».«第五十二条の六十一の四»
+attribute [provision "52_60_8/2", term "第五十二条の六十一の六" context "第五十二条の六十一の四、第五十二条の六十一の六、" en "Article 52-61-6"] «銀行法».«第五十二条の六十の八第二項_適用する規定».«第五十二条の六十一の六»
 attribute [provision "52_60_8/2", term "第五十二条の六十一の七第一項（第二号を除く。）" en "Article 52-61-7(1) (excluding item 2)"] «銀行法».«第五十二条の六十の八第二項_適用する規定».«第五十二条の六十一の七第一項»
 attribute [provision "52_60_8/2", term "第五十二条の六十一の八から第五十二条の六十一の十六まで" en "Articles 52-61-8 to 52-61-16"] «銀行法».«第五十二条の六十の八第二項_適用する規定».«第五十二条の六十一の八から第五十二条の六十一の十六まで»
-attribute [provision "52_60_8/2", term "第五十二条の六十一の十七第一項" en "Article 52-61-17(1)"] «銀行法».«第五十二条の六十の八第二項_適用する規定».«第五十二条の六十一の十七第一項»
+attribute [provision "52_60_8/2", term "第五十二条の六十一の十七第一項" context "第五十二条の六十一の十七第一項、" en "Article 52-61-17(1)"] «銀行法».«第五十二条の六十の八第二項_適用する規定».«第五十二条の六十一の十七第一項»
 attribute [provision "52_60_8/2", term "第五十二条の六十一の十九から第五十二条の六十一の三十まで" en "Articles 52-61-19 to 52-61-30"] «銀行法».«第五十二条の六十の八第二項_適用する規定».«第五十二条の六十一の十九から第五十二条の六十一の三十まで»
 attribute [provision "52_60_8/2", term "第五十三条第六項" en "Article 53(6)"] «銀行法».«第五十二条の六十の八第二項_適用する規定».«第五十三条第六項»
 attribute [provision "52_60_8/2", term "第五十六条（第二十一号及び第二十三号から第二十五号までに係る部分に限る。）" en "Article 56 (limited to the parts concerning items 21 and 23 to 25)"] «銀行法».«第五十二条の六十の八第二項_適用する規定».«第五十六条»
@@ -295,12 +293,12 @@ instance («基準日» : Date) (w : «第五十二条の六十の八の事実»
 /-! ### 第五十二条の六十一の四（読替え: 名簿への登載） -/
 
 /-- 第二項において読み替えて適用する第五十二条の六十一の四の名簿。 -/
-@[provision "52_60_8/2", term "名簿" en "list (of electronic payment handling service providers conducting intermediary services)", entity]
+@[provision "52_60_8/2", term "名簿" context "とあるのは「名簿に登載し」" en "list (of electronic payment handling service providers conducting intermediary services)", entity]
 structure «第五十二条の六十の八の名簿の実体» where
   deriving Repr, DecidableEq
 
 /-- 第二項（第五十二条の六十一の四第一項の読替え）: 内閣総理大臣が備える名簿（本条が名指す。）。 -/
-@[provision "52_60_8/2", term "第一項の名簿" en "the list under paragraph 1 (of Article 52-61-4 as read)"]
+@[provision "52_60_8/2", term "第一項の名簿" context "「電子決済等代行業者登録簿」とあるのは「第一項の名簿」" en "the list under paragraph 1 (of Article 52-61-4 as read)"]
 def «第五十二条の六十の八の名簿» : Ref «第五十二条の六十の八の名簿の実体» :=
   named% "銀行法第五十二条の六十の八第二項の名簿"
 
@@ -342,7 +340,7 @@ structure «第五十二条の六十の八第二項の名簿への登載の事�
   «第五十二条の六十の八_登載の旨を遅滞なく通知した» : Ref «民法».«人» → Bool
   /-- 第三項: 名簿を公衆の縦覧に供しているか。 -/
   «第五十二条の六十の八_名簿を公衆の縦覧に供している» : Ref «第五十二条の六十の八の名簿の実体» → Bool
-attribute [provision "52_60_8/2", term "名簿に登載し" actor "内閣総理大臣" en "has entered it in the list"] «銀行法».«第五十二条の六十の八第二項の名簿への登載の事実».«第五十二条の六十の八_名簿に登載した»
+attribute [provision "52_60_8/2", term "名簿に登載し" context "とあるのは「名簿に登載し」" actor "内閣総理大臣" en "has entered it in the list"] «銀行法».«第五十二条の六十の八第二項の名簿への登載の事実».«第五十二条の六十の八_名簿に登載した»
 attribute [provision "52_60_8/2", term "商号、役員（外国電子決済等取扱業者にあつては、外国の法令上これと同様に取り扱われている者及び日本における代表者を含む。第五十二条の六十一の七第一項第三号において同じ。）の氏名、電子決済等代行業を営む営業所の名称及び所在地" actor "内閣総理大臣" en "trade name, names of officers (including, for a foreign electronic payment handling service provider, persons treated likewise under foreign law and the representative in Japan) and the name and location of the business offices where electronic payment intermediary services are conducted (entered)"] «銀行法».«第五十二条の六十の八第二項の名簿への登載の事実».«第五十二条の六十の八_商号役員の氏名営業所の名称及び所在地を登載した»
 attribute [provision "52_60_8/2", term "内閣府令で定める" actor "内閣総理大臣" en "matters specified by Cabinet Office Order (entered)"] «銀行法».«第五十二条の六十の八第二項の名簿への登載の事実».«第五十二条の六十の八_名簿に内閣府令で定める事項を登載した»
 attribute [provision "52_60_8/2", term "届出年月日及び届出受理番号" actor "内閣総理大臣" en "date of notification and notification acceptance number (entered)"] «銀行法».«第五十二条の六十の八第二項の名簿への登載の事実».«第五十二条の六十の八_届出年月日及び届出受理番号を登載した»
@@ -406,7 +404,7 @@ instance (w : «第五十二条の六十の八第二項の名簿への登載の�
 
 /-- 第五十二条の六十一の四第一項第二号（読替え後）: 届出年月日及び届出受理番号を登載した。 -/
 @[provision "52_60_8/2", applies "52_61_4/1/2" reading "登録年月日及び登録番号" "届出年月日及び届出受理番号",
-    term "届出年月日及び届出受理番号" en "date of notification and notification acceptance number"]
+    term "届出年月日及び届出受理番号" context "とあるのは「届出年月日及び届出受理番号」" en "date of notification and notification acceptance number"]
 def «第五十二条の六十の八第二項_名簿の第二号の事項を登載した» (w : «第五十二条の六十の八第二項の名簿への登載の事実»)
     («届出をした者» : Ref «民法».«人») : Prop :=
   w.«第五十二条の六十の八_届出年月日及び届出受理番号を登載した» «届出をした者» = true
@@ -496,7 +494,7 @@ attribute [provision "52_60_8/2", applies "52_61_6/2" reading "電子決済等�
     term "電子決済等代行業者は、第五十二条の六十一の四第一項第一号に掲げる事項について変更があつたときは、内閣府令で定める場合を除き、内閣府令で定めるところにより、その日から三十日以内に、その旨を内閣総理大臣に届け出なければならない"
     en "an electronic payment intermediary service provider shall, when a matter listed in Article 52-61-4(1)(i) changes, notify the Prime Minister within thirty days, except in cases specified by Cabinet Office Order"]
 def «第五十二条の六十の八第二項_第五十二条の六十一の六第一項の届出義務»
-    (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧») («基準日» : Date)
+    (h : «民法».«国民の祝日に関する法律の休日の一覧») («基準日» : Date)
     (w : «第五十二条の六十の八第二項の第五十二条の六十一の六の事実») («電子決済等取扱業者» : Ref «民法».«人»)
     («変更» : Ref «第五十二条の六十一の六の変更») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第五十二条の六十の八第二項_電子決済等代行業者とみなされる» «基準日» w.«to第五十二条の六十の八の事実»
@@ -511,7 +509,7 @@ def «第五十二条の六十の八第二項_第五十二条の六十一の六�
 /-- 第五十二条の六十一の六第一項（読替え後）: 届出義務を満たす（みなされるときは、同項の届出義務を満たす。）。 -/
 @[provision "52_60_8/2", applies "52_61_6/1" reading "第五十二条の六十一の三第一項各号" "第五十二条の六十一の四第一項第一号"]
 def «第五十二条の六十の八第二項_第五十二条の六十一の六第一項の届出義務を満たす»
-    (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧») («基準日» : Date)
+    (h : «民法».«国民の祝日に関する法律の休日の一覧») («基準日» : Date)
     (w : «第五十二条の六十の八第二項の第五十二条の六十一の六の事実») («電子決済等取扱業者» : Ref «民法».«人»)
     («変更» : Ref «第五十二条の六十一の六の変更») : Prop :=
   «第五十二条の六十の八第二項_電子決済等代行業者とみなされる» «基準日» w.«to第五十二条の六十の八の事実»
@@ -522,7 +520,7 @@ def «第五十二条の六十の八第二項_第五十二条の六十一の六�
           («第五十二条の六十の八第二項_電子決済等代行業者とみなした状況» «基準日» w.«to第五十二条の六十の八の事実»
             «電子決済等取扱業者»).«第五十二条の六十一の二の登録を受けている» }) «電子決済等取扱業者» «変更»
 
-instance (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧») («基準日» : Date)
+instance (h : «民法».«国民の祝日に関する法律の休日の一覧») («基準日» : Date)
     (w : «第五十二条の六十の八第二項の第五十二条の六十一の六の事実») (p : Ref «民法».«人»)
     (c : Ref «第五十二条の六十一の六の変更») :
     Decidable («第五十二条の六十の八第二項_第五十二条の六十一の六第一項の届出義務を満たす» h «基準日» w p c) := by
@@ -535,7 +533,7 @@ instance (h : «銀行法施行令».«国民の祝日に関する法律の休�
     term "内閣総理大臣は、前項の規定による届出を受理したときは、届出があつた事項を第五十二条の六十一の四第一項の名簿に登載しなければならない"
     en "when the Prime Minister has accepted a notification under the preceding paragraph, it shall enter the notified matters in the list under Article 52-61-4(1)"]
 def «第五十二条の六十の八第二項_変更事項の名簿への登載義務»
-    (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧») («基準日» : Date)
+    (h : «民法».«国民の祝日に関する法律の休日の一覧») («基準日» : Date)
     (w : «第五十二条の六十の八第二項の第五十二条の六十一の六の事実») («電子決済等取扱業者» : Ref «民法».«人»)
     («変更» : Ref «第五十二条の六十一の六の変更») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第五十二条の六十の八第二項_電子決済等代行業者とみなされる» «基準日» w.«to第五十二条の六十の八の事実»
@@ -554,13 +552,13 @@ def «第五十二条の六十の八第二項_変更事項の名簿への登載�
 /-- 第五十二条の六十一の六第二項（読替え後）: 登載義務を満たす。 -/
 @[provision "52_60_8/2", applies "52_61_6/2" reading "電子決済等代行業者登録簿に登録し" "第五十二条の六十一の四第一項の名簿に登載し"]
 def «第五十二条の六十の八第二項_変更事項の名簿への登載義務を満たす»
-    (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧») («基準日» : Date)
+    (h : «民法».«国民の祝日に関する法律の休日の一覧») («基準日» : Date)
     (w : «第五十二条の六十の八第二項の第五十二条の六十一の六の事実») («電子決済等取扱業者» : Ref «民法».«人»)
     («変更» : Ref «第五十二条の六十一の六の変更») : Prop :=
   ∀ _d ∈ («第五十二条の六十の八第二項_変更事項の名簿への登載義務» h «基準日» w «電子決済等取扱業者» «変更»).toList,
     w.«第五十二条の六十の八_変更の届出があつた事項を名簿に登載した» «変更» = true
 
-instance (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧») («基準日» : Date)
+instance (h : «民法».«国民の祝日に関する法律の休日の一覧») («基準日» : Date)
     (w : «第五十二条の六十の八第二項の第五十二条の六十一の六の事実») (p : Ref «民法».«人»)
     (c : Ref «第五十二条の六十一の六の変更») :
     Decidable («第五十二条の六十の八第二項_変更事項の名簿への登載義務を満たす» h «基準日» w p c) := by
@@ -708,7 +706,8 @@ structure «第五十二条の六十の八第二項の第五十二条の六十�
 @[provision "52_60_8/2", applies "52_61_13",
     term "電子決済等代行業者は、事業年度ごとに、内閣府令で定めるところにより、電子決済等代行業に関する報告書を作成し、内閣総理大臣に提出しなければならない"
     en "an electronic payment intermediary service provider shall prepare a report on its electronic payment intermediary services for each business year and submit it to the Prime Minister"]
-def «第五十二条の六十の八第二項_第五十二条の六十一の十三の適用» («基準日» : Date)
+def «第五十二条の六十の八第二項_第五十二条の六十一の十三の適用»
+    (h : «民法».«国民の祝日に関する法律の休日の一覧») («基準日» : Date)
     (w : «第五十二条の六十の八第二項の第五十二条の六十一の十三の事実») («電子決済等取扱業者» : Ref «民法».«人»)
     («報告書» : Ref «電子決済等代行業に関する報告書») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第五十二条の六十の八第二項_電子決済等代行業者とみなされる» «基準日» w.«to第五十二条の六十の八の事実»
@@ -717,7 +716,7 @@ def «第五十二条の六十の八第二項_第五十二条の六十一の十�
       { w.«to第五十二条の六十一の十三の報告書の事実» with
         «第五十二条の六十一の二の登録を受けている» := fun q =>
           if q = «電子決済等取扱業者» then true else w.«第五十二条の六十一の二の登録を受けている» q }
-      «電子決済等取扱業者» «報告書»
+      h «電子決済等取扱業者» «報告書»
   else none
 
 /-! ### 第五十二条の六十一の十四・第五十二条の六十一の十五 -/
@@ -823,7 +822,7 @@ structure «第五十二条の六十の八第二項の業務停止の事実» ex
 attribute [provision "52_60_8/2", applies "52_61_17/1/3", term "この法律又はこの法律に基づく内閣総理大臣の処分に違反した" en "has violated this Act or a disposition of the Prime Minister under this Act"] «銀行法».«第五十二条の六十の八第二項の業務停止の事実».«第五十二条の六十の八_この法律又は処分に違反した»
 attribute [provision "52_60_8/2", applies "52_61_17/1/3", term "電子決済等代行業の業務に関し著しく不適当な行為" en "grossly inappropriate conduct in electronic payment intermediary services"] «銀行法».«第五十二条の六十の八第二項の業務停止の事実».«第五十二条の六十の八_電子決済等代行業の業務に関し著しく不適当な行為をした»
 attribute [provision "52_60_8/2", applies "52_61_17/1" reading "次の各号のいずれか" "第三号" reading "第五十二条の六十一の二の登録を取り消し、又は六月以内の期間を定めて業務の全部若しくは" "六月以内の期間を定めて電子決済等代行業の全部又は", term "電子決済等代行業の全部又は一部" en "scope of the suspension (all or part of the electronic payment intermediary services)"] «銀行法».«第五十二条の六十の八第二項の業務停止の事実».«第五十二条の六十の八_電子決済等代行業の停止の範囲»
-attribute [provision "52_60_8/2", applies "52_61_17/1" reading "次の各号のいずれか" "第三号" reading "第五十二条の六十一の二の登録を取り消し、又は六月以内の期間を定めて業務の全部若しくは" "六月以内の期間を定めて電子決済等代行業の全部又は", term "六月以内の期間を定めて" en "the suspension period fixed in the order (start and end dates)"] «銀行法».«第五十二条の六十の八第二項の業務停止の事実».«第五十二条の六十の八_電子決済等代行業の停止の期間»
+attribute [provision "52_60_8/2", applies "52_61_17/1" reading "次の各号のいずれか" "第三号" reading "第五十二条の六十一の二の登録を取り消し、又は六月以内の期間を定めて業務の全部若しくは" "六月以内の期間を定めて電子決済等代行業の全部又は", term "六月以内の期間を定めて" context "六月以内の期間を定めて電子決済等代行業の全部又は一部" en "the suspension period fixed in the order (start and end dates)"] «銀行法».«第五十二条の六十の八第二項の業務停止の事実».«第五十二条の六十の八_電子決済等代行業の停止の期間»
 
 /-- 第五十二条の六十一の十七第一項第三号: 著しく不適当な行為をしたと認められる（評価を要する概念）。 -/
 @[provision "52_60_8/2", applies "52_61_17/1/3",

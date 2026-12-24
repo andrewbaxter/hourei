@@ -8,6 +8,7 @@ import Law.L356AC0000000059.Art52_2_11
 import Law.L356AC0000000059.Art52_3
 import Law.L356AC0000000059.Art52_4
 import Law.L356AC0000000059.Art59
+import Law.L357CO0000000040.Art17_2_2
 import Law.L357M50000040010.Art5
 
 /-! # 銀行法施行規則 第三十四条の五（特例対象議決権に係る銀行議決権保有届出書の提出等）
@@ -69,6 +70,7 @@ import Law.L357M50000040010.Art5
 * 旧符号化の lint の除外（`party-duplicate` 34_5/2/3・34_5/4: 同じ型の二つの入力）は、人を `Ref` で受け取る移行先では
   当たらないので削つた。
 -/
+
 
 
 open Horei «銀行法»
@@ -137,17 +139,6 @@ attribute [provision "34_5/7", term "別紙様式第十号の四により届出�
 attribute [provision "34_5/7", term "金融庁長官等に提出" en "submitted to the Commissioner of the Financial Services Agency, etc."] «銀行法施行規則».«第三十四条の五の事実».«第三十四条の五_基準日の届出書を提出した先»
 
 /-! ## 受理の権限 -/
-
-/-- 法第五十二条の四第一項: 特例対象議決権に係る銀行議決権保有届出書の提出を受ける権限（同条が名指すべき定数。同じ名の
-文字列で同じ権限である。）。 -/
-@[provision "34_5/1", term "当該銀行議決権保有届出書" "金融庁長官等に提出しなければならない"
-    en "authority to receive the notification of holding, which must be submitted to the Commissioner of the Financial Services Agency, etc."]
-def «第五十二条の四第一項の届出書の受理の権限» : Ref «権限» := named% "銀行法第五十二条の四第一項の届出書の受理"
-
-/-- 法第五十二条の四第二項: 特例対象議決権に係る変更報告書の提出を受ける権限。 -/
-@[provision "34_5/1", term "当該変更報告書" "金融庁長官等に提出しなければならない"
-    en "authority to receive the change report, which must be submitted to the Commissioner of the Financial Services Agency, etc."]
-def «第五十二条の四第二項の変更報告書の受理の権限» : Ref «権限» := named% "銀行法第五十二条の四第二項の変更報告書の受理"
 
 /-- 法第五十二条の四第三項: 基準日の届出を受ける権限。 -/
 @[provision "34_5/7", term "金融庁長官等に提出しなければならない"
@@ -225,22 +216,24 @@ instance (w : «第三十四条の五の事実») (b p : Ref «民法».«人»)
 ついて）。 -/
 @[provision "34_5/2", term "法第五十二条の四第一項に規定する内閣府令で定める者は、次に掲げる者とする"
     en "the persons specified by Cabinet Office Order under Article 52-4(1) of the Act are those listed below", defines «銀行法».«第五十二条の四第一項のその他の内閣府令で定める者»]
-def «第三十四条の五第二項_内閣府令で定める者» (w : «第三十四条の五の事実») («銀行又は銀行持株会社» : Ref «民法».«人»)
-    («保有者» : Ref «民法».«人») : Prop :=
+def «第三十四条の五第二項_内閣府令で定める者» (w : «第三十四条の五の事実»)
+    («保有者» «銀行又は銀行持株会社» : Ref «民法».«人») : Prop :=
   «第三十四条の五第二項第一号の者» w «保有者» ∨ «第三十四条の五第二項第二号の者» w «保有者» ∨
   «第三十四条の五第二項第三号の者» w «銀行又は銀行持株会社» «保有者»
 
-instance (w : «第三十四条の五の事実») (b p : Ref «民法».«人») :
-    Decidable («第三十四条の五第二項_内閣府令で定める者» w b p) := by
+instance (w : «第三十四条の五の事実») (p b : Ref «民法».«人») :
+    Decidable («第三十四条の五第二項_内閣府令で定める者» w p b) := by
   unfold «第三十四条の五第二項_内閣府令で定める者»; infer_instance
 
 /-! ## 第三項 内閣府令で定める数 -/
 
-/-- 第三項: 法第五十二条の四第一項に規定する内閣府令で定める数は、百分の十とする（百分率）。 -/
+/-- 第三項: 法第五十二条の四第一項に規定する内閣府令で定める数は、百分の十とする（百分率）。法第五十二条の四の
+語 `«特例対象議決権の上限として内閣府令で定める数の百分率»` は内閣府令で定める数を受け取る欄なので、同じ形で受け取り
+（その値は用いない。）、百分の十を返す。 -/
 @[provision "34_5/3", term "法第五十二条の四第一項に規定する内閣府令で定める数は、百分の十とする"
     en "the number specified by Cabinet Office Order under Article 52-4(1) of the Act is ten percent",
     defines «銀行法».«特例対象議決権の上限として内閣府令で定める数の百分率»]
-def «第三十四条の五第三項_内閣府令で定める数の百分率» : Nat := 10
+def «第三十四条の五第三項_内閣府令で定める数の百分率» (_ : Nat) : Nat := 10
 
 /-! ## 第四項 内閣府令で定める場合 -/
 
@@ -331,20 +324,22 @@ instance (d : Date) : Decidable («第三十四条の五_月の末日» d) := by
 /-- 第六項第一号括弧書: 基準日（法第五十二条の四第三項に規定する基準日）。 -/
 @[provision "34_5/6/1", term "基準日（法第五十二条の四第三項に規定する基準日をいう。以下この条において同じ"
     en "record date (as defined in Article 52-4(3) of the Act; the same applies in this Article)"]
-def «第三十四条の五_基準日» (w : «第三十四条の五の事実») («保有者» : Ref «民法».«人») («日» : Date) : Prop :=
-  «第五十二条の四の基準日» w.«to第五十二条の四の事実» «保有者» «日»
+def «第三十四条の五_基準日» (w : «第三十四条の五の事実») («保有者» «銀行又は銀行持株会社» : Ref «民法».«人»)
+    («日» : Date) : Prop :=
+  «第五十二条の四の基準日» w.«to第五十二条の四の事実» «保有者» «銀行又は銀行持株会社» «日»
 
-instance (w : «第三十四条の五の事実») (p : Ref «民法».«人») (d : Date) : Decidable («第三十四条の五_基準日» w p d) := by
+instance (w : «第三十四条の五の事実») (p c : Ref «民法».«人») (d : Date) :
+    Decidable («第三十四条の五_基準日» w p c d) := by
   unfold «第三十四条の五_基準日»; infer_instance
 
 /-- 第六項: 基準日以外の月の末日である。 -/
 @[provision "34_5/6/2", term "基準日以外の月の末日" en "last day of a month other than a record date"]
-def «第三十四条の五_基準日以外の月の末日» (w : «第三十四条の五の事実») («保有者» : Ref «民法».«人») («日» : Date) :
-    Prop :=
-  «第三十四条の五_月の末日» «日» ∧ ¬ «第三十四条の五_基準日» w «保有者» «日»
+def «第三十四条の五_基準日以外の月の末日» (w : «第三十四条の五の事実»)
+    («保有者» «銀行又は銀行持株会社» : Ref «民法».«人») («日» : Date) : Prop :=
+  «第三十四条の五_月の末日» «日» ∧ ¬ «第三十四条の五_基準日» w «保有者» «銀行又は銀行持株会社» «日»
 
-instance (w : «第三十四条の五の事実») (p : Ref «民法».«人») (d : Date) :
-    Decidable («第三十四条の五_基準日以外の月の末日» w p d) := by
+instance (w : «第三十四条の五の事実») (p c : Ref «民法».«人») (d : Date) :
+    Decidable («第三十四条の五_基準日以外の月の末日» w p c d) := by
   unfold «第三十四条の五_基準日以外の月の末日»; infer_instance
 
 /-- 第六項第二号・第四号・第六号: その時点の議決権保有割合が書類に記載された議決権保有割合より百分の一以上増加し又は
@@ -369,7 +364,7 @@ def «第三十四条の五第六項第一号の場合» (w : «第三十四条�
     («保有者» «銀行又は銀行持株会社» : Ref «民法».«人») : Prop :=
   «第三十四条の五_月の末日» «日» ∧
   ∃ r ∈ w.«特例対象議決権に係る提出した変更報告書» «保有者» «銀行又は銀行持株会社»,
-    «第三十四条の五_基準日» w «保有者» (w.«変更報告書に係る日» r) ∧
+    «第三十四条の五_基準日» w «保有者» «銀行又は銀行持株会社» (w.«変更報告書に係る日» r) ∧
     (w.«変更報告書に係る日» r).year * 12 + (w.«変更報告書に係る日» r).month < «日».year * 12 + «日».month ∧
     «第三十四条の五_議決権保有割合が百分の二・五以上増加し又は減少した» (w.«変更報告書に記載された議決権保有割合» r)
       w «保有者» «銀行又は銀行持株会社»
@@ -385,9 +380,9 @@ instance (w : «第三十四条の五の事実») (d : Date) (h c : Ref «民法
     en "where the ratio stated in a change report is as of the last day of a month other than a record date, and on a later record date the ratio has changed by one point or more or another material change has occurred"]
 def «第三十四条の五第六項第二号の場合» (w : «第三十四条の五の事実») («日» : Date)
     («保有者» «銀行又は銀行持株会社» : Ref «民法».«人») : Prop :=
-  «第三十四条の五_基準日» w «保有者» «日» ∧
+  «第三十四条の五_基準日» w «保有者» «銀行又は銀行持株会社» «日» ∧
   ∃ r ∈ w.«特例対象議決権に係る提出した変更報告書» «保有者» «銀行又は銀行持株会社»,
-    «第三十四条の五_基準日以外の月の末日» w «保有者» (w.«変更報告書に係る日» r) ∧
+    «第三十四条の五_基準日以外の月の末日» w «保有者» «銀行又は銀行持株会社» (w.«変更報告書に係る日» r) ∧
     w.«変更報告書に係る日» r < «日» ∧
     «第三十四条の五_百分の一以上の増減その他の重要な事項の変更» (w.«変更報告書に記載された議決権保有割合» r) w
       «保有者» «銀行又は銀行持株会社»
@@ -403,9 +398,9 @@ instance (w : «第三十四条の五の事実») (d : Date) (h c : Ref «民法
     en "where the ratio stated in a change report is as of the last day of a month other than a record date, and on the last day of a later month other than a record date the ratio has changed by 2.5 points or more"]
 def «第三十四条の五第六項第三号の場合» (w : «第三十四条の五の事実») («日» : Date)
     («保有者» «銀行又は銀行持株会社» : Ref «民法».«人») : Prop :=
-  «第三十四条の五_基準日以外の月の末日» w «保有者» «日» ∧
+  «第三十四条の五_基準日以外の月の末日» w «保有者» «銀行又は銀行持株会社» «日» ∧
   ∃ r ∈ w.«特例対象議決権に係る提出した変更報告書» «保有者» «銀行又は銀行持株会社»,
-    «第三十四条の五_基準日以外の月の末日» w «保有者» (w.«変更報告書に係る日» r) ∧
+    «第三十四条の五_基準日以外の月の末日» w «保有者» «銀行又は銀行持株会社» (w.«変更報告書に係る日» r) ∧
     w.«変更報告書に係る日» r < «日» ∧
     «第三十四条の五_議決権保有割合が百分の二・五以上増加し又は減少した» (w.«変更報告書に記載された議決権保有割合» r)
       w «保有者» «銀行又は銀行持株会社»
@@ -422,7 +417,7 @@ instance (w : «第三十四条の五の事実») (d : Date) (h c : Ref «民法
     en "where on a record date after the base date of a change report under Article 52-3(1) of the Act the ratio has changed by one point or more or another material change has occurred"]
 def «第三十四条の五第六項第四号の場合» (w : «第三十四条の五の事実») («日» : Date)
     («保有者» «銀行又は銀行持株会社» : Ref «民法».«人») : Prop :=
-  «第三十四条の五_基準日» w «保有者» «日» ∧
+  «第三十四条の五_基準日» w «保有者» «銀行又は銀行持株会社» «日» ∧
   ∃ e ∈ w.«第三十四条の五_法第五十二条の三第一項の変更» «保有者» «銀行又は銀行持株会社»,
     w.«前条第一項各号に掲げる事項の変更があつた日» e < «日» ∧
     ∃ r ∈ w.«提出した変更報告書» e,
@@ -440,7 +435,7 @@ instance (w : «第三十四条の五の事実») (d : Date) (h c : Ref «民法
     en "where on the last day of a month other than a record date after the base date of a change report under Article 52-3(1) of the Act the ratio has changed by 2.5 points or more"]
 def «第三十四条の五第六項第五号の場合» (w : «第三十四条の五の事実») («日» : Date)
     («保有者» «銀行又は銀行持株会社» : Ref «民法».«人») : Prop :=
-  «第三十四条の五_基準日以外の月の末日» w «保有者» «日» ∧
+  «第三十四条の五_基準日以外の月の末日» w «保有者» «銀行又は銀行持株会社» «日» ∧
   ∃ e ∈ w.«第三十四条の五_法第五十二条の三第一項の変更» «保有者» «銀行又は銀行持株会社»,
     w.«前条第一項各号に掲げる事項の変更があつた日» e < «日» ∧
     ∃ r ∈ w.«提出した変更報告書» e,
@@ -471,7 +466,7 @@ instance (w : «第三十四条の五の事実») (f : Ref «提出した銀行�
     en "where on a record date after the base date of a notification of holding under Article 52-2-11(1) of the Act the ratio has changed by one point or more or another material change has occurred"]
 def «第三十四条の五第六項第六号の場合» (w : «第三十四条の五の事実») («日» : Date)
     («保有者» «銀行又は銀行持株会社» : Ref «民法».«人») : Prop :=
-  «第三十四条の五_基準日» w «保有者» «日» ∧
+  «第三十四条の五_基準日» w «保有者» «銀行又は銀行持株会社» «日» ∧
   w.«銀行議決権大量保有者となつた日» «保有者» «銀行又は銀行持株会社» < «日» ∧
   ∃ f ∈ w.«提出した届出書» «保有者» «銀行又は銀行持株会社»,
     «第三十四条の五_法第五十二条の二の十一第一項の届出書» w f ∧
@@ -489,7 +484,7 @@ instance (w : «第三十四条の五の事実») (d : Date) (h c : Ref «民法
     en "where on the last day of a month other than a record date after the base date of a notification of holding under Article 52-2-11(1) of the Act the ratio has changed by 2.5 points or more"]
 def «第三十四条の五第六項第七号の場合» (w : «第三十四条の五の事実») («日» : Date)
     («保有者» «銀行又は銀行持株会社» : Ref «民法».«人») : Prop :=
-  «第三十四条の五_基準日以外の月の末日» w «保有者» «日» ∧
+  «第三十四条の五_基準日以外の月の末日» w «保有者» «銀行又は銀行持株会社» «日» ∧
   w.«銀行議決権大量保有者となつた日» «保有者» «銀行又は銀行持株会社» < «日» ∧
   ∃ f ∈ w.«提出した届出書» «保有者» «銀行又は銀行持株会社»,
     «第三十四条の五_法第五十二条の二の十一第一項の届出書» w f ∧
@@ -519,16 +514,65 @@ instance (w : «第三十四条の五の事実») (h c : Ref «民法».«人»)
     Decidable («第三十四条の五第六項_内閣府令で定める場合» w h c e) := by
   unfold «第三十四条の五第六項_内閣府令で定める場合»; infer_instance
 
-/-- 第六項: 内閣府令で定める日は、次の各号に掲げる場合の区分に応じ当該各号に定める日（当該末日、当該基準日又は当該
-後の基準日若しくは月の末日、すなわち事由の生じた日の属する月の翌月十五日）とする。 -/
-@[provision "34_5/6", term "法第五十二条の四第二項第四号に規定する" "内閣府令で定める日は、次の各号に掲げる場合及びその区分に応じ当該各号に定める日とする"
-    "当該末日の属する月の翌月十五日" "当該後の基準日の属する月の翌月十五日" "当該後の基準日以外の月の末日の属する月の翌月十五日"
-    "当該基準日の属する月の翌月十五日" "当該末日の属する月の翌月十五日" "当該基準日の属する月の翌月十五日"
-    "当該末日の属する月の翌月十五日"
-    en "the date specified under Article 52-4(2)(iv) of the Act is, for each item, the date set out in it: the fifteenth day of the month following the month containing that last day or record date"]
-def «第三十四条の五第六項_内閣府令で定める日» (w : «第三十四条の五の事実») (e : Ref «第五十二条の四第二項第四号の事由») :
-    Date :=
-  «第五十二条の四の翌月十五日» (w.«第四号の事由の生じた日» e)
+/-- 第六項第一号に定める日: 当該末日の属する月の翌月十五日（第一号の場合に当たるときに限る。）。 -/
+@[provision "34_5/6/1", term "当該末日の属する月の翌月十五日" en "the fifteenth day of the month following the month containing that last day"]
+def «第三十四条の五第六項第一号に定める日» (w : «第三十四条の五の事実») («日» : Date)
+    («保有者» «銀行又は銀行持株会社» : Ref «民法».«人») : Option Date :=
+  if «第三十四条の五第六項第一号の場合» w «日» «保有者» «銀行又は銀行持株会社» then some («第五十二条の四の翌月十五日» «日») else none
+
+/-- 第六項第二号に定める日: 当該後の基準日の属する月の翌月十五日（第二号の場合に当たるときに限る。）。 -/
+@[provision "34_5/6/2", term "当該後の基準日の属する月の翌月十五日" en "the fifteenth day of the month following the month containing that later record date"]
+def «第三十四条の五第六項第二号に定める日» (w : «第三十四条の五の事実») («日» : Date)
+    («保有者» «銀行又は銀行持株会社» : Ref «民法».«人») : Option Date :=
+  if «第三十四条の五第六項第二号の場合» w «日» «保有者» «銀行又は銀行持株会社» then some («第五十二条の四の翌月十五日» «日») else none
+
+/-- 第六項第三号に定める日: 当該後の基準日以外の月の末日の属する月の翌月十五日（第三号の場合に当たるときに限る。）。 -/
+@[provision "34_5/6/3", term "当該後の基準日以外の月の末日の属する月の翌月十五日" en "the fifteenth day of the month following the month containing that later month-end other than a record date"]
+def «第三十四条の五第六項第三号に定める日» (w : «第三十四条の五の事実») («日» : Date)
+    («保有者» «銀行又は銀行持株会社» : Ref «民法».«人») : Option Date :=
+  if «第三十四条の五第六項第三号の場合» w «日» «保有者» «銀行又は銀行持株会社» then some («第五十二条の四の翌月十五日» «日») else none
+
+/-- 第六項第四号に定める日: 当該基準日の属する月の翌月十五日（第四号の場合に当たるときに限る。）。 -/
+@[provision "34_5/6/4", term "当該基準日の属する月の翌月十五日" en "the fifteenth day of the month following the month containing that record date"]
+def «第三十四条の五第六項第四号に定める日» (w : «第三十四条の五の事実») («日» : Date)
+    («保有者» «銀行又は銀行持株会社» : Ref «民法».«人») : Option Date :=
+  if «第三十四条の五第六項第四号の場合» w «日» «保有者» «銀行又は銀行持株会社» then some («第五十二条の四の翌月十五日» «日») else none
+
+/-- 第六項第五号に定める日: 当該末日の属する月の翌月十五日（第五号の場合に当たるときに限る。）。 -/
+@[provision "34_5/6/5", term "当該末日の属する月の翌月十五日" en "the fifteenth day of the month following the month containing that last day"]
+def «第三十四条の五第六項第五号に定める日» (w : «第三十四条の五の事実») («日» : Date)
+    («保有者» «銀行又は銀行持株会社» : Ref «民法».«人») : Option Date :=
+  if «第三十四条の五第六項第五号の場合» w «日» «保有者» «銀行又は銀行持株会社» then some («第五十二条の四の翌月十五日» «日») else none
+
+/-- 第六項第六号に定める日: 当該基準日の属する月の翌月十五日（第六号の場合に当たるときに限る。）。 -/
+@[provision "34_5/6/6", term "当該基準日の属する月の翌月十五日" en "the fifteenth day of the month following the month containing that record date"]
+def «第三十四条の五第六項第六号に定める日» (w : «第三十四条の五の事実») («日» : Date)
+    («保有者» «銀行又は銀行持株会社» : Ref «民法».«人») : Option Date :=
+  if «第三十四条の五第六項第六号の場合» w «日» «保有者» «銀行又は銀行持株会社» then some («第五十二条の四の翌月十五日» «日») else none
+
+/-- 第六項第七号に定める日: 当該末日の属する月の翌月十五日（第七号の場合に当たるときに限る。）。 -/
+@[provision "34_5/6/7", term "当該末日の属する月の翌月十五日" en "the fifteenth day of the month following the month containing that last day"]
+def «第三十四条の五第六項第七号に定める日» (w : «第三十四条の五の事実») («日» : Date)
+    («保有者» «銀行又は銀行持株会社» : Ref «民法».«人») : Option Date :=
+  if «第三十四条の五第六項第七号の場合» w «日» «保有者» «銀行又は銀行持株会社» then some («第五十二条の四の翌月十五日» «日») else none
+
+/-- 第六項: 内閣府令で定める日は、次の各号に掲げる場合及びその区分に応じ当該各号に定める日（第一号から第七号まで
+の定める日のうち、その事由の生じた日が当たる場合のもの）。いずれの場合にも当たらないときは本項の日は定まらない
+（前段の「内閣府令で定める場合」に当たらないので、第一項の義務では用いられない。）ので、その日の属する月の翌月
+十五日を返す。 -/
+@[provision "34_5/6", term "内閣府令で定める日" "及びその区分に応じ当該各号に定める日とする"
+    en "the date specified by Cabinet Office Order is the date set out in the item for the applicable case"]
+def «第三十四条の五第六項_内閣府令で定める日» (w : «第三十四条の五の事実»)
+    («保有者» «銀行又は銀行持株会社» : Ref «民法».«人») (e : Ref «第五十二条の四第二項第四号の事由») : Date :=
+  let «日» := w.«第四号の事由の生じた日» e
+  ((«第三十四条の五第六項第一号に定める日» w «日» «保有者» «銀行又は銀行持株会社»).orElse fun _ =>
+    («第三十四条の五第六項第二号に定める日» w «日» «保有者» «銀行又は銀行持株会社»).orElse fun _ =>
+    («第三十四条の五第六項第三号に定める日» w «日» «保有者» «銀行又は銀行持株会社»).orElse fun _ =>
+    («第三十四条の五第六項第四号に定める日» w «日» «保有者» «銀行又は銀行持株会社»).orElse fun _ =>
+    («第三十四条の五第六項第五号に定める日» w «日» «保有者» «銀行又は銀行持株会社»).orElse fun _ =>
+    («第三十四条の五第六項第六号に定める日» w «日» «保有者» «銀行又は銀行持株会社»).orElse fun _ =>
+    «第三十四条の五第六項第七号に定める日» w «日» «保有者» «銀行又は銀行持株会社»).getD
+    («第五十二条の四の翌月十五日» «日»)
 
 /-! ## 第一項 様式と提出先 -/
 
@@ -564,10 +608,10 @@ def «第三十四条の五第一項_銀行議決権保有届出書の提出義�
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   -- 法第五十二条の四の義務（内閣総理大臣に対して負う。）を、金融庁長官等として提出を受ける権限を行う行政機関に
   -- 対して負う。
-  («第五十二条の四第一項の銀行議決権保有届出書の提出義務» «第三十四条の五第三項_内閣府令で定める数の百分率»
+  («第五十二条の四第一項の銀行議決権保有届出書の提出義務» («第三十四条の五第三項_内閣府令で定める数の百分率» 0)
       w.«to第五十二条の四の事実» «日» «銀行議決権大量保有者» «銀行又は銀行持株会社»).map fun d =>
     { obligor := d.obligor
-      owedTo := .organ («権限を行う行政機関» w.«to権限の委任の事実» «第五十二条の四第一項の届出書の受理の権限» «銀行議決権大量保有者»)
+      owedTo := .organ («権限を行う行政機関» w.«to権限の委任の事実» «銀行法施行令».«第五十二条の四第一項の届出書の受理の権限» «銀行議決権大量保有者»)
       deadline := d.deadline }
 
 /-- 第一項: 同条第二項の規定により変更報告書を提出すべき者は、別紙様式第十号の三により当該変更報告書を作成し、金融庁
@@ -584,18 +628,18 @@ def «第三十四条の五第一項_変更報告書の提出義務» (w : «第
   | .inl «日» =>
     -- 法第五十二条の四の義務（内閣総理大臣に対して負う。）を、金融庁長官等として提出を受ける権限を行う行政機関に
     -- 対して負う。
-    («第五十二条の四第二項の変更報告書の提出義務» «第三十四条の五第三項_内閣府令で定める数の百分率»
+    («第五十二条の四第二項の変更報告書の提出義務» («第三十四条の五第三項_内閣府令で定める数の百分率» 0)
         w.«to第五十二条の四の事実» «日» «銀行議決権大量保有者» «銀行又は銀行持株会社»).map fun d =>
       { obligor := d.obligor
-        owedTo := .organ («権限を行う行政機関» w.«to権限の委任の事実» «第五十二条の四第二項の変更報告書の受理の権限» «銀行議決権大量保有者»)
+        owedTo := .organ («権限を行う行政機関» w.«to権限の委任の事実» «銀行法施行令».«第五十二条の四第二項の変更報告書の受理の権限» «銀行議決権大量保有者»)
         deadline := d.deadline }
   | .inr e =>
     if (∃ f ∈ w.«提出した届出書» «銀行議決権大量保有者» «銀行又は銀行持株会社», (w.«届出書に係る基準日» f).isSome) ∧
         «第三十四条の五第六項_内閣府令で定める場合» w «銀行議決権大量保有者» «銀行又は銀行持株会社» e then
       some { obligor := .person «銀行議決権大量保有者»
              owedTo := .organ («権限を行う行政機関» w.«to権限の委任の事実»
-               «第五十二条の四第二項の変更報告書の受理の権限» «銀行議決権大量保有者»)
-             deadline := .between (w.«第四号の事由の生じた日» e) («第三十四条の五第六項_内閣府令で定める日» w e) }
+               «銀行法施行令».«第五十二条の四第二項の変更報告書の受理の権限» «銀行議決権大量保有者»)
+             deadline := .between (w.«第四号の事由の生じた日» e) («第三十四条の五第六項_内閣府令で定める日» w «銀行議決権大量保有者» «銀行又は銀行持株会社» e) }
     else none
 
 /-- 第一項の銀行議決権保有届出書の義務を満たす: 義務が生じるときは、保有者がその銀行等について提出した届出書のうちに、

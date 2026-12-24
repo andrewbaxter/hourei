@@ -54,7 +54,7 @@ structure «第一条の七の事実» extends «議決権の保有者とみな�
 /-! ## 銀行持株会社とその子会社である銀行 -/
 
 /-- 第一項各号: 当該銀行が、当該銀行持株会社の子会社である銀行である。 -/
-@[provision "1_7/1/1", term "当該銀行持株会社の子会社である銀行" en "bank that is a subsidiary of the bank holding company"]
+@[provision "1_7/1/1", term "当該銀行持株会社の子会社である銀行" context "除して得た数に当該銀行持株会社の子会社である銀行の総株主の議決権の数" en "bank that is a subsidiary of the bank holding company"]
 def «第一条の七_銀行持株会社の子会社である銀行» (w : «第一条の七の事実»)
     («当該銀行持株会社» «当該銀行» : Ref «民法».«人») : Prop :=
   «銀行持株会社» w.«to持株会社の事実» «当該銀行持株会社» ∧ «銀行» w.«to銀行の事実» «当該銀行» ∧

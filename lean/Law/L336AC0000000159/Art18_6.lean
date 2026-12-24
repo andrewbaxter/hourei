@@ -33,6 +33,7 @@ import Law.L336AC0000000159.Art48
   （第十六条と同じ。）。
 -/
 
+
 open Horei
 
 namespace «割賦販売法»
@@ -52,8 +53,8 @@ inductive «承継の原因の別» where
   | «分割»
   deriving Repr, DecidableEq
 attribute [provision "18_6/1", term "事業の全部を譲渡" en "transfer the entire business"] «割賦販売法».«第十八条の六».«承継の原因の別».«事業の全部の譲渡»
-attribute [provision "18_6/1", term "合併" en "merger"] «割賦販売法».«第十八条の六».«承継の原因の別».«合併»
-attribute [provision "18_6/1", term "分割" en "split"] «割賦販売法».«第十八条の六».«承継の原因の別».«分割»
+attribute [provision "18_6/1", term "合併" en "merger" context "許可割賦販売業者について合併若しくは分割"] «割賦販売法».«第十八条の六».«承継の原因の別».«合併»
+attribute [provision "18_6/1", term "分割" en "split" context "許可割賦販売業者について合併若しくは分割"] «割賦販売法».«第十八条の六».«承継の原因の別».«分割»
 
 /-- 第一項: 許可割賦販売業者の事業の全部の譲渡、又は許可割賦販売業者についての合併若しくは分割（一の事象）。 -/
 @[provision "18_6/1", term "事業の全部を譲渡し、又は許可割賦販売業者について合併若しくは分割" en "transfer of the entire business, or merger or split of the permitted instalment seller", entity]
@@ -72,7 +73,7 @@ structure «第十八条の六の事実» extends «第十五条».«第十五�
   «承継の原因» : Ref «第十八条の六の譲渡等» → «承継の原因の別»
   /-- 第一項括弧書: その分割が当該事業の全部を承継させるものであるか（分割のときに限り問う。）。 -/
   «分割が事業の全部を承継させるものである» : Ref «第十八条の六の譲渡等» → Bool
-  /-- 譲渡、合併又は分割の日。 -/
+  /-- 第一項: 譲渡、合併又は分割があつた日。 -/
   «承継の日» : Ref «第十八条の六の譲渡等» → Date
   /-- 第二項: 承継の旨を経済産業大臣に届け出た日（届け出ていなければ none）。 -/
   «承継の届出の日» : Ref «第十八条の六の譲渡等» → Option Date
@@ -83,7 +84,7 @@ structure «第十八条の六の事実» extends «第十五条».«第十五�
 attribute [provision "18_6/1", term "許可割賦販売業者が事業の全部を譲渡し、又は許可割賦販売業者について合併若しくは分割（当該事業の全部を承継させるものに限る。）" en "the permitted instalment seller transfers its entire business, or a merger or split (limited to one that makes another succeed to the entire business) of it"] «割賦販売法».«第十八条の六».«第十八条の六の事実».«譲渡合併又は分割»
 attribute [provision "18_6/1", term "事業の全部を譲渡し" "合併若しくは分割" en "transfer of the entire business, or merger or split (which of them)"] «割賦販売法».«第十八条の六».«第十八条の六の事実».«承継の原因»
 attribute [provision "18_6/1", term "当該事業の全部を承継させるもの" en "one that makes another succeed to the entire business (the split)"] «割賦販売法».«第十八条の六».«第十八条の六の事実».«分割が事業の全部を承継させるものである»
-attribute [provision "18_6/1", term "があつた" en "(date on which it) occurred"] «割賦販売法».«第十八条の六».«第十八条の六の事実».«承継の日»
+attribute [provision "18_6/1", term "許可割賦販売業者が事業の全部を譲渡し、又は許可割賦販売業者について合併若しくは分割（当該事業の全部を承継させるものに限る。）があつた" en "the transfer of the entire business, or the merger or split, occurred (the date)"] «割賦販売法».«第十八条の六».«第十八条の六の事実».«承継の日»
 attribute [provision "18_6/2", term "その旨を経済産業大臣に届け出" en "notify the Minister of Economy, Trade and Industry to that effect"] «割賦販売法».«第十八条の六».«第十八条の六の事実».«承継の届出の日»
 attribute [provision "18_6/2", term "遅滞なく" en "without delay"] «割賦販売法».«第十八条の六».«第十八条の六の事実».«承継の届出が遅滞なくされた»
 attribute [provision "18_6/2", term "その事実を証する書面を添附し" en "attach a document proving the fact"] «割賦販売法».«第十八条の六».«第十八条の六の事実».«事実を証する書面を添附した»
@@ -110,29 +111,19 @@ instance (w : «第十八条の六の事実») (a b : Ref «民法».«人») (x
     Decidable («譲渡合併又は分割があつた» w a b x) := by
   unfold «譲渡合併又は分割があつた»; split <;> infer_instance
 
-/-- 第一項ただし書: 当該法人が第十五条第一項第二号又は同項第六号から第八号までのいずれかに該当する（譲渡、合併
-又は分割の日に判断する。）。 -/
-@[provision "18_6/1", term "ただし、当該事業の全部を譲り受けた法人又は合併後存続する法人若しくは合併により設立した法人若しくは分割により当該事業の全部を承継した法人が第十五条第一項第二号又は同項第六号から第八号までのいずれかに該当するときは、この限りでない" en "provided that this does not apply where the successor corporation falls under Article 15(1)(ii) or any of items (vi) to (viii) of that paragraph"]
-def «第一項ただし書» («資本金又は出資の額について政令で定める金額» : Nat) (w : «第十八条の六の事実»)
-    («承継した法人» : Ref «民法».«人») («譲渡等» : Ref «第十八条の六の譲渡等») : Prop :=
-  «第十五条».«第一項第二号» «資本金又は出資の額について政令で定める金額» w.«to第十五条の事実» «承継した法人» ∨
-  «第十五条».«第一項第六号» (w.«承継の日» «譲渡等») w.«to第十五条の事実» «承継した法人» ∨
-  «第十五条».«第一項第七号» (w.«承継の日» «譲渡等») w.«to第十五条の事実» «承継した法人» ∨
-  «第十五条».«第一項第八号» (w.«承継の日» «譲渡等») w.«to第十五条の事実» «承継した法人»
-
-instance (a : Nat) (w : «第十八条の六の事実») (b : Ref «民法».«人») (x : Ref «第十八条の六の譲渡等») :
-    Decidable («第一項ただし書» a w b x) := by
-  unfold «第一項ただし書»; infer_instance
-
 /-- 第一項: …事業の全部を譲り受けた法人又は合併後存続する法人若しくは合併により設立した法人若しくは分割により
-当該事業の全部を承継した法人は、その許可割賦販売業者の地位を承継する。ただし、ただし書に該当するときは、この限り
-でない。 -/
-@[provision "18_6/1", term "許可割賦販売業者が事業の全部を譲渡し、又は許可割賦販売業者について合併若しくは分割（当該事業の全部を承継させるものに限る。）があつたときは、当該事業の全部を譲り受けた法人又は合併後存続する法人若しくは合併により設立した法人若しくは分割により当該事業の全部を承継した法人は、その許可割賦販売業者の地位を承継する" en "where a permitted instalment seller transfers its entire business, or a merger or split of it occurs, the successor corporation succeeds to its status as a permitted instalment seller; provided that this does not apply where the successor falls under Article 15(1)(ii) or (vi) to (viii)"]
+当該事業の全部を承継した法人は、その許可割賦販売業者の地位を承継する。ただし、当該法人が第十五条第一項第二号又は同項
+第六号から第八号までのいずれかに該当する（譲渡、合併又は分割の日に判断する。）ときは、この限りでない（本文とただし書で
+一の規定。）。 -/
+@[provision "18_6/1", term "許可割賦販売業者が事業の全部を譲渡し、又は許可割賦販売業者について合併若しくは分割（当該事業の全部を承継させるものに限る。）があつたときは、当該事業の全部を譲り受けた法人又は合併後存続する法人若しくは合併により設立した法人若しくは分割により当該事業の全部を承継した法人は、その許可割賦販売業者の地位を承継する。ただし、当該事業の全部を譲り受けた法人又は合併後存続する法人若しくは合併により設立した法人若しくは分割により当該事業の全部を承継した法人が第十五条第一項第二号又は同項第六号から第八号までのいずれかに該当するときは、この限りでない" en "where a permitted instalment seller transfers its entire business, or a merger or split of it occurs, the successor corporation succeeds to its status as a permitted instalment seller; provided that this does not apply where the successor falls under Article 15(1)(ii) or (vi) to (viii)"]
 def «第一項_地位を承継する» («資本金又は出資の額について政令で定める金額» : Nat) (w : «第十八条の六の事実»)
     («許可割賦販売業者» «承継した法人» : Ref «民法».«人») («譲渡等» : Ref «第十八条の六の譲渡等») : Prop :=
   «譲渡合併又は分割があつた» w «許可割賦販売業者» «承継した法人» «譲渡等» ∧
   «民法».«法人» (w.«人としての事実» «承継した法人») ∧
-  ¬ «第一項ただし書» «資本金又は出資の額について政令で定める金額» w «承継した法人» «譲渡等»
+  ¬ («第十五条».«第一項第二号» «資本金又は出資の額について政令で定める金額» w.«to第十五条の事実» «承継した法人» ∨
+    «第十五条».«第一項第六号» (w.«承継の日» «譲渡等») w.«to第十五条の事実» «承継した法人» ∨
+    «第十五条».«第一項第七号» (w.«承継の日» «譲渡等») w.«to第十五条の事実» «承継した法人» ∨
+    «第十五条».«第一項第八号» (w.«承継の日» «譲渡等») w.«to第十五条の事実» «承継した法人»)
 
 instance (n : Nat) (w : «第十八条の六の事実») (a b : Ref «民法».«人») (x : Ref «第十八条の六の譲渡等») :
     Decidable («第一項_地位を承継する» n w a b x) := by

@@ -67,7 +67,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 事実 -/
 
 /-- 第一項: 一の貸借対照表。 -/
-@[provision "14/1", term "貸借対照表" en "balance sheet", entity]
+@[provision "14/1", term "貸借対照表" context "中の貸借対照表（以下" en "balance sheet", entity]
 structure «第十四条の貸借対照表» where
   deriving Repr, DecidableEq
 
@@ -78,7 +78,7 @@ structure «第十四条第六項の個別資産等» where
   deriving Repr, DecidableEq
 
 /-- 第一項: 別紙様式の別。 -/
-@[provision "14/1", term "別紙様式" en "annexed form"]
+@[provision "14/1", term "別紙様式" context "は、別紙様式第三号（" en "annexed form"]
 inductive «第十四条_別紙様式» where
   /-- 別紙様式第三号（銀行）。 -/
   | «別紙様式第三号»
@@ -89,9 +89,9 @@ inductive «第十四条_別紙様式» where
   /-- 別紙様式第四号の二（特定取引勘定届出外国銀行支店）。 -/
   | «別紙様式第四号の二»
   deriving Repr, DecidableEq
-attribute [provision "14/1", term "別紙様式第三号" en "Annexed Form No. 3"] «銀行法施行規則».«第十四条_別紙様式».«別紙様式第三号»
+attribute [provision "14/1", term "別紙様式第三号" context "別紙様式第三号（特定取引勘定設置銀行" en "Annexed Form No. 3"] «銀行法施行規則».«第十四条_別紙様式».«別紙様式第三号»
 attribute [provision "14/1", term "別紙様式第三号の二" en "Annexed Form No. 3-2"] «銀行法施行規則».«第十四条_別紙様式».«別紙様式第三号の二»
-attribute [provision "14/1", term "別紙様式第四号" en "Annexed Form No. 4"] «銀行法施行規則».«第十四条_別紙様式».«別紙様式第四号»
+attribute [provision "14/1", term "別紙様式第四号" context "別紙様式第四号（第三十五条" en "Annexed Form No. 4"] «銀行法施行規則».«第十四条_別紙様式».«別紙様式第四号»
 attribute [provision "14/1", term "別紙様式第四号の二" en "Annexed Form No. 4-2"] «銀行法施行規則».«第十四条_別紙様式».«別紙様式第四号の二»
 
 /-- 第一項〜第四項: 計上される勘定（互いに排他的）。 -/
@@ -147,9 +147,9 @@ attribute [provision "14/1/2", term "買現先勘定" en "receivables under resa
 attribute [provision "14/1/3", term "貸出金勘定" en "loans and bills discounted account"] «銀行法施行規則».«第十四条_勘定».«貸出金勘定»
 attribute [provision "14/2", term "支払承諾見返勘定" en "customers' liabilities for acceptances and guarantees account"] «銀行法施行規則».«第十四条_勘定».«支払承諾見返勘定»
 attribute [provision "14/3", term "株式勘定" en "stocks account"] «銀行法施行規則».«第十四条_勘定».«株式勘定»
-attribute [provision "14/3", term "その他の証券勘定" en "other securities account"] «銀行法施行規則».«第十四条_勘定».«その他の証券勘定»
+attribute [provision "14/3", term "その他の証券勘定" context "株式勘定又はその他の証券勘定" en "other securities account"] «銀行法施行規則».«第十四条_勘定».«その他の証券勘定»
 attribute [provision "14/4/8", term "短期社債勘定" en "short-term corporate bonds account"] «銀行法施行規則».«第十四条_勘定».«短期社債勘定»
-attribute [provision "14/4/8", term "社債勘定" en "corporate bonds account"] «銀行法施行規則».«第十四条_勘定».«社債勘定»
+attribute [provision "14/4/8", term "社債勘定" context "社債勘定又はその他の証券勘定" en "corporate bonds account"] «銀行法施行規則».«第十四条_勘定».«社債勘定»
 attribute [provision "14/4/1", term "現金預け金勘定のうち預け金勘定" en "due from banks account within the cash and due from banks account"] «銀行法施行規則».«第十四条_勘定».«預け金勘定»
 attribute [provision "14/4/2", term "債券貸借取引支払保証金勘定" en "cash collateral paid for securities borrowed account"] «銀行法施行規則».«第十四条_勘定».«債券貸借取引支払保証金勘定»
 attribute [provision "14/4/3", term "買入手形勘定" en "bills bought account"] «銀行法施行規則».«第十四条_勘定».«買入手形勘定»
@@ -161,7 +161,7 @@ attribute [provision "14/4/9", term "外国為替勘定" en "foreign exchanges a
 attribute [provision "14/4/10/1", term "先物取引差入証拠金勘定" en "margins for futures transactions account"] «銀行法施行規則».«第十四条_勘定».«先物取引差入証拠金勘定»
 attribute [provision "14/4/10/2", term "先物取引差金勘定" en "variation margins for futures transactions account"] «銀行法施行規則».«第十四条_勘定».«先物取引差金勘定»
 attribute [provision "14/4/10/3", term "金融商品等差入担保金勘定" en "cash collateral paid for financial instruments account"] «銀行法施行規則».«第十四条_勘定».«金融商品等差入担保金勘定»
-attribute [provision "14/4/10/4", term "リース投資資産勘定" en "lease investment assets account"] «銀行法施行規則».«第十四条_勘定».«リース投資資産勘定»
+attribute [provision "14/4/10/4", term "リース投資資産勘定" context "リース投資資産勘定（法第十条" en "lease investment assets account"] «銀行法施行規則».«第十四条_勘定».«リース投資資産勘定»
 attribute [provision "14/4/10/4", term "当該付随費用" en "the said incidental expenses"] «銀行法施行規則».«第十四条_勘定».«リース物件の付随費用»
 
 /-- 第十四条の判断に必要な、貸借対照表、それに計上される取引（信用の供与等）、外国銀行支店、清算機関及び
@@ -188,6 +188,9 @@ structure «第十四条の事実» extends «第十三条の事実», «第十�
   /-- 第一項〜第四項: その取引（信用の供与等）が計上される勘定（各項の計上されるかの事実が真である場合に限つて
   問う。）。 -/
   «第十四条_計上される勘定» : Ref «第十三条の取引» → «第十四条_勘定»
+  /-- 第一項〜第四項: その取引（信用の供与等）が計上される貸借対照表（各項の計上されるかの事実が真である場合に限つて
+  問う。旧符号化は規則の引数、次条の事実としていた。）。 -/
+  «第十四条_計上される貸借対照表» : Ref «第十三条の取引» → Ref «第十四条の貸借対照表»
   /-- 第三項・第四項第八号: その他の証券勘定に計上される取引について、その証券又は証書の発行者。 -/
   «第十四条_証券又は証書の発行者» : Ref «第十三条の取引» → Ref «民法».«人»
   /-- 第三項・第四項第八号: その他の証券勘定に計上される取引について、証券又は証書に表示される権利が株式又は
@@ -249,6 +252,7 @@ attribute [provision "14/2", term "支払承諾見返勘定に計上される" e
 attribute [provision "14/3", term "株式勘定又はその他の証券勘定として計上される" en "is recorded as the stocks account or the other securities account"] «銀行法施行規則».«第十四条の事実».«第十四条第三項_株式勘定又はその他の証券勘定として計上される»
 attribute [provision "14/4", term "次に掲げる勘定に計上される" en "is recorded in the following accounts"] «銀行法施行規則».«第十四条の事実».«第十四条_次に掲げる勘定に計上される»
 attribute [provision "14/1"] «銀行法施行規則».«第十四条の事実».«第十四条_計上される勘定»
+attribute [provision "14/1", term "貸借対照表" context "「貸借対照表」という。）の次に掲げる勘定に計上される" en "the balance sheet in which the transaction is recorded"] «銀行法施行規則».«第十四条の事実».«第十四条_計上される貸借対照表»
 attribute [provision "14/3", term "外国法人の発行する証券又は証書" en "securities or certificates issued by a foreign juridical person"] «銀行法施行規則».«第十四条の事実».«第十四条_証券又は証書の発行者»
 attribute [provision "14/3", term "株式又は出資の性質を有する" en "having the nature of shares or equity"] «銀行法施行規則».«第十四条の事実».«第十四条_株式又は出資の性質を有する»
 attribute [provision "14/4/10/4", term "法第十条第二項第十八号イに規定するリース物件を使用させるために必要となる付随費用" en "incidental expenses necessary for having the leased property prescribed in Article 10(2)(xviii)(a) of the Act used"] «銀行法施行規則».«第十四条の事実».«第十四条_付随費用に係るリース契約»
@@ -290,7 +294,7 @@ instance (w : «第十四条の事実») (p : Ref «民法».«人») :
 
 /-- 第一項: 外国銀行支店（法第四十七条第二項により一の銀行とみなされるもの）である: この状況の人のうちいずれかの
 外国銀行について、その外国銀行支店が一の銀行とみなされ、その一の銀行とみなされる者がその者である。 -/
-@[provision "14/1", term "外国銀行支店" en "foreign bank branch"]
+@[provision "14/1", term "外国銀行支店" context "外国銀行支店にあつては" en "foreign bank branch"]
 def «第十四条_外国銀行支店である» (w : «第十四条の事実») («外国銀行支店» : Ref «民法».«人») : Prop :=
   ∃ f ∈ w.«この状況の人»,
     «第四十七条第二項_外国銀行支店を一の銀行とみなす» w.«to第四十七条の外国銀行の事実» f ∧
@@ -395,16 +399,15 @@ instance (w : «第十四条の事実») (t : Ref «第十三条の取引») :
 とする。 -/
 @[provision "14/1", term "令第四条第六項第一号に規定する貸出金として内閣府令で定めるものは、別紙様式第三号（特定取引勘定設置銀行にあつては別紙様式第三号の二、外国銀行支店にあつては別紙様式第四号（第三十五条第一項第二十八号に掲げる場合に該当し、法第五十三条の規定による届出を行つた外国銀行支店（以下「特定取引勘定届出外国銀行支店」という。）にあつては別紙様式第四号の二））中の貸借対照表（以下この条及び次条第一項第一号ハにおいて「貸借対照表」という。）の次に掲げる勘定に計上されるもの（金融庁長官が定めるものを除く。）とする"
     en "the loans specified by Cabinet Office Ordinance under Article 4(6)(i) of the Order are those recorded in the following accounts of the balance sheet (excluding those specified by the Commissioner of the Financial Services Agency)", defines «銀行法施行令».«貸出金として内閣府令で定めるもの»]
-def «第十四条第一項_貸出金» (w : «第十四条の事実») («貸借対照表» : Ref «第十四条の貸借対照表»)
-    («信用の供与等» : Ref «第十三条の取引») : Prop :=
-  «第十四条_貸借対照表である» w «貸借対照表» ∧
+def «第十四条第一項_貸出金» (w : «第十四条の事実») («信用の供与等» : Ref «第十三条の取引») : Prop :=
+  «第十四条_貸借対照表である» w (w.«第十四条_計上される貸借対照表» «信用の供与等») ∧
   ((w.«第十四条第一項_次に掲げる勘定に計上される» «信用の供与等» = true ∧ w.«第十四条_計上される勘定» «信用の供与等» = .«コールローン勘定») ∨
     (w.«第十四条第一項_次に掲げる勘定に計上される» «信用の供与等» = true ∧ w.«第十四条_計上される勘定» «信用の供与等» = .«買現先勘定») ∨
     (w.«第十四条第一項_次に掲げる勘定に計上される» «信用の供与等» = true ∧ w.«第十四条_計上される勘定» «信用の供与等» = .«貸出金勘定»)) ∧
   ¬ «第十四条_除かれるものとして金融庁長官が定めるもの» w «信用の供与等»
 
-instance (w : «第十四条の事実») (s : Ref «第十四条の貸借対照表») (t : Ref «第十三条の取引») :
-    Decidable («第十四条第一項_貸出金» w s t) := by
+instance (w : «第十四条の事実») (t : Ref «第十三条の取引») :
+    Decidable («第十四条第一項_貸出金» w t) := by
   unfold «第十四条第一項_貸出金»; infer_instance
 
 /-! ## 第五項 清算機関に対する信用の供与等 -/
@@ -522,7 +525,6 @@ instance (w : «第十四条の事実») (t : Ref «第十三条の取引») :
     Decidable («第十四条第五項_金融庁長官が定めるもの» w t) := by
   unfold «第十四条第五項_金融庁長官が定めるもの»; infer_instance
 
--- lint: allow reference 14/5 第五項は第二項・第四項を適用しないとする規定であり、その除外は第二項・第四項の定義（«第十四条第二項_債務の保証»・«第十四条第四項_類するもの»）が本項の «第十四条第五項_適用しない» を呼んで判断する。参照は逆向きに符号化されている。
 /-- 第五項: 第二項及び前項の規定は、清算機関に対する信用の供与等（法第十三条第一項本文に規定する信用の供与等。
 相手方はその取引の名義人）であつて清算機関が行う業務に係るもの及び金融庁長官が定めるものについては、適用しない
 （第二項・第四項の定義がこれを除く。）。 -/
@@ -542,15 +544,14 @@ instance (w : «第十四条の事実») (t : Ref «第十三条の取引») :
 計上されるもの及び金融庁長官が別に定めるものとする。第五項によりその適用しないものを除く。 -/
 @[provision "14/2", term "令第四条第六項第二号に規定する債務の保証として内閣府令で定めるものは、貸借対照表の支払承諾見返勘定に計上されるもの及び金融庁長官が別に定めるものとする"
     en "the guarantees of obligations specified by Cabinet Office Ordinance under Article 4(6)(ii) of the Order are those recorded in the customers' liabilities for acceptances and guarantees account of the balance sheet and those separately specified by the Commissioner of the Financial Services Agency", defines «銀行法施行令».«債務の保証として内閣府令で定めるもの»]
-def «第十四条第二項_債務の保証» (w : «第十四条の事実») («貸借対照表» : Ref «第十四条の貸借対照表»)
-    («信用の供与等» : Ref «第十三条の取引») : Prop :=
+def «第十四条第二項_債務の保証» (w : «第十四条の事実») («信用の供与等» : Ref «第十三条の取引») : Prop :=
   ¬ «第十四条第五項_適用しない» w «信用の供与等» ∧
-  ((«第十四条_貸借対照表である» w «貸借対照表» ∧
+  ((«第十四条_貸借対照表である» w (w.«第十四条_計上される貸借対照表» «信用の供与等») ∧
       (w.«第十四条第二項_支払承諾見返勘定に計上される» «信用の供与等» = true ∧ w.«第十四条_計上される勘定» «信用の供与等» = .«支払承諾見返勘定»)) ∨
     «第十四条第二項_金融庁長官が別に定めるもの» w «信用の供与等»)
 
-instance (w : «第十四条の事実») (s : Ref «第十四条の貸借対照表») (t : Ref «第十三条の取引») :
-    Decidable («第十四条第二項_債務の保証» w s t) := by
+instance (w : «第十四条の事実») (t : Ref «第十三条の取引») :
+    Decidable («第十四条第二項_債務の保証» w t) := by
   unfold «第十四条第二項_債務の保証»; infer_instance
 
 /-! ## 第三項 出資 -/
@@ -573,14 +574,13 @@ instance (w : «第十四条の事実») (t : Ref «第十三条の取引») :
 する株式等に限る。）とする。 -/
 @[provision "14/3", term "令第四条第六項第三号に規定する出資として内閣府令で定めるものは、貸借対照表の有価証券勘定のうち株式勘定又はその他の証券勘定として計上されるもの（その他の証券勘定として計上されるものについては、外国法人の発行する証券又は証書に表示される権利で株式又は出資の性質を有するもの（次項において「外国法人の発行する株式等」という。）に限る。）とする"
     en "the investments specified by Cabinet Office Ordinance under Article 4(6)(iii) of the Order are those recorded as the stocks account or the other securities account within the securities account of the balance sheet (for the other securities account, limited to shares, etc. issued by a foreign juridical person)", defines «銀行法施行令».«出資として内閣府令で定めるもの»]
-def «第十四条第三項_出資» (w : «第十四条の事実») («貸借対照表» : Ref «第十四条の貸借対照表»)
-    («信用の供与等» : Ref «第十三条の取引») : Prop :=
-  «第十四条_貸借対照表である» w «貸借対照表» ∧
+def «第十四条第三項_出資» (w : «第十四条の事実») («信用の供与等» : Ref «第十三条の取引») : Prop :=
+  «第十四条_貸借対照表である» w (w.«第十四条_計上される貸借対照表» «信用の供与等») ∧
   ((w.«第十四条第三項_株式勘定又はその他の証券勘定として計上される» «信用の供与等» = true ∧ w.«第十四条_計上される勘定» «信用の供与等» = .«株式勘定») ∨
     «第十四条_外国法人の発行する株式等» w «信用の供与等»)
 
-instance (w : «第十四条の事実») (s : Ref «第十四条の貸借対照表») (t : Ref «第十三条の取引») :
-    Decidable («第十四条第三項_出資» w s t) := by
+instance (w : «第十四条の事実») (t : Ref «第十三条の取引») :
+    Decidable («第十四条第三項_出資» w t) := by
   unfold «第十四条第三項_出資»; infer_instance
 
 /-! ## 第四項 前三号に類するもの -/
@@ -646,7 +646,7 @@ instance (w : «第十四条の事実») (t : Ref «第十三条の取引») :
   unfold «第十四条第四項第十号»; infer_instance
 
 /-- 第四項: 次に掲げる勘定（第一号〜第十号）のいずれか。 -/
-@[provision "14/4", term "次に掲げる勘定" en "the following accounts"]
+@[provision "14/4", term "次に掲げる勘定" context "貸借対照表の次に掲げる勘定" en "the following accounts"]
 def «第十四条第四項各号の勘定» (w : «第十四条の事実») (t : Ref «第十三条の取引») : Prop :=
   (w.«第十四条_次に掲げる勘定に計上される» t = true ∧ w.«第十四条_計上される勘定» t = .«預け金勘定») ∨ (w.«第十四条_次に掲げる勘定に計上される» t = true ∧ w.«第十四条_計上される勘定» t = .«債券貸借取引支払保証金勘定») ∨
   (w.«第十四条_次に掲げる勘定に計上される» t = true ∧ w.«第十四条_計上される勘定» t = .«買入手形勘定») ∨ (w.«第十四条_次に掲げる勘定に計上される» t = true ∧ w.«第十四条_計上される勘定» t = .«買入金銭債権勘定») ∨
@@ -662,16 +662,15 @@ instance (w : «第十四条の事実») (t : Ref «第十三条の取引») :
 （金融庁長官が定めるものを除く。）及び金融庁長官が別に定めるものとする。第五項によりその適用しないものを除く。 -/
 @[provision "14/4", term "令第四条第六項第四号に規定する内閣府令で定めるものは、貸借対照表の次に掲げる勘定に計上されるもの（金融庁長官が定めるものを除く。）及び金融庁長官が別に定めるものとする"
     en "the items specified by Cabinet Office Ordinance under Article 4(6)(iv) of the Order are those recorded in the following accounts of the balance sheet (excluding those specified by the Commissioner of the Financial Services Agency) and those separately specified by the Commissioner of the Financial Services Agency", defines «銀行法施行令».«前三号に類するものとして内閣府令で定めるもの»]
-def «第十四条第四項_類するもの» (w : «第十四条の事実») («貸借対照表» : Ref «第十四条の貸借対照表»)
-    («信用の供与等» : Ref «第十三条の取引») : Prop :=
+def «第十四条第四項_類するもの» (w : «第十四条の事実») («信用の供与等» : Ref «第十三条の取引») : Prop :=
   ¬ «第十四条第五項_適用しない» w «信用の供与等» ∧
-  ((«第十四条_貸借対照表である» w «貸借対照表» ∧
+  ((«第十四条_貸借対照表である» w (w.«第十四条_計上される貸借対照表» «信用の供与等») ∧
       «第十四条第四項各号の勘定» w «信用の供与等» ∧
       ¬ «第十四条_除かれるものとして金融庁長官が定めるもの» w «信用の供与等») ∨
     «第十四条第四項_金融庁長官が別に定めるもの» w «信用の供与等»)
 
-instance (w : «第十四条の事実») (s : Ref «第十四条の貸借対照表») (t : Ref «第十三条の取引») :
-    Decidable («第十四条第四項_類するもの» w s t) := by
+instance (w : «第十四条の事実») (t : Ref «第十三条の取引») :
+    Decidable («第十四条第四項_類するもの» w t) := by
   unfold «第十四条第四項_類するもの»; infer_instance
 
 /-! ## 第六項 間接的信用供与等 -/

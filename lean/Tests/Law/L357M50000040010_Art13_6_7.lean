@@ -24,8 +24,8 @@ def «取扱い» : «第十三条の六の七の事実» := { «全関係» wit
   «取り扱う顧客に関する情報» := fun b => if b = «銀行A» then [«保健医療情報»] else []
   «第十三条の六の七_情報が関する顧客» := fun i => if i = «法人の情報» then «会社C» else «個人株主P»
   «第十三条の六の七_情報の内容» := fun i =>
-    if i = «保健医療情報» then .«保健医療» else if i = «法人の情報» then .«犯罪経歴»
-    else if i = «公表された情報» then .«人種» else if i = «業務外の情報» then .«信条» else .«その他»
+    if i = «保健医療情報» then some .«保健医療» else if i = «法人の情報» then some .«犯罪経歴»
+    else if i = «公表された情報» then some .«人種» else if i = «業務外の情報» then some .«信条» else none
   «第十三条の六の七_その他の特別の情報である» := fun i => i == «特別なその他の情報»
   «第十三条の六の七_業務上知り得た» := fun i b => i != «業務外の情報» && b == «銀行A»
   «第十三条の六の七_公表されている» := fun i => i == «公表された情報»

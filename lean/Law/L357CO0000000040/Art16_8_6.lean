@@ -14,7 +14,7 @@ import Law.L356AC0000000059.Art52_60_17
   この読替えは事実（`«特定預金等契約に係る対価の前払を受けている»`）が問う「対価」の意味を定めるだけなので、
   その定義をそのまま呼び、事実は読み替えた文言で問うものとする。
 * 本条の表は法第五十二条の六十の十七後段の委任事項 `«銀行法».«第五十二条の六十の十七_政令で定める技術的読替え»`
-  に答える（`defines`）。
+  に答える（`defines` なし（型が合わない））。
 
 読み方（関係による符号化。`Horei.Relation`）:
 
@@ -50,7 +50,7 @@ structure «第十六条の八の六の技術的読替え» where
 @[provision "16_8_6/1", applies "323AC0000000025:37_6/4"
     reading "対価" "対価（手数料、報酬その他の当該特定預金等契約に関して顧客が支払うべき対価をいう。）",
   term "対価（手数料、報酬その他の当該特定預金等契約に関して顧客が支払うべき対価をいう。）の前払を受けているときは、これを顧客に返還しなければならない"
-    en "where it has received prepayment of consideration (meaning fees, remuneration and other consideration payable by the customer in relation to the specified deposit contract), it must return it to the customer", defines «銀行法».«第五十二条の六十の十七_政令で定める技術的読替え»]
+    en "where it has received prepayment of consideration (meaning fees, remuneration and other consideration payable by the customer in relation to the specified deposit contract), it must return it to the customer"]
 def «第十六条の八の六_読替え後の第三十七条の六第四項の返還義務»
     (w : «第五十二条の六十の十七_第三十七条の六の事実») («取引» : Ref «第五十二条の六十の十七の取引») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=

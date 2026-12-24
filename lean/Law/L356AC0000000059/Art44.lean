@@ -45,7 +45,6 @@ import Law.L356AC0000000059.Art40
   を読む一入力の定義とする（施行規則第二十七条の二がこの定義に `defines` で答える。）。
 -/
 
--- lint: allow party 44/3 「次に掲げる者」は本項第一号・第二号に掲げる者（清算人の欠格）であり、銀行法施行令第十一条の «第十一条_外国銀行と特殊の関係のある者» とは別の列挙。
 
 open Horei
 
@@ -196,8 +195,8 @@ instance (w : «第四十四条の事実») (p : Ref «民法».«人») :
     en "person who has received an order commencing bankruptcy proceedings and has not been restored to rights, or a person treated in the same way under foreign laws"]
 def «第四十四条第三項第二号_復権を得ない者» («基準日» : Date) (w : «第四十四条の事実»)
     («清算人» : Ref «民法».«人») : Prop :=
-  «破産法».«破産手続開始の決定を受けて復権を得ない者又は外国の法令上これと同様に取り扱われている者»
-    w.«to破産の事実» «基準日» «清算人»
+  «破産法».«破産手続開始の決定を受けて復権を得ない者» w.«to破産の事実» «基準日» «清算人» ∨
+    w.«外国の法令上破産者と同様に取り扱われている» «清算人» = true
 
 instance («基準日» : Date) (w : «第四十四条の事実») (p : Ref «民法».«人») :
     Decidable («第四十四条第三項第二号_復権を得ない者» «基準日» w p) := by

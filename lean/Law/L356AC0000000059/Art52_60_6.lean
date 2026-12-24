@@ -1,4 +1,5 @@
 import Horei
+import Law.L129AC0000000089.Art141
 import Law.L356AC0000000059.Art2
 import Law.L356AC0000000059.Art59
 
@@ -32,7 +33,8 @@ import Law.L356AC0000000059.Art59
 * 第三号の内閣府令で定める基準、第七号・第九号ヘの「その他政令で定める法律」は委任事項（`status "delegated"`）、
   第四号の体制の整備、第五号の「誤認されるおそれ」、第八号の「公益に反すると認められる」、柱書の「重要な事項」
   「重要な事実」は判断を要する事項（`status "open"`）の入力とする。
-* 「五年を経過しない」は `notYetElapsedYears`（処分の日・刑の執行を終わり又は受けることがなくなつた日から）による。
+* 「五年を経過しない」は、処分の日・刑の執行を終わり又は受けることがなくなつた日を初日とする五年の期間が判断の日に
+  まだ満了していないこと（民法第百四十一条 `«民法».«期間が満了した»` の否定）による。
   刑の執行を終わつていない（受けることがなくなつてもいない）者は、まだ五年を経過していない者に当たるとする。
   判断の日は誰の事実でもないので、規定の引数 `«判断の日»` とする。
 * 第五十二条の六十の四（登録申請書）は未符号化なので、登録申請書等の記載は本条の入力とする。
@@ -52,7 +54,6 @@ namespace «銀行法»
 
 instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律" "銀行法"
 
--- lint: allow reference 52_60_6/1/6/10 ヌは協同組合による金融事業に関する法律第六条の五第一項において準用する第五十二条の六十の二十三第一項又は第三項の規定による同法第六条の四の三第一項の登録（信用協同組合電子決済等取扱業）の取消しであり、同法は本コーパスにないので受けた処分の種類（«ヌ_協同組合金融事業法の登録の取消し»）として入力に問う。第五十二条の六十の二十三の定義（«第三項の登録の取消し» 等）は銀行法の電子決済等取扱業者の登録の取消しを判断するもので、同法の登録には当てはまらない。
 
 /-! ## 事実 -/
 
@@ -110,7 +111,7 @@ attribute [provision "52_60_6/1/6/11", term "信用金庫法第八十九条第�
 attribute [provision "52_60_6/1/6/12", term "この法律、農業協同組合法、水産業協同組合法、協同組合による金融事業に関する法律、信用金庫法、長期信用銀行法、労働金庫法又は農林中央金庫法に相当する外国の法令の規定により当該外国において受けているイからルまでの許可又は登録と同種類の許可又は登録（当該許可又は登録に類するその他の行政処分を含む。）の取消し" en "revocation of a permission or registration of the same kind as those in (a) through (k), received in a foreign state under provisions of its laws equivalent to this Act and the other listed Acts (including other administrative dispositions similar to such permission or registration)"] «銀行法».«第五十二条の六十の六の処分の種類».«ヲ_外国の法令による同種類の許可又は登録の取消し»
 
 /-- 第一項第六号・第九号ニ・ホ: ある者が受けた一の処分。 -/
-@[provision "52_60_6/1/6", term "処分" en "disposition", entity]
+@[provision "52_60_6/1/6", term "処分" context "次に掲げる処分" en "disposition", entity]
 structure «第五十二条の六十の六の処分» where
   deriving Repr, DecidableEq
 
@@ -126,7 +127,7 @@ attribute [provision "52_60_6/1/9/3", term "拘禁刑以上の刑（これに相
 attribute [provision "52_60_6/1/7", term "罰金の刑（これに相当する外国の法令による刑を含む。）" en "a fine (including a punishment under foreign laws and regulations equivalent thereto)"] «銀行法».«第五十二条の六十の六の刑の種類».«罰金の刑»
 
 /-- 第一項第七号・第九号ハ・ヘ: ある者が処せられた一の刑。 -/
-@[provision "52_60_6/1/7", term "刑" en "punishment", entity]
+@[provision "52_60_6/1/7", term "刑" context "罰金の刑" en "punishment", entity]
 structure «第五十二条の六十の六の刑» where
   deriving Repr, DecidableEq
 
@@ -203,7 +204,7 @@ attribute [provision "52_60_6/1/7", term "その他政令で定める法律" en 
 attribute [provision "52_60_6/1/7", term "これらに相当する外国の法令" en "equivalent foreign laws and regulations (whether the provision violated is theirs)"] «銀行法».«第五十二条の六十の六の登録申請者の事実».«第五十二条の六十の六_相当する外国の法令の規定に違反した»
 attribute [provision "52_60_6/1/7", term "その刑の執行を終わり、又はその刑の執行を受けることがなくなつた日" en "date on which execution of the sentence was completed or ceased to apply"] «銀行法».«第五十二条の六十の六の登録申請者の事実».«第五十二条の六十の六_刑の執行を終わり又は受けることがなくなつた日»
 attribute [provision "52_60_6/1/8", term "他に営む業務が公益に反すると認められる" en "other business conducted is found to be contrary to the public interest" status "open"] «銀行法».«第五十二条の六十の六の登録申請者の事実».«第五十二条の六十の六_他に営む業務が公益に反すると認められる»
-attribute [provision "52_60_6/1/9", term "役員" en "officers"] «銀行法».«第五十二条の六十の六の登録申請者の事実».«第五十二条の六十の六_役員»
+attribute [provision "52_60_6/1/9", term "役員" context "役員のうちに" en "officers"] «銀行法».«第五十二条の六十の六の登録申請者の事実».«第五十二条の六十の六_役員»
 attribute [provision "52_60_6/1/9/1", term "心身の故障のため電子決済等取扱業に係る職務を適正に執行することができない者として内閣府令で定める者" en "person specified by Cabinet Office Order as unable to properly perform duties of electronic payment handling services due to a mental or physical disorder" status "delegated"] «銀行法».«第五十二条の六十の六の登録申請者の事実».«第五十二条の六十の六_心身の故障のため職務を適正に執行することができない者として内閣府令で定める者に該当する»
 attribute [provision "52_60_6/1/9/2", term "破産手続開始の決定を受けて復権を得ない者又は外国の法令上これに相当する者" en "a person subject to an order commencing bankruptcy proceedings who has not had their rights restored, or an equivalent person under foreign laws and regulations"] «銀行法».«第五十二条の六十の六の登録申請者の事実».«第五十二条の六十の六_破産手続開始の決定を受けて復権を得ない者又は外国の法令上これに相当する者である»
 attribute [provision "52_60_6/1/9/4", term "その法人の役員であつた" en "was an officer of that corporation"] «銀行法».«第五十二条の六十の六の登録申請者の事実».«第五十二条の六十の六_役員であつた法人»
@@ -247,7 +248,7 @@ def «第五十二条の六十の六_刑の執行を終わつた日等から五�
     (w : «第五十二条の六十の六の登録申請者の事実») (k : Ref «第五十二条の六十の六の刑») : Prop :=
   match w.«第五十二条の六十の六_刑の執行を終わり又は受けることがなくなつた日» k with
   | none => True
-  | some d => notYetElapsedYears d 5 «判断の日»
+  | some d => ¬ «民法».«期間が満了した» { «期間» := .years 5, «期間の初日» := d, «午前零時から始まる» := false } «判断の日»
 
 instance («判断の日» : Date) (w : «第五十二条の六十の六の登録申請者の事実») (k : Ref «第五十二条の六十の六の刑») :
     Decidable («第五十二条の六十の六_刑の執行を終わつた日等から五年を経過しない» «判断の日» w k) := by
@@ -342,7 +343,7 @@ instance (w : «第五十二条の六十の六の登録申請者の事実») (p 
   unfold «第五十二条の六十の六第一項第四号»; infer_instance
 
 /-- 第五号: その者が、登録申請者以外の電子決済等取扱業者（他の電子決済等取扱業者）である。 -/
-@[provision "52_60_6/1/5", term "他の電子決済等取扱業者" en "another electronic payment handling service provider"]
+@[provision "52_60_6/1/5", term "他の電子決済等取扱業者" context "他の電子決済等取扱業者が現に用いている" en "another electronic payment handling service provider"]
 def «第五十二条の六十の六_他の電子決済等取扱業者» (w : «第五十二条の六十の六の登録申請者の事実»)
     («登録申請者» «他の者» : Ref «民法».«人») : Prop :=
   «他の者» ≠ «登録申請者» ∧ «電子決済等取扱業者» w.«to電子決済等取扱業の事実» «他の者»
@@ -399,7 +400,7 @@ def «第五十二条の六十の六第一項第六号» («判断の日» : Dat
     («登録申請者» : Ref «民法».«人») : Prop :=
   «民法».«法人» (w.«人としての事実» «登録申請者») ∧
   ∃ s ∈ w.«第五十二条の六十の六_受けた処分» «登録申請者»,
-    notYetElapsedYears (w.«第五十二条の六十の六_処分の日» s) 5 «判断の日»
+    ¬ «民法».«期間が満了した» { «期間» := .years 5, «期間の初日» := w.«第五十二条の六十の六_処分の日» s, «午前零時から始まる» := false } «判断の日»
 
 instance («判断の日» : Date) (w : «第五十二条の六十の六の登録申請者の事実») (p : Ref «民法».«人») :
     Decidable («第五十二条の六十の六第一項第六号» «判断の日» w p) := by
@@ -536,7 +537,7 @@ def «第五十二条の六十の六第一項第九号ニ» («判断の日» : 
     «民法».«法人» (w.«人としての事実» c) ∧
     ∃ s ∈ w.«第五十二条の六十の六_受けた処分» c,
       w.«第五十二条の六十の六_処分の日前三十日以内にその法人の役員であつた» «役員» c s = true ∧
-      notYetElapsedYears (w.«第五十二条の六十の六_処分の日» s) 5 «判断の日»
+      ¬ «民法».«期間が満了した» { «期間» := .years 5, «期間の初日» := w.«第五十二条の六十の六_処分の日» s, «午前零時から始まる» := false } «判断の日»
 
 instance («判断の日» : Date) (w : «第五十二条の六十の六の登録申請者の事実») (r : Ref «民法».«人») :
     Decidable («第五十二条の六十の六第一項第九号ニ» «判断の日» w r) := by
@@ -549,7 +550,7 @@ def «第五十二条の六十の六第一項第九号ホ» («判断の日» : 
     («役員» : Ref «民法».«人») : Prop :=
   ∃ s ∈ w.«第五十二条の六十の六_受けた処分» «役員»,
     «第五十二条の六十の六_第六号イからチまで又はヲに掲げる処分» w s ∧
-    notYetElapsedYears (w.«第五十二条の六十の六_処分の日» s) 5 «判断の日»
+    ¬ «民法».«期間が満了した» { «期間» := .years 5, «期間の初日» := w.«第五十二条の六十の六_処分の日» s, «午前零時から始まる» := false } «判断の日»
 
 instance («判断の日» : Date) (w : «第五十二条の六十の六の登録申請者の事実») (r : Ref «民法».«人») :
     Decidable («第五十二条の六十の六第一項第九号ホ» «判断の日» w r) := by

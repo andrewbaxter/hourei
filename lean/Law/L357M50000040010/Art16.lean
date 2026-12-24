@@ -2,6 +2,8 @@ import Horei
 import Law.L132AC0000000048.Offices
 import Law.L323AC0000000120.Organs
 import Law.L356AC0000000059.Art2
+import Law.L416AC0000000075.Bankruptcy
+import Law.L356AC0000000059.Art21
 
 /-! # 銀行法施行規則 第十六条（営業時間）
 
@@ -54,7 +56,7 @@ attribute [provision "16/4/3", term "当該営業所の最寄りの営業所の�
 
 /-- 第十六条の判断に必要な、銀行の営業所とその営業時間に関する事実（営業所ごと）。 -/
 @[provision "16", situation]
-structure «営業時間の事実» extends «銀行の事実», «商法».«営業所の事実» where
+structure «営業時間の事実» extends «銀行の事実», «破産法».«破産法第五条第一項の営業所の事実», «銀行法».«第二十一条第一項の営業所の事実» where
   /-- 当該営業所の営業時間（営業を開始する時刻と終了する時刻の組。午前零時からの分数）。 -/
   «営業所の営業時間» : Ref «商法».«営業所» → Nat × Nat
   /-- 第二項: 営業時間の延長が営業の都合によるものであるか（判断を要する事項）。 -/

@@ -151,10 +151,10 @@ instance (w : «第四十八条の権限の事実») (k : Ref «第四十八条�
     Decidable («第四十八条第二項_消費者庁長官に委任された権限» w k) := by
   unfold «第四十八条第二項_消費者庁長官に委任された権限»; infer_instance
 
-/-- 第四十八条: その者に係るその権限を行使する行政機関。政令で地方支分部局の長に行わせることとされた主務大臣
+/-- 第四十八条: その者に係るその権限を行使する行政機関（第一項の「行わせる」の先。一の文言は一の項に属するので第一項に当て、第二項の委任は同項の定義を呼ぶ。）。政令で地方支分部局の長に行わせることとされた主務大臣
 又は経済産業大臣の権限はその長が（第一項）、内閣総理大臣の権限（政令で除くものを除く。）は消費者庁長官が
 （第二項）、その他は権限を有する大臣が行使する。 -/
-@[provision "48", term "地方支分部局の長に行わせる" en "organ that exercises the authority (the head of a local branch bureau made to exercise it, the Commissioner to whom it is delegated, or the minister)"]
+@[provision "48/1", term "地方支分部局の長に行わせる" en "has (the authority) exercised by the head of a local branch bureau: the organ that exercises the authority for the person (the head of a local branch bureau made to exercise it under paragraph 1; otherwise the Commissioner to whom it is delegated under paragraph 2, or the minister)"]
 def «第四十八条_行使者» (w : «第四十八条の権限の事実») («権限» : Ref «第四十八条の権限»)
     («権限に係る者» : Ref «民法».«人») : Ref «国家行政組織法».«行政機関» :=
   if «第四十八条第一項_地方支分部局の長に行わせる» w «権限» «権限に係る者» then

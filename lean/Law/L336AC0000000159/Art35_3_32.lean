@@ -1,4 +1,5 @@
 import Horei
+import Law.L129AC0000000089.Art141
 import Law.L323AC0000000120.Organs
 import Law.L336AC0000000159.Art35_3_2
 import Law.L336AC0000000159.Art35_3_23
@@ -359,7 +360,7 @@ instance (a : Nat) (w : «第三十五条の三の三十二の事実») (p : Ref
 /-- 第二項: 停止の期間が一年以内である（始期から起算し、始期を含む一年の期間の末日までに終期がある。）。 -/
 @[provision "35_3_32/2", term "一年以内の期間" en "period not exceeding one year"]
 def «第三十五条の三の三十二_一年以内の期間» («始期» «終期» : Date) : Prop :=
-  «始期» ≤ «終期» ∧ «終期» ≤ Period.endFrom «始期» (.years 1)
+  «始期» ≤ «終期» ∧ «終期» ≤ «民法».«期間の末日» { «期間» := .years 1, «期間の初日» := «始期», «午前零時から始まる» := true }
 
 instance («始期» «終期» : Date) : Decidable («第三十五条の三の三十二_一年以内の期間» «始期» «終期») := by
   unfold «第三十五条の三の三十二_一年以内の期間»; infer_instance

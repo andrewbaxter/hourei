@@ -84,8 +84,8 @@ instance (w : «包括信用購入あつせんの登録に関する事実») (p 
 法人（登録包括信用購入あつせん業者）でなければ、業として営んではならない（ただし書の団体を除く。）。
 この禁止に違反する: その者が包括信用購入あつせんを業とする者（包括信用購入あつせん業者）であり、登録包括信用
 購入あつせん業者でなく、ただし書の団体でもない。 -/
-@[provision "31/1", term "包括信用購入あつせんは、経済産業省に備える包括信用購入あつせん業者登録簿に登録を受けた法人（以下「登録包括信用購入あつせん業者」という。）でなければ、業として営んではならない"
-    en "no one other than a registered comprehensive credit purchase intermediary may engage in comprehensive credit purchase intermediation as a business"]
+@[provision "31/1", term "包括信用購入あつせんは、経済産業省に備える包括信用購入あつせん業者登録簿に登録を受けた法人（以下「登録包括信用購入あつせん業者」という。）でなければ、業として営んではならない。ただし、第三十五条の三の六十第一項第四号の団体については、この限りでない"
+    en "no one other than a registered comprehensive credit purchase intermediary may engage in comprehensive credit purchase intermediation as a business, except an organization under Article 35-3-60(1)(iv)"]
 def «禁止に違反する» (w : «包括信用購入あつせんの登録に関する事実»)
     («包括信用購入あつせん業者» : Ref «民法».«人») : Prop :=
   «割賦販売法».«包括信用購入あつせん業者» w.«to包括信用購入あつせん業者の事実» «包括信用購入あつせん業者» ∧

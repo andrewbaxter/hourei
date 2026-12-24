@@ -134,7 +134,7 @@ structure «第五十二条の三十四の事実» extends «第五十二条の�
   none。 -/
   «第五十二条の三十四第三項の保有者でなくなつた日» :
     («措置を講じた会社» : Ref «民法».«人») → («当該銀行» : Ref «民法».«人») → Option Date
-attribute [provision "52_34/1", term "法令" en "laws and regulations (has violated them)"] «銀行法».«第五十二条の三十四の事実».«第五十二条の三十四_法令に違反した»
+attribute [provision "52_34/1", term "法令" context "法令、定款" en "laws and regulations (has violated them)"] «銀行法».«第五十二条の三十四の事実».«第五十二条の三十四_法令に違反した»
 attribute [provision "52_34/1", term "定款" en "the articles of incorporation (has violated them)"] «銀行法».«第五十二条の三十四の事実».«第五十二条の三十四_定款に違反した»
 attribute [provision "52_34/1", term "法令に基づく内閣総理大臣の処分" en "a disposition of the Prime Minister based on laws and regulations (has violated it)"] «銀行法».«第五十二条の三十四の事実».«第五十二条の三十四_法令に基づく内閣総理大臣の処分に違反した»
 attribute [provision "52_34/1", term "公益を害する行為をした" en "has committed an act harmful to the public interest"] «銀行法».«第五十二条の三十四の事実».«第五十二条の三十四_公益を害する行為をした»
@@ -270,7 +270,7 @@ instance (w : «第五十二条の三十四の事実») (p : Ref «民法».«�
 
 /-- 第一項: 処分をする行政機関（第五十九条により、その権限を処分の相手方（業務の停止の命令は子会社である銀行、
 その他は当該銀行持株会社）について行う行政機関）。 -/
-@[provision "52_34/1", term "内閣総理大臣" en "the Prime Minister (the organ exercising the power under Article 59)"]
+@[provision "52_34/1", term "内閣総理大臣" context "内閣総理大臣は、銀行持株会社が" en "the Prime Minister (the organ exercising the power under Article 59)"]
 def «第五十二条の三十四第一項の処分をする行政機関» (w : «第五十二条の三十四の事実»)
     («銀行持株会社» : Ref «民法».«人») (d : «第五十二条の三十四第一項の処分») : Ref «国家行政組織法».«行政機関» :=
   match d with
@@ -547,7 +547,7 @@ instance (d : Date) (v : «持株会社の事実») (w : «第五十二条の三
   unfold «第五十二条の三十四第四項により業務の停止を命ずることができる»; infer_instance
 
 /-- 第四項: 業務の停止を命ずる行政機関（第五十九条により、命令の権限を当該銀行について行う行政機関）。 -/
-@[provision "52_34/4", term "内閣総理大臣" en "the Prime Minister (the organ exercising the power under Article 59)"]
+@[provision "52_34/4", term "内閣総理大臣" context "内閣総理大臣は、銀行を子会社とする" en "the Prime Minister (the organ exercising the power under Article 59)"]
 def «第五十二条の三十四第四項の業務の停止を命ずる行政機関» (w : «第五十二条の三十四の事実»)
     («子会社である銀行» : Ref «民法».«人») : Ref «国家行政組織法».«行政機関» :=
   «権限を行う行政機関» w.«to権限の委任の事実» «第五十二条の三十四第四項の業務の停止の命令の権限» «子会社である銀行»

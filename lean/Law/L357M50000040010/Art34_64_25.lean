@@ -42,7 +42,6 @@ import Law.L356AC0000000059.Art52_61_24
 * 法第五十二条の六十一の二十四の委任事項 `«銀行法».«第五十二条の六十一の二十四第一項の情報»` に答える（`defines`）。
 -/
 
--- lint: allow reference 34_64_25/1/2 「第一条の三の三に定める行為を除く」は法第五十二条の六十一の十の «第五十二条の六十一の十第一項の義務が生ずる» が法第二条の «除外行為»（委任事項）で判断しており、第一条の三の三の «第一条の三の三_内閣府令で定める行為» が `defines «銀行法».«除外行為»` でこれに答える。本条から同条の定義を直接呼ぶと除外行為を二度問うことになる。
 
 open Horei «銀行法»
 
@@ -73,7 +72,7 @@ structure «第三十四条の六十四の二十五の情報の事実» extends 
   /-- 第三号: その協会が、その情報を利用者の利益を保護するために必要と認めるか（判断に委ねられる。）。 -/
   «第三十四条の六十四の二十五_利用者の利益を保護するために協会が必要と認める» :
     («情報» : Ref «第五十二条の六十一の二十四_情報») → («認定電子決済等代行事業者協会» : Ref «民法».«人») → Bool
-attribute [provision "34_64_25/1/1", term "当該者" en "the person the information concerns"] «銀行法施行規則».«第三十四条の六十四の二十五の情報の事実».«第三十四条の六十四の二十五_情報に係る者»
+attribute [provision "34_64_25/1/1", term "当該者" en "the person the information concerns" context "当該者に関する情報"] «銀行法施行規則».«第三十四条の六十四の二十五の情報の事実».«第三十四条の六十四の二十五_情報に係る者»
 attribute [provision "34_64_25/1/1", term "当該者の氏名、住所及び電話番号（法人にあつては、商号又は名称、住所、電話番号及び代表者の氏名）その他の当該者に関する情報並びに当該者が行う電子決済等代行業に係る業務に関する情報" en "is the person's name, address and telephone number (for a juridical person, trade name or name, address, telephone number and representative's name) or other information on the person, or information on the business relating to electronic payment intermediary services the person conducts"] «銀行法施行規則».«第三十四条の六十四の二十五の情報の事実».«第三十四条の六十四の二十五_情報の内容»
 attribute [provision "34_64_25/1/1", term "法第五十二条の六十一の二の登録を受けないで電子決済等代行業を営んでいる者（法第五十二条の六十の八第三項の規定による届出をした電子決済等取扱業者及び金融サービスの提供及び利用環境の整備等に関する法律第十八条第三項の規定による届出をした金融サービス仲介業者である者を除く。）を知つた" en "has learned of a person conducting electronic payment intermediary services without the registration under Article 52-61-2 of the Act (excluding the notified persons)"] «銀行法施行規則».«第三十四条の六十四の二十五の情報の事実».«第三十四条の六十四の二十五_会員が当該者を知つた»
 attribute [provision "34_64_25/1/3", term "利用者の利益を保護するために認定電子決済等代行事業者協会が必要と認める" en "is considered necessary by the certified association to protect the interests of users"] «銀行法施行規則».«第三十四条の六十四の二十五の情報の事実».«第三十四条の六十四の二十五_利用者の利益を保護するために協会が必要と認める»
@@ -214,16 +213,19 @@ instance (w : «第三十四条の六十四の二十五の情報の事実») (a 
 /-! ## 第一項 柱書 -/
 
 /-- 第一項: 法第五十二条の六十一の二十四第一項に規定する内閣府令で定めるものは、次に掲げる情報（第一号から第三号
-までのいずれか）とする。 -/
+までのいずれか）とする。法の委任事項と同じく情報だけを受け、第一号・第二号の当該者を知つた会員と第三号の
+必要と認める認定電子決済等代行事業者協会はこの状況の人の中から探す。 -/
 @[provision "34_64_25/1", term "法第五十二条の六十一の二十四第一項に規定する内閣府令で定めるものは、次に掲げる情報とする" en "the information specified by Cabinet Office Order under Article 52-61-24(1) of the Act is the information listed below", defines «銀行法».«第五十二条の六十一の二十四第一項の情報»]
 def «第三十四条の六十四の二十五_内閣府令で定める情報» (w : «第三十四条の六十四の二十五の情報の事実»)
-    («認定電子決済等代行事業者協会» «会員» : Ref «民法».«人») («情報» : Ref «第五十二条の六十一の二十四_情報») : Prop :=
-  «第三十四条の六十四の二十五第一項第一号の情報» w «会員» «情報» ∨
-  «第三十四条の六十四の二十五第一項第二号の情報» w «会員» «情報» ∨
-  «第三十四条の六十四の二十五第一項第三号の情報» w «認定電子決済等代行事業者協会» «情報»
+    («情報» : Ref «第五十二条の六十一の二十四_情報») : Prop :=
+  (∃ «会員» ∈ w.«この状況の人»,
+    «第三十四条の六十四の二十五第一項第一号の情報» w «会員» «情報» ∨
+    «第三十四条の六十四の二十五第一項第二号の情報» w «会員» «情報») ∨
+  ∃ «認定電子決済等代行事業者協会» ∈ w.«この状況の人»,
+    «第三十四条の六十四の二十五第一項第三号の情報» w «認定電子決済等代行事業者協会» «情報»
 
-instance (w : «第三十四条の六十四の二十五の情報の事実») (a m : Ref «民法».«人»)
-    (i : Ref «第五十二条の六十一の二十四_情報») : Decidable («第三十四条の六十四の二十五_内閣府令で定める情報» w a m i) := by
+instance (w : «第三十四条の六十四の二十五の情報の事実»)
+    (i : Ref «第五十二条の六十一の二十四_情報») : Decidable («第三十四条の六十四の二十五_内閣府令で定める情報» w i) := by
   unfold «第三十四条の六十四の二十五_内閣府令で定める情報»; infer_instance
 
 end «銀行法施行規則»

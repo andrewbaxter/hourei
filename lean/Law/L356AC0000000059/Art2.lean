@@ -41,8 +41,6 @@ import Law.L129AC0000000089.Persons
 Source: e-Gov law 356AC0000000059, revision 356AC0000000059_20260812_508AC0000000064.
 -/
 
--- lint: allow reference 2/25 「第十一条の規定により営む業務」は入力 «第十条及び第十一条の規定により営む業務である» で問う。第十一条（Art11）は本条を取り込むので、本条から «第十一条により営むことができる» 等を呼ぶと取り込みが循環する。
--- lint: allow party 2/25 「当該銀行のために銀行代理業を営む者」は «銀行業務» が第十四項の «銀行代理業» と «代理又は媒介の本人» で判断している。提示された «第四条の二の二_当該銀行のために銀行代理業を営む者» は施行令第四条の二の二の定義であり、下位法令で本法から呼べない。
 
 open Horei
 
@@ -105,7 +103,7 @@ instance (w : «金銭の受入れの事実») (r : Ref «受け入れる金銭�
   unfold «定期積金等»; infer_instance
 
 /-- 第五項: 預金者（預金を預け入れた者）。 -/
-@[provision "2/5", term "預金者" en "depositor"]
+@[provision "2/5", term "預金者" context "預金者及び" en "depositor"]
 def «預金者» (w : «金銭の受入れの事実») («預け入れた者» : Ref «民法».«人») : Prop :=
   ∃ r ∈ w.«預け入れた金銭» «預け入れた者», «預金» w r
 
@@ -139,7 +137,7 @@ inductive «出資の種類» where
   /-- 持分。 -/
   | «持分»
   deriving Repr, DecidableEq
-attribute [provision "2/7", term "株式" en "shares"] «銀行法».«出資の種類».«株式»
+attribute [provision "2/7", term "株式" context "株式又は持分" en "shares"] «銀行法».«出資の種類».«株式»
 attribute [provision "2/7", term "持分" en "equity interests"] «銀行法».«出資の種類».«持分»
 
 /-- 第六項ほか: 人の別（個人、法人、外国法人）と、法人である者の形態及び議決権の数に関する事実。 -/
@@ -160,7 +158,7 @@ structure «人及び法人の事実» extends «民法».«人の事実» where
   /-- 第六項: 会社法第八百七十九条第三項（特別清算事件の管轄）の規定により議決権を有するものと
   みなされる株式についての議決権の数（株式会社である場合に限つて問う。）。 -/
   «特別清算事件の管轄に関し議決権を有するものとみなされる株式についての議決権の数» : Ref «民法».«人» → Nat
-attribute [provision "2/8", term "会社" en "is a company"] «銀行法».«人及び法人の事実».«会社である»
+attribute [provision "2/8", term "会社" context "とは、会社がその" en "is a company"] «銀行法».«人及び法人の事実».«会社である»
 attribute [provision "2/6", term "株式会社" en "is a stock company"] «銀行法».«人及び法人の事実».«株式会社である»
 attribute [provision "2/20", term "一般社団法人" en "is a general incorporated association"] «銀行法».«人及び法人の事実».«一般社団法人である»
 attribute [provision "2/6", term "総株主又は総出資者の議決権" en "voting rights of all shareholders or all investors"] «銀行法».«人及び法人の事実».«総株主又は総出資者の議決権の数»
@@ -168,11 +166,10 @@ attribute [provision "2/6", term "会社法（平成十七年法律第八十六�
 
 /-! ### 借用概念 -/
 
-/-- 会社（会社法第二条第一号の会社及び同条第二号の外国会社）。会社法が符号化されるまでは
-会社であるかを入力とする。 -/
-@[provision "2/8", term "会社" en "company" status "external"]
+/-- 会社（会社法第二条第一号の会社及び同条第二号の外国会社）。会社法が符号化されるまでは会社であるかを
+入力とする（会社が法人であることは会社法第三条の帰結であり、この法律の推論ではない）。 -/
+@[provision "2/8", term "会社" context "とは、会社がその" en "company" status "external"]
 def «会社» (w : «人及び法人の事実») (p : Ref «民法».«人») : Prop :=
-  «民法».«法人» (w.«人としての事実» p) ∧
   w.«会社である» p = true
 
 instance (w : «人及び法人の事実») (p : Ref «民法».«人») : Decidable («会社» w p) := by
@@ -194,10 +191,10 @@ def «株式会社» (w : «人及び法人の事実») (p : Ref «民法».«�
 instance (w : «人及び法人の事実») (p : Ref «民法».«人») : Decidable («株式会社» w p) := by
   unfold «株式会社»; infer_instance
 
-/-- 一般社団法人（一般社団法人及び一般財団法人に関する法律）。 -/
+/-- 一般社団法人（一般社団法人及び一般財団法人に関する法律）。同法が符号化されるまでは一般社団法人であるかを
+入力とする（国内の法人であることは同法の帰結であり、この法律の推論ではない）。 -/
 @[provision "2/20", term "一般社団法人" en "general incorporated association" status "external"]
 def «一般社団法人» (w : «人及び法人の事実») (p : Ref «民法».«人») : Prop :=
-  «民法».«法人» (w.«人としての事実» p) ∧ ¬ «民法».«外国法人» (w.«人としての事実» p) ∧
   w.«一般社団法人である» p = true
 
 instance (w : «人及び法人の事実») (p : Ref «民法».«人») : Decidable («一般社団法人» w p) := by
@@ -272,7 +269,7 @@ instance (w : «銀行の事実») (p : Ref «民法».«人») : Decidable («�
 /-! ## 第八項・第十一項 子会社・保有する議決権 -/
 
 /-- 第六項・第八項・第十項・第十一項: 一の保有者が一の発行者について保有する議決権の一口。 -/
-@[provision "2/11", term "議決権" en "voting rights held", entity]
+@[provision "2/11", term "議決権" context "保有する議決権には" en "voting rights held", entity]
 structure «議決権の保有» where
   deriving Repr, DecidableEq
 
@@ -401,7 +398,7 @@ def «保有する議決権の数» (w : «子会社の事実») («議決権の
   «保有する議決権の数の合計» w [«議決権の保有者»] c
 
 /-- 第八項: 「保有者たち」が、会社 c の総株主等の議決権の百分の五十を超える議決権を保有する。 -/
-@[provision "2/8", term "総株主等の議決権の百分の五十を超える議決権を保有する"
+@[provision "2/8", term "総株主等の議決権の百分の五十を超える議決権を保有する" context "会社がその総株主等の議決権の百分の五十を超える議決権を保有する他の会社をいう"
     en "holding more than fifty percent of the voting rights"]
 def «過半数の議決権を保有する» (w : «子会社の事実») («保有者たち» : List (Ref «民法».«人»))
     (c : Ref «民法».«人») : Prop :=
@@ -412,7 +409,7 @@ instance (w : «子会社の事実») (hs : List (Ref «民法».«人»)) (c : 
   unfold «過半数の議決権を保有する»; infer_instance
 
 /-- 第八項: 「他の会社」（当該会社以外の会社）である。 -/
-@[provision "2/8", term "他の会社" en "another company"]
+@[provision "2/8", term "他の会社" context "他の会社をいう" en "another company"]
 def «第二条第八項_他の会社» (w : «人及び法人の事実») («当該会社» «他の会社» : Ref «民法».«人») : Prop :=
   «他の会社» ≠ «当該会社» ∧ «会社» w «他の会社»
 
@@ -915,10 +912,8 @@ structure «電子決済等代行業の事実» extends «人及び法人の事�
   /-- 第二十一項: その者が営業として行う行為（すべてを挙げる。）。 -/
   «営む行為» : Ref «民法».«人» → List (Ref «行為»)
   /-- 第一号・第二号: 銀行に預金又は定期積金等の口座を開設している預金者等の委託（二以上の段階にわたる委託を
-  含む。）を受けているか。 -/
-  «預金者等の委託を受けた» : Ref «行為» → Bool
-  /-- 第一号・第二号: 委託をした預金者等の別（委託を受けている場合に限つて問う。）。 -/
-  «委託をした者の別» : Ref «行為» → «委託者»
+  含む。）を受けているか、受けているときは委託をした預金者等の別（受けていなければ none）。 -/
+  «委託をした者の別» : Ref «行為» → Option «委託者»
   /-- 第一号・第二号: 電子情報処理組織を使用する方法によるか。 -/
   «電子情報処理組織を使用する» : Ref «行為» → Bool
   /-- 第一号: 口座に係る資金を移動させる為替取引を行うことの銀行に対する指図（内容のみを含む。）の伝達を受け、
@@ -939,7 +934,7 @@ structure «電子決済等代行業の事実» extends «人及び法人の事�
   /-- 第二十三項: その者が第五十二条の六十一の十九の規定による認定を受けているか。 -/
   «第五十二条の六十一の十九の認定を受けている» : Ref «民法».«人» → Bool
 attribute [provision "2/21", term "電子決済等代行業" en "acts conducted in the course of business"] «銀行法».«電子決済等代行業の事実».«営む行為»
-attribute [provision "2/21/2", term "委託（二以上の段階にわたる委託を含む。）を受け" en "entrusted (including through two or more stages)"] «銀行法».«電子決済等代行業の事実».«預金者等の委託を受けた»
+attribute [provision "2/21/2", term "委託（二以上の段階にわたる委託を含む。）を受け" en "entrusted (including through two or more stages) by the depositor, etc. of that kind"] «銀行法».«電子決済等代行業の事実».«委託をした者の別»
 attribute [provision "2/21/1", term "電子情報処理組織を使用する" en "uses an electronic data processing system"] «銀行法».«電子決済等代行業の事実».«電子情報処理組織を使用する»
 attribute [provision "2/21/1", term "これを当該銀行に対して伝達する" en "relays it to the bank"] «銀行法».«電子決済等代行業の事実».«為替取引の指図の伝達を受け銀行に伝達する»
 attribute [provision "2/21/1", term "当該指図の内容のみの伝達" en "relay of the content of the instruction only"] «銀行法».«電子決済等代行業の事実».«指図の内容のみの伝達である»
@@ -952,7 +947,7 @@ attribute [provision "2/21", term "利用者の保護に欠けるおそれが少
 /-- 第一号: 銀行に預金の口座を開設している預金者の委託を受けている。 -/
 @[provision "2/21/1", term "銀行に預金の口座を開設している預金者の委託（二以上の段階にわたる委託を含む。）を受け" en "entrusted (including through two or more stages) by a depositor holding a deposit account at a bank"]
 def «預金者の委託を受けている» (w : «電子決済等代行業の事実») (x : Ref «行為») : Prop :=
-  w.«預金者等の委託を受けた» x = true ∧ w.«委託をした者の別» x = .«預金者»
+  w.«委託をした者の別» x = some .«預金者»
 
 instance (w : «電子決済等代行業の事実») (x : Ref «行為») : Decidable («預金者の委託を受けている» w x) := by
   unfold «預金者の委託を受けている»; infer_instance
@@ -960,7 +955,7 @@ instance (w : «電子決済等代行業の事実») (x : Ref «行為») : Deci
 /-- 第二号: 銀行に預金又は定期積金等の口座を開設している預金者等の委託を受けている。 -/
 @[provision "2/21/2", term "銀行に預金又は定期積金等の口座を開設している預金者等の委託（二以上の段階にわたる委託を含む。）を受け" en "entrusted (including through two or more stages) by a depositor, etc. holding a deposit or installment savings, etc. account at a bank"]
 def «預金者等の委託を受けている» (w : «電子決済等代行業の事実») (x : Ref «行為») : Prop :=
-  w.«預金者等の委託を受けた» x = true
+  (w.«委託をした者の別» x).isSome
 
 instance (w : «電子決済等代行業の事実») (x : Ref «行為») : Decidable («預金者等の委託を受けている» w x) := by
   unfold «預金者等の委託を受けている»; infer_instance
@@ -1034,7 +1029,7 @@ instance (w : «電子決済等代行業の事実») (p : Ref «民法».«人»
 /-! ## 第二十五項〜第二十七項 銀行業務・電子決済等取扱業務・銀行業務等 -/
 
 /-- 第二十五項〜第二十七項: ある者が営む一の業務。 -/
-@[provision "2/25", term "業務" en "business", entity]
+@[provision "2/25", term "業務" context "営む業務並びに担保付" en "business", entity]
 structure «業務» where
   deriving Repr, DecidableEq
 
@@ -1055,12 +1050,12 @@ structure «銀行業務等の事実» extends «銀行代理業の事実», «�
   «業務に係る銀行代理行為» : Ref «業務» → Ref «銀行代理行為»
   /-- 第十七項各号に掲げる行為に係る業務である場合に、その業務に係る行為（その場合に限つて問う。）。 -/
   «業務に係る電子決済等取扱行為» : Ref «業務» → Ref «電子決済等取扱行為»
-attribute [provision "2/25", term "営む業務" en "person conducting the business"] «銀行法».«銀行業務等の事実».«業務を営む者»
+attribute [provision "2/25", term "営む業務" context "営む業務並びに担保付" en "person conducting the business"] «銀行法».«銀行業務等の事実».«業務を営む者»
 attribute [provision "2/25", term "第十条及び第十一条の規定により営む業務" en "is business conducted under Articles 10 and 11"] «銀行法».«銀行業務等の事実».«第十条及び第十一条の規定により営む業務である»
 attribute [provision "2/25", term "担保付社債信託法（明治三十八年法律第五十二号）その他の法律により営む業務" en "is business conducted under the Secured Bonds Trust Act and other laws"] «銀行法».«銀行業務等の事実».«担保付社債信託法その他の法律により営む業務である»
 attribute [provision "2/25", term "銀行代理業を営む者が営む銀行代理業" en "is bank agency services conducted by a bank agent"] «銀行法».«銀行業務等の事実».«銀行代理業の業務である»
 attribute [provision "2/26", term "第十七項各号に掲げる行為に係る業務" en "is business relating to the acts listed in the items of paragraph (17)"] «銀行法».«銀行業務等の事実».«第十七項各号に掲げる行為に係る業務である»
-attribute [provision "2/25", term "銀行代理業" en "act of bank agency to which the business relates"] «銀行法».«銀行業務等の事実».«業務に係る銀行代理行為»
+attribute [provision "2/25", term "銀行代理業" context "営む銀行代理業をいう" en "act of bank agency to which the business relates"] «銀行法».«銀行業務等の事実».«業務に係る銀行代理行為»
 attribute [provision "2/26", term "第十七項各号に掲げる行為" en "act under paragraph (17) to which the business relates"] «銀行法».«銀行業務等の事実».«業務に係る電子決済等取扱行為»
 
 /-- 第二十五項: 「銀行業務」とは、銀行が第十条及び第十一条の規定により営む業務並びに担保付社債信託法
@@ -1114,7 +1109,7 @@ structure «苦情又は紛争» where
   deriving Repr, DecidableEq
 
 /-- 第二十八項〜第三十一項: 一の手続。 -/
-@[provision "2/28", term "手続" en "procedure", entity]
+@[provision "2/28", term "手続" context "処理する手続をいう" en "procedure", entity]
 structure «苦情処理等の手続» where
   deriving Repr, DecidableEq
 

@@ -51,7 +51,6 @@ import Law.L357M50000040010.Art7
   （`«第五十二条の十九第二項の業務の運営を妨げるおそれがある»`）の否定とする（参照版は別の入力を置いていた。）。
 -/
 
--- lint: allow party 34_14/1/4 「銀行持株会社又はその子会社と当該他の会社との取引その他の関係」は添付書面に記載する内容を示す語であり、本号はある者が銀行持株会社又はその子会社であるかを判断しない。申請者が銀行持株会社の常務に従事する取締役等であることは «第三十四条の十四第一項の提出義務» が判断する。«銀行持株会社又はその子会社による» は第三十四条の十七の子会社化の事由についての定義で、本号には当てはまらない。
 
 open Horei «銀行法» «銀行法施行令»
 
@@ -127,9 +126,10 @@ structure «第三十四条の十四の事実» extends «第十六条の四_第
   /-- 第一項: その認可申請書に添付した書面。 -/
   «第三十四条の十四_認可申請書に添付した書面» :
     Ref «施行規則第三十四条の十四の認可申請書» → List «第三十四条の十四_添付書面»
-  /-- 第三項: その認可申請書等（認可申請書及びこれに添付すべき書面）を作成した方式。 -/
-  «第三十四条の十四_認可申請書等を作成した方式» :
-    Ref «施行規則第三十四条の十四の認可申請書» → «第二十条_作成の方式»
+  /-- 第三項: その認可申請書等（認可申請書及びこれに添付すべき書面）が、電子的方式、磁気的方式その他人の知覚によつては
+  認識することができない方式で作られる記録（法第二十条第三項）であるか（書面で作成したものは false。）。 -/
+  «第三十四条の十四_認可申請書等が人の知覚によつては認識することができない方式で作られる記録である» :
+    Ref «施行規則第三十四条の十四の認可申請書» → Bool
   /-- 第三項: その認可申請書等の記録が、電子計算機による情報処理の用に供されるものとして内閣府令で定めるもの（法第二十条
   第三項の電磁的記録の定義）であるか（委任事項。電子的方式等で作られる記録である場合に限つて問う。）。 -/
   «第三十四条の十四_認可申請書等が電子計算機による情報処理の用に供されるものとして内閣府令で定めるものである» : Ref «施行規則第三十四条の十四の認可申請書» → Bool
@@ -143,7 +143,7 @@ attribute [provision "34_14/1", term "認可申請書" en "application for autho
 attribute [provision "34_14/1", term "金融庁長官等に提出" en "authority to which the application was submitted"] «銀行法施行規則».«第三十四条の十四の事実».«第三十四条の十四_認可申請書を提出した先»
 attribute [provision "34_14/1", term "当該銀行持株会社を経由して金融庁長官等に提出" en "submitted via the bank holding company to the Commissioner of the Financial Services Agency, etc."] «銀行法施行規則».«第三十四条の十四の事実».«第三十四条の十四_当該銀行持株会社を経由して提出した»
 attribute [provision "34_14/1", term "認可申請書に次に掲げる書面を添付し" en "documents attached to the application"] «銀行法施行規則».«第三十四条の十四の事実».«第三十四条の十四_認可申請書に添付した書面»
-attribute [provision "34_14/3", term "当該認可申請書等が電磁的記録で作成されている" en "form in which the application documents were prepared (electromagnetic record or not)"] «銀行法施行規則».«第三十四条の十四の事実».«第三十四条の十四_認可申請書等を作成した方式»attribute [provision "34_14/3", term "電磁的記録" en "electronic or magnetic record (whether the record is one specified by Cabinet Office Order under Article 20(3) of the Act)" status "delegated"] «銀行法施行規則».«第三十四条の十四の事実».«第三十四条の十四_認可申請書等が電子計算機による情報処理の用に供されるものとして内閣府令で定めるものである»
+attribute [provision "34_14/3", term "当該認可申請書等が電磁的記録で作成されている" en "form in which the application documents were prepared (electromagnetic record or not)"] «銀行法施行規則».«第三十四条の十四の事実».«第三十四条の十四_認可申請書等が人の知覚によつては認識することができない方式で作られる記録である»attribute [provision "34_14/3", term "電磁的記録" en "electronic or magnetic record (whether the record is one specified by Cabinet Office Order under Article 20(3) of the Act)" status "delegated"] «銀行法施行規則».«第三十四条の十四の事実».«第三十四条の十四_認可申請書等が電子計算機による情報処理の用に供されるものとして内閣府令で定めるものである»
 
 attribute [provision "34_14/3", term "電磁的方法をもつて行う" en "the submission is made by electromagnetic means"] «銀行法施行規則».«第三十四条の十四の事実».«第三十四条の十四_認可申請書等の提出を電磁的方法をもつて行つた»
 attribute [provision "34_14/2", term "当該申請をした銀行持株会社の常務に従事する取締役が他の会社の常務に従事することにより当該銀行持株会社の子会社である銀行の業務の健全かつ適切な運営を妨げるおそれがないかどうかを審査する" actor "金融庁長官等" en "examined whether the concurrent position of the applicant director risks hindering the sound and appropriate operation of the subsidiary bank"] «銀行法施行規則».«第三十四条の十四の事実».«第三十四条の十四_業務の運営を妨げるおそれの有無を審査した»
@@ -244,7 +244,7 @@ def «第三十四条の十四第一項の提出義務» (w : «第三十四条�
 def «第三十四条の十四第三項_提出の方法が許される» (w : «第三十四条の十四の事実»)
     («認可申請書» : Ref «施行規則第三十四条の十四の認可申請書») : Prop :=
   w.«第三十四条の十四_認可申請書等の提出を電磁的方法をもつて行つた» «認可申請書» = true →
-    (w.«第三十四条の十四_認可申請書等を作成した方式» «認可申請書» = .«電子的方式等で作られる記録» ∧
+    (w.«第三十四条の十四_認可申請書等が人の知覚によつては認識することができない方式で作られる記録である» «認可申請書» = true ∧
       w.«第三十四条の十四_認可申請書等が電子計算機による情報処理の用に供されるものとして内閣府令で定めるものである» «認可申請書» = true)
 
 instance (w : «第三十四条の十四の事実») (a : Ref «施行規則第三十四条の十四の認可申請書») :

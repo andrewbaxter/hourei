@@ -38,10 +38,6 @@ import Law.L357M50000040010.Art1_3_3
 
 
 
--- lint: allow party 34_64_9/2 「銀行」は法第二条第二十一項各号（同号）の銀行（指図の伝達先・情報の取得元）を指す普通の語であり、挙げられた定義（第十六条の二第一項第一号に掲げる会社等）は別の規定の銀行の範囲を定めるもので当たらない。
--- lint: allow party 34_64_9/3/1 「銀行」は法第二条第二十一項各号（同号）の銀行（指図の伝達先・情報の取得元）を指す普通の語であり、挙げられた定義（第十六条の二第一項第一号に掲げる会社等）は別の規定の銀行の範囲を定めるもので当たらない。
--- lint: allow party 34_64_9/3/2 「銀行」は法第二条第二十一項各号（同号）の銀行（指図の伝達先・情報の取得元）を指す普通の語であり、挙げられた定義（第十六条の二第一項第一号に掲げる会社等）は別の規定の銀行の範囲を定めるもので当たらない。
--- lint: allow party 34_64_9/3 「次のいずれかに該当する者」は本項第一号・第二号に該当する者であり、«第三十四条の六十四の九第三項第一号»・«第三十四条の六十四の九第三項第二号» を呼んでいる。法第五十二条の六十一の五・第五十二条の六十二の欠格の定義は無関係。
 
 open Horei «銀行法»
 
@@ -112,7 +108,7 @@ attribute [provision "34_64_9/4/1", term "登録番号" en "registration number"
 attribute [provision "34_64_9/4/2", term "利用者が支払うべき手数料、報酬若しくは費用の金額若しくはその上限額又はこれらの計算方法" en "the amount or upper limit of the fees, remuneration or expenses payable by users, or the method of calculating them"] «銀行法施行規則».«第三十四条の六十四の九の事実».«第三十四条の六十四の九_手数料報酬又は費用の金額若しくは上限額又は計算方法を明らかにした»
 attribute [provision "34_64_9/4/3", term "その額" en "that amount"] «銀行法施行規則».«第三十四条の六十四の九の事実».«第三十四条の六十四の九_為替取引の額の上限の額を明らかにした»
 attribute [provision "34_64_9/4/4", term "契約期間及びその中途での解約時の取扱い（手数料、報酬又は費用の計算方法を含む。）" en "the contract period and the treatment upon cancellation during it (including the method of calculating fees, remuneration or expenses)"] «銀行法施行規則».«第三十四条の六十四の九の事実».«第三十四条の六十四の九_契約期間及び中途での解約時の取扱いを明らかにした»
-attribute [provision "34_64_9/4/5", term "その旨" en "that fact"] «銀行法施行規則».«第三十四条の六十四の九の事実».«第三十四条の六十四の九_識別符号等を取得して行う旨を明らかにした»
+attribute [provision "34_64_9/4/5", term "利用者から当該利用者に係る識別符号等を取得して法第二条第二十一項各号に掲げる行為（第一条の三の三に定める行為を除く。）を行う" en "made clear that it performs the acts listed in the items of Article 2(21) of the Act (excluding acts specified in Article 1-3-3) by acquiring the identification codes etc. of the user from the user"] «銀行法施行規則».«第三十四条の六十四の九の事実».«第三十四条の六十四の九_識別符号等を取得して行う旨を明らかにした»
 attribute [provision "34_64_9/4/6", term "その他当該電子決済等代行業者の行う電子決済等代行業に関し参考となると認められる事項" en "other matters deemed useful as reference concerning the electronic payment intermediary services performed by that intermediary"] «銀行法施行規則».«第三十四条の六十四の九の事実».«第三十四条の六十四の九_参考となると認められる事項を明らかにした»
 
 /-- 電子決済等代行業者（法第二条第二十二項）である。 -/
@@ -128,7 +124,7 @@ instance (w : «第三十四条の六十四の九の事実») (p : Ref «民法�
 
 /-- その実施において、その者が営む法第二条第二十一項各号に掲げる行為（第一条の三の三に定める行為を除く。）を
 行う。 -/
-@[provision "34_64_9/2", term "法第二条第二十一項各号に掲げる行為（第一条の三の三に定める行為を除く。）を行う"
+@[provision "34_64_9/2", term "法第二条第二十一項各号に掲げる行為（第一条の三の三に定める行為を除く。）を行う" context "法第二条第二十一項各号に掲げる行為（第一条の三の三に定める行為を除く。）を行うときは"
     en "performs an act listed in the items of Article 2(21) of the Act (excluding acts specified in Article 1-3-3)"]
 def «第三十四条の六十四の九_法第二条第二十一項各号に掲げる行為を行う» (w : «第三十四条の六十四の九の事実»)
     («電子決済等代行業者» : Ref «民法».«人») (e : Ref «利用者に対する行為の実施») : Prop :=

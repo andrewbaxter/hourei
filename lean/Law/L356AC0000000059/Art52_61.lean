@@ -1,4 +1,5 @@
 import Horei
+import Law.L129AC0000000089.Art141
 import Law.L356AC0000000059.Art2
 import Law.L129AC0000000089.Persons
 import Law.L322AC0000000005.Organs
@@ -35,14 +36,19 @@ applicant as a `Ref «民法».«人»` and call `«民法».«法人»` etc. on
   （登録を受けているかの事実を含む。）とその者。
 * 第五十二条の六十一の三: 申請の事実は人ごとの事実（登録を受けようとするか、登録申請書と添付書類、提出したか）
   とし、申請者の別は民法の `«人の事実»` で問う（参照符号化は申請の記録が `«民法».«人»` を値として持つていた。）。
-  登録申請書と添付書類（`«登録申請書»`）は他の人を含まない記録として申請者に結び付ける（施行規則が
-  その欄を `defines` で定める。）。
+  登録申請書と添付書類（`«登録申請書»`）は他の人を含まない記録として申請者に結び付ける。第一項第四号・
+  第二項第四号の内閣府令で定める事項・書類（委任事項）は、申請者（`Ref «民法».«人»`）についての状況の事実
+  （`«第五十二条の六十一の三_内閣府令で定める事項を記載した»` 等）として問い、施行規則第三十四条の六十四の二・
+  第三十四条の六十四の四が `defines` で定める（登録申請書の値には持たない。）。
 * `«個人である申請者の事実»` の `«本人»`（本人の `«自然人»` の写し）を除いた。本人の自然人としての事実は
   `«自然人としての事実»` で問う。参照符号化の `lint: allow embedded-person 52_61_5/1` は不要になつた。
   この構造を受け取る施行令第十六条の十三、施行規則第三十四条の六十四の二・第三十四条の六十四の四・
   第三十四条の六十四の六の二・第三十八条の四・別表第四及び法第五十二条の六十一の三十は、その移行で
   この構造を人の事実として受け取る。
-* `«登録の申請に関する事実»` は人の別を自ら問わず、民法の `«人の事実»` を拡張する。
+* `«登録の申請に関する事実»` は人の別を自ら問わず、民法の `«人の事実»` を拡張する。第二号ロ（１）・第三号ロの
+  「内閣府令で定める者」（委任事項）は役員・個人である申請者（`Ref «民法».«人»`）についての状況の事実として
+  問い、施行規則第三十四条の六十四の六の二が `defines` で定める（`«自然人»`・`«個人である申請者の事実»` の値には
+  持たない。）。
 
 Source: e-Gov law 356AC0000000059, revision 356AC0000000059_20260812_508AC0000000064.
 -/
@@ -54,8 +60,6 @@ namespace «銀行法»
 
 instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律" "銀行法"
 
--- lint: allow party 52_61_3/1/2 第二号の「代表者」は「日本における代表者を含む」という役員の範囲の括弧書の中にあるだけで、本号が地位を判断する者ではない。«代表者»（銀行法施行規則第三十四条の七十二第一項第四号の代表者の関係）は別の規定の関係で当てはまらない。
--- lint: allow reference 52_61_5/1/1/3/4 （４）は協同組合による金融事業に関する法律第六条の五の十第一項において準用する第五十二条の六十一の十七第二項による同法の登録の取消しを受けたかを問うだけで、取消しの要件（«第二項の電子決済等代行業者の登録の取消し» 等）は受けた処分の判断に用いない（同法は未符号化）。（１）から（３）までと同じ扱い。
 
 /-! ## 第五十二条の六十一（外国法人に対するこの法律の規定の適用に当たつての技術的読替え等） -/
 
@@ -123,7 +127,6 @@ instance (w : «電子決済等代行業の事実») (p : Ref «民法».«人»
 
 /-! ## 第五十二条の六十一の三（登録の申請） -/
 
--- lint: allow reference 52_61_3/2/1 第二項第一号は誓約する書面（文書）を添付したかを問うだけで、第五十二条の六十一の五第一項各号に該当するかの判断は書面の内容であり、添付の義務はその判断によらない。
 
 /-- 登録申請書及び添付書類に関する事実。申請者が法人であるかどうかは申請者（`«民法».«人»`）の事実であり、ここには持たない。 -/
 @[provision "52_61_3/1", term "登録申請書" en "application for registration"]
@@ -134,25 +137,41 @@ structure «登録申請書» where
   «役員の氏名を記載» : Bool
   /-- 第一項第三号: 電子決済等代行業を営む営業所又は事務所の名称及び所在地の記載。 -/
   «営業所又は事務所の名称及び所在地を記載» : Bool
-  /-- 第一項第四号: その他内閣府令で定める事項の記載（委任事項）。 -/
-  «内閣府令で定める事項を記載» : Bool
   /-- 第二項第一号: 第五十二条の六十一の五第一項各号（第一号ロを除く。）のいずれにも該当しないことを誓約する書面の添付。 -/
   «欠格事由非該当の誓約書を添付» : Bool
   /-- 第二項第二号: 法人であるときは、定款及び登記事項証明書（これらに準ずるものを含む。）の添付。 -/
   «定款及び登記事項証明書を添付» : Bool
   /-- 第二項第三号: 業務の内容及び方法として内閣府令で定めるものを記載した書類の添付（委任事項）。 -/
   «業務の内容及び方法を記載した書類を添付» : Bool
-  /-- 第二項第四号: その他内閣府令で定める書類の添付（委任事項）。 -/
-  «内閣府令で定める書類を添付» : Bool
   deriving Repr, DecidableEq
 attribute [provision "52_61_3/1/1", term "商号、名称又は氏名" en "trade name, name or full name (whether stated)"] «銀行法».«登録申請書».«商号名称又は氏名を記載»
 attribute [provision "52_61_3/1/2", term "その役員（外国法人にあつては、外国の法令上これと同様に取り扱われている者及び日本における代表者を含む。以下この章において同じ。）の氏名" en "names of its officers (whether stated)"] «銀行法».«登録申請書».«役員の氏名を記載»
 attribute [provision "52_61_3/1/3", term "電子決済等代行業を営む営業所又は事務所の名称及び所在地" en "name and location of the business office or office where it conducts electronic payment intermediate service (whether stated)"] «銀行法».«登録申請書».«営業所又は事務所の名称及び所在地を記載»
-attribute [provision "52_61_3/1/4", term "その他内閣府令で定める事項" en "other matters specified by Cabinet Office Ordinance (whether stated)"] «銀行法».«登録申請書».«内閣府令で定める事項を記載»
 attribute [provision "52_61_3/2/1", term "第五十二条の六十一の五第一項各号（第一号ロを除く。）のいずれにも該当しないことを誓約する書面" en "written pledge that the applicant falls under none of the items of Article 52-61-5(1) (excluding item (i)(b)) (whether attached)"] «銀行法».«登録申請書».«欠格事由非該当の誓約書を添付»
 attribute [provision "52_61_3/2/2", term "定款及び登記事項証明書（これらに準ずるものを含む。）" en "articles of incorporation and certificate of registered matters, including equivalents (whether attached)"] «銀行法».«登録申請書».«定款及び登記事項証明書を添付»
 attribute [provision "52_61_3/2/3", term "電子決済等代行業の業務の内容及び方法として内閣府令で定めるものを記載した書類" en "document stating what Cabinet Office Ordinance specifies as the content and methods of the business (whether attached)"] «銀行法».«登録申請書».«業務の内容及び方法を記載した書類を添付»
-attribute [provision "52_61_3/2/4", term "その他内閣府令で定める書類" en "other documents specified by Cabinet Office Ordinance (whether attached)"] «銀行法».«登録申請書».«内閣府令で定める書類を添付»
+
+/-- 第五十二条の六十一の三: 登録申請者による登録申請書の提出と書類の添付に関する事実（人ごと）。申請者の別
+（個人、法人、外国法人）は民法の `«人の事実»` で問う。第一項第四号・第二項第四号の内閣府令で定める事項・書類
+（委任事項）は登録申請者についての事実としてここで問う（施行規則第三十四条の六十四の二・第三十四条の六十四の四が
+`defines` で定める。）。 -/
+@[provision "52_61_3", situation]
+structure «第五十二条の六十一の三の登録申請の事実» extends «民法».«人の事実» where
+  /-- その者が前条の登録を受けようとする者であるか。 -/
+  «第五十二条の六十一の三_登録を受けようとする» : Ref «民法».«人» → Bool
+  /-- その者の登録申請書及び添付書類（記載・添付の事実。他の人を含まない。）。 -/
+  «第五十二条の六十一の三_登録申請書と添付書類» : Ref «民法».«人» → «登録申請書»
+  /-- 第一項第四号: その者の登録申請書にその他内閣府令で定める事項を記載したか（委任事項）。 -/
+  «第五十二条の六十一の三_内閣府令で定める事項を記載した» : Ref «民法».«人» → Bool
+  /-- 第二項第四号: その者の登録申請書にその他内閣府令で定める書類を添付したか（委任事項）。 -/
+  «第五十二条の六十一の三_内閣府令で定める書類を添付した» : Ref «民法».«人» → Bool
+  /-- その者が登録申請書を内閣総理大臣に提出したか。 -/
+  «第五十二条の六十一の三_登録申請書を内閣総理大臣に提出した» : Ref «民法».«人» → Bool
+attribute [provision "52_61_3/1", term "前条の登録を受けようとする者" en "person seeking the registration under the preceding Article (whether so)"] «銀行法».«第五十二条の六十一の三の登録申請の事実».«第五十二条の六十一の三_登録を受けようとする»
+attribute [provision "52_61_3/1", term "登録申請書" en "the application for registration (with its attached documents)"] «銀行法».«第五十二条の六十一の三の登録申請の事実».«第五十二条の六十一の三_登録申請書と添付書類»
+attribute [provision "52_61_3/1", term "登録申請書を内閣総理大臣に提出し" en "submit the application for registration to the Prime Minister (whether submitted)"] «銀行法».«第五十二条の六十一の三の登録申請の事実».«第五十二条の六十一の三_登録申請書を内閣総理大臣に提出した»
+attribute [provision "52_61_3/1/4", term "その他内閣府令で定める事項" en "other matters specified by Cabinet Office Ordinance (whether stated by the applicant)"] «銀行法».«第五十二条の六十一の三の登録申請の事実».«第五十二条の六十一の三_内閣府令で定める事項を記載した»
+attribute [provision "52_61_3/2/4", term "その他内閣府令で定める書類" en "other documents specified by Cabinet Office Ordinance (whether attached by the applicant)"] «銀行法».«第五十二条の六十一の三の登録申請の事実».«第五十二条の六十一の三_内閣府令で定める書類を添付した»
 
 /-- 第一項第一号: 登録申請書に商号、名称又は氏名を記載している。 -/
 @[provision "52_61_3/1/1", term "商号、名称又は氏名"
@@ -184,10 +203,12 @@ instance (a : «登録申請書») : Decidable («第三号_営業所又は事�
 /-- 第一項第四号: その他内閣府令で定める事項を記載している（委任事項）。 -/
 @[provision "52_61_3/1/4", term "その他内閣府令で定める事項"
     en "other matters specified by Cabinet Office Ordinance" status "delegated"]
-def «第四号_内閣府令で定める事項を記載している» (a : «登録申請書») : Prop :=
-  a.«内閣府令で定める事項を記載» = true
+def «第四号_内閣府令で定める事項を記載している» (w : «第五十二条の六十一の三の登録申請の事実»)
+    («登録申請者» : Ref «民法».«人») : Prop :=
+  w.«第五十二条の六十一の三_内閣府令で定める事項を記載した» «登録申請者» = true
 
-instance (a : «登録申請書») : Decidable («第四号_内閣府令で定める事項を記載している» a) := by
+instance (w : «第五十二条の六十一の三の登録申請の事実») (p : Ref «民法».«人») :
+    Decidable («第四号_内閣府令で定める事項を記載している» w p) := by
   unfold «第四号_内閣府令で定める事項を記載している»; infer_instance
 
 /-- 第二項第一号: 第五十二条の六十一の五第一項各号（第一号ロを除く。）のいずれにも該当しないことを誓約する書面を添付している。 -/
@@ -230,49 +251,44 @@ instance (a : «登録申請書») : Decidable («第二項第三号_業務の�
 /-- 第二項第四号: その他内閣府令で定める書類を添付している（委任事項）。 -/
 @[provision "52_61_3/2/4", term "その他内閣府令で定める書類"
     en "other documents specified by Cabinet Office Ordinance" status "delegated"]
-def «第二項第四号_内閣府令で定める書類を添付している» (a : «登録申請書») : Prop :=
-  a.«内閣府令で定める書類を添付» = true
+def «第二項第四号_内閣府令で定める書類を添付している» (w : «第五十二条の六十一の三の登録申請の事実»)
+    («登録申請者» : Ref «民法».«人») : Prop :=
+  w.«第五十二条の六十一の三_内閣府令で定める書類を添付した» «登録申請者» = true
 
-instance (a : «登録申請書») : Decidable («第二項第四号_内閣府令で定める書類を添付している» a) := by
+instance (w : «第五十二条の六十一の三の登録申請の事実») (p : Ref «民法».«人») :
+    Decidable («第二項第四号_内閣府令で定める書類を添付している» w p) := by
   unfold «第二項第四号_内閣府令で定める書類を添付している»; infer_instance
 
-/-- 第五十二条の六十一の三第一項: 次に掲げる事項がすべて記載されている。 -/
+/-- 第五十二条の六十一の三第一項: 次に掲げる事項がすべて記載されている（登録申請者の登録申請書について）。 -/
 @[provision "52_61_3/1", term "次に掲げる事項"
     en "the matters listed below"]
-def «登録申請書の記載事項を満たす» (p : «民法».«人») (a : «登録申請書») : Prop :=
-  «第一号_商号名称又は氏名を記載している» a ∧
-  «第二号_役員の氏名を記載している» p a ∧
-  «第三号_営業所又は事務所の名称及び所在地を記載している» a ∧
-  «第四号_内閣府令で定める事項を記載している» a
+def «登録申請書の記載事項を満たす» (w : «第五十二条の六十一の三の登録申請の事実»)
+    («登録申請者» : Ref «民法».«人») : Prop :=
+  «第一号_商号名称又は氏名を記載している» (w.«第五十二条の六十一の三_登録申請書と添付書類» «登録申請者») ∧
+  «第二号_役員の氏名を記載している» (w.«人としての事実» «登録申請者»)
+    (w.«第五十二条の六十一の三_登録申請書と添付書類» «登録申請者») ∧
+  «第三号_営業所又は事務所の名称及び所在地を記載している» (w.«第五十二条の六十一の三_登録申請書と添付書類» «登録申請者») ∧
+  «第四号_内閣府令で定める事項を記載している» w «登録申請者»
 
-instance (p : «民法».«人») (a : «登録申請書») : Decidable («登録申請書の記載事項を満たす» p a) := by
+instance (w : «第五十二条の六十一の三の登録申請の事実») (p : Ref «民法».«人») :
+    Decidable («登録申請書の記載事項を満たす» w p) := by
   unfold «登録申請書の記載事項を満たす»; infer_instance
 
-/-- 第五十二条の六十一の三第二項: 次に掲げる書類がすべて添付されている。 -/
+/-- 第五十二条の六十一の三第二項: 次に掲げる書類がすべて添付されている（登録申請者の登録申請書について）。 -/
 @[provision "52_61_3/2", term "次に掲げる書類"
     en "the documents listed below"]
-def «添付書類を満たす» (p : «民法».«人») (a : «登録申請書») : Prop :=
-  «第二項第一号_誓約する書面を添付している» a ∧
-  «第二項第二号_法人であるときは定款及び登記事項証明書を添付している» p a ∧
-  «第二項第三号_業務の内容及び方法を記載した書類を添付している» a ∧
-  «第二項第四号_内閣府令で定める書類を添付している» a
+def «添付書類を満たす» (w : «第五十二条の六十一の三の登録申請の事実»)
+    («登録申請者» : Ref «民法».«人») : Prop :=
+  «第二項第一号_誓約する書面を添付している» (w.«第五十二条の六十一の三_登録申請書と添付書類» «登録申請者») ∧
+  «第二項第二号_法人であるときは定款及び登記事項証明書を添付している» (w.«人としての事実» «登録申請者»)
+    (w.«第五十二条の六十一の三_登録申請書と添付書類» «登録申請者») ∧
+  «第二項第三号_業務の内容及び方法を記載した書類を添付している» (w.«第五十二条の六十一の三_登録申請書と添付書類» «登録申請者») ∧
+  «第二項第四号_内閣府令で定める書類を添付している» w «登録申請者»
 
-instance (p : «民法».«人») (a : «登録申請書») : Decidable («添付書類を満たす» p a) := by
+instance (w : «第五十二条の六十一の三の登録申請の事実») (p : Ref «民法».«人») :
+    Decidable («添付書類を満たす» w p) := by
   unfold «添付書類を満たす»; infer_instance
 
-/-- 第五十二条の六十一の三: 登録申請者による登録申請書の提出と書類の添付に関する事実（人ごと）。申請者の別
-（個人、法人、外国法人）は民法の `«人の事実»` で問う。 -/
-@[provision "52_61_3/1", situation]
-structure «第五十二条の六十一の三の登録申請の事実» extends «民法».«人の事実» where
-  /-- その者が前条の登録を受けようとする者であるか。 -/
-  «第五十二条の六十一の三_登録を受けようとする» : Ref «民法».«人» → Bool
-  /-- その者の登録申請書及び添付書類（記載・添付の事実。他の人を含まない。）。 -/
-  «第五十二条の六十一の三_登録申請書と添付書類» : Ref «民法».«人» → «登録申請書»
-  /-- その者が登録申請書を内閣総理大臣に提出したか。 -/
-  «第五十二条の六十一の三_登録申請書を内閣総理大臣に提出した» : Ref «民法».«人» → Bool
-attribute [provision "52_61_3/1", term "前条の登録を受けようとする者" en "person seeking the registration under the preceding Article (whether so)"] «銀行法».«第五十二条の六十一の三の登録申請の事実».«第五十二条の六十一の三_登録を受けようとする»
-attribute [provision "52_61_3/1", term "登録申請書" en "the application for registration (with its attached documents)"] «銀行法».«第五十二条の六十一の三の登録申請の事実».«第五十二条の六十一の三_登録申請書と添付書類»
-attribute [provision "52_61_3/1", term "登録申請書を内閣総理大臣に提出し" en "submit the application for registration to the Prime Minister (whether submitted)"] «銀行法».«第五十二条の六十一の三の登録申請の事実».«第五十二条の六十一の三_登録申請書を内閣総理大臣に提出した»
 
 /-- 第一項: 前条の登録を受けようとする者である。 -/
 @[provision "52_61_3/1", term "前条の登録を受けようとする者"
@@ -313,8 +329,7 @@ def «第五十二条の六十一の三第一項_登録申請書提出義務を�
     («登録を受けようとする者» : Ref «民法».«人») : Prop :=
   ∀ _d ∈ («第五十二条の六十一の三第一項_登録申請書提出義務» w «登録を受けようとする者»).toList,
     «第五十二条の六十一の三_提出した» w «登録を受けようとする者» ∧
-    «登録申請書の記載事項を満たす» (w.«人としての事実» «登録を受けようとする者»)
-      (w.«第五十二条の六十一の三_登録申請書と添付書類» «登録を受けようとする者»)
+    «登録申請書の記載事項を満たす» w «登録を受けようとする者»
 
 instance (w : «第五十二条の六十一の三の登録申請の事実») (p : Ref «民法».«人») :
     Decidable («第五十二条の六十一の三第一項_登録申請書提出義務を満たす» w p) := by
@@ -336,8 +351,7 @@ def «第五十二条の六十一の三第二項_添付義務» (w : «第五十
 def «第五十二条の六十一の三第二項_添付義務を満たす» (w : «第五十二条の六十一の三の登録申請の事実»)
     («登録を受けようとする者» : Ref «民法».«人») : Prop :=
   ∀ _d ∈ («第五十二条の六十一の三第二項_添付義務» w «登録を受けようとする者»).toList,
-    «添付書類を満たす» (w.«人としての事実» «登録を受けようとする者»)
-      (w.«第五十二条の六十一の三_登録申請書と添付書類» «登録を受けようとする者»)
+    «添付書類を満たす» w «登録を受けようとする者»
 
 instance (w : «第五十二条の六十一の三の登録申請の事実») (p : Ref «民法».«人») :
     Decidable («第五十二条の六十一の三第二項_添付義務を満たす» w p) := by
@@ -378,7 +392,7 @@ attribute [provision "52_61_5/1/1/3/8", term "株式会社商工組合中央金�
 attribute [provision "52_61_5/1/1/3/9", term "この法律、農業協同組合法、水産業協同組合法、協同組合による金融事業に関する法律、信用金庫法、労働金庫法、農林中央金庫法又は株式会社商工組合中央金庫法に相当する外国の法令の規定により当該外国において受けている（１）から（８）までの登録と同種類の登録（当該登録に類するその他の行政処分を含む。）の取消し" en "cancellation of a registration of the same kind under foreign laws and regulations"] «銀行法».«登録取消しの種類».«外国法令による同種の登録の取消し»
 
 /-- 登録の取消し処分を受けた事実。 -/
-@[provision "52_61_5/1/1/3", term "処分" en "disposition"]
+@[provision "52_61_5/1/1/3", term "処分" context "次に掲げる処分を受け" en "disposition"]
 structure «登録取消し処分» where
   «種類» : «登録取消しの種類»
   «処分の日» : Date
@@ -423,7 +437,7 @@ attribute [provision "52_61_5/1/1/4/9", term "株式会社商工組合中央金�
 attribute [provision "52_61_5/1/1/4/10", term "この法律、農業協同組合法、水産業協同組合法、協同組合による金融事業に関する法律、信用金庫法、労働金庫法、金融サービスの提供及び利用環境の整備等に関する法律、農林中央金庫法又は株式会社商工組合中央金庫法に相当する外国の法令の規定による（１）から（９）までの業務と同種類の業務の廃止の命令" en "order to discontinue business of the same kind under foreign laws and regulations"] «銀行法».«廃止命令の種類».«外国法令による同種の廃止の命令»
 
 /-- 業務の廃止の命令を受けた事実。 -/
-@[provision "52_61_5/1/1/4", term "命令" en "order"]
+@[provision "52_61_5/1/1/4", term "命令" context "次に掲げる命令を受け" en "order"]
 structure «廃止命令» where
   «種類» : «廃止命令の種類»
   «命令の日» : Date
@@ -443,10 +457,8 @@ attribute [provision "52_61_5/1/1/5", term "その刑の執行を終わり、又
 
 /-- 自然人（役員又は個人の申請者）に関する欠格判断のための事実。
 第一項第二号ロ（１）〜（６）及び第三号ロ・ハで用いる。 -/
-@[provision "52_61_5/1/2/2", party, term "役員のうちに次のいずれかに該当する者" en "an officer who may fall under any of the following (facts of the officer as a natural person)"]
+@[provision "52_61_5/1/2/2", party, term "該当する者" context "役員のうちに次のいずれかに該当する者" en "a natural person who may fall under any of the following (an officer, or an individual applicant through item (iii)(c))"]
 structure «自然人» where
-  /-- 第二号ロ（１）: 心身の故障のため電子決済等代行業に係る職務を適正に執行することができない者として内閣府令で定める者（委任事項）。 -/
-  «職務を適正に執行できない者として内閣府令で定める者» : Bool
   /-- 第二号ロ（２）: 破産手続開始の決定を受けて復権を得ない者又は外国の法令上これに相当する者。 -/
   «破産手続開始の決定を受けて復権を得ない» : Bool
   /-- 第二号ロ（３）: 拘禁刑以上の刑（相当する外国法令の刑を含む。）の執行を終わり、又は執行を受けることがなくなった日。刑を受けていなければ none。 -/
@@ -456,7 +468,6 @@ structure «自然人» where
   /-- 第二号ロ（５）: その者が命令の日前三十日以内に役員であった法人が受けた、第一号ニ（１）〜（１０）の廃止の命令。 -/
   «命令前三十日以内に役員であった法人の廃止命令» : List «廃止命令»
   deriving Repr, DecidableEq
-attribute [provision "52_61_5/1/2/2/1", term "心身の故障のため電子決済等代行業に係る職務を適正に執行することができない者として内閣府令で定める者" en "person specified by Cabinet Office Ordinance as unable to properly perform the duties due to a mental or physical disorder (whether so)"] «銀行法».«自然人».«職務を適正に執行できない者として内閣府令で定める者»
 attribute [provision "52_61_5/1/2/2/2", term "破産手続開始の決定を受けて復権を得ない者又は外国の法令上これに相当する者" en "person subject to an order commencing bankruptcy proceedings who has not been restored to rights, or an equivalent person under foreign laws (whether so)"] «銀行法».«自然人».«破産手続開始の決定を受けて復権を得ない»
 attribute [provision "52_61_5/1/2/2/3", term "その刑の執行を終わり、又はその刑の執行を受けることがなくなつた日" en "date a sentence of imprisonment or heavier was served or ceased to be enforced"] «銀行法».«自然人».«拘禁刑以上の刑の執行終了等の日»
 attribute [provision "52_61_5/1/2/2/4", term "その処分の日前三十日以内にその法人の役員であつた" en "dispositions of a juridical person of which the person was an officer within thirty days before the disposition"] «銀行法».«自然人».«処分前三十日以内に役員であった法人の登録取消し処分»
@@ -472,18 +483,15 @@ instance (r : «自然人») : Decidable («ロ２_破産手続開始の決定�
   unfold «ロ２_破産手続開始の決定を受けて復権を得ない者»; infer_instance
 
 /-- 第一項第三号: 個人である申請者についてのみ問題となる事実。 -/
-@[provision "52_61_5/1/3", term "個人" en "individual (facts of an individual applicant)"]
+@[provision "52_61_5/1/3", term "個人" context "個人である場合においては" en "individual (facts of an individual applicant)"]
 structure «個人である申請者の事実» where
   /-- 第三号イ: 外国に住所を有する個人か。 -/
   «外国に住所を有する» : Bool
   /-- 第三号イ: 日本における代理人を定めているか（外国に住所を有する個人についてのみ問題となる。）。 -/
   «日本における代理人を定めている» : Bool
-  /-- 第三号ロ: 心身の故障により電子決済等代行業を適正に行うことができない者として内閣府令で定める者か（委任事項）。 -/
-  «業を適正に行えない者として内閣府令で定める者» : Bool
   deriving Repr, DecidableEq
 attribute [provision "52_61_5/1/3/1", term "外国に住所を有する" en "has a domicile in a foreign country (whether so)"] «銀行法».«個人である申請者の事実».«外国に住所を有する»
 attribute [provision "52_61_5/1/3/1", term "日本における代理人を定めてい" en "has appointed an agent in Japan (whether so)"] «銀行法».«個人である申請者の事実».«日本における代理人を定めている»
-attribute [provision "52_61_5/1/3/2", term "心身の故障により電子決済等代行業を適正に行うことができない者として内閣府令で定める者" en "person specified by Cabinet Office Ordinance as unable to properly conduct the business due to a mental or physical disorder (whether so)"] «銀行法».«個人である申請者の事実».«業を適正に行えない者として内閣府令で定める者»
 
 /-- 第三号イ: 外国に住所を有する。 -/
 @[provision "52_61_5/1/3/1", term "外国に住所を有する"
@@ -547,6 +555,12 @@ structure «登録の申請に関する事実» extends «民法».«人の事�
   «自然人としての事実» : Ref «民法».«人» → «自然人»
   /-- 第三号: 個人である申請者についてのみ問題となる事実。 -/
   «個人である申請者としての事実» : Ref «民法».«人» → «個人である申請者の事実»
+  /-- 第二号ロ（１）: その者（役員）が、心身の故障のため電子決済等代行業に係る職務を適正に執行することができない者
+  として内閣府令で定める者か（委任事項。施行規則第三十四条の六十四の六の二第一項が `defines` で定める。）。 -/
+  «第五十二条の六十一の五_職務を適正に執行できない者として内閣府令で定める者» : Ref «民法».«人» → Bool
+  /-- 第三号ロ: その者（個人である登録申請者）が、心身の故障により電子決済等代行業を適正に行うことができない者と
+  して内閣府令で定める者か（委任事項。施行規則第三十四条の六十四の六の二第二項が `defines` で定める。）。 -/
+  «第五十二条の六十一の五_業を適正に行えない者として内閣府令で定める者» : Ref «民法».«人» → Bool
   /-- 柱書後段: その者の登録申請書若しくは添付書類のうちに重要な事項について虚偽の記載があり、若しくは重要な
   事実の記載が欠けているか。 -/
   «申請書等に重要事項の虚偽記載又は重要事実の記載欠落がある» : Ref «民法».«人» → Bool
@@ -556,9 +570,11 @@ attribute [provision "52_61_5/1/1/3", term "次に掲げる処分を受け" en "
 attribute [provision "52_61_5/1/1/4", term "次に掲げる命令を受け" en "orders listed received by the person"] «銀行法».«登録の申請に関する事実».«受けた廃止命令»
 attribute [provision "52_61_5/1/1/5", term "罰金の刑（これに相当する外国の法令による刑を含む。）に処せられ" en "fines imposed on the person"] «銀行法».«登録の申請に関する事実».«受けた罰金刑»
 attribute [provision "52_61_5/1/2/1", term "日本における代表者を定めてい" en "has appointed a representative in Japan (whether so)"] «銀行法».«登録の申請に関する事実».«日本における代表者を定めている»
-attribute [provision "52_61_5/1/2/2", term "役員" en "officers"] «銀行法».«登録の申請に関する事実».«役員»
-attribute [provision "52_61_5/1/2/2", term "役員のうちに次のいずれかに該当する者" en "the officer who may fall under any of the following (their facts as a natural person)"] «銀行法».«登録の申請に関する事実».«自然人としての事実»
+attribute [provision "52_61_5/1/2/2", term "役員" context "役員のうちに" en "officers"] «銀行法».«登録の申請に関する事実».«役員»
+attribute [provision "52_61_5/1/2/2", term "該当する者" context "役員のうちに次のいずれかに該当する者" en "the natural person who may fall under any of the following (their facts as a natural person; also the individual applicant through item (iii)(c))"] «銀行法».«登録の申請に関する事実».«自然人としての事実»
 attribute [provision "52_61_5/1/3", term "個人である場合" en "where the applicant is an individual (facts of the individual applicant)"] «銀行法».«登録の申請に関する事実».«個人である申請者としての事実»
+attribute [provision "52_61_5/1/2/2/1", term "心身の故障のため電子決済等代行業に係る職務を適正に執行することができない者として内閣府令で定める者" en "person specified by Cabinet Office Ordinance as unable to properly perform the duties due to a mental or physical disorder (whether the officer is one)"] «銀行法».«登録の申請に関する事実».«第五十二条の六十一の五_職務を適正に執行できない者として内閣府令で定める者»
+attribute [provision "52_61_5/1/3/2", term "心身の故障により電子決済等代行業を適正に行うことができない者として内閣府令で定める者" en "person specified by Cabinet Office Ordinance as unable to properly conduct the business due to a mental or physical disorder (whether the individual applicant is one)"] «銀行法».«登録の申請に関する事実».«第五十二条の六十一の五_業を適正に行えない者として内閣府令で定める者»
 attribute [provision "52_61_5/1", term "第五十二条の六十一の三第一項の登録申請書若しくはその添付書類のうちに重要な事項について虚偽の記載があり、若しくは重要な事実の記載が欠けている" en "the application or its attached documents contain a false statement on a material matter or omit a material fact (whether so)"] «銀行法».«登録の申請に関する事実».«申請書等に重要事項の虚偽記載又は重要事実の記載欠落がある»
 
 /-- 第二号イ: 日本における代表者を定めている（外国法人についてのみ問題となる。）。 -/
@@ -624,7 +640,7 @@ instance (w : «登録の申請に関する事実») (p : Ref «民法».«人»
 @[provision "52_61_5/1/1/3", term "次に掲げる処分を受け、その処分の日から五年を経過しない者"
     en "person that received a listed disposition and for whom five years have not passed from the date of the disposition"]
 def «ハ_五年内の登録取消し» («基準日» : Date) («処分» : List «登録取消し処分») : Prop :=
-  ∃ d ∈ «処分», notYetElapsedYears d.«処分の日» 5 «基準日»
+  ∃ d ∈ «処分», ¬ «民法».«期間が満了した» { «期間» := .years 5, «期間の初日» := d.«処分の日», «午前零時から始まる» := false } «基準日»
 
 instance («基準日» : Date) («処分» : List «登録取消し処分») : Decidable («ハ_五年内の登録取消し» «基準日» «処分») := by
   unfold «ハ_五年内の登録取消し»; infer_instance
@@ -633,7 +649,7 @@ instance («基準日» : Date) («処分» : List «登録取消し処分») : 
 @[provision "52_61_5/1/1/4", term "次に掲げる命令を受け、その命令の日から五年を経過しない者"
     en "person that received a listed order and for whom five years have not passed from the date of the order"]
 def «ニ_五年内の廃止命令» («基準日» : Date) («命令» : List «廃止命令») : Prop :=
-  ∃ o ∈ «命令», notYetElapsedYears o.«命令の日» 5 «基準日»
+  ∃ o ∈ «命令», ¬ «民法».«期間が満了した» { «期間» := .years 5, «期間の初日» := o.«命令の日», «午前零時から始まる» := false } «基準日»
 
 instance («基準日» : Date) («命令» : List «廃止命令») : Decidable («ニ_五年内の廃止命令» «基準日» «命令») := by
   unfold «ニ_五年内の廃止命令»; infer_instance
@@ -643,7 +659,7 @@ instance («基準日» : Date) («命令» : List «廃止命令») : Decidable
 @[provision "52_61_5/1/1/5", term "罰金の刑（これに相当する外国の法令による刑を含む。）に処せられ、その刑の執行を終わり、又はその刑の執行を受けることがなくなつた日から五年を経過しない者"
     en "person sentenced to a fine for whom five years have not passed since the sentence was served or ceased to be enforced"]
 def «ホ_五年内の罰金刑» («基準日» : Date) («刑» : List «罰金刑») : Prop :=
-  ∃ f ∈ «刑», notYetElapsedYears f.«執行終了等の日» 5 «基準日»
+  ∃ f ∈ «刑», ¬ «民法».«期間が満了した» { «期間» := .years 5, «期間の初日» := f.«執行終了等の日», «午前零時から始まる» := false } «基準日»
 
 instance («基準日» : Date) («刑» : List «罰金刑») : Decidable («ホ_五年内の罰金刑» «基準日» «刑») := by
   unfold «ホ_五年内の罰金刑»; infer_instance
@@ -654,7 +670,7 @@ instance («基準日» : Date) («刑» : List «罰金刑») : Decidable («�
 @[provision "52_61_5/1/2/2/3", term "拘禁刑以上の刑（これに相当する外国の法令による刑を含む。）に処せられ、その刑の執行を終わり、又はその刑の執行を受けることがなくなつた日から五年を経過しない者"
     en "person sentenced to imprisonment or heavier for whom five years have not passed since the sentence was served or ceased to be enforced"]
 def «拘禁刑以上の刑から五年を経過しない» («基準日» : Date) (r : «自然人») : Prop :=
-  ∃ d ∈ r.«拘禁刑以上の刑の執行終了等の日».toList, notYetElapsedYears d 5 «基準日»
+  ∃ d ∈ r.«拘禁刑以上の刑の執行終了等の日».toList, ¬ «民法».«期間が満了した» { «期間» := .years 5, «期間の初日» := d, «午前零時から始まる» := false } «基準日»
 
 instance («基準日» : Date) (r : «自然人») : Decidable («拘禁刑以上の刑から五年を経過しない» «基準日» r) := by
   unfold «拘禁刑以上の刑から五年を経過しない»; infer_instance
@@ -703,22 +719,22 @@ instance («基準日» : Date) (w : «登録の申請に関する事実») (r :
     Decidable («ロ６_前号ハからホに該当» «基準日» w r) := by
   unfold «ロ６_前号ハからホに該当»; infer_instance
 
-/-- 第二号ロ（１）: 心身の故障のため電子決済等代行業に係る職務を適正に執行することができない者として内閣府令で定める者。内閣府令への委任事項であり、府令が符号化されるまでは入力とする。 -/
+/-- 第二号ロ（１）: 心身の故障のため電子決済等代行業に係る職務を適正に執行することができない者として内閣府令で定める者。内閣府令への委任事項（施行規則第三十四条の六十四の六の二が `defines` で定める。）。 -/
 @[provision "52_61_5/1/2/2/1",
   term "心身の故障のため電子決済等代行業に係る職務を適正に執行することができない者として内閣府令で定める者"
     en "person specified by Cabinet Office Ordinance as unable to properly perform the duties due to a mental or physical disorder"
     status "delegated"]
-def «ロ１_職務を適正に執行できない» (r : «自然人») : Prop :=
-  r.«職務を適正に執行できない者として内閣府令で定める者»
+def «ロ１_職務を適正に執行できない» (w : «登録の申請に関する事実») («役員» : Ref «民法».«人») : Prop :=
+  w.«第五十二条の六十一の五_職務を適正に執行できない者として内閣府令で定める者» «役員» = true
 
-instance (r : «自然人») : Decidable («ロ１_職務を適正に執行できない» r) := by
+instance (w : «登録の申請に関する事実») (r : Ref «民法».«人») : Decidable («ロ１_職務を適正に執行できない» w r) := by
   unfold «ロ１_職務を適正に執行できない»; infer_instance
 
 /-- 第二号ロ: （１）〜（６）のいずれかに該当する者（一人の役員についての判断）。 -/
 @[provision "52_61_5/1/2/2", term "次のいずれかに該当する者"
     en "person falling under any of the following"]
 def «役員の欠格» («基準日» : Date) (w : «登録の申請に関する事実») (r : Ref «民法».«人») : Prop :=
-  «ロ１_職務を適正に執行できない» (w.«自然人としての事実» r) ∨
+  «ロ１_職務を適正に執行できない» w r ∨
   «ロ２から５に該当» «基準日» (w.«自然人としての事実» r) ∨
   «ロ６_前号ハからホに該当» «基準日» w r
 
@@ -727,15 +743,15 @@ instance («基準日» : Date) (w : «登録の申請に関する事実») (r :
   unfold «役員の欠格»; infer_instance
 
 
-/-- 第三号ロ: 心身の故障により電子決済等代行業を適正に行うことができない者として内閣府令で定める者。内閣府令への委任事項であり、府令が符号化されるまでは入力とする。 -/
+/-- 第三号ロ: 心身の故障により電子決済等代行業を適正に行うことができない者として内閣府令で定める者。内閣府令への委任事項（施行規則第三十四条の六十四の六の二が `defines` で定める。）。 -/
 @[provision "52_61_5/1/3/2",
   term "心身の故障により電子決済等代行業を適正に行うことができない者として内閣府令で定める者"
     en "person specified by Cabinet Office Ordinance as unable to properly conduct the business due to a mental or physical disorder"
     status "delegated"]
-def «第三号ロ_業を適正に行えない» (i : «個人である申請者の事実») : Prop :=
-  i.«業を適正に行えない者として内閣府令で定める者»
+def «第三号ロ_業を適正に行えない» (w : «登録の申請に関する事実») («登録申請者» : Ref «民法».«人») : Prop :=
+  w.«第五十二条の六十一の五_業を適正に行えない者として内閣府令で定める者» «登録申請者» = true
 
-instance (i : «個人である申請者の事実») : Decidable («第三号ロ_業を適正に行えない» i) := by
+instance (w : «登録の申請に関する事実») (p : Ref «民法».«人») : Decidable («第三号ロ_業を適正に行えない» w p) := by
   unfold «第三号ロ_業を適正に行えない»; infer_instance
 
 
@@ -782,7 +798,7 @@ instance («基準日» : Date) (w : «登録の申請に関する事実») (p :
 def «第三号該当» («基準日» : Date) (w : «登録の申請に関する事実») (p : Ref «民法».«人») : Prop :=
   «民法».«個人» (w.«人としての事実» p) ∧
   («第三号イ_外国に住所を有する個人であつて日本における代理人を定めていない者» (w.«個人である申請者としての事実» p) ∨
-   «第三号ロ_業を適正に行えない» (w.«個人である申請者としての事実» p) ∨
+   «第三号ロ_業を適正に行えない» w p ∨
    «ロ２から５に該当» «基準日» (w.«自然人としての事実» p))
 
 instance («基準日» : Date) (w : «登録の申請に関する事実») (p : Ref «民法».«人») :

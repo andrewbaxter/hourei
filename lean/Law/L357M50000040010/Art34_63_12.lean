@@ -55,7 +55,7 @@ structure «第三十四条の六十三の十二の事実» extends «第五十�
 attribute [provision "34_63_12/2", term "当該電子決済等取扱業者のウェブサイトに掲載する方法により公衆の閲覧に供する" en "makes available for public inspection by posting on the website of the electronic payment handling service provider"] «銀行法施行規則».«第三十四条の六十三の十二の事実».«第三十四条の六十三の十二_当該電子決済等取扱業者のウェブサイトに掲載して公衆の閲覧に供している»
 attribute [provision "34_63_12/3/1", term "登録番号" en "registration number"] «銀行法施行規則».«第三十四条の六十三の十二の事実».«第三十四条の六十三の十二_登録番号を公表している»
 attribute [provision "34_63_12/3/2", term "加入している認定電子決済等取扱事業者協会の名称" en "name of the authorized electronic payment handling business association it has joined"] «銀行法施行規則».«第三十四条の六十三の十二の事実».«第三十四条の六十三の十二_加入している協会の名称を公表している»
-attribute [provision "34_63_12/3/2", term "その旨" en "that fact (not having joined)"] «銀行法施行規則».«第三十四条の六十三の十二の事実».«第三十四条の六十三の十二_協会に加入していない旨を公表している»
+attribute [provision "34_63_12/3/2", term "認定電子決済等取扱事業者協会に加入していない場合にあつては、その旨" en "where it has not joined an authorized electronic payment handling business association, that fact"] «銀行法施行規則».«第三十四条の六十三の十二の事実».«第三十四条の六十三の十二_協会に加入していない旨を公表している»
 
 /-! ## 第一項 標識の様式 -/
 

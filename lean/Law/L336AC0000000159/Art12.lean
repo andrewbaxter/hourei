@@ -50,7 +50,7 @@ namespace «第十二条»
 /-! ## 電磁的記録と添付書類（第十九条第四項が準用する。） -/
 
 /-- 一の記録（定款、添付した電磁的記録等）。 -/
-@[provision "12/3", term "記録" en "record", entity]
+@[provision "12/3", term "記録" context "認識することができない方式で作られる記録" en "record", entity]
 structure «記録» where
   deriving Repr, DecidableEq
 
@@ -140,7 +140,7 @@ attribute [provision "12/1/4", term "前払式割賦販売の方法により販�
 attribute [provision "12/2", term "前項の申請書には" en "to the application under the preceding paragraph"] «割賦販売法».«第十二条».«第十二条の事実».«第十二条_申請書の添付書類»
 attribute [provision "12/3", term "定款" en "articles of incorporation"] «割賦販売法».«第十二条».«第十二条の事実».«第十二条_定款の記録»
 attribute [provision "12/2", term "定款" en "articles of incorporation"] «割賦販売法».«第十二条».«第十二条の事実».«第十二条_定款の添付»
-attribute [provision "12/2", term "登記事項証明書" en "certificate of registered matters"] «割賦販売法».«第十二条».«第十二条の事実».«第十二条_登記事項証明書を添付した»
+attribute [provision "12/2", term "登記事項証明書" context "定款、登記事項証明書、前払式割賦販売契約約款" en "certificate of registered matters"] «割賦販売法».«第十二条».«第十二条の事実».«第十二条_登記事項証明書を添付した»
 attribute [provision "12/2", term "前払式割賦販売契約約款" en "prepaid installment sale contract terms"] «割賦販売法».«第十二条».«第十二条の事実».«前払式割賦販売契約約款を添付した»
 attribute [provision "12/2", term "経済産業省令で定める書類" en "documents specified by Order of the Ministry of Economy, Trade and Industry" status "delegated"] «割賦販売法».«第十二条».«第十二条の事実».«第十二条_経済産業省令で定める書類を添付した»
 attribute [provision "12/2", term "経済産業省令で定める場合" en "cases specified by Order of the Ministry of Economy, Trade and Industry" status "delegated"] «割賦販売法».«第十二条».«第十二条の事実».«登記事項証明書の添付を省略することができる経済産業省令で定める場合に当たる»

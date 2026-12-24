@@ -24,7 +24,7 @@ import Law.L357M50000040010.Art34_63_54
   契約により受け入れる金銭（法第十三条の四の `«契約により受け入れる金銭»`）について呼ぶ
   （`«第三十四条の六十三の五十四の二_外貨預金等に係る»`。第三十四条の二の二十六の二と同じ扱い。）。
 * 本条は前条とあわせて、法第五十二条の六十の十七の委任事項
-  `«銀行法».«第五十二条の六十の十七_第三十七条の三第一項第七号の事項を提供した»` に答える（`defines`）: 本条の場合
+  `«銀行法».«第五十二条の六十の十七_第三十七条の三第一項第七号の事項を提供した»` に答える（`defines part`。前条と同じ）: 本条の場合
   には第一号・第十一号・第十七号・第十八号の事項、それ以外の場合には前条の事項をすべて提供したこととする。
 -/
 
@@ -96,7 +96,7 @@ instance (w : «第三十四条の六十三の五十四の二の事実») (t : R
 /-- 第一項・前条: 準用金融商品取引法第三十七条の三第一項第七号に規定する内閣府令で定める事項を提供した。本条の場合
 には、前条の規定にかかわらず、同条第一号、第十一号、第十七号及び第十八号に掲げる事項を、それ以外の場合には前条各号に
 掲げる事項をすべて提供した。 -/
-@[provision "34_63_54_2/1", term "その締結の媒介を行う特定預金等契約が外貨預金等に係るものである場合（当該顧客から前条各号（第一号、第十一号、第十七号及び第十八号を除く。）に掲げる事項に係る情報の提供を要しない旨の意思の表明があつた場合に限る。）における準用金融商品取引法第三十七条の三第一項第七号に規定する内閣府令で定める事項は、前条の規定にかかわらず、同条第一号、第十一号、第十七号及び第十八号に掲げる事項とする" en "in that case, notwithstanding the preceding Article, the matters specified by Cabinet Office Order under Article 37-3(1)(vii) of the applied FIEA are those in items (i), (xi), (xvii) and (xviii) of that Article (have been provided; otherwise all the matters of the preceding Article)", defines «銀行法».«第五十二条の六十の十七_第三十七条の三第一項第七号の事項を提供した»]
+@[provision "34_63_54_2/1", term "その締結の媒介を行う特定預金等契約が外貨預金等に係るものである場合（当該顧客から前条各号（第一号、第十一号、第十七号及び第十八号を除く。）に掲げる事項に係る情報の提供を要しない旨の意思の表明があつた場合に限る。）における準用金融商品取引法第三十七条の三第一項第七号に規定する内閣府令で定める事項は、前条の規定にかかわらず、同条第一号、第十一号、第十七号及び第十八号に掲げる事項とする" en "in that case, notwithstanding the preceding Article, the matters specified by Cabinet Office Order under Article 37-3(1)(vii) of the applied FIEA are those in items (i), (xi), (xvii) and (xviii) of that Article (have been provided; otherwise all the matters of the preceding Article)", defines part «銀行法».«第五十二条の六十の十七_第三十七条の三第一項第七号の事項を提供した»]
 def «第三十四条の六十三の五十四の二_内閣府令で定める事項を提供した» (w : «第三十四条の六十三の五十四の二の事実»)
     («取引» : Ref «第五十二条の六十の十七の取引») : Prop :=
   if «第三十四条の六十三の五十四の二の場合» w «取引» then

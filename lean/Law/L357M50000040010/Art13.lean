@@ -48,8 +48,6 @@ import Law.L357M50000040010.Art17_3
 * 第七号の「金融庁長官が別に定めるもの」（告示）は `status "delegated"` の、代理又は媒介の事実とする。
 -/
 
--- lint: allow party 13/1/1 「これらの法人をもつて組織する連合会」の「法人」は信用金庫・信用協同組合・労働金庫を指すだけで、連合会であることは銀行法施行令第十六条の八の法人の種類（信用金庫連合会、協同組合連合会、労働金庫連合会）で判断している。
--- lint: allow reference 13/1/3/2 「第三条各号」は金融機関の信託業務の兼営等に関する法律施行令第三条各号であり、本規則第三条ではない。
 
 open Horei «銀行法» «銀行法施行令»
 
@@ -60,7 +58,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 事実 -/
 
 /-- 第十三条: 代理又は媒介の対象となる業務の類型。 -/
-@[provision "13/1", term "業務" en "business"]
+@[provision "13/1", term "業務" context "法第十条第二項第八号に規定する業務の代理又は媒介で内閣府令で定めるもの" en "business"]
 inductive «第十三条_代理又は媒介の対象の業務の類型» where
   /-- 第一号・第二号: 金融機関の信託業務の兼営等に関する法律第一条第一項に規定する信託業務（信託業務に係る事業を
   含む。）。 -/
@@ -88,28 +86,28 @@ inductive «第十三条_代理又は媒介の対象の業務の類型» where
   /-- 第六号: 資金の貸付け以外の金融に関する業務。 -/
   | «その他の金融に関する業務»
   deriving Repr, DecidableEq
-attribute [provision "13/1/1", term "信託業務" en "trust business"] «銀行法施行規則».«第十三条_代理又は媒介の対象の業務の類型».«信託業務»
-attribute [provision "13/1/2", term "信用事業" en "credit business"] «銀行法施行規則».«第十三条_代理又は媒介の対象の業務の類型».«信用事業»
-attribute [provision "13/1/2_2", term "資金移動業" en "funds transfer business"] «銀行法施行規則».«第十三条_代理又は媒介の対象の業務の類型».«資金移動業»
-attribute [provision "13/1/3/1", term "信託契約" en "trust contract"] «銀行法施行規則».«第十三条_代理又は媒介の対象の業務の類型».«信託契約の締結»
+attribute [provision "13/1/1", term "信託業務" context "第一条第一項に規定する信託業務（以下" en "trust business"] «銀行法施行規則».«第十三条_代理又は媒介の対象の業務の類型».«信託業務»
+attribute [provision "13/1/2", term "信用事業" context "同法第十一条第二項に規定する信用事業" en "credit business"] «銀行法施行規則».«第十三条_代理又は媒介の対象の業務の類型».«信用事業»
+attribute [provision "13/1/2_2", term "資金移動業" context "が営む資金移動業（" en "funds transfer business"] «銀行法施行規則».«第十三条_代理又は媒介の対象の業務の類型».«資金移動業»
+attribute [provision "13/1/3/1", term "信託契約" context "信託契約（金融機関の信託業務の兼営等に関する法律施行令" en "trust contract"] «銀行法施行規則».«第十三条_代理又は媒介の対象の業務の類型».«信託契約の締結»
 attribute [provision "13/1/3/2", term "受託する契約の締結" en "conclusion of a contract to undertake"] «銀行法施行規則».«第十三条_代理又は媒介の対象の業務の類型».«兼営法第一条第一項各号に掲げる業務を受託する契約の締結»
-attribute [provision "13/1/3_2", term "投資顧問契約" en "investment advisory contract"] «銀行法施行規則».«第十三条_代理又は媒介の対象の業務の類型».«投資顧問契約の締結»
-attribute [provision "13/1/3_2", term "投資一任契約" en "discretionary investment contract"] «銀行法施行規則».«第十三条_代理又は媒介の対象の業務の類型».«投資一任契約の締結»
+attribute [provision "13/1/3_2", term "投資顧問契約" context "の投資顧問契約（" en "investment advisory contract"] «銀行法施行規則».«第十三条_代理又は媒介の対象の業務の類型».«投資顧問契約の締結»
+attribute [provision "13/1/3_2", term "投資一任契約" context "又は投資一任契約（" en "discretionary investment contract"] «銀行法施行規則».«第十三条_代理又は媒介の対象の業務の類型».«投資一任契約の締結»
 attribute [provision "13/1/4", term "資金の貸付け" en "lending of funds"] «銀行法施行規則».«第十三条_代理又は媒介の対象の業務の類型».«資金の貸付け»
-attribute [provision "13/1/4_2", term "貸金業" en "money lending business"] «銀行法施行規則».«第十三条_代理又は媒介の対象の業務の類型».«貸金業»
+attribute [provision "13/1/4_2", term "貸金業" context "が営む貸金業（" en "money lending business"] «銀行法施行規則».«第十三条_代理又は媒介の対象の業務の類型».«貸金業»
 attribute [provision "13/1/4_3", term "電子決済手段関連業務" en "electronic payment instruments-related business"] «銀行法施行規則».«第十三条_代理又は媒介の対象の業務の類型».«電子決済手段関連業務»
 attribute [provision "13/1/6", term "その他の金融に関する業務" en "other finance-related business"] «銀行法施行規則».«第十三条_代理又は媒介の対象の業務の類型».«その他の金融に関する業務»
 
 /-- 第十三条: 代理であるか媒介であるかの区分。 -/
-@[provision "13/1", term "代理又は媒介" en "agency or intermediation"]
+@[provision "13/1", term "代理又は媒介" context "法第十条第二項第八号に規定する業務の代理又は媒介で内閣府令で定めるもの" en "agency or intermediation"]
 inductive «第十三条_代理又は媒介の区分» where
   /-- 代理。 -/
   | «代理»
   /-- 媒介。 -/
   | «媒介»
   deriving Repr, DecidableEq
-attribute [provision "13/1", term "代理" en "agency"] «銀行法施行規則».«第十三条_代理又は媒介の区分».«代理»
-attribute [provision "13/1", term "媒介" en "intermediation"] «銀行法施行規則».«第十三条_代理又は媒介の区分».«媒介»
+attribute [provision "13/1", term "代理" context "法第十条第二項第八号に規定する業務の代理又は媒介で内閣府令で定めるもの" en "agency"] «銀行法施行規則».«第十三条_代理又は媒介の区分».«代理»
+attribute [provision "13/1", term "媒介" context "法第十条第二項第八号に規定する業務の代理又は媒介で内閣府令で定めるもの" en "intermediation"] «銀行法施行規則».«第十三条_代理又は媒介の区分».«媒介»
 
 /-- 第十三条の判断に必要な、銀行の行う業務の代理又は媒介（法第二条の業務）とその本人（人）に関する事実。本人は
 法第十条、銀行・会社は法第二条、長期信用銀行・資金移動業者・保険会社・信託会社等は法第十六条の二、信用金庫等は
@@ -153,17 +151,17 @@ structure «第十三条の事実» extends «第十七条の三の事実», «�
   «第十三条_金融業を行う» : Ref «民法».«人» → Bool
   /-- 第六号: その者が特別の法律により設立された法人で、特別の法律により銀行に業務の一部を委託し得るものであるか。 -/
   «第十三条_特別の法律により設立され銀行に業務の一部を委託し得る法人である» : Ref «民法».«人» → Bool
-attribute [provision "13/1", term "業務の代理又は媒介" en "agency or intermediation of business"] «銀行法施行規則».«第十三条の事実».«第十三条_代理又は媒介の対象の業務である»
-attribute [provision "13/1", term "代理又は媒介" en "agency or intermediation"] «銀行法施行規則».«第十三条の事実».«第十三条_代理又は媒介の別»
+attribute [provision "13/1", term "業務の代理又は媒介" context "法第十条第二項第八号に規定する業務の代理又は媒介で内閣府令で定めるもの" en "agency or intermediation of business"] «銀行法施行規則».«第十三条の事実».«第十三条_代理又は媒介の対象の業務である»
+attribute [provision "13/1", term "代理又は媒介" context "法第十条第二項第八号に規定する業務の代理又は媒介で内閣府令で定めるもの" en "agency or intermediation"] «銀行法施行規則».«第十三条の事実».«第十三条_代理又は媒介の別»
 attribute [provision "13/1/3/1", term "金融機関の信託業務の兼営等に関する法律施行令（平成五年政令第三十一号）第三条第一号及び金融機関の信託業務の兼営等に関する法律施行規則（昭和五十七年大蔵省令第十六号）第三条第一項第一号に規定する信託に係る信託契約" en "trust contract for a trust prescribed in Article 3(i) of the Order and Article 3(1)(i) of the Ordinance for Enforcement of the Act on Concurrent Operation of Trust Business by Financial Institutions"] «銀行法施行規則».«第十三条の事実».«第十三条_兼営法施行令第三条第一号及び同法施行規則第三条第一項第一号に規定する信託に係る»
 attribute [provision "13/1/3/2", term "金融機関の信託業務の兼営等に関する法律施行令第三条各号に掲げる業務に該当する" en "falls under the business listed in the items of Article 3 of the Order for Enforcement of the Act on Concurrent Operation of Trust Business by Financial Institutions"] «銀行法施行規則».«第十三条の事実».«第十三条_兼営法施行令第三条各号に掲げる業務に該当する»
 attribute [provision "13/1/4_2", term "当該業務に附帯して営む" en "carried on incidentally to that business"] «銀行法施行規則».«第十三条の事実».«第十三条_当該業務に附帯して営む»
 attribute [provision "13/1/4_3", term "同条第十項に規定する電子決済手段の管理に係る業務" en "business concerning the management of electronic payment instruments prescribed in paragraph (10) of that Article"] «銀行法施行規則».«第十三条の事実».«第十三条_電子決済手段の管理に係る業務である»
 attribute [provision "13/1/7", term "前各号に掲げる業務の代理又は媒介のいずれかに準ずるもので金融庁長官が別に定めるもの" en "what the Commissioner of the Financial Services Agency separately specifies as equivalent to any of the agency or intermediation of business listed in the preceding items"] «銀行法施行規則».«第十三条の事実».«第十三条_金融庁長官が別に定めるものに該当する»
-attribute [provision "13/1/3_2", term "登録金融機関" en "registered financial institution"] «銀行法施行規則».«第十三条の事実».«第十三条_登録金融機関である»
-attribute [provision "13/1/4_2", term "貸金業者" en "money lender"] «銀行法施行規則».«第十三条の事実».«第十三条_貸金業者である»
+attribute [provision "13/1/3_2", term "登録金融機関" context "若しくは登録金融機関（" en "registered financial institution"] «銀行法施行規則».«第十三条の事実».«第十三条_登録金融機関である»
+attribute [provision "13/1/4_2", term "貸金業者" context "貸金業者（貸金業法" en "money lender"] «銀行法施行規則».«第十三条の事実».«第十三条_貸金業者である»
 attribute [provision "13/1/4_2", term "業務を主として営む" en "mainly carries on the business"] «銀行法施行規則».«第十三条の事実».«第十三条_主として営む業務»
-attribute [provision "13/1/4_3", term "電子決済手段等取引業者" en "electronic payment instruments service provider"] «銀行法施行規則».«第十三条の事実».«第十三条_電子決済手段等取引業者である»
+attribute [provision "13/1/4_3", term "電子決済手段等取引業者" context "電子決済手段等取引業者（資金決済に関する法律" en "electronic payment instruments service provider"] «銀行法施行規則».«第十三条の事実».«第十三条_電子決済手段等取引業者である»
 attribute [provision "13/1/5", term "法律の定めるところにより、予算について国会の議決を経なければならない法人" en "corporation whose budget must, under law, be approved by the Diet"] «銀行法施行規則».«第十三条の事実».«第十三条_予算について国会の議決を経なければならない法人である»
 attribute [provision "13/1/5", term "金融業を行う" en "conducts financial business"] «銀行法施行規則».«第十三条の事実».«第十三条_金融業を行う»
 attribute [provision "13/1/6", term "特別の法律により設立された法人で、特別の法律により銀行に業務の一部を委託し得るもの" en "corporation established by a special law that may entrust part of its business to a bank under a special law"] «銀行法施行規則».«第十三条の事実».«第十三条_特別の法律により設立され銀行に業務の一部を委託し得る法人である»
@@ -182,7 +180,7 @@ instance (w : «第十三条の事実») (p : Ref «民法».«人») : Decidabl
 
 -- PLACEHOLDER 323AC0000000025:2/11 «第十三条_登録金融機関»
 /-- 第三号の二: 登録金融機関（金融商品取引法第二条第十一項）。同法が符号化されるまでは入力とする。 -/
-@[provision "13/1/3_2", term "登録金融機関" en "registered financial institution" status "external"]
+@[provision "13/1/3_2", term "登録金融機関" context "若しくは登録金融機関（" en "registered financial institution" status "external"]
 def «第十三条_登録金融機関» (w : «第十三条の事実») (p : Ref «民法».«人») : Prop :=
   w.«第十三条_登録金融機関である» p = true
 
@@ -192,7 +190,7 @@ instance (w : «第十三条の事実») (p : Ref «民法».«人») : Decidabl
 -- PLACEHOLDER 407AC0000000105:2/7 «第十三条_外国保険会社等»
 /-- 第四号: 外国保険会社等（保険業法第二条第七項）。同法が符号化されるまでは、共有の人の事実（特別法上の金融機関の
 種類）による。 -/
-@[provision "13/1/4", term "外国保険会社等" en "foreign insurance company, etc." status "external"]
+@[provision "13/1/4", term "外国保険会社等" context "又は外国保険会社等（" en "foreign insurance company, etc." status "external"]
 def «第十三条_外国保険会社等» (w : «第十三条の事実») (p : Ref «民法».«人») : Prop :=
   w.«金融機関としての種類» p = .«外国保険会社等»
 
@@ -201,7 +199,7 @@ instance (w : «第十三条の事実») (p : Ref «民法».«人») : Decidabl
 
 -- PLACEHOLDER 358AC0000000032:2/2 «第十三条_貸金業者»
 /-- 第四号の二: 貸金業者（貸金業法第二条第二項）。同法が符号化されるまでは入力とする。 -/
-@[provision "13/1/4_2", term "貸金業者" en "money lender" status "external"]
+@[provision "13/1/4_2", term "貸金業者" context "貸金業者（貸金業法" en "money lender" status "external"]
 def «第十三条_貸金業者» (w : «第十三条の事実») (p : Ref «民法».«人») : Prop :=
   w.«第十三条_貸金業者である» p = true
 
@@ -211,7 +209,7 @@ instance (w : «第十三条の事実») (p : Ref «民法».«人») : Decidabl
 -- PLACEHOLDER 421AC0000000059:2/12 «第十三条_電子決済手段等取引業者»
 /-- 第四号の三: 電子決済手段等取引業者（資金決済に関する法律第二条第十二項。同法第六十二条の八第二項の規定により
 電子決済手段等取引業者とみなされる発行者を含む。）。同法が符号化されるまでは入力とする。 -/
-@[provision "13/1/4_3", term "電子決済手段等取引業者" en "electronic payment instruments service provider"
+@[provision "13/1/4_3", term "電子決済手段等取引業者" context "電子決済手段等取引業者（資金決済に関する法律" en "electronic payment instruments service provider"
     status "external"]
 def «第十三条_電子決済手段等取引業者» (w : «第十三条の事実») (p : Ref «民法».«人») : Prop :=
   w.«第十三条_電子決済手段等取引業者である» p = true

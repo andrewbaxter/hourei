@@ -52,7 +52,7 @@ inductive «第五十二条の二十七の報告書の種類» where
   | «業務報告書»
   deriving Repr, DecidableEq
 attribute [provision "52_27/1", term "中間業務報告書" en "interim business report"] «銀行法».«第五十二条の二十七の報告書の種類».«中間業務報告書»
-attribute [provision "52_27/1", term "業務報告書" en "business report"] «銀行法».«第五十二条の二十七の報告書の種類».«業務報告書»
+attribute [provision "52_27/1", term "業務報告書" context "に係る業務報告書" en "business report"] «銀行法».«第五十二条の二十七の報告書の種類».«業務報告書»
 
 /-- 第五十二条の二十七: 銀行持株会社の業務報告書等の作成及び提出に関する事実（報告書ごと）。子会社等は
 第五十二条の二十五の事実で、提出を受ける行政機関は第五十九条の事実で判断する。 -/
@@ -100,7 +100,7 @@ instance (w : «第五十二条の二十七の業務報告書等の事実») (r 
 /-! ## 第一項 -/
 
 /-- 第一項: 報告書を作成し提出する者が銀行持株会社である。 -/
-@[provision "52_27/1", term "銀行持株会社" en "bank holding company"]
+@[provision "52_27/1", term "銀行持株会社" context "銀行持株会社は、事業年度ごとに" en "bank holding company"]
 def «第五十二条の二十七_銀行持株会社である» (w : «第五十二条の二十七の業務報告書等の事実»)
     («銀行持株会社» : Ref «民法».«人») : Prop :=
   «銀行法».«銀行持株会社» w.«to持株会社の事実» «銀行持株会社»

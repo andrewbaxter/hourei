@@ -62,7 +62,7 @@ inductive «第三十七条_事項の別» where
   | «解散についての株主総会の決議» («決議をした会社» : Ref «民法».«人»)
   deriving Repr, DecidableEq
 attribute [provision "37/1/1", term "廃止に係る定款の変更についての株主総会の決議" en "resolution of a shareholders meeting on an amendment to the articles of incorporation concerning discontinuance"] «銀行法».«第三十七条_事項の別».«銀行業の廃止に係る定款の変更についての株主総会の決議»
-attribute [provision "37/1/2", term "合併" en "merger"] «銀行法».«第三十七条_事項の別».«合併»
+attribute [provision "37/1/2", term "合併" en "merger" context "銀行を全部又は一部の当事者とする合併"] «銀行法».«第三十七条_事項の別».«合併»
 attribute [provision "37/1/3", term "解散についての株主総会の決議" en "resolution of a shareholders meeting on dissolution"] «銀行法».«第三十七条_事項の別».«解散についての株主総会の決議»
 
 /-- 第三十七条の判断に必要な、事項とその認可、当該銀行に対する命令に関する事実（第二十八条の事実と第三十条第一項の
@@ -178,7 +178,7 @@ instance (w : «第三十七条の事実») (x : Ref «第三十七条の事項�
 
 /-- 第二項・第三項: その銀行が事項に係る銀行（第一号・第三号の決議をした銀行、第二号の合併の当事者である銀行）
 である。 -/
-@[provision "37/2/1", term "当該銀行" en "the bank concerned (the bank to which the matter relates)"]
+@[provision "37/2/1", term "当該銀行" en "the bank concerned (the bank to which the matter relates)" context "当該銀行の業務及び財産の状況"]
 def «第三十七条_事項に係る銀行» (w : «第三十七条の事実») («銀行» : Ref «民法».«人»)
     («事項» : Ref «第三十七条の事項») : Prop :=
   «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧

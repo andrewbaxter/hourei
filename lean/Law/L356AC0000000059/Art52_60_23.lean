@@ -1,4 +1,5 @@
 import Horei
+import Law.L129AC0000000089.Art141
 import Law.L323AC0000000120.Organs
 import Law.L356AC0000000059.Art2
 import Law.L356AC0000000059.Art52_60_6
@@ -162,7 +163,7 @@ attribute [provision "52_60_23/3", term "当該電子決済等取扱業者から
 
 /-- 第一項〜第三項: 処分又は命令をする行政機関（第五十九条により、その内容に応じた権限を当該電子決済等取扱業者に
 ついて行う行政機関）。 -/
-@[provision "52_60_23/1", term "内閣総理大臣" en "the Prime Minister (the organ exercising the power under Article 59)"]
+@[provision "52_60_23/1", term "内閣総理大臣" context "内閣総理大臣は、電子決済等取扱業者が次の各号" en "the Prime Minister (the organ exercising the power under Article 59)"]
 def «第五十二条の六十の二十三の処分又は命令をする行政機関» (w : «第五十二条の六十の二十三の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») («処分又は命令» : Ref «第五十二条の六十の二十三の処分又は命令») :
     Ref «国家行政組織法».«行政機関» :=
@@ -175,7 +176,7 @@ def «第五十二条の六十の二十三の処分又は命令をする行政�
     «電子決済等取扱業者»
 
 /-- 当該者が電子決済等取扱業者である（第二条第十八項）。 -/
-@[provision "52_60_23/1", term "電子決済等取扱業者" en "an electronic payment handling service provider"]
+@[provision "52_60_23/1", term "電子決済等取扱業者" context "電子決済等取扱業者が次の各号のいずれかに該当するときは" en "an electronic payment handling service provider"]
 def «第五十二条の六十の二十三_電子決済等取扱業者である» (w : «第五十二条の六十の二十三の事実»)
     («電子決済等取扱業者» : Ref «民法».«人») : Prop :=
   «銀行法».«電子決済等取扱業者» w.«to電子決済等取扱業の事実» «電子決済等取扱業者»
@@ -370,8 +371,9 @@ def «第五十二条の六十の二十三第三項の申出の期間» : Period
     en "no offer has been made by the provider even after thirty days have elapsed from the date of the public notice"]
 def «第五十二条の六十の二十三第三項_三十日を経過しても申出がない» («公告の日» : Date) («申出の日» : Option Date)
     (d : Date) : Prop :=
-  Period.lastDay «公告の日» «第五十二条の六十の二十三第三項の申出の期間» < d ∧
-  ∀ m ∈ «申出の日».toList, Period.lastDay «公告の日» «第五十二条の六十の二十三第三項の申出の期間» < m
+  let «末日» := «民法».«期間の末日»
+    { «期間» := «第五十二条の六十の二十三第三項の申出の期間», «期間の初日» := «公告の日», «午前零時から始まる» := false }
+  «末日» < d ∧ ∀ m ∈ «申出の日».toList, «末日» < m
 
 instance (g : Date) (m : Option Date) (d : Date) :
     Decidable («第五十二条の六十の二十三第三項_三十日を経過しても申出がない» g m d) := by

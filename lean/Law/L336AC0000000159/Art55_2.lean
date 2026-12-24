@@ -1,6 +1,5 @@
 import Horei
 import Law.L129AC0000000089.Persons
-import Law.L129AC0000000089.Officers
 import Law.L336AC0000000159.Art35_3_36
 import Law.L336AC0000000159.Art35_3_38
 import Law.L336AC0000000159.Art35_3_48

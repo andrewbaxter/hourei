@@ -40,6 +40,8 @@ structure DeclExport where
   situation : Bool := false
   /-- For a structure: every structure it extends, transitively (their fields are copied, not its own). -/
   parents : Array String := #[]
+  /-- For a structure: its own fields declared with a default value (`:= …`); an asked fact never has one. -/
+  defaulted : Array String := #[]
   type : String
   doc : Option String
   /-- Annotated constants this one uses, sorted. -/
@@ -165,6 +167,10 @@ def exportDecl (annotated : NameSet) (n origin : Name) :
       pure (none, some (← ex.toMessageData.toString), #[])
   let helpers ← helpers.mapM fun (key, c, ir) => helperExport key c ir
   let parents ← if isStructure env n then pure ((← getAllParentStructures n).map (·.toString)) else pure #[]
+  let defaulted : Array String := if isStructure env n then
+      (getStructureFields env n).filterMap fun f =>
+        if env.contains (n ++ f ++ `_default) then some f.toString else none
+    else #[]
   let ranges ← findDeclarationRanges? origin
   let range := ranges.map fun r => (r.range.pos.line, r.range.endPos.line)
   let source ← match range with
@@ -176,7 +182,7 @@ def exportDecl (annotated : NameSet) (n origin : Name) :
     defines := (definesAttr.getParam? env n).getD #[],
     party := partyAttr.hasTag env n,
     entity := entityAttr.hasTag env n, situation := situationAttr.hasTag env n,
-    parents := parents,
+    parents := parents, defaulted := defaulted,
     doc, deps := (deps.map (·.toString)).qsort (· < ·), kind := kindOf ci,
     ir, irError, range, source }, helpers)
 

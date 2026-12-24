@@ -61,9 +61,7 @@ import Law.L357M50000040010.Art13_2_3
 -/
 
 
--- lint: allow subject 13_6_3/5 「特定取引勘定設置銀行」は第三項の「特定取引勘定を設けた銀行（以下「特定取引勘定設置銀行」という。）」の定義語であり、第五項の義務（«第十三条の六の三第五項_措置義務»）は本条の «第十三条の六の三_特定取引勘定設置銀行» で義務者を判断している。第十四条の «第十四条_特定取引勘定を設けた者» は本条の定義を呼んだ上で外国銀行支店の場合を加える同条第四項第六号のための判断であり、本項の主体ではない。
 
--- lint: allow reference 13_6_3/3 ただし書の「第三十五条第七項第一号ホに掲げる書面」は添付書面の種類（第三十五条の «第三十五条第七項_書面».«勘定間振替の取扱いに関する事項を記載した書面»）を名指すだけで、構成子は行為がその書面に記載された事項の範囲内かを判断できない。範囲内かは本条の事実 «第十三条の六の三_第三十五条第七項第一号ホの書面に記載された事項の範囲内で行う» で問う（第三十五条は本条を import するので呼べない。）。
 open Horei «銀行法»
 
 namespace «銀行法施行規則»
@@ -233,7 +231,7 @@ structure «第十三条の六の三の事実» extends «第十一条の事実�
   /-- 第三項ただし書: 当該行為が第三十五条第七項第一号ホに掲げる書面に記載された事項の範囲内で行うものであるか。 -/
   «第十三条の六の三_第三十五条第七項第一号ホの書面に記載された事項の範囲内で行う» :
     Ref «第十三条の六の三の勘定に係る行為» → Bool
-attribute [provision "13_6_3/2", term "市場デリバティブ取引及び外国市場デリバティブ取引" en "is a market derivative or foreign market derivative transaction"] «銀行法施行規則».«第十三条の六の三の事実».«第十三条の六の三_市場デリバティブ取引である»
+attribute [provision "13_6_3/2", term "市場デリバティブ取引及び外国市場デリバティブ取引" context "自己の計算において行う市場デリバティブ取引及び外国市場デリバティブ取引のうち" en "is a market derivative or foreign market derivative transaction"] «銀行法施行規則».«第十三条の六の三の事実».«第十三条の六の三_市場デリバティブ取引である»
 attribute [provision "13_6_3/2/5", term "店頭デリバティブ取引（金融商品取引法第二条第二十二項に規定する店頭デリバティブ取引をいう。以下同じ。）" en "is an over-the-counter derivative transaction (as defined in Article 2(22) of the FIEA)"] «銀行法施行規則».«第十三条の六の三の事実».«第十三条の六の三_店頭デリバティブ取引である»
 attribute [provision "13_6_3/2/1", term "有価証券の売買" en "is a purchase and sale of securities"] «銀行法施行規則».«第十三条の六の三の事実».«第十三条の六の三_有価証券の売買である»
 attribute [provision "13_6_3/2/15", term "有価証券の" "引受け" en "is an underwriting of securities"] «銀行法施行規則».«第十三条の六の三の事実».«第十三条の六の三_有価証券の引受けである»
@@ -255,7 +253,7 @@ attribute [provision "13_6_3/4", term "当該取引に類似し、又は密接�
 attribute [provision "13_6_3/5", term "次の各号に掲げる取引の区分に応じ当該各号に定める額とする" en "has used the amount specified in the item corresponding to the classification of the transaction"] «銀行法施行規則».«第十三条の六の三の事実».«第十三条の六の三_区分に応じ当該各号に定める額とした»
 attribute [provision "13_6_3/2/1", term "外国若しくは外国の法人の発行する証券若しくは証書" en "is a security or certificate issued by a foreign state or foreign juridical person"] «銀行法施行規則».«第十三条の六の三の事実».«第十三条の六の三_外国若しくは外国の法人の発行する証券若しくは証書である»
 attribute [provision "13_6_3/2/1", term "金融商品取引法第二条第一項第四号" en "is (or has the nature of) a security under item 4 of Article 2(1) of the FIEA"] «銀行法施行規則».«第十三条の六の三の事実».«第十三条の六の三_金融商品取引法第二条第一項第四号に掲げる有価証券である»
-attribute [provision "13_6_3/2/1", term "第五号" en "is (or has the nature of) a security under item 5"] «銀行法施行規則».«第十三条の六の三の事実».«第十三条の六の三_金融商品取引法第二条第一項第五号に掲げる有価証券である»
+attribute [provision "13_6_3/2/1", term "第五号" context "第四号、第五号及び第八号に掲げる有価証券" en "is (or has the nature of) a security under item 5"] «銀行法施行規則».«第十三条の六の三の事実».«第十三条の六の三_金融商品取引法第二条第一項第五号に掲げる有価証券である»
 attribute [provision "13_6_3/2/1", term "第八号" en "is (or has the nature of) a security under item 8"] «銀行法施行規則».«第十三条の六の三の事実».«第十三条の六の三_金融商品取引法第二条第一項第八号に掲げる有価証券である»
 attribute [provision "13_6_3/2/3", term "第十三号" en "is (or has the nature of) a security under item 13"] «銀行法施行規則».«第十三条の六の三の事実».«第十三条の六の三_金融商品取引法第二条第一項第十三号に掲げる有価証券である»
 attribute [provision "13_6_3/2/3", term "金融商品取引法施行令第十五条の十七第一項第二号及び同条第三項に規定する有価証券" en "is a security under Article 15-17(1)(ii) and (3) of the FIEA Order"] «銀行法施行規則».«第十三条の六の三の事実».«第十三条の六の三_金融商品取引法施行令第十五条の十七第一項第二号及び第三項の有価証券である»
@@ -794,7 +792,7 @@ instance (w : «第十三条の六の三の事実») (a : Ref «第十三条の�
 /-- 第三項: 特定取引勘定設置銀行は、次に掲げる行為（第四項の取引を含む。）をしてはならない。ただし、第三十五条第七項
 第一号ホに掲げる書面に記載された事項の範囲内で行う場合は、この限りでない。銀行がした行為 a はこの禁止に違反する。 -/
 @[provision "13_6_3/3", term "特定取引勘定を設けた銀行（以下「特定取引勘定設置銀行」という。）は、次に掲げる行為をしてはならない。ただし、第三十五条第七項第一号ホに掲げる書面に記載された事項の範囲内で行う場合は、この限りでない" en "prohibition of transfers to or from the trading account"]
-def «第十三条の六の三第三項_禁止される行為をした» (w : «第十三条の六の三の事実»)
+def «第十三条の六の三第三項の禁止に違反した» (w : «第十三条の六の三の事実»)
     («特定取引勘定設置銀行» : Ref «民法».«人») (a : Ref «第十三条の六の三の勘定に係る行為») : Prop :=
   «第十三条の六の三_特定取引勘定設置銀行» w «特定取引勘定設置銀行» ∧
   a ∈ w.«第十三条の六の三_銀行がした勘定に係る行為» «特定取引勘定設置銀行» ∧
@@ -803,8 +801,8 @@ def «第十三条の六の三第三項_禁止される行為をした» (w : «
     («第十三条の六の三_第三十五条第七項第一号ホの書面に記載された事項の範囲内» w a)
 
 instance (w : «第十三条の六の三の事実») (b : Ref «民法».«人») (a : Ref «第十三条の六の三の勘定に係る行為») :
-    Decidable («第十三条の六の三第三項_禁止される行為をした» w b a) := by
-  unfold «第十三条の六の三第三項_禁止される行為をした»; infer_instance
+    Decidable («第十三条の六の三第三項の禁止に違反した» w b a) := by
+  unfold «第十三条の六の三第三項の禁止に違反した»; infer_instance
 
 /-! ## 第五項 会計処理の措置 -/
 

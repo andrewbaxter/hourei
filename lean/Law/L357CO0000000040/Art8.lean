@@ -99,12 +99,13 @@ deriving Repr, DecidableEq
 する。 -/
 @[provision "8/2", applies "8/1", term "法第四十三条第二項において準用する同条第一項に規定する政令で定める場合"
     en "cases specified by Cabinet Order under Article 43(1) of the Act as applied mutatis mutandis under Article 43(2)", defines part «銀行法».«第四十三条_政令で定める場合»]
-def «第八条第二項_政令で定める場合に当たる» (w : «第八条の事実») («会社» : Ref «民法».«人») («承継» : Ref «銀行法».«第四十三条第二項の承継») : Prop :=
-  «銀行法».«第四十三条第二項_銀行等以外の会社が債務を承継した» w.«to第四十三条の事実» w.«to第四十三条の事実» «会社» «承継» ∧
+def «第八条第二項_政令で定める場合に当たる» (w : «第八条の事実») («会社» : Ref «民法».«人») : Prop :=
+  (∃ «承継» ∈ w.«第四十三条第二項_した承継» «会社»,
+    «銀行法».«第四十三条第二項_銀行等以外の会社が債務を承継した» w.«to第四十三条の事実» w.«to第四十三条の事実» «会社» «承継») ∧
     «第八条_清算手続中又は倒産手続係属中» w «会社»
 
-instance (w : «第八条の事実») (p : Ref «民法».«人») (k : Ref «銀行法».«第四十三条第二項の承継») :
-    Decidable («第八条第二項_政令で定める場合に当たる» w p k) := by
+instance (w : «第八条の事実») (p : Ref «民法».«人») :
+    Decidable («第八条第二項_政令で定める場合に当たる» w p) := by
   unfold «第八条第二項_政令で定める場合に当たる»; infer_instance
 
 end «銀行法施行令»

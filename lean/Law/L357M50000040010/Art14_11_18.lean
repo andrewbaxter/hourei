@@ -58,7 +58,7 @@ inductive «第十四条の十一の十八_広告等の別» where
   | «前条に規定する行為»
   deriving Repr, DecidableEq
 
-attribute [provision "14_11_18/1", term "広告" en "advertising"] «銀行法施行規則».«第十四条の十一の十八_広告等の別».«広告»
+attribute [provision "14_11_18/1", term "広告" context "広告又は前条に規定する行為（" en "advertising"] «銀行法施行規則».«第十四条の十一の十八_広告等の別».«広告»
 attribute [provision "14_11_18/1", term "前条に規定する行為" en "the conduct prescribed in the preceding Article"] «銀行法施行規則».«第十四条の十一の十八_広告等の別».«前条に規定する行為»
 
 /-- 銀行がその行う特定預金等契約の締結の業務の内容についてする広告等と、その表示に関する事実（広告等ごと）。広告を

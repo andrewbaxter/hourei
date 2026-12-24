@@ -87,7 +87,7 @@ inductive «電子決済等取扱業者に係る倒産手続の申立ての種�
   /-- 外国の法令上これらに相当する申立て。 -/
   | «外国の法令上これらに相当する申立て»
   deriving Repr, DecidableEq
-attribute [provision "52_60_36/1/2", term "破産手続開始の申立て" en "petition for commencement of bankruptcy proceedings"] «銀行法».«電子決済等取扱業者に係る倒産手続の申立ての種類».«破産手続開始の申立て»
+attribute [provision "52_60_36/1/2", term "破産手続開始の申立て" context "（破産手続開始の申立て、" en "petition for commencement of bankruptcy proceedings"] «銀行法».«電子決済等取扱業者に係る倒産手続の申立ての種類».«破産手続開始の申立て»
 attribute [provision "52_60_36/1/2", term "再生手続開始の申立て" en "petition for commencement of rehabilitation proceedings"] «銀行法».«電子決済等取扱業者に係る倒産手続の申立ての種類».«再生手続開始の申立て»
 attribute [provision "52_60_36/1/2", term "更生手続開始の申立て" en "petition for commencement of reorganization proceedings"] «銀行法».«電子決済等取扱業者に係る倒産手続の申立ての種類».«更生手続開始の申立て»
 attribute [provision "52_60_36/1/2", term "特別清算開始の申立て" en "petition for commencement of special liquidation"] «銀行法».«電子決済等取扱業者に係る倒産手続の申立ての種類».«特別清算開始の申立て»

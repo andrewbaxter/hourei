@@ -1,7 +1,7 @@
 import Horei
 import Law.L323AC0000000120.Organs
 import Law.L322AC0000000005.Organs
-import Law.L410AC0000000130.Organs
+import Law.L410AC1000000130.Organs
 import Law.L356AC0000000059.Art2
 import Law.L356AC0000000059.Art52_17
 import Law.L357CO0000000040.Art17_2
@@ -9,6 +9,7 @@ import Law.L357CO0000000040.Art17_3
 import Law.L357CO0000000040.Art17_4
 import Law.L357CO0000000040.Art17_5
 import Law.L357M50000040010.Art5
+import Law.L129AC0000000089.Art141
 
 /-! # 銀行法施行規則 第四十条（標準処理期間）
 
@@ -40,7 +41,9 @@ import Law.L357M50000040010.Art5
   保有者»` で、銀行を子会社とする持株会社であるか（同条第八項・第十二項）は法第五十二条の十七の
   `«銀行を子会社とする持株会社である»` と申請者の子会社の一覧で判断する。
 * 第二項の各期間は日数で受け、一月又は二月の期間の末日をその合計日数だけ繰り延べる（期間に含まないものとする）。
-* 努力義務の期限は `Deadline.between`（到着の日から繰り延べた末日まで）とし、処分をした日で履行を判断する。
+* 努力義務の期限は `Deadline.between`（到着の日から、民法第百四十一条の期間の末日を繰り延べた日まで）とし、処分をした日で
+  履行を判断する。申請がその事務所に到着した行政機関（内閣総理大臣又は金融庁長官等）は義務の引数で、到着の日は
+  申請とその行政機関の関係として問う（「その事務所に到着」）。
 -/
 
 open Horei «銀行法» «銀行法施行令»
@@ -84,8 +87,6 @@ structure «第四十条の申請の事実» extends «銀行法施行令».«�
     «銀行法施行令».«第十七条の五の事実», «銀行主要株主の事実», «持株会社の事実», «金融庁長官等の事実» where
   /-- 申請者（当該申請をした者）。 -/
   «第四十条_申請者» : Ref «第四十条の認可等に関する申請» → Ref «民法».«人»
-  /-- 当該申請に対する処分をする者（申請がその事務所に到着した行政機関）。 -/
-  «第四十条_処分をする者» : Ref «第四十条の認可等に関する申請» → Ref «国家行政組織法».«行政機関»
   /-- 申請に係る処分が免許、許可、認可、承認、登録、認定又は指定であるか。 -/
   «第四十条_免許、許可、認可、承認、登録、認定又は指定である» : Ref «第四十条の認可等に関する申請» → Bool
   /-- その処分が法、令又はこの府令の規定によるものであるか。 -/
@@ -104,8 +105,10 @@ structure «第四十条の申請の事実» extends «銀行法施行令».«�
   /-- 第二号の二: その者がその銀行の主要株主基準値以上の数の議決権の保有者である会社その他の法人を設立しようと
   する者であるか。 -/
   «第四十条_保有者である法人を設立しようとする» : («者» : Ref «民法».«人») → («銀行» : Ref «民法».«人») → Bool
-  /-- 申請がその事務所に到着した日。 -/
-  «第四十条_申請が事務所に到着した日» : Ref «第四十条の認可等に関する申請» → Date
+  /-- 申請がその行政機関（内閣総理大臣又は金融庁長官等）の事務所に到着した日（その事務所に到着していなければ
+  none）。到着した行政機関が当該申請に対する処分をする。 -/
+  «第四十条_申請が事務所に到着した日» :
+    Ref «第四十条の認可等に関する申請» → Ref «国家行政組織法».«行政機関» → Option Date
   /-- 第二項第一号: 当該申請を補正するために要した日数。 -/
   «第四十条_申請を補正するために要した日数» : Ref «第四十条の認可等に関する申請» → Nat
   /-- 第二項第二号: 申請をした者が当該申請の内容を変更するために要した日数。 -/
@@ -115,7 +118,6 @@ structure «第四十条の申請の事実» extends «銀行法施行令».«�
   /-- 当該申請に対する処分をした日。していなければ none。 -/
   «第四十条_処分をした日» : Ref «第四十条の認可等に関する申請» → Option Date
 attribute [provision "40/2/2", term "当該申請をした者" en "the person who filed the application"] «銀行法施行規則».«第四十条の申請の事実».«第四十条_申請者»
-attribute [provision "40/1", term "その事務所" en "its office (the authority at whose office the application arrives, which makes the disposition on it)"] «銀行法施行規則».«第四十条の申請の事実».«第四十条_処分をする者»
 attribute [provision "40/1", term "免許、許可、認可、承認、登録、認定又は指定" en "the disposition applied for is a licence, permission, authorization, approval, registration, certification or designation"] «銀行法施行規則».«第四十条の申請の事実».«第四十条_免許、許可、認可、承認、登録、認定又は指定である»
 attribute [provision "40/1", term "法、令又はこの府令の規定による" en "is made under the Act, the Order or this Ordinance"] «銀行法施行規則».«第四十条の申請の事実».«第四十条_法令又はこの府令の規定による»
 attribute [provision "40/1", term "次に掲げる認可等" en "which of the authorizations, etc. listed below"] «銀行法施行規則».«第四十条の申請の事実».«第四十条_認可等の根拠»
@@ -176,7 +178,7 @@ instance (w : «第四十条の申請の事実») (b : Ref «民法».«人») :
 @[provision "40/1/1", term "金融庁長官に対してする申請" en "application filed with the Commissioner"]
 def «第四十条_金融庁長官に対してする申請» (w : «第四十条の申請の事実») («申請» : Ref «第四十条の認可等に関する申請») :
     Prop :=
-  w.«第四十条_処分をする者» «申請» = «金融庁設置法».«金融庁長官»
+  (w.«第四十条_申請が事務所に到着した日» «申請» «金融庁設置法».«金融庁長官»).isSome = true
 
 instance (w : «第四十条の申請の事実») (a : Ref «第四十条の認可等に関する申請») :
     Decidable («第四十条_金融庁長官に対してする申請» w a) := by
@@ -218,13 +220,13 @@ instance (w : «第四十条の申請の事実») (a : Ref «第四十条の認�
 @[provision "40/1/2", term "令第十七条の二第一項の規定により財務局長又は福岡財務支局長が行う認可等"
     en "authorization, etc. made by a Director-General of a Local Finance Bureau or of the Fukuoka Local Finance Branch Bureau under Article 17-2, paragraph (1) of the Order"]
 def «第四十条_令第十七条の二第一項により財務局長等が行う» (v : «第十七条の二の事実»)
-    («会社分割等の後» : «第十六条の二の事実») (r : Option «第四十条_認可等の根拠») : Prop :=
+    («会社分割等の後» : «第十六条の二の事実») (r : Option «第四十条_認可等の根拠») («判断の日» : Date) : Prop :=
   match r with
-  | some (.«令第十七条の二第一項による認可等» e) => «第十七条の二第一項_財務局長等に委任される» v «会社分割等の後» e
+  | some (.«令第十七条の二第一項による認可等» e) => «第十七条の二第一項_財務局長等に委任される» v «会社分割等の後» e «判断の日»
   | _ => False
 
-instance (v : «第十七条の二の事実») (u : «第十六条の二の事実») (r : Option «第四十条_認可等の根拠») :
-    Decidable («第四十条_令第十七条の二第一項により財務局長等が行う» v u r) := by
+instance (v : «第十七条の二の事実») (u : «第十六条の二の事実») (r : Option «第四十条_認可等の根拠») (d : Date) :
+    Decidable («第四十条_令第十七条の二第一項により財務局長等が行う» v u r d) := by
   unfold «第四十条_令第十七条の二第一項により財務局長等が行う»; split <;> infer_instance
 
 /-- 第二号: 令第十七条の二第一項の規定により財務局長又は福岡財務支局長が行う認可等のうち、他の財務局（福岡財務
@@ -232,12 +234,12 @@ instance (v : «第十七条の二の事実») (u : «第十六条の二の事�
 @[provision "40/1/2", term "令第十七条の二第一項の規定により財務局長又は福岡財務支局長が行う認可等のうち、他の財務局（福岡財務支局を含む。）の管轄区域に影響を及ぼすと認められる認可等"
     en "authorization, etc. made under Article 17-2, paragraph (1) of the Order by a Director-General of a Local Finance Bureau or of the Fukuoka Local Finance Branch Bureau that is deemed to affect the jurisdictional district of another Local Finance Bureau (including the Fukuoka Local Finance Branch Bureau)"]
 def «第四十条第一項第二号» (w : «第四十条の申請の事実»)
-    («会社分割等の後» : «第十六条の二の事実») («申請» : Ref «第四十条の認可等に関する申請») : Prop :=
-  «第四十条_令第十七条の二第一項により財務局長等が行う» w.«to第十七条の二の事実» «会社分割等の後» (w.«第四十条_認可等の根拠» «申請») ∧
+    («会社分割等の後» : «第十六条の二の事実») («申請» : Ref «第四十条の認可等に関する申請») («判断の日» : Date) : Prop :=
+  «第四十条_令第十七条の二第一項により財務局長等が行う» w.«to第十七条の二の事実» «会社分割等の後» (w.«第四十条_認可等の根拠» «申請») «判断の日» ∧
   «第四十条_他の財務局の管轄区域に影響を及ぼすと認められる» w «申請»
 
 instance (w : «第四十条の申請の事実») (u : «第十六条の二の事実»)
-    (a : Ref «第四十条の認可等に関する申請») : Decidable («第四十条第一項第二号» w u a) := by
+    (a : Ref «第四十条の認可等に関する申請») (d : Date) : Decidable («第四十条第一項第二号» w u a d) := by
   unfold «第四十条第一項第二号»; infer_instance
 
 /-- 第二号の二: 金融庁長官が別に定める銀行の主要株主基準値以上の数の議決権の保有者になろうとする者又は銀行の主要
@@ -284,13 +286,14 @@ instance (w : «第四十条の申請の事実») (a : Ref «第四十条の認�
 @[provision "40/1/4", term "令第十七条の三第一項の規定により財務局長又は福岡財務支局長が行う認可等"
     en "authorization, etc. made by a Director-General of a Local Finance Bureau or of the Fukuoka Local Finance Branch Bureau under Article 17-3, paragraph (1) of the Order"]
 def «第四十条_令第十七条の三第一項により財務局長等が行う» (v : «第十七条の三の事実»)
-    («会社分割等の後» : «第十六条の二の事実») (r : Option «第四十条_認可等の根拠») : Prop :=
+    («会社分割等の後» : «第十六条の二の事実») (r : Option «第四十条_認可等の根拠») («判断の日» : Date) : Prop :=
   match r with
-  | some (.«令第十七条の三第一項による認可等» e) => «第十七条の三第一項_財務局長等に委任される» v «会社分割等の後» e
+  | some (.«令第十七条の三第一項による認可等» e) => «第十七条の三第一項_財務局長等に委任される» v «会社分割等の後»
+      (v.«第十七条の二_行使する長官権限» e) (v.«第十七条の三_権限に係る持株会社» e) «判断の日»
   | _ => False
 
-instance (v : «第十七条の三の事実») (u : «第十六条の二の事実») (r : Option «第四十条_認可等の根拠») :
-    Decidable («第四十条_令第十七条の三第一項により財務局長等が行う» v u r) := by
+instance (v : «第十七条の三の事実») (u : «第十六条の二の事実») (r : Option «第四十条_認可等の根拠») (d : Date) :
+    Decidable («第四十条_令第十七条の三第一項により財務局長等が行う» v u r d) := by
   unfold «第四十条_令第十七条の三第一項により財務局長等が行う»; split <;> infer_instance
 
 /-- 第四号: 令第十七条の三第一項の規定により財務局長又は福岡財務支局長が行う認可等のうち、他の財務局（福岡財務
@@ -298,12 +301,12 @@ instance (v : «第十七条の三の事実») (u : «第十六条の二の事�
 @[provision "40/1/4", term "令第十七条の三第一項の規定により財務局長又は福岡財務支局長が行う認可等のうち、他の財務局（福岡財務支局を含む。）の管轄区域に影響を及ぼすと認められる認可等"
     en "authorization, etc. made under Article 17-3, paragraph (1) of the Order by a Director-General of a Local Finance Bureau or of the Fukuoka Local Finance Branch Bureau that is deemed to affect the jurisdictional district of another Local Finance Bureau (including the Fukuoka Local Finance Branch Bureau)"]
 def «第四十条第一項第四号» (w : «第四十条の申請の事実»)
-    («会社分割等の後» : «第十六条の二の事実») («申請» : Ref «第四十条の認可等に関する申請») : Prop :=
-  «第四十条_令第十七条の三第一項により財務局長等が行う» w.«to第十七条の三の事実» «会社分割等の後» (w.«第四十条_認可等の根拠» «申請») ∧
+    («会社分割等の後» : «第十六条の二の事実») («申請» : Ref «第四十条の認可等に関する申請») («判断の日» : Date) : Prop :=
+  «第四十条_令第十七条の三第一項により財務局長等が行う» w.«to第十七条の三の事実» «会社分割等の後» (w.«第四十条_認可等の根拠» «申請») «判断の日» ∧
   «第四十条_他の財務局の管轄区域に影響を及ぼすと認められる» w «申請»
 
 instance (w : «第四十条の申請の事実») (u : «第十六条の二の事実»)
-    (a : Ref «第四十条の認可等に関する申請») : Decidable («第四十条第一項第四号» w u a) := by
+    (a : Ref «第四十条の認可等に関する申請») (d : Date) : Decidable («第四十条第一項第四号» w u a d) := by
   unfold «第四十条第一項第四号»; infer_instance
 
 /-- 第五号: 令第十七条の四第一項の規定により財務局長又は福岡財務支局長が行う認可等。 -/
@@ -312,7 +315,8 @@ instance (w : «第四十条の申請の事実») (u : «第十六条の二の�
 def «第四十条_令第十七条の四第一項により財務局長等が行う» (v : «第十七条の四の事実») (r : Option «第四十条_認可等の根拠») :
     Prop :=
   match r with
-  | some (.«令第十七条の四第一項による認可等» e) => «第十七条の四第一項_財務局長等に委任される» v e
+  | some (.«令第十七条の四第一項による認可等» e) => «第十七条の四第一項_財務局長等に委任される» v
+      (v.«第十七条の四_行使する長官権限» e) (v.«第十七条の四_権限に係る者» e)
   | _ => False
 
 instance (v : «第十七条の四の事実») (r : Option «第四十条_認可等の根拠») :
@@ -338,7 +342,8 @@ instance (w : «第四十条の申請の事実») (a : Ref «第四十条の認�
 def «第四十条_令第十七条の五第一項により財務局長等が行う» (v : «第十七条の五の事実») (r : Option «第四十条_認可等の根拠») :
     Prop :=
   match r with
-  | some (.«令第十七条の五第一項による認可等» e) => «第十七条の五第一項_財務局長等に委任される» v e
+  | some (.«令第十七条の五第一項による認可等» e) => «第十七条の五第一項_財務局長等に委任される» v
+      (v.«第十七条の五_行使する長官権限» e) (v.«第十七条の五_権限に係る者» e)
   | _ => False
 
 instance (v : «第十七条の五の事実») (r : Option «第四十条_認可等の根拠») :
@@ -363,15 +368,15 @@ instance (w : «第四十条の申請の事実») (a : Ref «第四十条の認�
 令第十七条の四・第十七条の五のものは同じく拡張するそれぞれの状況で判断する。 -/
 @[provision "40/1", term "次に掲げる認可等に関する申請" en "application concerning any of the authorizations, etc. listed below"]
 def «第四十条第一項各号に掲げる認可等» (w : «第四十条の申請の事実»)
-    («会社分割等の後» : «第十六条の二の事実») («申請» : Ref «第四十条の認可等に関する申請») : Prop :=
+    («会社分割等の後» : «第十六条の二の事実») («申請» : Ref «第四十条の認可等に関する申請») («判断の日» : Date) : Prop :=
   «第四十条第一項第一号» w «申請» ∨ «第四十条第一項第一号の二» w «申請» ∨
-  «第四十条第一項第二号» w «会社分割等の後» «申請» ∨
+  «第四十条第一項第二号» w «会社分割等の後» «申請» «判断の日» ∨
   «第四十条第一項第二号の二» w «申請» ∨ «第四十条第一項第三号» w «申請» ∨
-  «第四十条第一項第四号» w «会社分割等の後» «申請» ∨
+  «第四十条第一項第四号» w «会社分割等の後» «申請» «判断の日» ∨
   «第四十条第一項第五号» w «申請» ∨ «第四十条第一項第六号» w «申請»
 
-instance (w : «第四十条の申請の事実») (u : «第十六条の二の事実») (a : Ref «第四十条の認可等に関する申請») :
-    Decidable («第四十条第一項各号に掲げる認可等» w u a) := by
+instance (w : «第四十条の申請の事実») (u : «第十六条の二の事実») (a : Ref «第四十条の認可等に関する申請») (d : Date) :
+    Decidable («第四十条第一項各号に掲げる認可等» w u a d) := by
   unfold «第四十条第一項各号に掲げる認可等»; infer_instance
 
 /-! ## 期間 -/
@@ -417,28 +422,34 @@ def «第四十条第二項_含まない期間の日数» (w : «第四十条の
 @[provision "40/1", term "内閣総理大臣又は金融庁長官等は、法、令又はこの府令の規定による免許、許可、認可、承認、登録、認定又は指定（以下「認可等」という。）に関する申請（予備審査に係るものを除く。）がその事務所に到着してから一月以内に、当該申請に対する処分をするよう努めるものとする。ただし、次に掲げる認可等に関する申請に対する処分は、二月以内にするよう努めるものとする"
     en "the Prime Minister or the Commissioner of the Financial Services Agency, etc. shall endeavour to make a disposition on an application concerning an authorization, etc. within one month after it arrives at their office, or within two months for the authorizations, etc. listed below"]
 def «第四十条_処分をするよう努める義務» (w : «第四十条の申請の事実»)
-    («会社分割等の後» : «第十六条の二の事実») («申請» : Ref «第四十条の認可等に関する申請») :
+    («会社分割等の後» : «第十六条の二の事実») («申請» : Ref «第四十条の認可等に関する申請»)
+    («内閣総理大臣又は金融庁長官等» : Ref «国家行政組織法».«行政機関») («判断の日» : Date) :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «第四十条_内閣総理大臣又は金融庁長官等» w.«to金融庁長官等の事実» (w.«第四十条_処分をする者» «申請») ∧
-      «第四十条_認可等に関する申請» w «申請» then
-    let «期間» := if «第四十条第一項各号に掲げる認可等» w «会社分割等の後» «申請» then «第四十条_二月» else «第四十条_一月»
-    some {
-      obligor := .organ (w.«第四十条_処分をする者» «申請»)
-      owedTo := .person (w.«第四十条_申請者» «申請»)
-      deadline := .between (w.«第四十条_申請が事務所に到着した日» «申請»)
-        ((Period.lastDay (w.«第四十条_申請が事務所に到着した日» «申請») «期間»).addDays
-          («第四十条第二項_含まない期間の日数» w «申請»)) }
-  else none
+  match w.«第四十条_申請が事務所に到着した日» «申請» «内閣総理大臣又は金融庁長官等» with
+  | none => none
+  | some «到着の日» =>
+    if «第四十条_内閣総理大臣又は金融庁長官等» w.«to金融庁長官等の事実» «内閣総理大臣又は金融庁長官等» ∧
+        «第四十条_認可等に関する申請» w «申請» then
+      let «期間» := if «第四十条第一項各号に掲げる認可等» w «会社分割等の後» «申請» «判断の日» then «第四十条_二月» else «第四十条_一月»
+      some {
+        obligor := .organ «内閣総理大臣又は金融庁長官等»
+        owedTo := .person (w.«第四十条_申請者» «申請»)
+        deadline := .between «到着の日»
+          ((«民法».«期間の末日» { «期間» := «期間», «期間の初日» := «到着の日», «午前零時から始まる» := false }).addDays
+            («第四十条第二項_含まない期間の日数» w «申請»)) }
+    else none
 
 /-- 第一項の努力義務を満たす: 期間内に当該申請に対する処分をした。 -/
 @[provision "40/1"]
 def «第四十条_処分をするよう努める義務を満たす» (w : «第四十条の申請の事実»)
-    («会社分割等の後» : «第十六条の二の事実») («申請» : Ref «第四十条の認可等に関する申請») : Prop :=
-  ∀ d ∈ («第四十条_処分をするよう努める義務» w «会社分割等の後» «申請»).toList,
+    («会社分割等の後» : «第十六条の二の事実») («申請» : Ref «第四十条の認可等に関する申請»)
+    («内閣総理大臣又は金融庁長官等» : Ref «国家行政組織法».«行政機関») («判断の日» : Date) : Prop :=
+  ∀ d ∈ («第四十条_処分をするよう努める義務» w «会社分割等の後» «申請» «内閣総理大臣又は金融庁長官等» «判断の日»).toList,
     ∃ f ∈ (w.«第四十条_処分をした日» «申請»).toList, d.deadline.metBy f false = true
 
-instance (w : «第四十条の申請の事実») (u : «第十六条の二の事実») (a : Ref «第四十条の認可等に関する申請») :
-    Decidable («第四十条_処分をするよう努める義務を満たす» w u a) := by
+instance (w : «第四十条の申請の事実») (u : «第十六条の二の事実») (a : Ref «第四十条の認可等に関する申請»)
+    (o : Ref «国家行政組織法».«行政機関») (d : Date) :
+    Decidable («第四十条_処分をするよう努める義務を満たす» w u a o d) := by
   unfold «第四十条_処分をするよう努める義務を満たす»; infer_instance
 
 end «銀行法施行規則»

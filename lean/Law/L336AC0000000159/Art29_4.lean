@@ -113,12 +113,12 @@ structure «第二十九条の四の事実» extends «第二十九条の二の�
   /-- 第二十九条の三各項: その契約（取引）について、契約の内容を明らかにする書面の交付に代えてした電磁的方法に
   よる提供（すべてを挙げる。）。 -/
   «第二十九条の三の書面に代えた提供» : Ref «取引» → List (Ref «第四条の二の電磁的方法による提供»)
-attribute [provision "29_4/1", applies "4_2/1" reading "割賦販売業者" "ローン提携販売業者" reading "第三条第二項若しくは第三項又は前条各項" "第二十九条の二第一項若しくは第二項又は第二十九条の三各項", term "第二十九条の二第一項" "の規定による書面の交付に代えて" en "in lieu of delivering the document under Article 29-2(1)"] «割賦販売法».«第二十九条の四の事実».«第二十九条の二第一項の書面に代えた提供»
-attribute [provision "29_4/1", applies "4_2/1" reading "割賦販売業者" "ローン提携販売業者" reading "第三条第二項若しくは第三項又は前条各項" "第二十九条の二第一項若しくは第二項又は第二十九条の三各項", term "第二十九条の二" "第二項" "の規定による書面の交付に代えて" en "in lieu of delivering the document under Article 29-2(2)"] «割賦販売法».«第二十九条の四の事実».«第二十九条の二第二項の書面に代えた提供»
+attribute [provision "29_4/1", applies "4_2/1" reading "割賦販売業者" "ローン提携販売業者" reading "第三条第二項若しくは第三項又は前条各項" "第二十九条の二第一項若しくは第二項又は第二十九条の三各項", term "第二十九条の二第一項" "の規定による書面の交付に代えて" context "第二十九条の二第一項若しくは第二項又は第二十九条の三各項の規定による書面の交付に代えて" en "in lieu of delivering the document under Article 29-2(1)"] «割賦販売法».«第二十九条の四の事実».«第二十九条の二第一項の書面に代えた提供»
+attribute [provision "29_4/1", applies "4_2/1" reading "割賦販売業者" "ローン提携販売業者" reading "第三条第二項若しくは第三項又は前条各項" "第二十九条の二第一項若しくは第二項又は第二十九条の三各項", term "第二十九条の二" "第二項" "の規定による書面の交付に代えて" context "第二十九条の二第一項若しくは第二項又は第二十九条の三各項の規定による書面の交付に代えて" en "in lieu of delivering the document under Article 29-2(2)"] «割賦販売法».«第二十九条の四の事実».«第二十九条の二第二項の書面に代えた提供»
 attribute [provision "29_4/1", applies "4_2/1" reading "割賦販売業者" "ローン提携販売業者" reading "第三条第二項若しくは第三項又は前条各項" "第二十九条の二第一項若しくは第二項又は第二十九条の三各項", term "第二十九条の三各項の規定による書面の交付に代えて" en "in lieu of delivering the documents under each paragraph of Article 29-3"] «割賦販売法».«第二十九条の四の事実».«第二十九条の三の書面に代えた提供»
 
 /-- 第二項・第三項: ローン提携販売に係る分割返済金又は弁済金の一の支払の請求。 -/
-@[provision "29_4/2", applies "30_4/1" reading "包括信用購入あつせん業者" "ローン提供業者" reading "包括信用購入あつせん関係販売業者" "ローン提携販売業者" reading "包括信用購入あつせん関係役務提供事業者" "ローン提携販売業者" reading "第二条第三項第一号に規定する包括信用購入あつせんに係る購入又は受領の方法" "第二条第二項第一号に規定するローン提携販売", term "支払の請求" en "claim for payment", entity]
+@[provision "29_4/2", applies "30_4/1" reading "包括信用購入あつせん業者" "ローン提供業者" reading "包括信用購入あつせん関係販売業者" "ローン提携販売業者" reading "包括信用購入あつせん関係役務提供事業者" "ローン提携販売業者" reading "第二条第三項第一号に規定する包括信用購入あつせんに係る購入又は受領の方法" "第二条第二項第一号に規定するローン提携販売", term "支払の請求" context "当該支払の請求をする" en "claim for payment", entity]
 structure «第二十九条の四の支払の請求» where
   deriving Repr, DecidableEq
 
@@ -153,7 +153,7 @@ attribute [provision "29_4/2", term "金銭の貸付け" en "lending of money (t
 attribute [provision "29_4/2", applies "30_4/1" reading "包括信用購入あつせん業者" "ローン提供業者" reading "包括信用購入あつせん関係販売業者" "ローン提携販売業者" reading "包括信用購入あつせん関係役務提供事業者" "ローン提携販売業者" reading "第二条第三項第一号に規定する包括信用購入あつせんに係る購入又は受領の方法" "第二条第二項第一号に規定するローン提携販売", term "当該支払の請求をする" en "who makes the claim for payment"] «割賦販売法».«第二十九条の四第二項の事実».«第二十九条の四_支払の請求をした者»
 attribute [provision "29_4/2", applies "30_4/1" reading "包括信用購入あつせん業者" "ローン提供業者" reading "包括信用購入あつせん関係販売業者" "ローン提携販売業者" reading "包括信用購入あつせん関係役務提供事業者" "ローン提携販売業者" reading "第二条第三項第一号に規定する包括信用購入あつせんに係る購入又は受領の方法" "第二条第二項第一号に規定するローン提携販売", term "支払の請求を受けた" en "who received the claim for payment"] «割賦販売法».«第二十九条の四第二項の事実».«第二十九条の四_支払の請求を受けた者»
 attribute [provision "29_4/2", applies "30_4/1" reading "包括信用購入あつせん業者" "ローン提供業者" reading "包括信用購入あつせん関係販売業者" "ローン提携販売業者" reading "包括信用購入あつせん関係役務提供事業者" "ローン提携販売業者" reading "第二条第三項第一号に規定する包括信用購入あつせんに係る購入又は受領の方法" "第二条第二項第一号に規定するローン提携販売" reading "商品" "指定商品" reading "役務に" "指定役務に", term "購入した指定商品若しくは指定権利又は受領する指定役務" en "designated goods or rights purchased or designated services received (the transactions the claim relates to)"] «割賦販売法».«第二十九条の四第二項の事実».«第二十九条の四_請求に係る取引»
-attribute [provision "29_4/2", term "分割返済金" en "installment repayment (the amount claimed)"] «割賦販売法».«第二十九条の四第二項の事実».«第二十九条の四_請求を受けた額»
+attribute [provision "29_4/2", applies "30_4/1" reading "包括信用購入あつせん業者" "ローン提供業者" reading "包括信用購入あつせん関係販売業者" "ローン提携販売業者" reading "包括信用購入あつせん関係役務提供事業者" "ローン提携販売業者" reading "第二条第三項第一号に規定する包括信用購入あつせんに係る購入又は受領の方法" "第二条第二項第一号に規定するローン提携販売", term "支払の請求" context "当該支払の請求をする" en "claim for payment (the amount claimed: the installment repayment of paragraph (2) or the periodic payment of paragraph (3))"] «割賦販売法».«第二十九条の四第二項の事実».«第二十九条の四_請求を受けた額»
 attribute [provision "29_4/2", applies "30_4/2", term "特約" en "special agreement"] «割賦販売法».«第二十九条の四第二項の事実».«第二十九条の四_ローン提供業者との契約における特約»
 attribute [provision "29_4/2", applies "30_4/3" reading "包括信用購入あつせん業者" "ローン提供業者", term "対抗をする" en "asserts the defence"] «割賦販売法».«第二十九条の四第二項の事実».«第二十九条の四_対抗をした»
 attribute [provision "29_4/2", applies "30_4/3" reading "包括信用購入あつせん業者" "ローン提供業者", term "その対抗に係る同項の事由の内容を記載した書面の提出を求められた" en "has been asked to submit a document stating the grounds relating to that defence"] «割賦販売法».«第二十九条の四第二項の事実».«第二十九条の四_事由の内容を記載した書面の提出を求められた»
@@ -316,7 +316,7 @@ instance (w : «第二十九条の四第二項の事実») (p q : Ref «民法»
 /-- 第二項（第三十条の四第四項の準用）: 前三項の規定は、第一項の分割返済金の支払であつて政令で
 定める金額に満たない支払総額に係るものについては、適用しない。 -/
 @[provision "29_4/2", applies "30_4/4" reading "支払分" "分割返済金",
-  term "同条第四項中「支払分」とあるのは「分割返済金」と読み替えるものとする" en "Article 30-4(4), reading \"payment portion\" as \"installment repayment\" (not applicable below the Cabinet Order amount)"]
+  term "前三項の規定は、第一項の分割返済金の支払であつて政令で定める金額に満たない支払総額に係るものについては、適用しない" en "paragraphs (1) to (3) do not apply to a payment of an installment repayment under paragraph (1) whose total payment is below the amount specified by Cabinet Order"]
 def «第二項_第三十条の四第四項_適用しない» («政令で定める金額» : Nat) (w : «第二十九条の四第二項の事実»)
     (t : Ref «取引») : Prop :=
   «ローン提携販売の支払総額» w.«to第二十九条の三の事実» t <
@@ -504,18 +504,19 @@ def «第三項_対抗に係る債務に充当されたものとみなされる�
   ((«第三項_充当» w «請求»).filter
     (fun p => decide (w.«第二十九条の四_債務に係る取引» p.1 = t))).foldl (fun s p => s + p.2) 0
 
-/-- 第三項（第三十条の五で準用する第二十九条の四第二項で準用する第三十条の四第四項）: 弁済金の支払
-であつて政令で定める金額に満たない現金販売価格又は現金提供価格に係るものには、適用しない。 -/
+/-- 第三項（第三十条の五で準用する第二十九条の四第二項で準用する第三十条の四第四項）: 第三十条の五第一項の
+読替えによる同条第四項（弁済金の支払であつて政令で定める金額に満たない現金販売価格又は現金提供価格に係るもの）に
+該当する（該当すれば、前三項の規定は適用しない。）。 -/
 @[provision "29_4/3", applies "30_5/1" reading "第二条第三項第二号に規定する包括信用購入あつせん" "第二条第二項第二号に規定するローン提携販売" reading "前条" "第二十九条の四第二項において準用する前条",
-  term "同条第四項中「支払分」とあるのは「弁済金」と、「支払総額」とあるのは「第三十条の二の三第二項第一号の現金販売価格又は現金提供価格」と" en "Article 30-4(4) read with the periodic payment and the cash price (not applicable below the Cabinet Order amount)"]
-def «第三項_第三十条の四第四項_適用しない» («政令で定める金額» : Nat) (w : «第二十九条の四第三項の事実»)
+  term "同条第四項中「支払分」とあるのは「弁済金」と、「支払総額」とあるのは「第三十条の二の三第二項第一号の現金販売価格又は現金提供価格」と" en "falls under Article 30-4(4) as read with the periodic payment and the cash price (then paragraphs (1) to (3) do not apply)"]
+def «第三項_読み替えた第三十条の四第四項に該当する» («政令で定める金額» : Nat) (w : «第二十九条の四第三項の事実»)
     (t : Ref «取引») : Prop :=
   «第三項_現金販売価格又は現金提供価格» w t <
     «割賦販売法».«第二十九条の四».«政令で定める金額» «政令で定める金額»
 
 instance (n : Nat) (w : «第二十九条の四第三項の事実») (t : Ref «取引») :
-    Decidable («第三項_第三十条の四第四項_適用しない» n w t) := by
-  unfold «第三項_第三十条の四第四項_適用しない»; infer_instance
+    Decidable («第三項_読み替えた第三十条の四第四項に該当する» n w t) := by
+  unfold «第三項_読み替えた第三十条の四第四項に該当する»; infer_instance
 
 /-- 第三項（第三十条の五で準用する第二十九条の四第二項で準用する第三十条の四第一項）: 購入者又は
 役務の提供を受ける者は、第二条第二項第二号に規定するローン提携販売に係る弁済金の支払の請求を
@@ -526,7 +527,7 @@ instance (n : Nat) (w : «第二十九条の四第三項の事実») (t : Ref «
 def «第三項_対抗することができる» («政令で定める金額» : Nat) (w : «第二十九条の四第三項の事実»)
     («購入者又は役務の提供を受ける者» «ローン提供業者» : Ref «民法».«人»)
     («請求» : Ref «第二十九条の四の支払の請求») (t : Ref «取引») : Prop :=
-  ¬ «第三項_第三十条の四第四項_適用しない» «政令で定める金額» w t ∧
+  ¬ «第三項_読み替えた第三十条の四第四項に該当する» «政令で定める金額» w t ∧
   «第三項_準用する場合» w «購入者又は役務の提供を受ける者» «ローン提供業者» t ∧
   «第三項_弁済金の支払の請求を受けた» w «購入者又は役務の提供を受ける者» «ローン提供業者» «請求» t ∧
   «ローン提携販売業者に対して生じている事由» w.«to第三十条の四の事実» t
@@ -553,7 +554,7 @@ def «第三項_対抗することができる弁済金の額» («政令で定�
 def «第三項_特約は無効» («政令で定める金額» : Nat) (w : «第二十九条の四第三項の事実»)
     («購入者又は役務の提供を受ける者» «ローン提供業者» : Ref «民法».«人») (t : Ref «取引»)
     («特約» : Ref «第三十条の四の特約») : Prop :=
-  ¬ «第三項_第三十条の四第四項_適用しない» «政令で定める金額» w t ∧
+  ¬ «第三項_読み替えた第三十条の四第四項に該当する» «政令で定める金額» w t ∧
   «第三項_準用する場合» w «購入者又は役務の提供を受ける者» «ローン提供業者» t ∧
   «第二項_前項の規定に反する特約» w.«to第二十九条の四第二項の事実» t «特約» ∧
   «第二項_購入者等に不利な特約» w.«to第三十条の四の事実» «特約»

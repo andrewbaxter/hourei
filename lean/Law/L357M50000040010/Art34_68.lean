@@ -122,7 +122,7 @@ structure «第三十四条の六十八の事実» extends «第三十四条の�
   «暴力団員等でないことの誓約書を添付» : Ref «第五十二条の六十三の指定申請書» → Bool
   /-- 第三項第九号: その他参考となるべき事項を記載した書類を添付したか。 -/
   «参考となるべき事項を記載した書類を添付» : Ref «第五十二条の六十三の指定申請書» → Bool
-attribute [provision "34_68/1/1", term "申請の日の属する事業年度" en "the business year that includes the date of the application (by its first day)"] «銀行法施行規則».«第三十四条の六十八の事実».«第三十四条の六十八_申請の日の属する事業年度の開始日»
+attribute [provision "34_68/1/1", term "申請の日の属する事業年度" en "the business year that includes the date of the application (by its first day)" context "当該申請の日の属する事業年度に設立された"] «銀行法施行規則».«第三十四条の六十八の事実».«第三十四条の六十八_申請の日の属する事業年度の開始日»
 attribute [provision "34_68/1/1", term "直前の事業年度の貸借対照表" en "the balance sheet for the immediately preceding business year"] «銀行法施行規則».«第三十四条の六十八の事実».«直前の事業年度の貸借対照表を添付»
 attribute [provision "34_68/1/1", term "収支計算書若しくは損益計算書" en "statement of income and expenditure or profit and loss statement"] «銀行法施行規則».«第三十四条の六十八の事実».«直前の事業年度の収支計算書又は損益計算書を添付»
 attribute [provision "34_68/1/1", term "当該事業年度末の財産目録" en "the inventory of assets as of the end of that business year"] «銀行法施行規則».«第三十四条の六十八の事実».«当該事業年度末の財産目録を添付»
@@ -130,7 +130,7 @@ attribute [provision "34_68/1/1", term "その設立時における財産目録"
 attribute [provision "34_68/1/2", term "法第五十二条の六十二第一項の規定による指定後における収支の見込みを記載した書類" en "a document stating the projected income and expenditure after the designation under Article 52-62(1) of the Act"] «銀行法施行規則».«第三十四条の六十八の事実».«収支の見込みを記載した書類を添付»
 attribute [provision "34_68/2/1", term "交付し、又は送付した業務規程等" en "the operational rules, etc. delivered or sent"] «銀行法施行規則».«第三十四条の六十八の事実».«交付し又は送付した業務規程等を添付»
 attribute [provision "34_68/2/2", term "年月日及び方法を証する書類" en "a document certifying the date and method"] «銀行法施行規則».«第三十四条の六十八の事実».«交付し又は送付した年月日及び方法を証する書類を添付»
-attribute [provision "34_68/2/3/1", term "到達した" en "has reached the bank-related business operator"] «銀行法施行規則».«第三十四条の六十八の事実».«送付した業務規程等が到達した»
+attribute [provision "34_68/2/3/1", term "到達した" en "has reached the bank-related business operator" context "到達した場合"] «銀行法施行規則».«第三十四条の六十八の事実».«送付した業務規程等が到達した»
 attribute [provision "34_68/2/3/1", term "到達した年月日" en "the date of arrival"] «銀行法施行規則».«第三十四条の六十八の事実».«到達した年月日を証する書類を添付»
 attribute [provision "34_68/2/3/2", term "通常の送付方法によつて到達しなかつた原因" en "the reason it did not arrive by the ordinary method of sending"] «銀行法施行規則».«第三十四条の六十八の事実».«到達しなかつた原因を証する書類を添付»
 attribute [provision "34_68/3/1", term "申請者の総株主等の議決権（総株主、総社員、総会員、総組合員又は総出資者の議決権をいう。次号及び第三十四条の七十七第二項において同じ。）の百分の五以上の議決権を保有している者の氏名又は商号若しくは名称、住所又は主たる営業所若しくは事務所の所在地及びその保有する議決権の数を記載した書面" en "a document stating the names or trade names, addresses or locations of principal offices, and numbers of voting rights held, of persons holding five percent or more of the voting rights of all shareholders, etc. (the voting rights of all shareholders, members, partners or investors) of the applicant"] «銀行法施行規則».«第三十四条の六十八の事実».«百分の五以上の議決権の保有者を記載した書面を添付»
@@ -393,7 +393,7 @@ instance («基準日» : Date) (w : «第五十二条の六十二の事実») (
     en "a certificate from a public agency that the officer does not fall under Article 52-62(1)(iv)(b) of the Act (where the officer does not have Japanese nationality, a written pledge by the officer)"]
 def «第五号_第四号ロ非該当の証明» (w : «第三十四条の六十八の事実») («指定申請書» : Ref «第五十二条の六十三の指定申請書»)
     («役員» : Ref «民法».«人») : Prop :=
-  if «民法».«個人» (w.«人としての事実» «役員») ∧ «国籍法».«外国人» ⟨w.«日本の国籍を有する» «役員»⟩ then
+  if «民法».«個人» (w.«人としての事実» «役員») ∧ «国籍法».«外国人» ⟨w.«日本の国籍を有する»⟩ «役員» then
     w.«第四号ロに該当しない旨の誓約書を添付» «指定申請書» «役員» = true
   else
     w.«第四号ロに該当しない旨の官公署の証明書を添付» «指定申請書» «役員» = true

@@ -45,7 +45,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第一項・第二項: 会員が取得し、又は協会が保有する一の情報。 -/
-@[provision "52_61_24/1", term "情報" en "information", entity]
+@[provision "52_61_24/1", term "情報" context "行為に関する情報" en "information", entity]
 structure «第五十二条の六十一の二十四_情報» where
   deriving Repr, DecidableEq
 

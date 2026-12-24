@@ -42,7 +42,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 実体と事実 -/
 
 /-- 第一項: 銀行がする一の取引又は行為。 -/
-@[provision "13_2/1", term "取引又は行為" en "transaction or act", entity]
+@[provision "13_2/1", term "取引又は行為" context "次に掲げる取引又は行為をしてはならない" en "transaction or act", entity]
 structure «第十三条の二の取引又は行為» where
   deriving Repr, DecidableEq
 
@@ -77,7 +77,7 @@ attribute [provision "13_2/1/1", term "その条件が当該銀行の取引の�
 attribute [provision "13_2/1/2", term "前号に掲げるものに準ずる取引又は行為で、当該銀行の業務の健全かつ適切な遂行に支障を及ぼすおそれのあるものとして内閣府令で定める取引又は行為" en "is a transaction or act specified by Cabinet Office Ordinance as likely to hinder sound and appropriate business"] «銀行法».«第十三条の二の取引又は行為の事実».«第十三条の二第二号の内閣府令で定める取引又は行為に該当する»
 attribute [provision "13_2/1", term "内閣府令で定めるやむを得ない理由がある" en "there is an unavoidable reason specified by Cabinet Office Ordinance"] «銀行法».«第十三条の二の取引又は行為の事実».«第十三条の二の内閣府令で定めるやむを得ない理由がある»
 attribute [provision "13_2/1", term "当該銀行の経営の健全性を損なうおそれがないことその他の内閣府令で定める要件を満たす" en "meets the requirements specified by Cabinet Office Ordinance, including no risk to the soundness of the bank's management"] «銀行法».«第十三条の二の取引又は行為の事実».«第十三条の二の経営の健全性を損なうおそれがないことその他の要件を満たす»
-attribute [provision "13_2/1", term "特定関係者の顧客" en "customer of the specified related party"] «銀行法».«第十三条の二の取引又は行為の事実».«第十三条の二_顧客である»
+attribute [provision "13_2/1", term "特定関係者の顧客" context "又はその特定関係者の顧客との間で" en "customer of the specified related party"] «銀行法».«第十三条の二の取引又は行為の事実».«第十三条の二_顧客である»
 attribute [provision "13_2/1", term "内閣総理大臣の承認を受けた" context "やむを得ない理由がある場合において、内閣総理大臣の承認を受けたとき" actor "内閣総理大臣" en "has obtained the Prime Minister's approval on the ground of unavoidable reasons"] «銀行法».«第十三条の二の取引又は行為の事実».«第十三条の二のやむを得ない理由による承認を受けた»
 attribute [provision "13_2/1", term "内閣総理大臣の承認を受けた" context "要件を満たすものとして内閣総理大臣の承認を受けたとき" actor "内閣総理大臣" en "has obtained the Prime Minister's approval as meeting the requirements specified by Cabinet Office Ordinance"] «銀行法».«第十三条の二の取引又は行為の事実».«第十三条の二の要件を満たすものとしての承認を受けた»
 

@@ -40,7 +40,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第二項: 所属銀行が銀行代理業者に銀行代理業を委託した一件。 -/
-@[provision "52_36/2", term "所属銀行の委託" en "entrustment by the principal bank", entity]
+@[provision "52_36/2", term "所属銀行の委託" context "所属銀行の委託を受け、又は" en "entrustment by the principal bank", entity]
 structure «第五十二条の三十六の所属銀行の委託» where
   deriving Repr, DecidableEq
 
@@ -59,8 +59,8 @@ structure «第五十二条の三十六の事実» extends «第五十二条の�
   «銀行代理業の再委託をした日» : Ref «銀行代理業の再委託» → Date
   /-- 第三項: 当該再委託について所属銀行の許諾を得た日。得ていなければ none。 -/
   «再委託について所属銀行の許諾を得た日» : Ref «銀行代理業の再委託» → Option Date
-attribute [provision "52_36/2", term "所属銀行の委託を受け" en "is entrusted by the principal bank (the entrustments the person is party to)"] «銀行法».«第五十二条の三十六の事実».«当事者である所属銀行の委託»
-attribute [provision "52_36/2", term "所属銀行" en "principal bank that entrusted the bank agency services"] «銀行法».«第五十二条の三十六の事実».«銀行代理業を委託した銀行»
+attribute [provision "52_36/2", term "所属銀行の委託を受け" context "所属銀行の委託を受け、又は" en "is entrusted by the principal bank (the entrustments the person is party to)"] «銀行法».«第五十二条の三十六の事実».«当事者である所属銀行の委託»
+attribute [provision "52_36/2", term "所属銀行" context "所属銀行の委託を受け、又は" en "principal bank that entrusted the bank agency services"] «銀行法».«第五十二条の三十六の事実».«銀行代理業を委託した銀行»
 attribute [provision "52_36/2", term "所属銀行の委託を受けた銀行代理業者" en "bank agent entrusted by the principal bank"] «銀行法».«第五十二条の三十六の事実».«銀行代理業の委託を受けた者»
 attribute [provision "52_36/3", term "所属銀行" en "principal bank"] «銀行法».«第五十二条の三十六の事実».«再委託に係る所属銀行»
 attribute [provision "52_36/3", term "銀行代理業の再委託をし" en "re-entrusts bank agency services (date)"] «銀行法».«第五十二条の三十六の事実».«銀行代理業の再委託をした日»
@@ -97,7 +97,7 @@ instance (w : «銀行代理業の事実») (p : Ref «民法».«人») :
 /-! ## 第二項 -/
 
 /-- 第二項: 受託者が、所属銀行の委託を受けている。 -/
-@[provision "52_36/2", term "所属銀行の委託を受け" en "is entrusted by the principal bank"]
+@[provision "52_36/2", term "所属銀行の委託を受け" context "所属銀行の委託を受け、又は" en "is entrusted by the principal bank"]
 def «第五十二条の三十六第二項_所属銀行の委託を受けている» (w : «第五十二条の三十六の事実»)
     («所属銀行» «受託者» : Ref «民法».«人») : Prop :=
   ∃ e ∈ w.«当事者である所属銀行の委託» «受託者»,

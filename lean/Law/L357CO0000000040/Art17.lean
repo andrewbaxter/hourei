@@ -26,7 +26,7 @@ import Law.L356AC0000000059.Art59
   （`«第十七条第一項第六号_第五十七条の六の通知»`）。
 * `«第十七条_金融庁長官へ委任される権限から除かれる権限»`（権限ごと。第一号〜第五号）と
   `«第十七条第一項第六号_第五十七条の六の通知»`（通知に係る処分ごと）は、それぞれ法第五十九条の `«委任除外の権限»` の
-  一部に答える（`defines part`）。法第五十九条の委任除外の事実は権限ごとであり、処分ごとの留保を受け取れない。
+  一部に答える（柱書の定義だけが `defines part`。第六号の定義は処分ごとで型が合わないので付けない）。法第五十九条の委任除外の事実は権限ごとであり、処分ごとの留保を受け取れない。
   法第五十七条の六の通知義務の義務者（`«権限を行う行政機関»`）が第六号の留保を反映するには、同条又は法第五十九条に
   処分ごとの権限（又は委任除外の事実）が要る（報告済み）。
 -/
@@ -89,8 +89,7 @@ instance (k : Ref «銀行法».«権限») : Decidable («第十七条第一項
 掲げる処分のうち法第五十二条の三十四第一項の規定による法第五十二条の十七第一項及び第三項ただし書の認可の取消し
 に係るもの。 -/
 @[provision "17/1/6", term "法第五十七条の六（第一号、第二号（法第五十二条の十七第一項及び第三項ただし書の規定による認可に係る部分に限る。）、第四号及び第五号（法第五十二条の三十四第一項の規定による法第五十二条の十七第一項及び第三項ただし書の認可の取消しに係る部分に限る。）に係る部分に限る。）の規定による通知"
-    en "notice under Article 57-6 of the Act (limited to the parts concerning item (i), item (ii) (authorisation under Article 52-17(1) and the proviso to paragraph (3)), item (iv) and item (v) (revocation under Article 52-34(1) of that authorisation))",
-    defines part «銀行法».«委任除外の権限»]
+    en "notice under Article 57-6 of the Act (limited to the parts concerning item (i), item (ii) (authorisation under Article 52-17(1) and the proviso to paragraph (3)), item (iv) and item (v) (revocation under Article 52-34(1) of that authorisation))"]
 def «第十七条第一項第六号_第五十七条の六の通知» (w : «第五十七条の六の事実»)
     («処分» : Ref «第五十七条の六の処分») : Prop :=
   «第五十七条の六第一項第一号の処分» w «処分» ∨

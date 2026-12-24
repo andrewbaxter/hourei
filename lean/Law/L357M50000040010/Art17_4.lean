@@ -21,6 +21,7 @@ import Law.L356AC0000000059.Art16_2
   （`«第十七条の四_次に掲げる事由である»`）を問い、その類型はその後ろで読む。
 -/
 
+
 open Horei
 
 namespace «銀行法施行規則»
@@ -185,18 +186,18 @@ instance (w : «第十七条の四の事実») (b : Ref «民法».«人») (e :
 @[provision "17_4/1/7", term "銀行の子会社である法第十六条の二第一項第十二号から第十四号までに掲げる会社による株式等の取得"
     en "acquisition of shares, etc. by a company listed in Article 16-2(1)(xii) to (xiv) of the Act that is a subsidiary of the bank"]
 def «第十七条の四第一項第七号の事由» (w : «第十七条の四の事実») («当該銀行» : Ref «民法».«人»)
-    («事由» : Ref «子会社化の事由») : Prop :=
+    («事由» : Ref «子会社化の事由») («判断の日» : Date) : Prop :=
   (w.«第十七条の四_次に掲げる事由である» «事由» = true ∧ w.«第十七条の四_事由の類型» «事由» = .«第十二号から第十四号までに掲げる会社による株式等の取得») ∧
   «銀行法».«子会社» w.«to子会社の事実» «当該銀行» (w.«第十七条の四_取得し又は株式等を所有する者» «事由») ∧
-  («銀行法».«第十六条の二第一項第十二号に掲げる会社» w.«to第十六条の二の事実» «当該銀行»
+  («銀行法».«第十六条の二第一項第十二号に掲げる会社» «判断の日» w.«to第十六条の二の事実» «当該銀行»
       (w.«第十七条の四_取得し又は株式等を所有する者» «事由») ∨
-    «銀行法».«第十六条の二第一項第十三号に掲げる会社» w.«to第十六条の二の事実» «当該銀行»
+    «銀行法».«第十六条の二第一項第十三号に掲げる会社» «判断の日» w.«to第十六条の二の事実» «当該銀行»
       (w.«第十七条の四_取得し又は株式等を所有する者» «事由») ∨
-    «銀行法».«第十六条の二第一項第十四号に掲げる会社» w.«to第十六条の二の事実» «当該銀行»
+    «銀行法».«第十六条の二第一項第十四号に掲げる会社» «判断の日» w.«to第十六条の二の事実» «当該銀行»
       (w.«第十七条の四_取得し又は株式等を所有する者» «事由»))
 
-instance (w : «第十七条の四の事実») (b : Ref «民法».«人») (e : Ref «子会社化の事由») :
-    Decidable («第十七条の四第一項第七号の事由» w b e) := by
+instance (w : «第十七条の四の事実») (b : Ref «民法».«人») (e : Ref «子会社化の事由») (d : Date) :
+    Decidable («第十七条の四第一項第七号の事由» w b e d) := by
   unfold «第十七条の四第一項第七号の事由»; infer_instance
 
 /-- 第一項: 法第十六条の二第三項本文に規定する内閣府令で定める事由は、次に掲げる事由とする。 -/
@@ -204,14 +205,14 @@ instance (w : «第十七条の四の事実») (b : Ref «民法».«人») (e :
     en "the grounds specified by Cabinet Office Order under the main clause of Article 16-2(3) of the Act are the grounds listed below",
   defines part «銀行法».«第一項を適用しない内閣府令で定める事由»]
 def «第十七条の四第一項各号の事由» (w : «第十七条の四の事実») («当該銀行» : Ref «民法».«人»)
-    («事由» : Ref «子会社化の事由») : Prop :=
+    («事由» : Ref «子会社化の事由») («判断の日» : Date) : Prop :=
   «第十七条の四第一項第一号の事由» w «当該銀行» «事由» ∨ «第十七条の四第一項第二号の事由» w «当該銀行» «事由» ∨
   «第十七条の四第一項第三号の事由» w «当該銀行» «事由» ∨ «第十七条の四第一項第四号の事由» w «当該銀行» «事由» ∨
   «第十七条の四第一項第五号の事由» w «当該銀行» «事由» ∨ «第十七条の四第一項第六号の事由» w «当該銀行» «事由» ∨
-  «第十七条の四第一項第七号の事由» w «当該銀行» «事由»
+  «第十七条の四第一項第七号の事由» w «当該銀行» «事由» «判断の日»
 
-instance (w : «第十七条の四の事実») (b : Ref «民法».«人») (e : Ref «子会社化の事由») :
-    Decidable («第十七条の四第一項各号の事由» w b e) := by
+instance (w : «第十七条の四の事実») (b : Ref «民法».«人») (e : Ref «子会社化の事由») (d : Date) :
+    Decidable («第十七条の四第一項各号の事由» w b e d) := by
   unfold «第十七条の四第一項各号の事由»; infer_instance
 
 /-! ## 第二項 -/
@@ -221,11 +222,11 @@ instance (w : «第十七条の四の事実») (b : Ref «民法».«人») (e :
     en "the grounds specified by Cabinet Office Order under the proviso to Article 16-2(3) of the Act are the grounds listed in item (vii) of the preceding paragraph",
   defines part «銀行法».«ただし書から除かれる内閣府令で定める事由»]
 def «第十七条の四第二項の事由» (w : «第十七条の四の事実») («当該銀行» : Ref «民法».«人»)
-    («事由» : Ref «子会社化の事由») : Prop :=
-  «第十七条の四第一項第七号の事由» w «当該銀行» «事由»
+    («事由» : Ref «子会社化の事由») («判断の日» : Date) : Prop :=
+  «第十七条の四第一項第七号の事由» w «当該銀行» «事由» «判断の日»
 
-instance (w : «第十七条の四の事実») (b : Ref «民法».«人») (e : Ref «子会社化の事由») :
-    Decidable («第十七条の四第二項の事由» w b e) := by
+instance (w : «第十七条の四の事実») (b : Ref «民法».«人») (e : Ref «子会社化の事由») (d : Date) :
+    Decidable («第十七条の四第二項の事由» w b e d) := by
   unfold «第十七条の四第二項の事由»; infer_instance
 
 /-! ## 第三項 -/
@@ -254,11 +255,11 @@ instance (w : «第十七条の四の事実») (b : Ref «民法».«人») (e :
     en "the grounds specified by Cabinet Office Order under the main clause of Article 16-2(12) of the Act are the grounds listed in the items of paragraph (1)",
   defines part «銀行法».«第一項を適用しない内閣府令で定める事由»]
 def «第十七条の四第四項の事由» (w : «第十七条の四の事実») («当該銀行» : Ref «民法».«人»)
-    («事由» : Ref «子会社化の事由») : Prop :=
-  «第十七条の四第一項各号の事由» w «当該銀行» «事由»
+    («事由» : Ref «子会社化の事由») («判断の日» : Date) : Prop :=
+  «第十七条の四第一項各号の事由» w «当該銀行» «事由» «判断の日»
 
-instance (w : «第十七条の四の事実») (b : Ref «民法».«人») (e : Ref «子会社化の事由») :
-    Decidable («第十七条の四第四項の事由» w b e) := by
+instance (w : «第十七条の四の事実») (b : Ref «民法».«人») (e : Ref «子会社化の事由») (d : Date) :
+    Decidable («第十七条の四第四項の事由» w b e d) := by
   unfold «第十七条の四第四項の事由»; infer_instance
 
 /-- 第五項: 法第十六条の二第十二項ただし書に規定する内閣府令で定める事由は、第一項第七号に掲げる事由とする。 -/
@@ -266,11 +267,11 @@ instance (w : «第十七条の四の事実») (b : Ref «民法».«人») (e :
     en "the grounds specified by Cabinet Office Order under the proviso to Article 16-2(12) of the Act are the grounds listed in item (vii) of paragraph (1)",
   defines part «銀行法».«ただし書から除かれる内閣府令で定める事由»]
 def «第十七条の四第五項の事由» (w : «第十七条の四の事実») («当該銀行» : Ref «民法».«人»)
-    («事由» : Ref «子会社化の事由») : Prop :=
-  «第十七条の四第一項第七号の事由» w «当該銀行» «事由»
+    («事由» : Ref «子会社化の事由») («判断の日» : Date) : Prop :=
+  «第十七条の四第一項第七号の事由» w «当該銀行» «事由» «判断の日»
 
-instance (w : «第十七条の四の事実») (b : Ref «民法».«人») (e : Ref «子会社化の事由») :
-    Decidable («第十七条の四第五項の事由» w b e) := by
+instance (w : «第十七条の四の事実») (b : Ref «民法».«人») (e : Ref «子会社化の事由») (d : Date) :
+    Decidable («第十七条の四第五項の事由» w b e d) := by
   unfold «第十七条の四第五項の事由»; infer_instance
 
 end «銀行法施行規則»

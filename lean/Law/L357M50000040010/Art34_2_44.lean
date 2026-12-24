@@ -87,7 +87,7 @@ instance (w : «第三十四条の二の四十四の事実») (x : Ref «第五�
 /-- 所属外国銀行（法第五十二条の二第一項）の業務に係る契約の締結の代理又は媒介である: 行為が係る代理又は媒介が、
 行為をした外国銀行代理銀行がその外国銀行代理業務として行う、所属外国銀行を本人とする代理又は媒介である。 -/
 @[provision "34_2_44/1", term "所属外国銀行の業務に係る契約の締結の代理又は媒介"
-    en "acting as agent or intermediary for the conclusion of a contract relating to the business of the affiliated foreign bank"]
+    context "所属外国銀行の業務に係る契約の締結の代理又は媒介をする行為" en "acting as agent or intermediary for the conclusion of a contract relating to the business of the affiliated foreign bank"]
 def «第三十四条の二の四十四の所属外国銀行の業務に係る代理又は媒介» (w : «第三十四条の二の四十四の事実»)
     (x : Ref «第五十二条の四十五の行為») : Prop :=
   ∃ u, w.«第五十二条の二の十_行為に係る外国銀行代理業務» (w.«第五十二条の四十五_行為が係る代理又は媒介» x) = some u ∧

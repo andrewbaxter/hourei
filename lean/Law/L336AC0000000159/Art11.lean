@@ -1,5 +1,6 @@
 import Horei
 import Law.L129AC0000000089.Persons
+import Law.L129AC0000000089.Art141
 import Law.L336AC0000000159.Art2
 import Law.L336AC0000000159.Art8
 
@@ -36,7 +37,8 @@ import Law.L336AC0000000159.Art8
   預金の時期ではなく、販売業者が預金のうちから受領する時期による（その方式の場合に限り問う。）。
 * 第一項第二号・第三号は指定商品ごとに判断する。第一号の年間の販売額は営業全体のもの。
 * 第二号の「その定められた日から六月間」は定められた日（指定する政令の施行の日）の午前零時から
-  始まる期間として初日を算入し（民法第百四十条ただし書。`Period.endFrom`）、六月の期間の末日まで。
+  始まる期間として初日を算入し（民法第百四十条ただし書）、六月の期間の末日（民法第百四十一条
+  `«民法».«期間の末日»`）まで。
   括弧書は「六月間」を延長する（スケルトンの曖昧さの既定の読み方）:
   その期間内に第十二条第一項の申請書を提出した場合は、
   六月の末日と許可又は不許可の処分があつた日（処分の日を含む。）のいずれか遅い日まで（「含む」ので、
@@ -112,7 +114,7 @@ instance (w : «前払式割賦販売の事実») (t : Ref «取引») :
   unfold «引き渡すに先立つて二回以上にわたり受領する»; infer_instance
 
 /-- 第一項: 目的物が指定商品である（指定権利、指定役務を除く。）。 -/
-@[provision "11/1", term "指定商品" en "designated goods"]
+@[provision "11/1", term "指定商品" context "指定商品を引き渡すに先立つて" en "designated goods"]
 def «指定商品を販売する» (m : «目的物») : Prop :=
   match m with
   | .«商品» g => «指定商品» g
@@ -149,12 +151,12 @@ instance (w : «前払式割賦販売の事実») (p : Ref «民法».«人») :
 namespace «第十一条»
 
 /-- 政令で定める一の指定商品（商品の種類）。第二号・第三号は指定商品ごとに判断する。 -/
-@[provision "11/1/2", term "指定商品" en "designated goods", entity]
+@[provision "11/1/2", term "指定商品" context "指定商品が新たに定められた" en "designated goods", entity]
 structure «指定商品の種類» where
   deriving Repr, DecidableEq
 
 /-- 第十二条第一項の申請書による、第十一条の許可の一の申請。 -/
-@[provision "11/1/2", term "申請" en "application", entity]
+@[provision "11/1/2", term "申請" context "その申請につき" en "application", entity]
 structure «許可の申請» where
   deriving Repr, DecidableEq
 
@@ -188,7 +190,7 @@ structure «第十一条の事実» extends «前払式割賦販売の事実» w
   /-- 第一号: その者の指定商品の前払式割賦販売の方法による年間の販売額（円。第八条の適用除外に
   当たる割賦販売を除く。）。 -/
   «前払式割賦販売の方法による年間の販売額» : Ref «民法».«人» → Nat
-attribute [provision "11/1", term "業として営" en "carry on as a business"] «割賦販売法».«第十一条».«第十一条の事実».«業として営む»
+attribute [provision "11/1", term "業として営" context "業として営んではならない" en "carry on as a business"] «割賦販売法».«第十一条».«第十一条の事実».«業として営む»
 attribute [provision "11/1/2", term "その定められた日" en "the date on which the goods were designated (if newly designated)"] «割賦販売法».«第十一条».«第十一条の事実».«当該商品の指定の時期»
 attribute [provision "11/1/2", term "現に当該指定商品を前払式割賦販売の方法により販売することを業として営んでいる" en "has actually been carrying on the business of selling the designated goods by prepaid installment sale as of the date of designation"] «割賦販売法».«第十一条».«第十一条の事実».«現に前払式割賦販売の方法により販売することを業として営んでいた»
 attribute [provision "11/1/3", term "取引を結了する目的の範囲内で営む" en "carries on the business only within the scope of completing the transactions"] «割賦販売法».«第十一条».«第十一条の事実».«取引を結了する目的の範囲内で営む»
@@ -215,9 +217,11 @@ def «第一項第一号» («年間の販売額について政令で定める�
 instance (a : Nat) (w : «第十一条の事実») (p : Ref «民法».«人») : Decidable («第一項第一号» a w p) := by
   unfold «第一項第一号»; infer_instance
 
-/-- 第二号: その定められた日から六月間の末日（初日を算入する。民法第百四十条ただし書）。 -/
+/-- 第二号: その定められた日から六月間の末日（午前零時から始まる期間として初日を算入する。民法第百四十条
+ただし書・第百四十一条）。 -/
 @[provision "11/1/2", term "その定められた日から六月間" en "six months from the date of designation"]
-def «六月の末日» («定められた日» : Date) : Date := Period.endFrom «定められた日» (.months 6)
+def «六月の末日» («定められた日» : Date) : Date :=
+  «民法».«期間の末日» { «期間» := .months 6, «期間の初日» := «定められた日», «午前零時から始まる» := true }
 
 /-- 第二号括弧書: 申請書を提出した日 `s` が、その期間（定められた日から六月間）内である。 -/
 @[provision "11/1/2", term "その期間内に次条第一項の申請書を提出した" en "submitted the application form under Article 12(1) within that period"]

@@ -4,6 +4,8 @@ import Law.L132AC0000000048.Offices
 import Law.L356AC0000000059.Art2
 import Law.L356AC0000000059.Art52_61
 import Law.L356AC0000000059.Art52_61_30
+import Law.L416AC0000000075.Bankruptcy
+import Law.L356AC0000000059.Art21
 
 /-! # 銀行法施行規則 別表第四（第三十四条の六十四の七第二項関係）
 
@@ -254,7 +256,7 @@ structure «別表第四の届出» where
 事務所を有するかは営業所の事実で判断する。 -/
 @[provision "別表第四", situation]
 structure «別表第四の届出の事実» extends «銀行法».«電子決済等代行業の事実», «銀行法».«登録の申請に関する事実»,
-    «商法».«営業所の事実» where
+    «破産法».«破産法第五条第一項の営業所の事実», «銀行法».«第二十一条第一項の営業所の事実» where
   /-- その届出の届出事項（第一列）。 -/
   «別表第四_届出事項» : Ref «別表第四の届出» → «別表第四の届出事項»
   /-- その届出書に記載した事項。 -/
@@ -280,8 +282,8 @@ attribute [provision "別表第四/1", term "届出事項" en "matter notified"]
 attribute [provision "別表第四/1", term "記載事項" en "matters stated"] «銀行法施行規則».«別表第四の届出の事実».«別表第四_記載した事項»
 attribute [provision "別表第四/1", term "添付書類" en "attached documents"] «銀行法施行規則».«別表第四の届出の事実».«別表第四_添付した書類»
 attribute [provision "別表第四/3", term "日本における代理人" context "日本における代理人の商号等の変更" en "agent in Japan whose trade name etc. changed"] «銀行法施行規則».«別表第四の届出の事実».«別表第四_日本における代理人»
-attribute [provision "別表第四/4", term "変更後の日本における代理人" en "agent in Japan after the change"] «銀行法施行規則».«別表第四の届出の事実».«別表第四_変更後の日本における代理人»
-attribute [provision "別表第四/5", term "就任する役員" en "officers assuming office"] «銀行法施行規則».«別表第四の届出の事実».«別表第四_就任する役員»
+attribute [provision "別表第四/4", term "変更後の日本における代理人" context "変更後の日本における代理人の商号等" en "agent in Japan after the change"] «銀行法施行規則».«別表第四の届出の事実».«別表第四_変更後の日本における代理人»
+attribute [provision "別表第四/5", term "就任する役員" context "就任する役員に係る次に掲げる書面" en "officers assuming office"] «銀行法施行規則».«別表第四の届出の事実».«別表第四_就任する役員»
 attribute [provision "別表第四/5", term "就任する役員に係る次に掲げる書面" en "the following documents concerning the officer assuming office (attached)"] «銀行法施行規則».«別表第四の届出の事実».«別表第四_添付した役員に係る書面»
 attribute [provision "別表第四/5", term "旧氏及び名を、氏名に併せて第三十四条の六十四の七第二項の届出書に記載した" en "has stated the former surname and given name together with the full name in the notification"] «銀行法施行規則».«別表第四の届出の事実».«別表第四_旧氏及び名を第三十四条の六十四の七第二項の届出書に記載した»
 attribute [provision "別表第四/5", term "ロに掲げる書面が当該旧氏及び名を証するもの" en "the document listed in (b) is one certifying that former surname and given name"] «銀行法施行規則».«別表第四の届出の事実».«別表第四_ロに掲げる書面が当該旧氏及び名を証するものである»
@@ -318,7 +320,7 @@ def «別表第四第十行の場合» (w : «別表第四の届出の事実») 
   («民法».«外国法人» (w.«人としての事実» «電子決済等代行業者») ∨
     «銀行法».«第五十二条の六十一の三十_外国に住所を有する個人である» w.«to登録の申請に関する事実»
       «電子決済等代行業者») ∧
-  «商法».«外国に主たる営業所を有する» w.«to営業所の事実» «電子決済等代行業者»
+  «破産法».«外国に主たる営業所を有する» w.«to破産法第五条第一項の営業所の事実» «電子決済等代行業者»
 
 instance (w : «別表第四の届出の事実») (p : Ref «民法».«人») : Decidable («別表第四第十行の場合» w p) := by
   unfold «別表第四第十行の場合»; infer_instance

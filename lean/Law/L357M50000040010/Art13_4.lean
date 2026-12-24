@@ -63,7 +63,7 @@ attribute [provision "13_4/1", term "会社法の施行に伴う関係法律の�
 attribute [provision "13_4/1", term "金融システム改革のための関係法律の整備等に関する法律（平成十年法律第百七号）附則第百六十九条の規定によりなおその効力を有するものとされる同法附則第百六十八条の規定による改正前の金融機関の合併及び転換に関する法律第十七条の二第一項に規定する普通銀行で同項の認可を受けたもの（同項に規定する消滅金融機関が外国為替銀行であるものに限る。）が発行する債券" en "bonds issued by an ordinary bank approved under Article 17-2(1) of the Merger and Conversion Act before the 1998 amendment (limited to those whose dissolving financial institution was a foreign exchange bank)"] «銀行法施行規則».«第十三条の四_特定社債の区分».«平成十年改正前の合併転換法第十七条の二第一項の認可を受けた普通銀行が発行する債券»
 
 /-- 第十三条の四: 銀行が取り扱う一の債券。 -/
-@[provision "13_4/1", term "債券" en "bond", entity]
+@[provision "13_4/1", term "債券" context "認可を受けたものが発行する債券及び" en "bond", entity]
 structure «第十三条の四_債券» where
   deriving Repr, DecidableEq
 

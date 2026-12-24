@@ -55,7 +55,6 @@ import Law.L356AC0000000059.Art13
 
 
 
--- lint: allow reference 52_22/5 第五項は第一項の額（信用の供与等の額、自己資本の純合計額、信用供与等限度額）の計算方法を内閣府令に委任する規定であり、第一項の定義（«銀行持株会社に係る信用供与等限度額» 等）が本項の委任事項 «信用の供与等の額»・«自己資本の純合計額» を読む。本項から第一項の規則を呼ぶと循環する。
 
 open Horei
 
@@ -134,7 +133,7 @@ structure «第五十二条の二十二の事実» extends «第十三条の事�
 attribute [provision "52_22/1", term "内閣府令で定める会社" en "company specified by Cabinet Office Ordinance (excluded from subsidiaries)"] «銀行法».«第五十二条の二十二の事実».«子会社等から除かれる内閣府令で定める会社に該当する»
 attribute [provision "52_22/1", term "当該銀行持株会社と内閣府令で定める特殊の関係のある者" en "person having a special relationship with the bank holding company specified by Cabinet Office Ordinance"] «銀行法».«第五十二条の二十二の事実».«銀行持株会社と内閣府令で定める特殊の関係のある者に該当する»
 attribute [provision "52_22/1", term "当該同一人と政令で定める特殊の関係のある者" en "person having a special relationship with the same person as specified by Cabinet Order"] «銀行法».«第五十二条の二十二の事実».«銀行持株会社に係る同一人と政令で定める特殊の関係のある者である»
-attribute [provision "52_22/1", term "政令で定める区分ごとに" en "per category specified by Cabinet Order (the category to which the transaction belongs)"] «銀行法».«第五十二条の二十二の事実».«第五十二条の二十二の政令で定める区分の番号»
+attribute [provision "52_22/1", term "政令で定める区分ごとに" en "per category specified by Cabinet Order (the category to which the transaction belongs)" status "delegated"] «銀行法».«第五十二条の二十二の事実».«第五十二条の二十二の政令で定める区分の番号»
 attribute [provision "52_22/5", term "信用の供与等の額" en "amount of credit extension, etc."] «銀行法».«第五十二条の二十二の事実».«第五十二条の二十二第五項の方法により計算した信用の供与等の額»
 attribute [provision "52_22/2/2", term "信用の供与等を行う銀行持株会社又はその子会社等と実質的に同一と認められる者に対する信用の供与等その他の政令で定める信用の供与等" en "credit to a person substantially identical with the bank holding company or its subsidiary, etc. extending it, and other credit specified by Cabinet Order"] «銀行法».«第五十二条の二十二の事実».«実質的に同一の者に対する信用の供与等として政令で定めるものに当たる»
 attribute [provision "52_22/4", term "第一項本文の規定の適用を免れる目的で信用の供与等を行つた" en "was extended for the purpose of evading the main clause of paragraph 1"] «銀行法».«第五十二条の二十二の事実».«第五十二条の二十二第一項本文の適用を免れる目的で行つた»
@@ -177,7 +176,7 @@ instance (w : «第五十二条の二十二の事実») (h c : Ref «民法».«
 
 /-- 第一項: 当該銀行持株会社の子会社等の一覧（子会社の一覧とこの状況の人から探す。）。「当該銀行持株会社及び
 その子会社等」の子会社等の全体。 -/
-@[provision "52_22/1", term "その子会社等" en "its subsidiaries, etc."]
+@[provision "52_22/1", term "その子会社等" context "当該銀行持株会社及びその子会社等の自己資本" en "its subsidiaries, etc."]
 def «銀行持株会社の子会社等の一覧» (w : «第五十二条の二十二の事実») («銀行持株会社» : Ref «民法».«人») :
     List (Ref «民法».«人») :=
   ((«子会社の一覧» w.«to子会社の事実» «銀行持株会社») ++ w.«この状況の人»).eraseDups.filter
@@ -253,14 +252,24 @@ structure «第五十二条の二十二第五項の委任» where
 
 /-! ## 第二項 適用除外 -/
 
+/-- 第二項第一号: その他これらに準ずるものとして政令で定める信用の供与等（委任事項。政令第十六条の二の三第六項は
+第十三条と同じ第四条第十三項を呼ぶので、第十三条の取引の類型を読む。）。 -/
+@[provision "52_22/2/1", term "その他これらに準ずるものとして政令で定める信用の供与等" en "other credit extension, etc. specified by Cabinet Order as equivalent to these" status "delegated"]
+def «第二項第一号_これらに準ずるものとして政令で定める信用の供与等» (w : «第五十二条の二十二の事実») (t : Ref «第十三条の取引») : Prop :=
+  w.«これらに準ずるものとして政令で定める信用の供与等に該当する» t = true
+
+instance (w : «第五十二条の二十二の事実») (t : Ref «第十三条の取引») :
+    Decidable («第二項第一号_これらに準ずるものとして政令で定める信用の供与等» w t) := by
+  unfold «第二項第一号_これらに準ずるものとして政令で定める信用の供与等»; infer_instance
+
 /-- 第二項第一号: 国及び地方公共団体に対する信用の供与、政府が元本の返済及び利息の支払について保証して
 いる信用の供与その他これらに準ずるものとして政令で定める信用の供与等（政令第十六条の二の三第六項は第十三条と
 同じ第四条第十三項を呼ぶので、第十三条の取引の類型を読む。）。 -/
-@[provision "52_22/2/1", term "国及び地方公共団体に対する信用の供与、政府が元本の返済及び利息の支払について保証している信用の供与その他これらに準ずるものとして政令で定める信用の供与等" en "credit to the State and local public entities, credit whose repayment of principal and payment of interest are guaranteed by the government, and other credit extension, etc. specified by Cabinet Order as equivalent to these" status "delegated"]
+@[provision "52_22/2/1", term "国及び地方公共団体に対する信用の供与、政府が元本の返済及び利息の支払について保証している信用の供与その他これらに準ずるものとして政令で定める信用の供与等" en "credit to the State and local public entities, credit whose repayment of principal and payment of interest are guaranteed by the government, and other credit extension, etc. specified by Cabinet Order as equivalent to these"]
 def «第二項第一号_国等に対する信用の供与等» (w : «第五十二条の二十二の事実») (t : Ref «第十三条の取引») : Prop :=
   w.«国及び地方公共団体に対する信用の供与である» t = true ∨
   w.«政府が元本の返済及び利息の支払について保証している信用の供与である» t = true ∨
-  w.«これらに準ずるものとして政令で定める信用の供与等に該当する» t = true
+  «第二項第一号_これらに準ずるものとして政令で定める信用の供与等» w t
 
 instance (w : «第五十二条の二十二の事実») (t : Ref «第十三条の取引») :
     Decidable («第二項第一号_国等に対する信用の供与等» w t) := by

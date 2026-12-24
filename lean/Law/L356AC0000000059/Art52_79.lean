@@ -49,7 +49,7 @@ attribute [provision "52_79/1/1", term "当該手続実施基本契約を終了�
 attribute [provision "52_79/1/2", term "その他内閣府令で定めるとき" en "other cases specified by Cabinet Office Order"] «銀行法».«第五十二条の七十九の事由の別».«その他»
 
 /-- 第一項: 指定紛争解決機関についての一の届出の事由。 -/
-@[provision "52_79/1", term "その旨" en "(the event) to that effect", entity]
+@[provision "52_79/1", term "次の各号のいずれかに該当する" en "(one event of) falling under any of the following items", entity]
 structure «第五十二条の七十九の届出事由» where
   deriving Repr, DecidableEq
 
@@ -70,11 +70,11 @@ structure «第五十二条の七十九の届出の事実» extends «紛争解�
   «第五十二条の七十九_届出の日» : Ref «第五十二条の七十九の届出事由» → Option Date
   /-- 内閣府令で定めるところにより（その定める期限・方法に従つて）届け出たか（委任事項）。 -/
   «第五十二条の七十九_内閣府令で定めるところにより届け出た» : Ref «第五十二条の七十九の届出事由» → Bool
-attribute [provision "52_79/1", term "指定紛争解決機関は、次の各号のいずれかに該当する" en "the designated dispute resolution organization falls under any of the following items (to whom the event occurred)"] «銀行法».«第五十二条の七十九の届出の事実».«第五十二条の七十九_事由が生じた機関»
+attribute [provision "52_79/1", term "指定紛争解決機関は、次の各号のいずれかに該当するとき" en "when the designated dispute resolution organization falls under any of the following items (the organization to which the event occurred)"] «銀行法».«第五十二条の七十九の届出の事実».«第五十二条の七十九_事由が生じた機関»
 attribute [provision "52_79/1", term "次の各号" en "the following items (which one applies)"] «銀行法».«第五十二条の七十九の届出の事実».«第五十二条の七十九_事由の別»
-attribute [provision "52_79/1/1", term "手続実施基本契約" en "basic contract for implementation of procedures concerned"] «銀行法».«第五十二条の七十九の届出の事実».«第五十二条の七十九_事由に係る契約»
+attribute [provision "52_79/1/1", term "手続実施基本契約" en "basic contract for implementation of procedures concerned" context "銀行業関係業者と手続実施基本契約を締結した"] «銀行法».«第五十二条の七十九の届出の事実».«第五十二条の七十九_事由に係る契約»
 attribute [provision "52_79/1/2", term "内閣府令で定めるとき" en "cases specified by Cabinet Office Order" status "delegated"] «銀行法».«第五十二条の七十九の届出の事実».«第五十二条の七十九_内閣府令で定めるときに当たる»
-attribute [provision "52_79/1", term "該当する" en "(the date on which it) falls under (an item)"] «銀行法».«第五十二条の七十九の届出の事実».«第五十二条の七十九_事由の日»
+attribute [provision "52_79/1", term "該当するとき" en "(the date on which it) falls under (an item)"] «銀行法».«第五十二条の七十九の届出の事実».«第五十二条の七十九_事由の日»
 attribute [provision "52_79/1", term "その旨を内閣総理大臣に届け出" en "notify the Prime Minister to that effect (date notified)"] «銀行法».«第五十二条の七十九の届出の事実».«第五十二条の七十九_届出の日»
 attribute [provision "52_79/1", term "内閣府令で定めるところにより" en "as specified by Cabinet Office Order (whether the notification followed it)" status "delegated"] «銀行法».«第五十二条の七十九の届出の事実».«第五十二条の七十九_内閣府令で定めるところにより届け出た»
 

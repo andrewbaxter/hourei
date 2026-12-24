@@ -134,7 +134,10 @@ use {
         Deserialize,
         Serialize,
     },
-    std::collections::BTreeMap,
+    std::collections::{
+        BTreeMap,
+        BTreeSet,
+    },
 };
 
 pub const IR_VERSION: u32 = 5;
@@ -303,6 +306,8 @@ pub enum Decl {
 pub struct DeclExport {
     #[serde(default)]
     pub applies: Option<Application>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub defaulted: Vec<String>,
     #[serde(default)]
     pub defines: Vec<Definition>,
     #[serde(default)]
@@ -1009,6 +1014,14 @@ pub enum FieldKind {
         #[serde(default, skip_serializing_if = "std::ops::Not::not")]
         party: bool,
     },
+    Sum {
+        left: Box<FormField>,
+        right: Box<FormField>,
+    },
+    Table {
+        args: Vec<FormField>,
+        value: Box<FormField>,
+    },
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -1537,6 +1550,162 @@ impl Ty {
             _ => self.clone(),
         };
     }
+}
+
+pub fn undecided_read<
+    'b,
+>(index: &BTreeMap<&str, &DeclExport>, body: &'b Expr) -> Option<Option<(String, Vec<String>)>> {
+    let mut bound: BTreeSet<&str> = BTreeSet::new();
+    let mut reads: BTreeSet<(String, Vec<String>)> = BTreeSet::new();
+    let mut pending = vec![body];
+    let mut patterns: Vec<&Pattern> = Vec::new();
+    let mut applied: Vec<((String, Vec<String>), Vec<&str>)> = Vec::new();
+    let parent = |field: &str| {
+        return field.strip_prefix("to").is_some_and(|rest| {
+            let tail = format!("«{rest}»");
+            return index.values().any(|d| d.parents.iter().any(|p| p.ends_with(&tail)));
+        });
+    };
+    let path = |e: &'b Expr| -> std::result::Result<Option<(String, Vec<String>)>, &'b Expr> {
+        let mut fields = Vec::new();
+        let mut target = e.unshared();
+        while let Expr::Proj { target: inner, field } = target {
+            fields.push(field.clone());
+            target = inner.unshared();
+        }
+        let Expr::Var { name } = target else {
+            return Err(target);
+        };
+        fields.reverse();
+        while fields.last().is_some_and(|f| parent(f)) {
+            fields.pop();
+        }
+        if fields.is_empty() {
+            return Ok(None);
+        }
+        return Ok(Some((name.clone(), fields)));
+    };
+    while let Some(e) = pending.pop() {
+        match e {
+            Expr::Var { .. } | Expr::Ref(_) => { },
+            Expr::Shared(inner) => pending.push(inner),
+            Expr::Proj { .. } => match path(e) {
+                Ok(read) => reads.extend(read),
+                Err(other) => pending.push(other),
+            },
+            Expr::BoolLit { .. } |
+            Expr::NatLit { .. } |
+            Expr::IntLit { .. } |
+            Expr::RatLit { .. } |
+            Expr::Date { .. } |
+            Expr::None => {
+            },
+            Expr::Call { fn_, args } => {
+                let undecided =
+                    index
+                        .get(fn_.as_str())
+                        .and_then(|g| g.term.as_ref())
+                        .is_some_and(|t| t.status != TermStatus::Defined);
+                if !undecided {
+                    pending.extend(args);
+                }
+            },
+            Expr::Ctor { args, .. } | Expr::List { elems: args } => pending.extend(args),
+            Expr::Record { fields, .. } => pending.extend(fields.iter().map(|(_, v)| v)),
+            Expr::Not { operand } | Expr::Neg { operand } | Expr::Some { value: operand } => pending.push(operand),
+            Expr::And { left, right } |
+            Expr::Or { left, right } |
+            Expr::Iff { left, right } |
+            Expr::Eq { left, right } |
+            Expr::Lt { left, right } |
+            Expr::Le { left, right } |
+            Expr::Add { left, right } |
+            Expr::Sub { left, right } |
+            Expr::Mul { left, right } |
+            Expr::Div { left, right } |
+            Expr::Mod { left, right } |
+            Expr::Min { left, right } |
+            Expr::Max { left, right } |
+            Expr::Cons { head: left, tail: right } |
+            Expr::Pow { base: left, exponent: right } |
+            Expr::Implies { premise: left, conclusion: right } => {
+                pending.push(left);
+                pending.push(right);
+            },
+            Expr::Ite { condition, then_branch, else_branch } => {
+                pending.push(condition);
+                pending.push(then_branch);
+                pending.push(else_branch);
+            },
+            Expr::Exists { var, over, body } |
+            Expr::Forall { var, over, body } |
+            Expr::Map { var, over, body } |
+            Expr::Filter { var, over, body } => {
+                bound.insert(var);
+                pending.push(over);
+                pending.push(body);
+            },
+            Expr::Fold { acc, var, init, over, body } => {
+                bound.insert(acc);
+                bound.insert(var);
+                pending.push(init);
+                pending.push(over);
+                pending.push(body);
+            },
+            Expr::OptionBind { var, value, body } => {
+                bound.insert(var);
+                pending.push(value);
+                pending.push(body);
+            },
+            Expr::Cases { targets, arms } => {
+                pending.extend(targets);
+                for (ps, arm) in arms {
+                    patterns.extend(ps);
+                    pending.push(arm);
+                }
+            },
+            Expr::Lam { params, body } => {
+                bound.extend(params.iter().map(String::as_str));
+                pending.push(body);
+            },
+            Expr::App { fn_, args } => {
+                match (fn_.unshared(), path(fn_)) {
+                    (Expr::Proj { .. }, Ok(Some(read))) => {
+                        let vars = args.iter().filter_map(|a| match a.unshared() {
+                            Expr::Var { name } => Some(name.as_str()),
+                            _ => None,
+                        }).collect();
+                        applied.push((read, vars));
+                    },
+                    _ => pending.push(fn_),
+                }
+                pending.extend(args);
+            },
+        }
+    }
+    while let Some(p) = patterns.pop() {
+        match p {
+            Pattern::Bind { name } => {
+                bound.insert(name);
+            },
+            Pattern::Alias { name, pattern } => {
+                bound.insert(name);
+                patterns.push(pattern);
+            },
+            Pattern::Ctor { fields, .. } => patterns.extend(fields),
+            Pattern::Any | Pattern::Int { .. } | Pattern::Nat { .. } | Pattern::Rat { .. } => { },
+        }
+    }
+    reads.extend(
+        applied.into_iter().filter(|(_, vars)| !vars.iter().any(|v| bound.contains(v))).map(|(read, _)| read),
+    );
+    reads.retain(
+        |(var, fields)| !bound.contains(var.as_str()) && fields.last().map(String::as_str) != Some("番号"),
+    );
+    if reads.len() > 1 {
+        return None;
+    }
+    return Some(reads.into_iter().next());
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

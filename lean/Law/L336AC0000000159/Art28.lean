@@ -39,7 +39,7 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 namespace «第二十八条»
 
 /-- 当該許可割賦販売業者であつた者又はその一般承継人がする一の行為。 -/
-@[provision "28/1", term "取引を結了する" en "act (of completing the transactions)", entity]
+@[provision "28/1", term "目的の範囲内" en "act (within the scope of the purpose of completing the transactions)", entity]
 structure «第二十八条の行為» where
   deriving Repr, DecidableEq
 
@@ -56,7 +56,7 @@ structure «第二十八条の事実» extends «第二十三条».«第二十�
   （判断を要する事項）。 -/
   «第二十八条_取引を結了する目的の範囲内である» : Ref «第二十八条の行為» → Bool
 attribute [provision "28/1", term "一般承継人" en "general successor"] «割賦販売法».«第二十八条».«第二十八条の事実».«第二十八条_一般承継人である»
-attribute [provision "28/1", term "結了する" en "is (yet) to be completed (the transaction)"] «割賦販売法».«第二十八条».«第二十八条の事実».«第二十八条_結了する取引である»
+attribute [provision "28/1", term "取引を結了する" en "transaction (yet) to be completed"] «割賦販売法».«第二十八条».«第二十八条の事実».«第二十八条_結了する取引である»
 attribute [provision "28/1", term "当該許可割賦販売業者が締結した前払式割賦販売の契約に基づく取引を結了する目的の範囲内" en "is within the scope of the purpose of completing the transactions"] «割賦販売法».«第二十八条».«第二十八条の事実».«第二十八条_取引を結了する目的の範囲内である»
 
 /-- 第二十三条第一項若しくは第二項の規定により許可を取り消された（その者が受けた許可の取消しのうちに、第一項又は

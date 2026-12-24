@@ -79,7 +79,7 @@ structure «第十四条の十一の九の三の同意の取得の事実» exten
     Ref «第十四条の十一の九の三の同意の取得» → Bool
 attribute [provision "14_11_9_3/2", term "銀行" en "bank"] «銀行法施行規則».«第十四条の十一の九の三の同意の取得の事実».«同意を得ようとする銀行»
 attribute [provision "14_11_9_3/1/1/1", term "同意を得ようとする相手方" en "counterparty from whom consent is to be obtained"] «銀行法施行規則».«第十四条の十一の九の三の同意の取得の事実».«同意を得ようとする相手方»
-attribute [provision "14_11_9_3/1", term "次に掲げるもの" en "is one of the methods listed below"] «銀行法施行規則».«第十四条の十一の九の三の同意の取得の事実».«次に掲げるものによる»
+attribute [provision "14_11_9_3/1", term "次に掲げるもの" context "内閣府令で定めるものは、次に掲げるものとする" en "is one of the methods listed below"] «銀行法施行規則».«第十四条の十一の九の三の同意の取得の事実».«次に掲げるものによる»
 attribute [provision "14_11_9_3/2", term "前項各号に掲げる方法" en "which of the methods listed in the items of the preceding paragraph"] «銀行法施行規則».«第十四条の十一の九の三の同意の取得の事実».«同意を得る方法»
 attribute [provision "14_11_9_3/3", term "銀行の使用に係る電子計算機と、顧客の使用に係る電子計算機とを電気通信回線で接続した" en "connecting the bank's computer and the customer's computer by a telecommunications line"] «銀行法施行規則».«第十四条の十一の九の三の同意の取得の事実».«銀行と顧客の電子計算機を電気通信回線で接続している»
 attribute [provision "14_11_9_3/2", term "銀行がファイルへの記録を出力することにより書面を作成することができる" en "the bank can create a document by outputting the records in the file"] «銀行法施行規則».«第十四条の十一の九の三の同意の取得の事実».«銀行がファイルへの記録を出力することにより書面を作成することができる»
@@ -134,7 +134,7 @@ instance (w : «第十四条の十一の九の三の同意の取得の事実») 
 /-- 第一項: 法第十三条の四において準用する金融商品取引法第三十四条の二第十二項（同法第三十四条の三
 第三項（同法第三十四条の四第六項において準用する場合を含む。）において準用する場合を含む。）に規定する
 内閣府令で定めるものは、次に掲げるもの（第一号又は第二号の方法）とする。 -/
-@[provision "14_11_9_3/1", term "次に掲げるもの" en "the methods listed below"]
+@[provision "14_11_9_3/1", term "内閣府令で定めるものは、次に掲げるもの" en "the methods specified by Cabinet Office Order are the following"]
 def «第十四条の十一の九の三第一項の方法» (w : «第十四条の十一の九の三の同意の取得の事実»)
     (x : Ref «第十四条の十一の九の三の同意の取得») : Prop :=
   w.«次に掲げるものによる» x = true ∧

@@ -35,7 +35,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 実体と事実 -/
 
 /-- 第一項: ある者が行う一の貸付け（貸金業法第二条第一項に照らして判断される金銭の交付等の行為）。 -/
-@[provision "52_2_4/1", term "貸付け" en "loan", entity]
+@[provision "52_2_4/1", term "貸付け" context "業として行う貸付け（" en "loan", entity]
 structure «第五十二条の二の四の貸付け» where
   deriving Repr, DecidableEq
 

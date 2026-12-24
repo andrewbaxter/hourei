@@ -3,6 +3,8 @@ import Law.L129AC0000000089.Persons
 import Law.L132AC0000000048.Offices
 import Law.L323AC0000000120.Organs
 import Law.L356AC0000000059.Art2
+import Law.L416AC0000000075.Bankruptcy
+import Law.L356AC0000000059.Art21
 
 /-! # 銀行法施行規則 第十三条の六（投資信託委託会社等への店舗貸しによる受益証券等の取扱い）
 
@@ -60,9 +62,9 @@ inductive «第十三条の六_受益証券等» where
   /-- 外国投資証券。 -/
   | «外国投資証券»
   deriving Repr, DecidableEq
-attribute [provision "13_6/1", term "投資信託" "の受益証券" en "beneficiary certificates of investment trusts"] «銀行法施行規則».«第十三条の六_受益証券等».«投資信託の受益証券»
+attribute [provision "13_6/1", term "同法に規定する投資信託" "の受益証券" en "beneficiary certificates of investment trusts prescribed in that Act"] «銀行法施行規則».«第十三条の六_受益証券等».«投資信託の受益証券»
 attribute [provision "13_6/1", term "外国投資信託の受益証券" en "beneficiary certificates of foreign investment trusts"] «銀行法施行規則».«第十三条の六_受益証券等».«外国投資信託の受益証券»
-attribute [provision "13_6/1", term "投資証券" en "investment securities"] «銀行法施行規則».«第十三条の六_受益証券等».«投資証券»
+attribute [provision "13_6/1", term "投資証券" context "の受益証券、投資証券、新投資口" en "investment securities"] «銀行法施行規則».«第十三条の六_受益証券等».«投資証券»
 attribute [provision "13_6/1", term "新投資口予約権証券" en "investment unit subscription rights certificates"] «銀行法施行規則».«第十三条の六_受益証券等».«新投資口予約権証券»
 attribute [provision "13_6/1", term "投資法人債券" en "investment corporation bonds"] «銀行法施行規則».«第十三条の六_受益証券等».«投資法人債券»
 attribute [provision "13_6/1", term "外国投資証券" en "foreign investment securities"] «銀行法施行規則».«第十三条の六_受益証券等».«外国投資証券»
@@ -70,7 +72,7 @@ attribute [provision "13_6/1", term "外国投資証券" en "foreign investment 
 /-- 第十三条の六の判断に必要な、銀行の営業所の一部を他の者が使用して有価証券を取り扱う場合（店舗貸し）の事実。
 銀行であるかは法第二条の事実で、銀行の営業所であるかは銀行が置く営業所で判断する。 -/
 @[provision "13_6/1", situation]
-structure «第十三条の六の事実» extends «銀行の事実», «商法».«営業所の事実» where
+structure «第十三条の六の事実» extends «銀行の事実», «破産法».«破産法第五条第一項の営業所の事実», «銀行法».«第二十一条第一項の営業所の事実» where
   /-- その者が投資信託及び投資法人に関する法律第二条第十一項に規定する投資信託委託会社であるか（同法が
   符号化されるまでの入力）。 -/
   «同法第二条第十一項に規定する投資信託委託会社である» : Ref «民法».«人» → Bool
@@ -91,7 +93,7 @@ structure «第十三条の六の事実» extends «銀行の事実», «商法�
   （判断を要する。）。 -/
   «第十三条の六_掲示を行わない等の適切な措置を講じている» :
     («営業所» : Ref «商法».«営業所») → («使用する者» : Ref «民法».«人») → Bool
-attribute [provision "13_6/1", term "投資信託委託会社" en "investment trust management company"] «銀行法施行規則».«第十三条の六の事実».«同法第二条第十一項に規定する投資信託委託会社である»
+attribute [provision "13_6/1", term "投資信託委託会社" context "銀行は、投資信託委託会社" en "investment trust management company"] «銀行法施行規則».«第十三条の六の事実».«同法第二条第十一項に規定する投資信託委託会社である»
 attribute [provision "13_6/1", term "資産運用会社（投資信託及び投資法人に関する法律第二条第二十一項に規定する資産運用会社をいう。以下同じ" en "asset management company (as provided in Article 2(21) of the Investment Trust Act)"] «銀行法施行規則».«第十三条の六の事実».«同法第二条第二十一項に規定する資産運用会社である»
 attribute [provision "13_6/1", term "当該銀行の営業所の一部を使用して同法に規定する投資信託若しくは外国投資信託の受益証券、投資証券、新投資口予約権証券、投資法人債券又は外国投資証券（以下この条において「受益証券等」という。）を取り扱う" en "handles beneficiary certificates, etc. using part of the bank's business office"] «銀行法施行規則».«第十三条の六の事実».«第十三条の六_営業所の一部を使用して取り扱う受益証券等»
 attribute [provision "13_6/1", term "銀行が預金等を取り扱う場所と投資信託委託会社又は資産運用会社が受益証券等を取り扱う場所とを明確に区分" actor "銀行" en "clearly separates the place where the bank handles deposits, etc. from the place where the investment trust management company or asset management company handles beneficiary certificates, etc."] «銀行法施行規則».«第十三条の六の事実».«第十三条の六_取り扱う場所を明確に区分している»
@@ -100,9 +102,9 @@ attribute [provision "13_6/1", term "顧客の誤解を招くおそれのある�
 
 /-! ## 投資信託及び投資法人に関する法律の定義（PLACEHOLDER） -/
 
--- PLACEHOLDER 326AC0000000198:2/11 «投資信託及び投資法人に関する法律第二条第十一項の投資信託委託会社»
+-- PLACEHOLDER 326AC0100000198:2/11 «投資信託及び投資法人に関する法律第二条第十一項の投資信託委託会社»
 /-- 投資信託委託会社（投資信託及び投資法人に関する法律第二条第十一項）。同法が符号化されるまでは入力とする。 -/
-@[provision "13_6/1", term "投資信託委託会社"
+@[provision "13_6/1", term "投資信託委託会社" context "銀行は、投資信託委託会社"
     en "investment trust management company" status "external"]
 def «投資信託及び投資法人に関する法律第二条第十一項の投資信託委託会社»
     (w : «第十三条の六の事実») (p : Ref «民法».«人») : Prop :=
@@ -112,7 +114,7 @@ instance (w : «第十三条の六の事実») (p : Ref «民法».«人») :
     Decidable («投資信託及び投資法人に関する法律第二条第十一項の投資信託委託会社» w p) := by
   unfold «投資信託及び投資法人に関する法律第二条第十一項の投資信託委託会社»; infer_instance
 
--- PLACEHOLDER 326AC0000000198:2/21 «資産運用会社»
+-- PLACEHOLDER 326AC0100000198:2/21 «資産運用会社»
 /-- 「資産運用会社」とは、投資信託及び投資法人に関する法律第二条第二十一項に規定する資産運用会社をいう（以下
 同じ。）。同法が符号化されるまでは入力とする。 -/
 @[provision "13_6/1", term "資産運用会社（投資信託及び投資法人に関する法律第二条第二十一項に規定する資産運用会社をいう。以下同じ"

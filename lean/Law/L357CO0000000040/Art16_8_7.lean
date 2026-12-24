@@ -1,6 +1,6 @@
 import Horei
 import Law.L323AC0000000120.Organs
-import Law.L410AC0000000130.Organs
+import Law.L410AC1000000130.Organs
 import Law.L356AC0000000059.Art2
 import Law.L356AC0000000059.Art52_60_25
 
@@ -166,13 +166,12 @@ instance (w : «第十六条の八の七の認定申請書の事実») (p : Ref 
 @[provision "16_8_7/1", term "法第五十二条の六十の二十五の規定による認定の申請は、次に掲げる事項を記載した申請書を金融庁長官に提出してしなければならない"
     en "an application for authorization under Article 52-60-25 of the Act shall be made by submitting to the Commissioner of the Financial Services Agency an application stating the following matters", defines «銀行法».«取扱事業者協会の認定の政令で定める申請»]
 def «第十六条の八の七の政令で定めるところによる申請» (w : «第十六条の八の七の認定申請書の事実»)
-    («申請者» : Ref «民法».«人») («申請» : Ref «取扱事業者協会の認定の申請») : Prop :=
-  «第十六条の八の七_申請をした» w «申請者» «申請» ∧
-  «第十六条の八の七第一項の申請書提出義務を満たす» w «申請者» «申請» ∧
-  «第十六条の八の七第二項の添付義務を満たす» w «申請者» «申請»
+    («申請» : Ref «取扱事業者協会の認定の申請») : Prop :=
+  «第十六条の八の七第一項の申請書提出義務を満たす» w (w.«認定の申請をした者» «申請») «申請» ∧
+  «第十六条の八の七第二項の添付義務を満たす» w (w.«認定の申請をした者» «申請») «申請»
 
-instance (w : «第十六条の八の七の認定申請書の事実») (p : Ref «民法».«人») (a : Ref «取扱事業者協会の認定の申請») :
-    Decidable («第十六条の八の七の政令で定めるところによる申請» w p a) := by
+instance (w : «第十六条の八の七の認定申請書の事実») (a : Ref «取扱事業者協会の認定の申請») :
+    Decidable («第十六条の八の七の政令で定めるところによる申請» w a) := by
   unfold «第十六条の八の七の政令で定めるところによる申請»; infer_instance
 
 end «銀行法施行令»

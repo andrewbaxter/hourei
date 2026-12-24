@@ -30,8 +30,6 @@ import Law.L356AC0000000059.Art2
   その銀行のするものであることを確かめる。額の計算の定義は配当だけを受け取る。
 -/
 
--- lint: allow reference 17_7_4/1/2 次条（Law.L357M50000040010.Art17_7_5）は本条を import するので、次条第一号イの «その他資本剰余金_イに掲げる額» を呼ぶと循環する。同じ配当の事実 «銀行がその他資本剰余金から減ずるべき額と定めた額» を読む。
--- lint: allow reference 17_7_4/2/2 次条（Law.L357M50000040010.Art17_7_5）は本条を import するので、次条第二号イの «その他利益剰余金_イに掲げる額» を呼ぶと循環する。同じ配当の事実 «銀行がその他利益剰余金から減ずるべき額と定めた額» を読む。
 
 open Horei
 
@@ -42,7 +40,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 事実 -/
 
 /-- 第一項・第二項: ある者がする一の剰余金の配当。 -/
-@[provision "17_7_4/1", term "剰余金の配当" en "dividend of surplus", entity]
+@[provision "17_7_4/1", term "剰余金の配当" en "dividend of surplus" context "銀行が剰余金の配当をする場合", entity]
 structure «第十七条の七の四の剰余金の配当» where
   deriving Repr, DecidableEq
 

@@ -3,6 +3,8 @@ import Law.L129AC0000000089.Persons
 import Law.L132AC0000000048.Offices
 import Law.L323AC0000000120.Organs
 import Law.L356AC0000000059.Art2
+import Law.L416AC0000000075.Bankruptcy
+import Law.L356AC0000000059.Art21
 
 /-! # 銀行法 第五十二条の六十（銀行代理業者の原簿）
 
@@ -42,7 +44,7 @@ structure «第五十二条の六十の閲覧の求め» where
 
 /-- 第五十二条の六十の判断に必要な、所属銀行とその営業所、原簿の閲覧の求めに関する事実。 -/
 @[provision "52_60", situation]
-structure «第五十二条の六十の事実» extends «銀行代理業の事実», «民法».«人の事実», «商法».«営業所の事実» where
+structure «第五十二条の六十の事実» extends «銀行代理業の事実», «民法».«人の事実», «破産法».«破産法第五条第一項の営業所の事実», «銀行法».«第二十一条第一項の営業所の事実» where
   /-- 第一項: その営業所が無人の営業所であるか。 -/
   «第五十二条の六十_無人の営業所である» : Ref «商法».«営業所» → Bool
   /-- 第一項: その営業所が、無人の営業所のほか内閣府令で定める原簿の備置きを要しない営業所に当たるか
@@ -74,7 +76,7 @@ attribute [provision "52_60/2", term "必要がある" en "has a need" status "o
 /-! ## 第一項 -/
 
 /-- 第一項: その者が所属銀行である（この状況の人のうちに、その者を所属銀行とする銀行代理業者がある。）。 -/
-@[provision "52_60/1", term "所属銀行" en "bank represented by a bank agent (principal bank)"]
+@[provision "52_60/1", term "所属銀行" context "所属銀行は、内閣府令" en "bank represented by a bank agent (principal bank)"]
 def «第五十二条の六十_所属銀行である» (w : «第五十二条の六十の事実») («所属銀行» : Ref «民法».«人») : Prop :=
   ∃ a ∈ w.«この状況の人», «銀行法».«所属銀行» w.«to銀行代理業の事実» a «所属銀行»
 

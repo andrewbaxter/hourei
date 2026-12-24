@@ -76,13 +76,10 @@ import Law.L336AC0000000159.Art48
 第三十五条の三の四十七第二項（手数料の徴収）は本条を import するので、第六号括弧書は
 手数料を徴収するかを機関の事実として問う。
 -/
--- lint: allow reference 35_3_43/1/6 第三十五条の三の四十七は本条を import する（同条の基礎特定信用情報・加入業者の定義を用いる）ので本条からは呼べない（循環）。本号括弧書はその機関が手数料を徴収するかを機関の事実として問い、同条第二項・第三項がその徴収を同条第一項の提供に結び付ける。
 
 
 open Horei
 
--- lint: allow party 35_3_43/2/1 「利用者又は購入者若しくは役務の提供を受ける者」は依頼に係る特定信用情報の本人（その情報が係る者）の同定であつて、その者が利用者等であるかの判断ではない。第三十八条・第三十九条の «利用者又は購入者等» は販売業者等の取引の相手方・支払能力の調査の対象を判断する定義で、それらの条の事実（取引、調査の行為）を読むが、本条の状況にはその取引・調査がない。本号は業務規程の内容（その者に係るすべての特定信用情報を提供すること）を問う。
--- lint: allow party 35_3_56/1 本条に置く第三十五条の三の五十六第一項の状況は同項各号の事項（識別事項・省令で定める事項）の委任事項だけを持ち、受領契約の相手方を判断しない。相手方は第三十五条の三の五十六の «購入者等を相手方とする受領契約» が共通の事実 «購入者等» から同定する。«受領契約の購入者等» は第三十五条の三の十三の個別信用購入あつせん関係受領契約だけの定義で、同項の受領契約は包括信用購入あつせん関係受領契約を含む。
 namespace «割賦販売法»
 
 instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律" "割賦販売法"
@@ -90,7 +87,7 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 /-! ## 実体・事実 -/
 
 /-- 第一項第一号: 機関と包括信用購入あつせん業者又は個別信用購入あつせん業者との一の契約。 -/
-@[provision "35_3_43/1/1", term "契約" en "contract", entity]
+@[provision "35_3_43/1/1", term "契約" context "内容とする契約（" en "contract", entity]
 structure «第三十五条の三の四十三の契約» where
   deriving Repr, DecidableEq
 
@@ -162,10 +159,10 @@ structure «第三十五条の三の四十三の事実» extends «第三十五�
   «基礎特定信用情報の提供に関し手数料を徴収する» : Ref «民法».«人» → Bool
 attribute [provision "35_3_43/1/1", term "包括信用購入あつせん業者又は個別信用購入あつせん業者との特定信用情報の提供を内容とする契約" en "contract with a comprehensive or individual credit purchase intermediary"] «割賦販売法».«第三十五条の三の四十三の事実».«第三十五条の三の四十三_締結した契約»
 attribute [provision "35_3_43/1/1", term "特定信用情報の提供を内容とする" en "provides for the provision of specified credit information"] «割賦販売法».«第三十五条の三の四十三の事実».«特定信用情報の提供を内容とする»
-attribute [provision "35_3_43/1/7", term "特定信用情報提供契約を締結し" en "concluded the specified credit information provision contract (date)"] «割賦販売法».«第三十五条の三の四十三の事実».«提供契約を締結した日»
-attribute [provision "35_3_43/1/7", term "相手方である" en "is (at that time) the counterparty of the contract"] «割賦販売法».«第三十五条の三の四十三の事実».«提供契約の相手方である»
+attribute [provision "35_3_43/1/7", term "特定信用情報提供契約を締結し" context "特定信用情報提供契約を締結した相手方である包括" en "concluded the specified credit information provision contract (date)"] «割賦販売法».«第三十五条の三の四十三の事実».«提供契約を締結した日»
+attribute [provision "35_3_43/1/7", term "相手方である" context "特定信用情報提供契約を締結した相手方である包括" en "is (at that time) the counterparty of the contract"] «割賦販売法».«第三十五条の三の四十三の事実».«提供契約の相手方である»
 attribute [provision "35_3_43/1", term "業務規程を定め" en "operational rules established by the agency"] «割賦販売法».«第三十五条の三の四十三の事実».«定めた業務規程»
-attribute [provision "35_3_43/1", term "定め" en "establishes the operational rules (date)"] «割賦販売法».«第三十五条の三の四十三の事実».«効力を生ずる日»
+attribute [provision "35_3_43/1", term "定め" context "業務規程を定め、" en "establishes the operational rules (date)"] «割賦販売法».«第三十五条の三の四十三の事実».«効力を生ずる日»
 attribute [provision "35_3_43/1", term "認可を受け" en "received the approval (date)"] «割賦販売法».«第三十五条の三の四十三の事実».«業務規程の認可を受けた日»
 attribute [provision "35_3_43/1/1", term "包括信用購入あつせん業者又は個別信用購入あつせん業者との特定信用情報の提供を内容とする契約（以下「特定信用情報提供契約」という。）の締結に関する事項" en "matters concerning the conclusion of specified credit information provision contracts"] «割賦販売法».«第三十五条の三の四十三の事実».«特定信用情報提供契約の締結に関する事項»
 attribute [provision "35_3_43/1/2", term "特定信用情報の収集及び提供に関する事項" en "matters concerning the collection and provision of specified credit information"] «割賦販売法».«第三十五条の三の四十三の事実».«特定信用情報の収集及び提供に関する事項»
@@ -225,7 +222,7 @@ instance (w : «第三十五条の三の四十三の事実») (p : Ref «民法�
 
 /-- 第一項第七号: 基準日に、指定信用情報機関である機関とその相手方との特定信用情報提供契約が締結されており、
 その相手方がなお契約の相手方である（特定信用情報提供契約を締結した相手方である）。 -/
-@[provision "35_3_43/1/7", term "特定信用情報提供契約を締結した相手方である"
+@[provision "35_3_43/1/7", term "特定信用情報提供契約を締結した相手方である" context "特定信用情報提供契約を締結した相手方である包括"
     en "is a counterparty having concluded a specified credit information provision contract"]
 def «指定信用情報機関と特定信用情報提供契約を締結している» («基準日» : Date) (w : «第三十五条の三の四十三の事実»)
     («指定信用情報機関» «相手方» : Ref «民法».«人») : Prop :=
@@ -330,10 +327,9 @@ attribute [provision "35_3_43/1/6", term "個別信用購入あつせん関係�
 structure «第三十五条の三の五十六第一項各号の事項の事実» where
   /-- 第一号: その情報が係る事項（その他の識別事項）が、当該購入者又は当該役務の提供を受ける者を識別することができる
   事項として経済産業省令で定めるものに該当するか（委任事項）。 -/
-  «信用情報が係る事項が識別することができる事項として経済産業省令で定めるものに該当する» : Ref «信用情報» → Bool :=
-    fun _ => false
+  «信用情報が係る事項が識別することができる事項として経済産業省令で定めるものに該当する» : Ref «信用情報» → Bool
   /-- 第四号: その情報が係る事項が、前三号に掲げるもののほかの経済産業省令で定める事項に該当するか（委任事項）。 -/
-  «信用情報が係る事項が経済産業省令で定める事項に該当する» : Ref «信用情報» → Bool := fun _ => false
+  «信用情報が係る事項が経済産業省令で定める事項に該当する» : Ref «信用情報» → Bool
 attribute [provision "35_3_56/1/1", term "経済産業省令で定めるもの" en "is one specified by ordinance of the Ministry of Economy, Trade and Industry"] «割賦販売法».«第三十五条の三の五十六第一項各号の事項の事実».«信用情報が係る事項が識別することができる事項として経済産業省令で定めるものに該当する»
 attribute [provision "35_3_56/1/4", term "経済産業省令で定める事項" en "is a particular specified by ordinance of the Ministry of Economy, Trade and Industry"] «割賦販売法».«第三十五条の三の五十六第一項各号の事項の事実».«信用情報が係る事項が経済産業省令で定める事項に該当する»
 
@@ -349,34 +345,33 @@ attribute [provision "35_3_43/1/6", term "包括信用購入あつせん関係�
 attribute [provision "35_3_43/1/6", term "第三十五条の三の五十六第一項各号に掲げる事項に係る" en "relates to a particular listed in the items of Article 35-3-56(1)"] «割賦販売法».«基礎特定信用情報の事実».«信用情報が係る事項»
 
 /-- 第三十五条の三の五十六第一項第一号: 当該購入者又は当該役務の提供を受ける者を識別することができる事項として
-経済産業省令で定めるもの（「氏名及び住所その他の…」: 氏名・住所はその例であり常に当たる。その他の識別事項は
-経済産業省令によるかを情報の事実で問う。委任事項）。 -/
+経済産業省令で定めるもの（委任事項。情報の事実の一の入力を読む。氏名・住所がその例として常に当たることは
+第一号の定義が定める。）。 -/
 @[provision "35_3_56/1/1", term "その他の当該購入者又は当該役務の提供を受ける者を識別することができる事項として経済産業省令で定めるもの" en "other particulars by which the purchaser or service recipient can be identified, specified by ordinance (name and address being cases of them)" status "delegated"]
 def «経済産業省令で定める識別事項» (w : «基礎特定信用情報の事実») (i : Ref «信用情報») : Prop :=
-  w.«信用情報が係る事項» i = .«氏名» ∨ w.«信用情報が係る事項» i = .«住所» ∨
-    (w.«信用情報が係る事項» i = .«その他の識別事項» ∧
-      w.«信用情報が係る事項が識別することができる事項として経済産業省令で定めるものに該当する» i = true)
+  w.«信用情報が係る事項が識別することができる事項として経済産業省令で定めるものに該当する» i = true
 
 instance (w : «基礎特定信用情報の事実») (i : Ref «信用情報») : Decidable («経済産業省令で定める識別事項» w i) := by
   unfold «経済産業省令で定める識別事項»; infer_instance
 
 /-- 第三十五条の三の五十六第一項第一号: 当該購入者又は当該役務の提供を受ける者の氏名及び住所その他の識別する
-ことができる事項として経済産業省令で定めるもの。 -/
+ことができる事項として経済産業省令で定めるもの（「氏名及び住所その他の…」: 氏名・住所はその例であり常に当たる。その他の
+識別事項は経済産業省令で定めるものに該当するか（`«経済産業省令で定める識別事項»`）による。）。 -/
 @[provision "35_3_56/1/1", term "当該購入者又は当該役務の提供を受ける者の氏名及び住所その他の当該購入者又は当該役務の提供を受ける者を識別することができる事項として経済産業省令で定めるもの"
     en "name, address and other identifying particulars of the purchaser or service recipient specified by ordinance"]
 def «第三十五条の三の五十六第一項第一号の事項» (w : «基礎特定信用情報の事実») (i : Ref «信用情報») : Prop :=
-  «経済産業省令で定める識別事項» w i
+  w.«信用情報が係る事項» i = .«氏名» ∨ w.«信用情報が係る事項» i = .«住所» ∨
+    (w.«信用情報が係る事項» i = .«その他の識別事項» ∧ «経済産業省令で定める識別事項» w i)
 
 instance (w : «基礎特定信用情報の事実») (i : Ref «信用情報») :
     Decidable («第三十五条の三の五十六第一項第一号の事項» w i) := by
   unfold «第三十五条の三の五十六第一項第一号の事項»; infer_instance
 
-/-- 第三十五条の三の五十六第一項第四号: 経済産業省令で定める事項（情報が係る事項が前三号に掲げるもののほかの
-事項であつて、経済産業省令で定めるものに当たる。委任事項）。 -/
+/-- 第三十五条の三の五十六第一項第四号: 経済産業省令で定める事項（委任事項。情報の事実の一の入力を読む。情報が係る事項が
+前三号に掲げるもののほかの事項であることは呼ぶ側が確かめる。）。 -/
 @[provision "35_3_56/1/4", term "経済産業省令で定める事項" en "a particular specified by ordinance of the Ministry of Economy, Trade and Industry" status "delegated"]
 def «第三十五条の三の五十六第一項第四号の事項» (w : «基礎特定信用情報の事実») (i : Ref «信用情報») : Prop :=
-  w.«信用情報が係る事項» i = .«経済産業省令で定める事項» ∧
-    w.«信用情報が係る事項が経済産業省令で定める事項に該当する» i = true
+  w.«信用情報が係る事項が経済産業省令で定める事項に該当する» i = true
 
 instance (w : «基礎特定信用情報の事実») (i : Ref «信用情報») :
     Decidable («第三十五条の三の五十六第一項第四号の事項» w i) := by
@@ -387,7 +382,8 @@ instance (w : «基礎特定信用情報の事実») (i : Ref «信用情報») 
     en "particulars listed in the items of Article 35-3-56(1)"]
 def «第三十五条の三の五十六第一項各号に掲げる事項» (w : «基礎特定信用情報の事実») (i : Ref «信用情報») : Prop :=
   «第三十五条の三の五十六第一項第一号の事項» w i ∨ w.«信用情報が係る事項» i = .«契約年月日» ∨
-    w.«信用情報が係る事項» i = .«債務の額» ∨ «第三十五条の三の五十六第一項第四号の事項» w i
+    w.«信用情報が係る事項» i = .«債務の額» ∨
+    (w.«信用情報が係る事項» i = .«経済産業省令で定める事項» ∧ «第三十五条の三の五十六第一項第四号の事項» w i)
 
 instance (w : «基礎特定信用情報の事実») (i : Ref «信用情報») :
     Decidable («第三十五条の三の五十六第一項各号に掲げる事項» w i) := by

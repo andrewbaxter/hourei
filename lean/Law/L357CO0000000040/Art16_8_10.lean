@@ -87,15 +87,15 @@ instance (w : «第五十二条の六十の三十六の事実») (p : Ref «民�
     en "the technical replacement of terms concerning Article 940(3) of the Companies Act, where it applies mutatis mutandis under Article 52-60-36(6) and (7) of the Act when an electronic payment service provider gives the public notice under paragraph (3) of that Article by electronic public notice, is as in the following table",
   defines «銀行法».«第六項第七項の政令で定める技術的読替えによる»]
 def «第十六条の八の十_技術的読替えによる要件を満たす»
-    (w : «第五十二条の六十の三十六の事実») («電子決済等取扱業者» : Ref «民法».«人») (a : Ref «廃止等の行為») :
-    Prop :=
+    (w : «第五十二条の六十の三十六の事実») (a : Ref «廃止等の行為») : Prop :=
+  ∀ «電子決済等取扱業者» ∈ w.«この状況の人»,
   «第十六条の八の十_会社法第九百四十条第三項を準用する場合» w «電子決済等取扱業者» a →
     (w.«電子公告の中断が生じた時間の合計の分数» a = 0 ∨
       («第十六条の八の十_読替え第一行_第一項の規定にかかわらず中断が効力に影響を及ぼさない» w «電子決済等取扱業者» a ∧
         «第十六条の八の十_読替え第二行_同項の公告期間の十分の一を超えない» w «電子決済等取扱業者» a))
 
-instance (w : «第五十二条の六十の三十六の事実») (p : Ref «民法».«人») (a : Ref «廃止等の行為») :
-    Decidable («第十六条の八の十_技術的読替えによる要件を満たす» w p a) := by
+instance (w : «第五十二条の六十の三十六の事実») (a : Ref «廃止等の行為») :
+    Decidable («第十六条の八の十_技術的読替えによる要件を満たす» w a) := by
   unfold «第十六条の八の十_技術的読替えによる要件を満たす»; infer_instance
 
 end «銀行法施行令»

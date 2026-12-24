@@ -57,7 +57,6 @@ import Law.L336AC0000000159.Art48
   二の四第二項では交付等又は増額の日、第三十五条の三の三第三項では受領契約の締結の日。
 -/
 
--- lint: allow party 35_3_53/3 the exemption only removes the duties of 第三十条の二第三項・第三十条の五の五第二項・第三十五条の二の四第二項・第三十五条の三の三第三項, whose own rules decide that the obligor is a 包括信用購入あつせん業者 or 個別信用購入あつせん業者
 open Horei
 
 namespace «割賦販売法»
@@ -78,7 +77,7 @@ attribute [provision "35_3_53/1", term "休止" en "suspension"] «割賦販売�
 attribute [provision "35_3_53/1", term "廃止" en "discontinuance"] «割賦販売法».«第三十五条の三の五十三_休止又は廃止».«廃止»
 
 /-- 第二項: 届出・通知の事由（前段の休止又は後段の再開）。 -/
-@[provision "35_3_53/2", term "休止した場合" "再開する" en "having suspended, or resuming"]
+@[provision "35_3_53/2"]
 inductive «第三十五条の三の五十三_休止又は再開» where
   /-- 前段: 休止した場合。 -/
   | «休止»
@@ -389,17 +388,17 @@ instance (d : Date) (w : «第三十五条の三の五十三の休廃止の事�
 購入あつせん業者又は個別信用購入あつせん業者が指定信用情報機関の保有する特定信用情報の全部又は一部を使用する
 ことができないとき。状況の人のうち、基準日にそのように休止している指定信用情報機関があり、業者がその休止に
 ついて使用することができない。 -/
-@[provision "35_3_53/3", term "前二項の規定により指定信用情報機関による特定信用情報提供等業務が休止している場合において、包括信用購入あつせん業者又は個別信用購入あつせん業者が指定信用情報機関の保有する特定信用情報の全部又は一部を使用することができないとき"
-    en "where the business is suspended under the preceding two paragraphs and a comprehensive or individual credit purchase intermediary cannot use all or part of the specified credit information held by the agency"]
-def «第三項の適用除外に該当する» («基準日» : Date) (w : «第三十五条の三の五十三の休廃止の事実»)
+@[provision "35_3_53/3", term "前二項の規定により指定信用情報機関による特定信用情報提供等業務が休止している場合において、包括信用購入あつせん業者又は個別信用購入あつせん業者が指定信用情報機関の保有する特定信用情報の全部又は一部を使用することができないときは、第三十条の二第三項、第三十条の五の五第二項、第三十五条の二の四第二項又は第三十五条の三の三第三項の規定は、適用しない"
+    en "where the business is suspended under the preceding two paragraphs and a comprehensive or individual credit purchase intermediary cannot use all or part of the specified credit information held by the agency, Article 30-2(3), Article 30-5-5(2), Article 35-2-4(2) and Article 35-3-3(3) do not apply"]
+def «第三項の規定は、適用しない» («基準日» : Date) (w : «第三十五条の三の五十三の休廃止の事実»)
     («業者» : Ref «民法».«人») : Prop :=
   ∃ m ∈ w.«この状況の人», ∃ x ∈ w.«第三十五条の三の五十三_した休廃止» m,
     «前二項の規定により休止している» «基準日» w m x ∧
     w.«第三十五条の三の五十三_保有する特定信用情報を使用することができない» «業者» x = true
 
 instance (d : Date) (w : «第三十五条の三の五十三の休廃止の事実») (p : Ref «民法».«人») :
-    Decidable («第三項の適用除外に該当する» d w p) := by
-  unfold «第三項の適用除外に該当する»; infer_instance
+    Decidable («第三項の規定は、適用しない» d w p) := by
+  unfold «第三項の規定は、適用しない»; infer_instance
 
 /-- 第三項の適用を判断する、第三十条の二の事実と休廃止の事実。 -/
 @[provision "35_3_53/3", situation]
@@ -423,46 +422,46 @@ structure «第三十五条の三の五十三_第三十五条の三の三の事�
 
 /-- 第三項: 第三十条の二第三項の規定は、適用しない。包括信用購入あつせん業者が交付等又は増額をする日に第三項に
 該当するときは同項の義務は生じない。 -/
-@[provision "35_3_53/3", term "前二項の規定により指定信用情報機関による特定信用情報提供等業務が休止している場合において、包括信用購入あつせん業者又は個別信用購入あつせん業者が指定信用情報機関の保有する特定信用情報の全部又は一部を使用することができないときは、第三十条の二第三項" "の規定は、適用しない"
-    en "Article 30-2(3) does not apply (where the business is suspended and the intermediary cannot use the information)"]
+@[provision "35_3_53/3", term "第三十条の二第三項"
+    en "Article 30-2(3) (the provision that does not apply where the business is suspended and the intermediary cannot use the information)"]
 def «第三十条の二第三項の義務» (w : «第三十五条の三の五十三_第三十条の二の事実»)
     («包括信用購入あつせん業者» «利用者» : Ref «民法».«人») (a : Ref «カード等の交付等又は極度額の増額») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «第三項の適用除外に該当する» («交付等又は増額の日» w.«toカード等の交付等又は極度額の増額の事実» a)
+  if «第三項の規定は、適用しない» («交付等又は増額の日» w.«toカード等の交付等又は極度額の増額の事実» a)
       w.«to第三十五条の三の五十三の休廃止の事実» «包括信用購入あつせん業者» then none
   else «第三十条の二».«第三項の義務» w.«to第三十条の二の事実» «包括信用購入あつせん業者» «利用者» a
 
 /-- 第三項: 第三十五条の三の三第三項の規定は、適用しない。個別信用購入あつせん業者が受領契約を締結する日に第三項
 に該当するときは同項の義務は生じない。 -/
-@[provision "35_3_53/3", term "前二項の規定により指定信用情報機関による特定信用情報提供等業務が休止している場合において、包括信用購入あつせん業者又は個別信用購入あつせん業者が指定信用情報機関の保有する特定信用情報の全部又は一部を使用することができないときは、" "第三十五条の三の三第三項の規定は、適用しない"
-    en "Article 35-3-3(3) does not apply (where the business is suspended and the intermediary cannot use the information)"]
+@[provision "35_3_53/3", term "第三十五条の三の三第三項"
+    en "Article 35-3-3(3) (the provision that does not apply where the business is suspended and the intermediary cannot use the information)"]
 def «第三十五条の三の三第三項の義務» (w : «第三十五条の三の五十三_第三十五条の三の三の事実»)
     («個別信用購入あつせん業者» «購入者等» : Ref «民法».«人») (c : Ref «個別信用購入あつせん関係受領契約») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «第三項の適用除外に該当する» (w.«個別信用購入あつせん関係受領契約の締結の日» c)
+  if «第三項の規定は、適用しない» (w.«個別信用購入あつせん関係受領契約の締結の日» c)
       w.«to第三十五条の三の五十三の休廃止の事実» «個別信用購入あつせん業者» then none
   else «第三十五条の三の三».«第三項の義務» w.«to第三十五条の三の三の事実» «個別信用購入あつせん業者» «購入者等» c
 
 /-- 第三項: 第三十条の五の五第二項の規定は、適用しない。認定包括信用購入あつせん業者が交付等又は増額をする日に
 第三項に該当するときは同項の義務は生じない。 -/
-@[provision "35_3_53/3", term "前二項の規定により指定信用情報機関による特定信用情報提供等業務が休止している場合において、包括信用購入あつせん業者又は個別信用購入あつせん業者が指定信用情報機関の保有する特定信用情報の全部又は一部を使用することができないときは、" "第三十条の五の五第二項" "の規定は、適用しない"
-    en "Article 30-5-5(2) does not apply (where the business is suspended and the intermediary cannot use the information)"]
+@[provision "35_3_53/3", term "第三十条の五の五第二項"
+    en "Article 30-5-5(2) (the provision that does not apply where the business is suspended and the intermediary cannot use the information)"]
 def «第三十条の五の五第二項の義務» (w : «第三十五条の三の五十三_第三十条の五の五の事実»)
     («認定包括信用購入あつせん業者» «利用者» : Ref «民法».«人») (a : Ref «カード等の交付等又は極度額の増額») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «第三項の適用除外に該当する» («交付等又は増額の日» w.«toカード等の交付等又は極度額の増額の事実» a)
+  if «第三項の規定は、適用しない» («交付等又は増額の日» w.«toカード等の交付等又は極度額の増額の事実» a)
       w.«to第三十五条の三の五十三の休廃止の事実» «認定包括信用購入あつせん業者» then none
   else «第三十条の五の五».«第二項の使用義務» w.«to第三十条の五の五の事実» «認定包括信用購入あつせん業者» «利用者» a
 
 /-- 第三項: 第三十五条の二の四第二項の規定は、適用しない。登録少額包括信用購入あつせん業者が交付等又は増額をする
 日に第三項に該当するときは同項の義務は生じない。 -/
-@[provision "35_3_53/3", term "前二項の規定により指定信用情報機関による特定信用情報提供等業務が休止している場合において、包括信用購入あつせん業者又は個別信用購入あつせん業者が指定信用情報機関の保有する特定信用情報の全部又は一部を使用することができないときは、" "第三十五条の二の四第二項" "の規定は、適用しない"
-    en "Article 35-2-4(2) does not apply (where the business is suspended and the intermediary cannot use the information)"]
+@[provision "35_3_53/3", term "第三十五条の二の四第二項"
+    en "Article 35-2-4(2) (the provision that does not apply where the business is suspended and the intermediary cannot use the information)"]
 def «第三十五条の二の四第二項の義務» («極度額の上限として政令で定める金額» : Nat)
     (w : «第三十五条の三の五十三_第三十五条の二の四の事実»)
     («登録少額包括信用購入あつせん業者» «利用者» : Ref «民法».«人») (a : Ref «カード等の交付等又は極度額の増額») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «第三項の適用除外に該当する» («交付等又は増額の日» w.«toカード等の交付等又は極度額の増額の事実» a)
+  if «第三項の規定は、適用しない» («交付等又は増額の日» w.«toカード等の交付等又は極度額の増額の事実» a)
       w.«to第三十五条の三の五十三の休廃止の事実» «登録少額包括信用購入あつせん業者» then none
   else «第三十五条の二の四».«第二項の使用義務» «極度額の上限として政令で定める金額» w.«to第三十五条の二の四の事実»
     «登録少額包括信用購入あつせん業者» «利用者» a

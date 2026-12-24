@@ -1,5 +1,6 @@
 import Horei
 import Law.L129AC0000000089.Persons
+import Law.L129AC0000000089.Art141
 import Law.L140AC0000000045.Sentences
 import Law.L416AC0000000075.Bankruptcy
 import Law.L323AC0000000120.Organs
@@ -66,7 +67,7 @@ import Law.L336AC0000000159.Art48
 `«指定信用情報機関の役員の解任の命令»`: 根拠と日）として問い、第三十五条の三の五十四が処分の要件を定める。
 
 読み方:
-* 「五年を経過しない」は `notYetElapsedYears`。基準日は判断をする日（指定をする日）。
+* 「五年を経過しない」は民法第百四十条・第百四十一条・第百四十三条の期間の計算（`«民法».«期間が満了した»`、初日不算入）による。基準日は判断をする日（指定をする日）。
 * 「その申請により」: 指定の申請をした者に限り指定することができる。「特定信用情報提供等業務を行う者として」:
   申請に係る業務が特定信用情報提供等業務であること。
 * 第五号の「規模として経済産業省令で定めるもの」「経済産業省令で定める基準」、第六号の「財産的基礎で
@@ -77,7 +78,6 @@ import Law.L336AC0000000159.Art48
 
 
 open Horei
--- lint: allow reference 35_3_36/1/4/5 「第三十五条の三の五十四第一項の規定」は役員が過去に受けた解任の命令の根拠の別（«指定信用情報機関の役員の解任の命令の根拠»）として問う。同項の解任の命令の定義は第三十五条の三の五十四にあり、同条は本条を import する（循環するので呼べない。）。
 
 namespace «割賦販売法»
 
@@ -162,11 +162,11 @@ structure «第三十五条の三の三十六の事実» extends «特定信用�
   /-- 第二項: 公示が当該指定をした日を含むか。 -/
   «第三十五条の三の三十六_公示が指定をした日を含む» : Ref «民法».«人» → Bool
 attribute [provision "35_3_36/1", term "その申請" en "person who filed the application"] «割賦販売法».«第三十五条の三の三十六の事実».«第三十五条の三の三十六_指定の申請をした者»
-attribute [provision "35_3_36/1", term "を行う者として" en "business as whose conductor the applicant is to be designated (the business the application concerns)"] «割賦販売法».«第三十五条の三の三十六の事実».«第三十五条の三の三十六_申請に係る業務»
+attribute [provision "35_3_36/1", term "特定信用情報提供等業務（特定信用情報の収集及び包括信用購入あつせん業者又は個別信用購入あつせん業者に対する特定信用情報の提供を行う業務をいう。以下同じ。）を行う者として" en "as a person conducting the specified credit information provision business (the business the application concerns)"] «割賦販売法».«第三十五条の三の三十六の事実».«第三十五条の三の三十六_申請に係る業務»
 attribute [provision "35_3_36/1", term "特定信用情報の収集" en "collection of specified credit information (the information collected in the business)"] «割賦販売法».«第三十五条の三の三十六の事実».«業務において収集する信用情報»
-attribute [provision "35_3_36/1", term "提供を行う" en "conducting the provision (the provisions made in the business)"] «割賦販売法».«第三十五条の三の三十六の事実».«業務において行う信用情報の提供»
-attribute [provision "35_3_36/1", term "に対する" en "to (the recipient of the provision)"] «割賦販売法».«第三十五条の三の三十六の事実».«信用情報の提供の相手方»
-attribute [provision "35_3_36/1", term "特定信用情報" en "specified credit information (the information provided)"] «割賦販売法».«第三十五条の三の三十六の事実».«提供する信用情報»
+attribute [provision "35_3_36/1", term "包括信用購入あつせん業者又は個別信用購入あつせん業者に対する特定信用情報の提供を行う" en "conducting the provision of specified credit information to comprehensive or individual credit purchase intermediaries (the provisions made in the business)"] «割賦販売法».«第三十五条の三の三十六の事実».«業務において行う信用情報の提供»
+attribute [provision "35_3_36/1", term "包括信用購入あつせん業者又は個別信用購入あつせん業者に対する特定信用情報の提供" en "provision of specified credit information to comprehensive or individual credit purchase intermediaries (its recipient)"] «割賦販売法».«第三十五条の三の三十六の事実».«信用情報の提供の相手方»
+attribute [provision "35_3_36/1", term "特定信用情報" context "に対する特定信用情報の提供" en "specified credit information (the information provided)"] «割賦販売法».«第三十五条の三の三十六の事実».«提供する信用情報»
 attribute [provision "35_3_36/1/1", term "外国の団体" en "foreign organization"] «割賦販売法».«第三十五条の三の三十六の事実».«第三十五条の三の三十六_外国の団体である»
 attribute [provision "35_3_36/1/3", term "これらに相当する外国の法令" en "equivalent foreign laws and regulations"] «割賦販売法».«第三十五条の三の三十六の事実».«この法律又は個人情報の保護に関する法律に相当する外国の法令である»
 attribute [provision "35_3_36/1/4/1", term "経済産業省令で定める者" en "person specified by Ordinance of METI (whether the person is one)"] «割賦販売法».«第三十五条の三の三十六の事実».«第三十五条の三の三十六_心身の故障のため職務を適正に執行できない者として経済産業省令で定める者»
@@ -293,7 +293,7 @@ def «第三十五条の三の三十六第一項第二号» («基準日» : Dat
     («申請者» : Ref «民法».«人») : Prop :=
   ¬ ∃ c ∈ w.«受けた指定の取消し» «申請者»,
     «第三十五条の三の五十四第一項の規定による指定の取消し» w.«to指定信用情報機関の事実» c ∧
-    notYetElapsedYears (w.«指定の取消しの日» c) 5 «基準日»
+    ¬ «民法».«期間が満了した» { «期間» := .years 5, «期間の初日» := w.«指定の取消しの日» c, «午前零時から始まる» := false } «基準日»
 
 instance («基準日» : Date) (w : «第三十五条の三の三十六の事実») (p : Ref «民法».«人») :
     Decidable («第三十五条の三の三十六第一項第二号» «基準日» w p) := by
@@ -307,7 +307,7 @@ def «第三十五条の三の三十六_執行を終わつた日から五年を�
     (w : «第三十五条の三の三十六の事実») («刑» : Ref «刑法».«刑») : Prop :=
   match w.«刑の執行を終わり又は執行を受けることがなくなつた日» «刑» with
   | none => True
-  | some d => notYetElapsedYears d 5 «基準日»
+  | some d => ¬ «民法».«期間が満了した» { «期間» := .years 5, «期間の初日» := d, «午前零時から始まる» := false } «基準日»
 
 instance («基準日» : Date) (w : «第三十五条の三の三十六の事実») (k : Ref «刑法».«刑») :
     Decidable («第三十五条の三の三十六_執行を終わつた日から五年を経過しない» «基準日» w k) := by
@@ -319,7 +319,7 @@ instance («基準日» : Date) (w : «第三十五条の三の三十六の事�
     en "sentenced to a fine (including an equivalent foreign punishment) for violating this Act, the Act on the Protection of Personal Information, or equivalent foreign laws"]
 def «この法律又は個人情報の保護に関する法律の規定に違反した罰金の刑» (w : «第三十五条の三の三十六の事実»)
     («刑» : Ref «刑法».«刑») : Prop :=
-  «刑法».«罰金の刑である» w.«to刑の事実» «刑» ∧
+  w.«to刑の事実».«刑の種類» «刑» = «刑法».«刑の種類».«罰金» ∧
   («刑法».«法令の規定に違反した刑である» w.«to刑の事実» «刑»
       [«第三十五条の三の三十六_この法律», «第三十五条の三の三十六_個人情報の保護に関する法律»] ∨
     (w.«外国の法令による刑である» «刑» = true ∧
@@ -376,8 +376,8 @@ instance (w : «第三十五条の三の三十六の事実») (p : Ref «民法�
     en "person subject to an order commencing bankruptcy proceedings who has not been restored to rights, or a person treated likewise under foreign law"]
 def «第三十五条の三の三十六第一項第四号ロ» («基準日» : Date) (w : «第三十五条の三の三十六の事実»)
     («役員» : Ref «民法».«人») : Prop :=
-  «破産法».«破産手続開始の決定を受けて復権を得ない者又は外国の法令上これと同様に取り扱われている者»
-    w.«to破産の事実» «基準日» «役員»
+  «破産法».«破産手続開始の決定を受けて復権を得ない者» w.«to破産の事実» «基準日» «役員» ∨
+    w.«外国の法令上破産者と同様に取り扱われている» «役員» = true
 
 instance («基準日» : Date) (w : «第三十五条の三の三十六の事実») (p : Ref «民法».«人») :
     Decidable («第三十五条の三の三十六第一項第四号ロ» «基準日» w p) := by
@@ -433,7 +433,7 @@ def «第三十五条の三の三十六第一項第四号ニ» («基準日» : 
     («役員» : Ref «民法».«人») : Prop :=
   ∃ q ∈ w.«この状況の人», ∃ c ∈ w.«受けた指定の取消し» q,
     «第四号ニの取消し» w c ∧ «取消しの日前三十日以内に指定信用情報機関の役員であつた» w q «役員» c ∧
-    notYetElapsedYears (w.«指定の取消しの日» c) 5 «基準日»
+    ¬ «民法».«期間が満了した» { «期間» := .years 5, «期間の初日» := w.«指定の取消しの日» c, «午前零時から始まる» := false } «基準日»
 
 instance («基準日» : Date) (w : «第三十五条の三の三十六の事実») (p : Ref «民法».«人») :
     Decidable («第三十五条の三の三十六第一項第四号ニ» «基準日» w p) := by
@@ -448,7 +448,7 @@ def «第三十五条の三の三十六第一項第四号ホ» («基準日» : 
   ∃ m ∈ w.«指定信用情報機関の役員として受けた解任の命令» «役員»,
     w.«指定信用情報機関の役員の解任の命令の根拠» m ∈
       [.«第三十五条の三の五十四第一項», .«この法律に相当する外国の法令»] ∧
-    notYetElapsedYears (w.«指定信用情報機関の役員の解任の命令を受けた日» m) 5 «基準日»
+    ¬ «民法».«期間が満了した» { «期間» := .years 5, «期間の初日» := w.«指定信用情報機関の役員の解任の命令を受けた日» m, «午前零時から始まる» := false } «基準日»
 
 instance («基準日» : Date) (w : «第三十五条の三の三十六の事実») (p : Ref «民法».«人») :
     Decidable («第三十五条の三の三十六第一項第四号ホ» «基準日» w p) := by

@@ -87,7 +87,7 @@ structure «第五十二条第二項の求め» where
   deriving Repr, DecidableEq
 
 /-- 第三項: 施設について生じた一の事由（廃止又は変更）と、その届出。 -/
-@[provision "52/3", term "その旨" en "the fact (the closure or change to be notified)", entity]
+@[provision "52/3", term "その設置した第一項の施設を廃止したとき、当該施設において行う同項各号に掲げる業務を廃止したときその他同項の規定により届け出た事項を変更したとき" en "when it has closed the facility, discontinued the business conducted there, or otherwise changed a notified matter (one such event)", entity]
 structure «第五十二条第三項の事由» where
   deriving Repr, DecidableEq
 
@@ -140,14 +140,14 @@ attribute [provision "52/2", term "前項の施設" en "the facility under the p
 attribute [provision "52/2", term "前項の施設において行う同項各号に掲げる業務" en "business set forth in the items of the preceding paragraph conducted at that facility (subject of the request)"] «銀行法».«第五十二条の事実».«第五十二条第二項_求めの対象の業務»
 attribute [provision "52/2", term "公益上必要があると認める" actor "内閣総理大臣" en "deems it necessary in the public interest" status "open"] «銀行法».«第五十二条の事実».«第五十二条第二項の公益上必要があると認める»
 attribute [provision "52/3", term "その設置した第一項の施設を廃止したとき、当該施設において行う同項各号に掲げる業務を廃止したときその他同項の規定により届け出た事項を変更した" en "closed the facility, discontinued the business conducted there, or otherwise changed the notified matters (events concerning the facility)"] «銀行法».«第五十二条の事実».«第五十二条_施設について生じた第三項の事由»
-attribute [provision "52/3", term "とき" en "when (date on which the closure or change occurred)"] «銀行法».«第五十二条の事実».«第五十二条第三項の事由が生じた日»
+attribute [provision "52/3", term "その設置した第一項の施設を廃止したとき、当該施設において行う同項各号に掲げる業務を廃止したときその他同項の規定により届け出た事項を変更したとき" en "when it has closed the facility, discontinued the business or changed a notified matter (date on which the event occurred)"] «銀行法».«第五十二条の事実».«第五十二条第三項の事由が生じた日»
 attribute [provision "52/3", term "その旨を内閣総理大臣に届け出" en "notified the Prime Minister thereof (date)"] «銀行法».«第五十二条の事実».«第五十二条第三項の届出をした日»
 attribute [provision "52/3", term "遅滞なく" en "without delay (whether the notification was made without delay)" status "open"] «銀行法».«第五十二条の事実».«第五十二条第三項の届出を遅滞なくした»
 
 /-! ## 外国銀行・外国銀行支店 -/
 
 /-- 第一項: 外国銀行（第十条第二項第八号）である。 -/
-@[provision "52/1", term "外国銀行" en "foreign bank"]
+@[provision "52/1", term "外国銀行" context "外国銀行（" en "foreign bank"]
 def «第五十二条の外国銀行» (w : «第五十二条の事実») («外国銀行» : Ref «民法».«人») : Prop :=
   «銀行法施行令».«外国銀行» w.«to特殊関係者の判定の事実» «外国銀行»
 

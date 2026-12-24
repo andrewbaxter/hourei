@@ -1,6 +1,6 @@
 import Horei
 import Law.L129AC0000000089.Persons
-import Law.L410AC0000000130.Organs
+import Law.L410AC1000000130.Organs
 import Law.L417AC0000000086.Company
 import Law.L356AC0000000059.Art2
 import Law.L356AC0000000059.Art52_9
@@ -46,13 +46,6 @@ import Law.L357CO0000000040.Art15_4
   委任の定義に答える（`defines`）。第六項は同じ事実を令第十五条の四第一号の会社等の議決権の取得について読み、
   同号括弧書の委任の定義に答える。 -/
 
--- lint: allow party 34_6/1/5 「当該銀行」は添付書面（認可後に当該銀行との間に有することを予定する関係及び方針）に記載する内容を示す語であり、本号はある者が銀行であるかを判断しない。認可申請に係る銀行は法第五十二条の九第一項の取引等の事実（«第五十二条の十の事実»）で特定され、申請者が会社その他の法人であることは «第三十四条の六第一項の申請者» で判断している。«第三十七条_事項に係る銀行» は法第三十七条の届出事項に係る銀行の定義であり、本条とは無関係である。
--- lint: allow party 34_6/3/5 第一項第五号と同じ理由による（申請者は «第三十四条の六第三項の申請者» で判断している。）。
--- lint: allow party 34_6/4/1 「当該銀行」は配慮事項（申請者等が当該銀行の議決権を取得又は保有する目的、当該銀行の業務の健全かつ適切な運営）の内容を述べる語であり、本号は金融庁長官の判断に委ねられる評価（status "open"）を申請者等とその銀行について問う。その銀行は法第五十二条の十の審査に係る申請の事実で特定される。«第三十七条_事項に係る銀行» は本条とは無関係な定義である。
--- lint: allow party 34_6/5/4 「当該銀行が株式の転換を行つたこと」は議決権の割合の増加の事由の内容であり、本号はある者が銀行であるかを判断しない。その銀行は法第五十二条の九第一項の取引等に係る銀行（«第五十二条の九の事実»）として特定されており、事由は取引等についての事実として問う。«第三十七条_事項に係る銀行»・«第十九条の四の銀行» 等は本条とは無関係な定義である。
--- lint: allow party 34_6/5/5 第五項第四号と同じ理由による。
--- lint: allow party 34_6/5/6 第五項第四号と同じ理由による。
--- lint: allow party 34_6/5/7 第五項第四号と同じ理由による。
 
 open Horei «銀行法» «銀行法施行令»
 
@@ -63,7 +56,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 添付書面 -/
 
 /-- 第一項から第三項までの各号: 認可申請書に添付する書面。 -/
-@[provision "34_6/1", term "次に掲げる書面" en "the following documents"]
+@[provision "34_6/1", term "次に掲げる書面" context "認可申請書に次に掲げる書面を添付して" en "the following documents"]
 inductive «第三十四条の六の添付書面» where
   /-- 第一項第一号・第三項第一号: 理由書。 -/
   | «理由書»
@@ -139,7 +132,7 @@ inductive «第三十四条の六の添付書面» where
 attribute [provision "34_6/1", term "理由書" en "statement of reasons"] «銀行法施行規則».«第三十四条の六の添付書面».«理由書»
 attribute [provision "34_6/1", term "定款" en "articles of incorporation"] «銀行法施行規則».«第三十四条の六の添付書面».«定款»
 attribute [provision "34_6/1", term "法人の登記事項証明書" en "certificate of registered matters of the juridical person"] «銀行法施行規則».«第三十四条の六の添付書面».«法人の登記事項証明書»
-attribute [provision "34_6/1", term "取締役" "の履歴書" en "résumés of the directors"] «銀行法施行規則».«第三十四条の六の添付書面».«取締役の履歴書»
+attribute [provision "34_6/1", term "取締役" "の履歴書" context "取締役及び監査役" en "résumés of the directors"] «銀行法施行規則».«第三十四条の六の添付書面».«取締役の履歴書»
 attribute [provision "34_6/1", term "監査役" "の履歴書" en "résumés of the company auditors"] «銀行法施行規則».«第三十四条の六の添付書面».«監査役の履歴書»
 attribute [provision "34_6/1", term "執行役）の履歴書" en "résumés of the executive officers"] «銀行法施行規則».«第三十四条の六の添付書面».«執行役の履歴書»
 attribute [provision "34_6/1", term "会計参与の履歴書" en "résumés of the accounting advisors"] «銀行法施行規則».«第三十四条の六の添付書面».«会計参与の履歴書»
@@ -148,7 +141,7 @@ attribute [provision "34_6/3", term "その総株主又は総出資者の議決�
 attribute [provision "34_6/1", term "株主総会の議事録又は取締役会の議事録（これらに準ずる機関において必要な手続があつたことを証する書面を含む。）" en "minutes of the shareholders' meeting or of the board of directors (including documents evidencing the necessary procedures in equivalent bodies)"] «銀行法施行規則».«第三十四条の六の添付書面».«株主総会又は取締役会の議事録»
 attribute [provision "34_6/3", term "創立総会の議事録（当該設立法人が株式移転、合併又は会社分割により設立される場合にあつては、これに関する株主総会の議事録その他必要な手続があつたことを証する書面）" en "minutes of the organizational meeting (for an incorporation by share transfer, merger or company split, minutes of the shareholders' meeting or other documents evidencing the necessary procedures)"] «銀行法施行規則».«第三十四条の六の添付書面».«創立総会の議事録等»
 attribute [provision "34_6/1", term "主たる事務所の位置を記載した書面" en "document stating the location of the principal office"] «銀行法施行規則».«第三十四条の六の添付書面».«主たる事務所の位置を記載した書面»
-attribute [provision "34_6/1", term "業務の内容を記載した書面" en "document stating the content of the business"] «銀行法施行規則».«第三十四条の六の添付書面».«業務の内容を記載した書面»
+attribute [provision "34_6/1/2/8", term "業務の内容を記載した書面" en "document stating the content of the business"] «銀行法施行規則».«第三十四条の六の添付書面».«業務の内容を記載した書面»
 attribute [provision "34_6/1", term "最終の貸借対照表、損益計算書、株主資本等変動計算書その他当該法人の最近における業務、財産及び損益の状況を知ることができる書面" en "latest balance sheet, profit and loss statement, statement of changes in shareholders' equity and other documents showing the recent state of the juridical person's business, assets and profits and losses"] «銀行法施行規則».«第三十四条の六の添付書面».«最終の貸借対照表等»
 attribute [provision "34_6/3", term "資本金の額その他の当該設立後における財産の状況を知ることができる書面" en "documents showing the amount of stated capital and other aspects of the state of assets after the incorporation"] «銀行法施行規則».«第三十四条の六の添付書面».«設立後における財産の状況を知ることができる書面»
 attribute [provision "34_6/1", term "当該銀行の議決権の保有に係る体制を記載した書面" en "document stating the framework for holding the bank's voting rights"] «銀行法施行規則».«第三十四条の六の添付書面».«銀行の議決権の保有に係る体制を記載した書面»
@@ -223,7 +216,7 @@ def «第三十四条の六_申請に係る取引等» (w : «第三十四条の
   w.«第五十二条の十_申請に係る取引等» «申請»
 
 /-- その申請をした者（第一項の「当該法人」、第二項の「当該者」）。 -/
-@[provision "34_6/1/2", term "当該法人" en "the juridical person (the applicant)"]
+@[provision "34_6/1/2", term "当該法人" context "当該法人に関する" en "the juridical person (the applicant)"]
 def «第三十四条の六_当該法人» (w : «第三十四条の六の事実») («申請» : Ref «第五十二条の十の認可の申請») :
     Ref «民法».«人» :=
   w.«第五十二条の十_申請者» «申請»
@@ -236,7 +229,7 @@ def «第三十四条の六_設立法人» (w : «第三十四条の六の事実
   w.«主要株主基準値以上の議決権の保有者となる者» («第三十四条の六_申請に係る取引等» w «申請»)
 
 /-- 書面 s を（類する書面でなく）添付した。 -/
-@[provision "34_6/1", term "書面を添付" en "attached the document (not a similar one)"]
+@[provision "34_6/1", term "認可申請書に次に掲げる書面を添付" en "attached the document to the application (not a similar one)"]
 def «第三十四条の六_書面を添付した» (w : «第三十四条の六の事実») («申請» : Ref «第五十二条の十の認可の申請»)
     (s : «第三十四条の六の添付書面») : Prop :=
   (s, false) ∈ w.«第三十四条の六_添付した書面» «申請»
@@ -332,10 +325,6 @@ def «第三十四条の六第一項第二号ヘの書面» («取引等の前»
 def «第三十四条の六第一項第二号トの書面» : List «第三十四条の六の添付書面» :=
   [.«主たる事務所の位置を記載した書面»]
 
-/-- 第一項第二号チ: 業務の内容を記載した書面。 -/
-@[provision "34_6/1/2/8", term "業務の内容を記載した書面" en "document stating the content of the business"]
-def «第三十四条の六第一項第二号チの書面» : List «第三十四条の六の添付書面» := [.«業務の内容を記載した書面»]
-
 /-- 第一項第二号リ: 最終の貸借対照表、損益計算書、株主資本等変動計算書その他の書面。 -/
 @[provision "34_6/1/2/9", term "最終の貸借対照表、損益計算書、株主資本等変動計算書その他当該法人の最近における業務、財産及び損益の状況を知ることができる書面" en "latest balance sheet, profit and loss statement, statement of changes in shareholders' equity and other documents showing the recent state of business, assets and profits and losses"]
 def «第三十四条の六第一項第二号リの書面» : List «第三十四条の六の添付書面» := [.«最終の貸借対照表等»]
@@ -363,7 +352,7 @@ def «第三十四条の六第一項第二号の書面» («取引等の前» w 
   «第三十四条の六第一項第二号ハの書面» w («第三十四条の六_当該法人» w «申請») ++
   «第三十四条の六第一項第二号ニの書面» w («第三十四条の六_当該法人» w «申請») ++
   «第三十四条の六第一項第二号ホの書面» ++ «第三十四条の六第一項第二号ヘの書面» «取引等の前» w «申請» ++
-  «第三十四条の六第一項第二号トの書面» ++ «第三十四条の六第一項第二号チの書面» ++
+  «第三十四条の六第一項第二号トの書面» ++ [.«業務の内容を記載した書面»] ++
   «第三十四条の六第一項第二号リの書面» ++ «第三十四条の六第一項第二号ヌの書面» ++
   «第三十四条の六第一項第二号ルの書面» ++ «第三十四条の六第一項第二号ヲの書面»
 

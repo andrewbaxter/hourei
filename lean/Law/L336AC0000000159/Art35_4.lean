@@ -65,7 +65,7 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 /-! ## 実体と事実 -/
 
 /-- 第一項: 一の事業（受託事業であるかは `«受託事業»` で判断する。）。 -/
-@[provision "35_4/1", term "事業" en "business", entity]
+@[provision "35_4/1", term "事業" context "受託の事業" en "business", entity]
 structure «第三十五条の四の事業» where
   deriving Repr, DecidableEq
 

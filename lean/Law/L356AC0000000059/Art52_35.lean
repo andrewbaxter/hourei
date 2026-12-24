@@ -53,8 +53,8 @@ inductive «第五十二条の三十五の行為» where
   /-- 第三項: 事業の全部又は一部の譲渡又は譲受け。 -/
   | «事業の譲渡又は譲受け» («事業の譲渡又は譲受け» : Ref «銀行法施行令».«会社分割等»)
   deriving Repr, DecidableEq
-attribute [provision "52_35/1", term "合併" en "merger"] «銀行法».«第五十二条の三十五の行為».«合併»
-attribute [provision "52_35/2", term "会社分割" en "company split"] «銀行法».«第五十二条の三十五の行為».«会社分割»
+attribute [provision "52_35/1", term "合併" context "当事者とする合併" en "merger"] «銀行法».«第五十二条の三十五の行為».«合併»
+attribute [provision "52_35/2", term "会社分割" context "当事者とする会社分割" en "company split"] «銀行法».«第五十二条の三十五の行為».«会社分割»
 attribute [provision "52_35/3", term "事業の全部又は一部の譲渡又は譲受け" en "transfer or acquisition of all or part of a business"] «銀行法».«第五十二条の三十五の行為».«事業の譲渡又は譲受け»
 
 /-- 第五十二条の三十五の判断に必要な、行為の後の世界の事実: 当事者が銀行持株会社であるか（第二条）、合併・会社

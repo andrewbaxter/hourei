@@ -52,7 +52,7 @@ namespace «第三十四条の四»
 /-! ## 公示すべき処分、権限と事実 -/
 
 /-- 第一項: 公示すべき処分（その旨。処分の実体を持つ。）。 -/
-@[provision "34_4/1", term "その旨" en "the fact (of each disposition to be publicly notified)"]
+@[provision "34_4/1"]
 inductive «公示すべき処分» where
   /-- 第三十四条の二第一項又は第二項の規定による登録の取消し。 -/
   | «登録の取消し» («取消し» : Ref «第三十三条の二».«第三十四条の二の規定による登録の取消し»)
@@ -84,7 +84,6 @@ attribute [provision "34_4/1", term "その旨を公示し" actor "経済産業�
     en "public notices given of the disposition"]
   «割賦販売法».«第三十四条の四».«第三十四条の四の事実».«第三十四条の四_処分の公示»
 
--- lint: allow duplicate-definition 34_4/1 本条についての経済産業省令の委任（第二十四条とは別の委任事項で、本条の語を持つ。）
 /-- 第一項: 経済産業省令で定めるところにより公示する（割賦販売法施行規則が定める。委任事項）。 -/
 @[provision "34_4/1", term "経済産業省令で定めるところにより" en "as prescribed by Order of the Ministry of Economy, Trade and Industry (manner of public notice of dispositions)" status "delegated"]
 def «経済産業省令で定めるところによる公示» (w : «第二十四条».«第二十四条の公示の事実»)

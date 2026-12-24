@@ -55,7 +55,6 @@ namespace «銀行法»
 
 instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律" "銀行法"
 
--- lint: allow subject 52_60_2/3 第三項の「銀行等」は第一項括弧書の定義（以下この条において同じ）であり、«第五十二条の六十の二第三項の届出義務» は «第五十二条の六十の二第一項_銀行等» で判断している。第四条の «銀行等»・施行規則第三十四条の六十三の二十六の «第三十四条の六十三の二十六の銀行等» は別の規定の「銀行等」。
 
 /-! ## 事実 -/
 
@@ -204,7 +203,7 @@ attribute [provision "52_60_2/2", term "第二十五条" en "Article 25"] «銀�
 attribute [provision "52_60_2/2", term "第三十八条" en "Article 38"] «銀行法».«第五十二条の六十の二第二項_適用する規定».«第三十八条»
 attribute [provision "52_60_2/2", term "第四十八条" en "Article 48"] «銀行法».«第五十二条の六十の二第二項_適用する規定».«第四十八条»
 attribute [provision "52_60_2/2", term "第五十二条の三十六第二項及び第三項" en "Article 52-36(2) and (3)"] «銀行法».«第五十二条の六十の二第二項_適用する規定».«第五十二条の三十六第二項及び第三項»
-attribute [provision "52_60_2/2", term "第一項" en "paragraph 1 (of Article 52-39)"] «銀行法».«第五十二条の六十の二第二項_適用する規定».«第五十二条の三十九第一項»
+attribute [provision "52_60_2/2", term "第一項" context "第一項を除く" en "paragraph 1 (of Article 52-39)"] «銀行法».«第五十二条の六十の二第二項_適用する規定».«第五十二条の三十九第一項»
 attribute [provision "52_60_2/2", term "第五十二条の三十九（銀行が銀行代理業を営む場合においては、第一項を除く。）から第五十二条の四十一まで" en "Article 52-39 (excluding paragraph 1 where a bank conducts bank agency services) to Article 52-41"] «銀行法».«第五十二条の六十の二第二項_適用する規定».«第五十二条の三十九第二項から第五十二条の四十一まで»
 attribute [provision "52_60_2/2", term "第五十二条の四十三から第五十二条の五十六まで" en "Articles 52-43 to 52-56"] «銀行法».«第五十二条の六十の二第二項_適用する規定».«第五十二条の四十三から第五十二条の五十六まで»
 attribute [provision "52_60_2/2", term "前三条" en "the preceding three Articles"] «銀行法».«第五十二条の六十の二第二項_適用する規定».«第五十二条の五十七から第五十二条の五十九まで»

@@ -28,10 +28,6 @@ import Law.L356AC0000000059.Art10
 -/
 
 
--- lint: allow reference 8/1 「第二項」は「法第八条第一項及び第二項」の法第八条第二項であり、本条第二項（本店）ではない。
--- lint: allow reference 8/2 「法第八条第一項に規定する本店」は定義する語の所在を示すにとどまり、同項の届出の要件の判断を用いない。
--- lint: allow reference 8/3 「第二項」は「法第八条第一項及び第二項」の法第八条第二項であり、本条第二項（本店）ではない。
--- lint: allow reference 8/4 「第二項」は「法第八条第一項及び第二項」の法第八条第二項であり、本条第二項（本店）ではない（第一項・第三項と同じ。）。
 
 open Horei «銀行法»
 
@@ -55,7 +51,7 @@ inductive «第八条_施設又は設備の別» where
   | «銀行以外の者が占有し又は管理する設備»
   deriving Repr, DecidableEq
 attribute [provision "8/1", term "施設" en "facility"] «銀行法施行規則».«第八条_施設又は設備の別».«施設»
-attribute [provision "8/1", term "設備" en "equipment"] «銀行法施行規則».«第八条_施設又は設備の別».«設備»
+attribute [provision "8/1", term "設備" context "営む施設又は設備" en "equipment"] «銀行法施行規則».«第八条_施設又は設備の別».«設備»
 attribute [provision "8/1", term "携帯型の設備" en "portable equipment"] «銀行法施行規則».«第八条_施設又は設備の別».«携帯型の設備»
 attribute [provision "8/1", term "銀行以外の者が占有し又は管理する設備" en "equipment possessed or managed by a person other than the bank"] «銀行法施行規則».«第八条_施設又は設備の別».«銀行以外の者が占有し又は管理する設備»
 

@@ -94,10 +94,6 @@ structure «第三十四条の五十三の十四の事実» extends «第三十�
   方法により行う旨）及び事項を示し又は告知した日（示していなければない。）。 -/
   «第三十四条の五十三の十四_その旨及び事項を示し又は告知した日» :
     Ref «第五十二条の四十五の二_第三十七条の四の契機» → Option Date
-  /-- 第二項（第三十四条の五十三の八第二項の準用）: その旨（前項に規定する情報の提供を同項第二号に掲げる方法により
-  行う旨）を示し又は告知したか。 -/
-  «第三十四条の五十三の十四_電磁的方法により提供する旨を示し又は告知した» :
-    Ref «第五十二条の四十五の二_第三十七条の四の契機» → Bool
   /-- 第二項（第三十四条の五十三の八第二項第一号の準用）: 前項に規定する情報の提供を同項第二号に掲げる方法により
   受けることについて顧客の承諾を得た日（得ていなければない。）。 -/
   «第三十四条の五十三の十四_顧客の承諾を得た日» : Ref «第五十二条の四十五の二_第三十七条の四の契機» → Option Date
@@ -112,8 +108,7 @@ attribute [provision "34_53_14/1", term "次に掲げる方法" en "the method a
 attribute [provision "34_53_14/1", term "顧客から第一号に掲げる方法による当該情報の提供の請求があつた" en "has received a request from the customer to provide the information by delivery of a document"] «銀行法施行規則».«第三十四条の五十三の十四の事実».«第三十四条の五十三の十四_顧客から書面の交付による提供の請求があつた»
 attribute [provision "34_53_14/1/1/2", term "変更すべきものがある" en "has matters that need to be changed as a result of the change"] «銀行法施行規則».«第三十四条の五十三の十四の事実».«第三十四条の五十三の十四_変更に伴い変更すべき事項がある»
 attribute [provision "34_53_14/1/1/2", term "当該変更すべき事項を記載した" en "has stated the matters to be changed"] «銀行法施行規則».«第三十四条の五十三の十四の事実».«第三十四条の五十三の十四_変更すべき事項を記載した»
-attribute [provision "34_53_14/2", applies "34_53_8/2/1", term "顧客に対し、その旨" en "date on which that effect was shown or notified to the customer"] «銀行法施行規則».«第三十四条の五十三の十四の事実».«第三十四条の五十三の十四_その旨及び事項を示し又は告知した日»
-attribute [provision "34_53_14/2", applies "34_53_8/2/1", term "その旨" en "that effect (has been shown or notified)"] «銀行法施行規則».«第三十四条の五十三の十四の事実».«第三十四条の五十三の十四_電磁的方法により提供する旨を示し又は告知した»
+attribute [provision "34_53_14/2", applies "34_53_8/2/1", term "顧客に対し、その旨" "を示し" en "date on which the bank agent showed or notified the customer that effect (and the matters)"] «銀行法施行規則».«第三十四条の五十三の十四の事実».«第三十四条の五十三の十四_その旨及び事項を示し又は告知した日»
 attribute [provision "34_53_14/2", applies "34_53_8/2/1", term "前項に規定する情報の提供を同項第二号に掲げる方法により受けることについて、書面、当該銀行代理業者の使用に係る電子計算機に備えられたファイルに記録する方法又は第三十四条の五十三の十第一項第二号に掲げる方法による承諾を得" en "date of obtaining the consent to receive the information by the method in item 2 of the preceding paragraph"] «銀行法施行規則».«第三十四条の五十三の十四の事実».«第三十四条の五十三の十四_顧客の承諾を得た日»
 attribute [provision "34_53_14/2", applies "34_53_8/2/1", term "書面、当該銀行代理業者の使用に係る電子計算機に備えられたファイルに記録する方法又は第三十四条の五十三の十第一項第二号に掲げる方法" en "in writing, by recording in a file on the bank agent's computer, or by the method in Article 34-53-10(1)(ii)"] «銀行法施行規則».«第三十四条の五十三の十四の事実».«第三十四条の五十三の十四_顧客の承諾の方式»
 attribute [provision "34_53_14/2", applies "34_53_8/2/2/2", term "当該銀行代理業者に対し、当該顧客が前項第一号に掲げる方法による当該情報の提供を請求することができる旨" en "has notified that the customer may request the bank agent to provide the information by the method in item 1 of the preceding paragraph"] «銀行法施行規則».«第三十四条の五十三の十四の事実».«第三十四条の五十三の十四_書面による提供を請求することができる旨を告知した»
@@ -154,7 +149,7 @@ instance (w : «第三十四条の五十三の十四の事実») (k : Ref «第�
 def «第三十四条の五十三の十四第一項第一号イ_契約締結時交付書面の記載» (w : «第三十四条の五十三の十四の事実»)
     (k : Ref «第五十二条の四十五の二_第三十七条の四の契機») : Prop :=
   ¬ «第三十四条の五十三の十四第一項第一号ロの場合» w k ∧
-  «第三十四条の五十三の十五の内閣府令で定める事項をすべて提供した» w.«to第三十四条の五十三の十五の事実» k
+  («第三十四条の五十三の十五の内閣府令で定める事項に係る情報を提供した日» w.«to第三十四条の五十三の十五の事実» k).isSome = true
 
 instance (w : «第三十四条の五十三の十四の事実») (k : Ref «第五十二条の四十五の二_第三十七条の四の契機») :
     Decidable («第三十四条の五十三の十四第一項第一号イ_契約締結時交付書面の記載» w k) := by
@@ -254,8 +249,6 @@ def «第三十四条の五十三の十四第二項_準用する第三十四条�
       match w.«第三十四条の五十三の十四_提供の方法» k with | .«電磁的方法による提供» p => some p | _ => none
     «第十四条の十一の二十三_その旨及び事項を示し又は告知した日» := fun _ =>
       w.«第三十四条の五十三の十四_その旨及び事項を示し又は告知した日» k
-    «第十四条の十一の二十三_電磁的方法により提供する旨を示し又は告知した» := fun _ =>
-      w.«第三十四条の五十三の十四_電磁的方法により提供する旨を示し又は告知した» k
     «第十四条の十一の二十三_顧客の承諾を得た日» := fun _ => w.«第三十四条の五十三の十四_顧客の承諾を得た日» k
     «第十四条の十一の二十三_顧客の承諾の方式» := fun _ => w.«第三十四条の五十三の十四_顧客の承諾の方式» k
     «第十四条の十一の二十三_書面による提供を請求することができる旨を告知した» := fun _ =>

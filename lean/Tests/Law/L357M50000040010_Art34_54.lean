@@ -5,7 +5,7 @@ open Horei «銀行法» «銀行法施行規則» «第二条のテスト»
 
 namespace «Tests_L357M50000040010_Art34_54»
 
-open «Tests_L357M50000040010_Art34_40» «Tests_L356AC0000000059_Art52_40» «Tests_L357M50000040010_Art34_55»
+open «Tests_L357M50000040010_Art34_40» «Tests_L356AC0000000059_Art52_40»
   «Tests_L356AC0000000059_Art52_46»
 
 /-! # 銀行法施行規則 第三十四条の五十四 のテスト

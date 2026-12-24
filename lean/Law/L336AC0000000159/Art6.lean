@@ -37,7 +37,7 @@ import Law.L336AC0000000159.Art8
   各規則・定義に畳み込んだ。
 * 価格は第三条の定義を呼ぶ。目的物の種類に合わない場合（役務の契約で商品が返還された等）の上限は
   none（該当しない）とする。
-* 法定利率は民法第四百四条の placeholder（`«民法».«法定利率»`）。遅延損害金は第三十条の三と同じく、
+* 法定利率は民法第四百四条（`«民法».«法定利率»`）。遅延損害金は第三十条の三と同じく、
   上限の基礎となる額に、法定利率により、遅延の日数（履行期の翌日から算定の日まで）について一年を
   三百六十五日とする日割りで計算した額と読む。端数処理は法律に定めがないので行わない（有理数で
   比較する。第四項第一号の「十分の一」も同じ。）。
@@ -69,9 +69,6 @@ import Law.L336AC0000000159.Art8
 -/
 
 open Horei
--- lint: allow party 6/1 請求の相手方が購入者又は役務の提供を受ける者であることは «第一項_請求することができない» が取引の事実の «購入者等»（その契約の購入者等）との一致で判断する。提案の «受領契約の購入者等» は第三十五条の三の十三が個別信用購入あつせん関係受領契約の事実について定める同条の当事者で、本条の割賦販売の契約には受領契約がない。
--- lint: allow party 6/2 第一項と同じ理由による（«第二項_請求することができない» が取引の事実の «購入者等» で判断する。）。
--- lint: allow party 6/3 第一項と同じ理由による（«第三項_請求することができない» が取引の事実の «購入者等» で判断する。）。
 
 namespace «割賦販売法»
 
@@ -122,8 +119,8 @@ structure «第六条の事実» extends «適用除外に係る事実», «割�
   «請求する額» : Ref «第六条の請求» → Nat
   /-- 遅延損害金を算定する遅延の日数（履行期の翌日から算定の日まで）。 -/
   «遅延の日数» : Ref «第六条の請求» → Nat
-  /-- 民法第四百四条の法定利率を定めるための事実。 -/
-  «遅延損害金の法定利率の判定» : Ref «第六条の請求» → «民法».«法定利率の判定»
+  /-- 民法第四百四条の法定利率を定めるための事実（利息を生ずべき債権。その利息が生じた最初の時点は、遅滞の責任を負つた最初の時点。）。 -/
+  «遅延損害金の法定利率の判定» : Ref «第六条の請求» → «民法».«利息を生ずべき債権»
   /-- その契約が解除されたか。 -/
   «契約が解除された» : Ref «取引» → Bool
   /-- 第一項第四号・第六号: その解除が特定商取引に関する法律第四十九条第一項の規定に基づく解除であるか。 -/
@@ -177,7 +174,7 @@ attribute [provision "6/4", term "当該契約が同項の規定により解除�
 attribute [provision "6/1", term "次の各号に掲げる場合" en "which of the cases listed in the items applies"] «割賦販売法».«第六条».«第六条の事実».«解除の時の返還等の状況»
 attribute [provision "6/1/3", term "契約の締結及び履行のために通常要する費用の額" en "amount of expenses normally required for concluding and performing the contract"] «割賦販売法».«第六条».«第六条の事実».«契約の締結及び履行のために通常要する費用の額»
 attribute [provision "6/1/4", term "特定継続的役務" en "specified continuous service"] «割賦販売法».«第六条».«第六条の事実».«特定商取引に関する法律第四十一条第二項の特定継続的役務に該当する»
-attribute [provision "6/4", term "商品販売契約" en "goods sales contract"] «割賦販売法».«第六条».«第六条の事実».«特定商取引に関する法律第四十条の二第二項の商品販売契約に該当する»
+attribute [provision "6/4", term "特定商取引に関する法律第四十条の二第二項に規定する商品販売契約に該当する" en "falls under a goods sales contract prescribed in Article 40-2, paragraph (2) of the Act on Specified Commercial Transactions"] «割賦販売法».«第六条».«第六条の事実».«特定商取引に関する法律第四十条の二第二項の商品販売契約に該当する»
 attribute [provision "6/1/4", term "契約の締結及び履行のために通常要する費用の額として当該役務ごとに同条第二項第二号の政令で定める額" en "amount specified for each service by Cabinet Order under paragraph (2)(ii) of that Article as the expenses normally required for concluding and performing the contract"] «割賦販売法».«第六条».«第六条の事実».«特定継続的役務の第四十九条第二項第二号の政令で定める額»
 attribute [provision "6/1/6/2", term "当該役務を提供する契約の解除によつて通常生ずる損害の額として当該役務ごとに同条第二項第一号ロの政令で定める額" en "amount specified for each service by Cabinet Order under paragraph (2)(i)(b) of that Article as the damage normally arising from cancellation of the service contract"] «割賦販売法».«第六条».«第六条の事実».«特定継続的役務の第四十九条第二項第一号ロの政令で定める額»
 attribute [provision "6/3/1", term "当該連鎖販売契約の解除が当該連鎖販売取引に伴う特定商取引に関する法律第三十三条第一項に規定する特定負担（次号、第三十五条の三の十一及び第三十五条の三の十四において「特定負担」という。）に係る商品の引渡し又は権利の移転後である" en "the cancellation of the multilevel marketing contract is after delivery of goods or transfer of rights involved in the specified burden"] «割賦販売法».«第六条».«第六条の事実».«特定負担に係る商品の引渡し又は権利の移転後の解除である»
@@ -203,7 +200,7 @@ instance (w : «第六条の事実») (t : Ref «取引») : Decidable («特定
 -- PLACEHOLDER 351AC0000000057:40_2/2 «商品販売契約»
 /-- 特定商取引に関する法律第四十条の二第二項に規定する商品販売契約。同法が符号化されるまでは
 入力による。 -/
-@[provision "6/4", term "商品販売契約" en "goods sales contract (multilevel marketing)"
+@[provision "6/4", term "商品販売契約" en "goods sales contract (multilevel marketing)" context "規定する商品販売契約に該当する"
   status "external"]
 def «商品販売契約» (w : «第六条の事実») (t : Ref «取引») : Prop :=
   w.«特定商取引に関する法律第四十条の二第二項の商品販売契約に該当する» t = true

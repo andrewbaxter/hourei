@@ -1,4 +1,5 @@
 import Horei
+import Law.L129AC0000000089.Art141
 import Law.L129AC0000000089.Persons
 import Law.L356AC0000000059.Art2
 import Law.L356AC0000000059.Art52_61
@@ -110,10 +111,8 @@ structure «第五十二条の六十一の十七の事実» extends «電子決�
   «第五十二条の六十一の十七_電子決済等代行業の業務に関し著しく不適当な行為をした» : Ref «民法».«人» → Bool
   /-- 第二項: その者の営業所若しくは事務所の所在地を確知できないか。 -/
   «第五十二条の六十一の十七_営業所若しくは事務所の所在地を確知できない» : Ref «民法».«人» → Bool
-  /-- 第二項: その者（個人）の所在を確知できないか。個人である場合に限つて問う。 -/
-  «第五十二条の六十一の十七_個人である電子決済等代行業者の所在を確知できない» : Ref «民法».«人» → Bool
-  /-- 第二項: その者（法人）を代表する役員の所在を確知できないか。法人である場合に限つて問う。 -/
-  «第五十二条の六十一の十七_法人を代表する役員の所在を確知できない» : Ref «民法».«人» → Bool
+  /-- 第二項: その者の所在（法人である場合にあつては、その法人を代表する役員の所在）を確知できないか。 -/
+  «第五十二条の六十一の十七_電子決済等代行業者の所在を確知できない» : Ref «民法».«人» → Bool
   /-- 第二項: 内閣総理大臣がその者について所在を確知できない事実を公告した日（公告していなければ none）。 -/
   «第五十二条の六十一の十七第二項の公告の日» : Ref «民法».«人» → Option Date
   /-- 第二項: その公告が内閣府令で定めるところによりされたか（委任事項。公告した場合に限つて問う。）。 -/
@@ -126,15 +125,14 @@ attribute [provision "52_61_17/1/2", term "不正の手段により第五十二�
 attribute [provision "52_61_17/1/3", term "この法律又はこの法律に基づく内閣総理大臣の処分に違反した" en "has violated this Act or a disposition by the Prime Minister under this Act"] «銀行法».«第五十二条の六十一の十七の事実».«第五十二条の六十一の十七_この法律又はこの法律に基づく処分に違反した»
 attribute [provision "52_61_17/1/3", term "電子決済等代行業の業務に関し著しく不適当な行為をしたと認められる" en "is found to have committed grossly inappropriate conduct in electronic payment intermediary services"] «銀行法».«第五十二条の六十一の十七の事実».«第五十二条の六十一の十七_電子決済等代行業の業務に関し著しく不適当な行為をした»
 attribute [provision "52_61_17/2", term "営業所若しくは事務所の所在地を確知できない" actor "内閣総理大臣" en "has a business office or office whose location cannot be ascertained"] «銀行法».«第五十二条の六十一の十七の事実».«第五十二条の六十一の十七_営業所若しくは事務所の所在地を確知できない»
-attribute [provision "52_61_17/2", term "電子決済等代行業者の所在" actor "内閣総理大臣" en "the whereabouts of the electronic payment intermediary service provider cannot be ascertained"] «銀行法».«第五十二条の六十一の十七の事実».«第五十二条の六十一の十七_個人である電子決済等代行業者の所在を確知できない»
-attribute [provision "52_61_17/2", term "その法人を代表する役員の所在" actor "内閣総理大臣" en "the whereabouts of the officer representing that juridical person (cannot be ascertained)"] «銀行法».«第五十二条の六十一の十七の事実».«第五十二条の六十一の十七_法人を代表する役員の所在を確知できない»
+attribute [provision "52_61_17/2", term "電子決済等代行業者の所在（法人である場合にあつては、その法人を代表する役員の所在）を確知できない" actor "内閣総理大臣" en "the whereabouts of the electronic payment intermediary service provider (for a juridical person, of the officer representing it) cannot be ascertained"] «銀行法».«第五十二条の六十一の十七の事実».«第五十二条の六十一の十七_電子決済等代行業者の所在を確知できない»
 attribute [provision "52_61_17/2", term "公告の日" actor "内閣総理大臣" en "date of the public notice"] «銀行法».«第五十二条の六十一の十七の事実».«第五十二条の六十一の十七第二項の公告の日»
 attribute [provision "52_61_17/2", term "内閣府令で定めるところにより、その事実を公告し" actor "内閣総理大臣" en "gives public notice of that fact as prescribed by Cabinet Office Order (whether it was so given)"] «銀行法».«第五十二条の六十一の十七の事実».«第五十二条の六十一の十七第二項の公告が内閣府令で定めるところによる»
 attribute [provision "52_61_17/2", term "当該電子決済等代行業者から申出" en "the provider's coming forward (date)"] «銀行法».«第五十二条の六十一の十七の事実».«第五十二条の六十一の十七第二項の申出の日»
 
 /-- 第一項・第二項: 処分又は命令をする行政機関（第五十九条により、その内容に応じた権限を当該電子決済等代行業者に
 ついて行う行政機関）。 -/
-@[provision "52_61_17/1", term "内閣総理大臣" en "the Prime Minister (the organ exercising the power under Article 59)"]
+@[provision "52_61_17/1", term "内閣総理大臣" context "内閣総理大臣は、電子決済等代行業者が次の各号" en "the Prime Minister (the organ exercising the power under Article 59)"]
 def «第五十二条の六十一の十七の処分又は命令をする行政機関» (w : «第五十二条の六十一の十七の事実»)
     («電子決済等代行業者» : Ref «民法».«人») («処分又は命令» : Ref «第五十二条の六十一の十七の処分又は命令») :
     Ref «国家行政組織法».«行政機関» :=
@@ -146,7 +144,7 @@ def «第五十二条の六十一の十七の処分又は命令をする行政�
     «電子決済等代行業者»
 
 /-- 当該者が電子決済等代行業者である（第二条第二十二項）。 -/
-@[provision "52_61_17/1", term "電子決済等代行業者" en "an electronic payment intermediary service provider"]
+@[provision "52_61_17/1", term "電子決済等代行業者" context "電子決済等代行業者が次の各号" en "an electronic payment intermediary service provider"]
 def «第五十二条の六十一の十七_電子決済等代行業者である» (w : «第五十二条の六十一の十七の事実»)
     («電子決済等代行業者» : Ref «民法».«人») : Prop :=
   «銀行法».«電子決済等代行業者» w.«to電子決済等代行業の事実» «電子決済等代行業者»
@@ -252,10 +250,7 @@ def «第五十二条の六十一の十七第二項_所在を確知できない�
     («電子決済等代行業者» : Ref «民法».«人») : Prop :=
   «第五十二条の六十一の十七_電子決済等代行業者である» w «電子決済等代行業者» ∧
   (w.«第五十二条の六十一の十七_営業所若しくは事務所の所在地を確知できない» «電子決済等代行業者» = true ∨
-    (if «民法».«法人» (w.«人としての事実» «電子決済等代行業者») then
-      w.«第五十二条の六十一の十七_法人を代表する役員の所在を確知できない» «電子決済等代行業者» = true
-    else
-      w.«第五十二条の六十一の十七_個人である電子決済等代行業者の所在を確知できない» «電子決済等代行業者» = true))
+    w.«第五十二条の六十一の十七_電子決済等代行業者の所在を確知できない» «電子決済等代行業者» = true)
 
 instance (w : «第五十二条の六十一の十七の事実») (p : Ref «民法».«人») :
     Decidable («第五十二条の六十一の十七第二項_所在を確知できない» w p) := by
@@ -283,8 +278,8 @@ def «第五十二条の六十一の十七第二項の申出の期間» : Period
     en "no offer has been made by the provider even after thirty days have elapsed from the date of the public notice"]
 def «第五十二条の六十一の十七第二項_三十日を経過しても申出がない» («公告の日» : Date) («申出の日» : Option Date)
     (d : Date) : Prop :=
-  Period.lastDay «公告の日» «第五十二条の六十一の十七第二項の申出の期間» < d ∧
-  ∀ m ∈ «申出の日».toList, Period.lastDay «公告の日» «第五十二条の六十一の十七第二項の申出の期間» < m
+  «民法».«期間の末日» { «期間» := «第五十二条の六十一の十七第二項の申出の期間», «期間の初日» := «公告の日», «午前零時から始まる» := false } < d ∧
+  ∀ m ∈ «申出の日».toList, «民法».«期間の末日» { «期間» := «第五十二条の六十一の十七第二項の申出の期間», «期間の初日» := «公告の日», «午前零時から始まる» := false } < m
 
 instance (g : Date) (m : Option Date) (d : Date) :
     Decidable («第五十二条の六十一の十七第二項_三十日を経過しても申出がない» g m d) := by

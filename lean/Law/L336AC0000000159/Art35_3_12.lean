@@ -1,5 +1,6 @@
 import Horei
 import Law.L129AC0000000089.Persons
+import Law.L129AC0000000089.Art141
 import Law.L323AC0000000120.Organs
 import Law.L336AC0000000159.Art35_3_2
 import Law.L336AC0000000159.Art35_3_3
@@ -62,9 +63,6 @@ import Law.L336AC0000000159.Art35_3_10
   限定しない（定義であつて、適用除外は規定の適用の問題である。）。
 -/
 
--- lint: allow duty-form 35_3_12/2 第二項の「一年以内に行使しなければならない」は権利の行使期間の制限であり、何者かに行為を義務付けるものではない（期間を過ぎれば第一項の権利を行使できない。`«第二項_期間内である»`）。
--- lint: allow reference 35_3_12/2 第二項は第一項の権利の行使期間を定めるものであり、第一項の規則（`«第一項_申込みの撤回等を行うことができる»`）がこの期間を呼ぶ（第二項から第一項を呼べば循環する。）。
--- lint: allow reference 35_3_12/8 第八項は第一項から第四項まで及び第六項の規定に反する特約の有無を問うものであり、各項の効果は判断しない（特約の内容は入力。適用の範囲は第一項の特定契約で画する。）。
 
 open Horei
 
@@ -194,8 +192,8 @@ instance (w : «第三十五条の三の十二の事実») (c : Ref «個別信�
   unfold «特定契約»; infer_instance
 
 /-- 第一項ただし書: 申込者等に当該特定契約の締結を必要とする特別の事情があつたとき（判断を入力する）。 -/
-@[provision "35_3_12/1", term "特定契約の締結を必要とする特別の事情"
-    en "special circumstances requiring the specified contract" status "open"]
+@[provision "35_3_12/1", term "ただし、申込者等に当該特定契約の締結を必要とする特別の事情があつたときは、この限りでない"
+    en "provided that this does not apply where the applicant had special circumstances requiring the conclusion of the specified contract" status "open"]
 def «ただし書» (w : «第三十五条の三の十二の事実») («申込者等» : Ref «民法».«人»)
     (c : Ref «個別信用購入あつせん関係受領契約») : Prop :=
   w.«申込者等に特定契約の締結を必要とする特別の事情があつた»
@@ -212,7 +210,7 @@ instance (w : «第三十五条の三の十二の事実») (p : Ref «民法».�
 def «第二項_期間内である» (asOf : Date) (w : «第三十五条の三の十二の事実»)
     (c : Ref «個別信用購入あつせん関係受領契約») : Prop :=
   w.«個別信用購入あつせん関係受領契約を締結した» c = true →
-  asOf ≤ Period.lastDay (w.«個別信用購入あつせん関係受領契約の締結の日» c) (.years 1)
+  asOf ≤ «民法».«期間の末日» { «期間» := .years 1, «期間の初日» := w.«個別信用購入あつせん関係受領契約の締結の日» c, «午前零時から始まる» := false }
 
 instance (asOf : Date) (w : «第三十五条の三の十二の事実») (c : Ref «個別信用購入あつせん関係受領契約») :
     Decidable («第二項_期間内である» asOf w c) := by
@@ -221,7 +219,7 @@ instance (asOf : Date) (w : «第三十五条の三の十二の事実») (c : Re
 /-- 第一項: 第三十五条の三の十第一項各号に掲げる場合において、当該各号に定める者（申込者等）は、特定契約に係る個別信用
 購入あつせん関係受領契約の申込みの撤回又は解除（申込みの撤回等）を行うことができる。ただし、特別の事情があつたときは、
 この限りでない（`asOf` の日において。第二項の期間内に限る。）。 -/
-@[provision "35_3_12/1", term "第三十五条の三の十第一項各号に掲げる場合において、当該各号に定める者（以下この条において「申込者等」という。）は、当該各号の個別信用購入あつせん関係販売契約又は個別信用購入あつせん関係役務提供契約であつて特定商取引に関する法律第九条の二第一項各号又は第二十四条の二第一項各号に掲げる契約に該当するもの（以下この条において「特定契約」という。）に係る個別信用購入あつせん関係受領契約の申込みの撤回又は特定契約に係る個別信用購入あつせん関係受領契約の解除（以下この条において「申込みの撤回等」という。）を行うことができる。ただし、申込者等に当該特定契約の締結を必要とする特別の事情があつたときは、この限りでない"
+@[provision "35_3_12/1", term "第三十五条の三の十第一項各号に掲げる場合において、当該各号に定める者（以下この条において「申込者等」という。）は、当該各号の個別信用購入あつせん関係販売契約又は個別信用購入あつせん関係役務提供契約であつて特定商取引に関する法律第九条の二第一項各号又は第二十四条の二第一項各号に掲げる契約に該当するもの（以下この条において「特定契約」という。）に係る個別信用購入あつせん関係受領契約の申込みの撤回又は特定契約に係る個別信用購入あつせん関係受領契約の解除（以下この条において「申込みの撤回等」という。）を行うことができる"
     en "In the cases listed in the items of Art. 35-3-10(1), the person specified in the item (\"applicant\") may withdraw the offer for, or cancel, the receipt contract for a sales or service contract under the item that falls under a contract listed in Art. 9-2(1) or 24-2(1) of the Act on Specified Commercial Transactions (\"specified contract\") (\"withdrawal or cancellation\"); this does not apply where the applicant had special circumstances requiring the specified contract"]
 def «第一項_申込みの撤回等を行うことができる» (asOf : Date) (w : «第三十五条の三の十二の事実»)
     («申込者等» : Ref «民法».«人») (c : Ref «個別信用購入あつせん関係受領契約») : Prop :=

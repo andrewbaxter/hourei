@@ -6,9 +6,9 @@ import Law.L356AC0000000059.Art52_3
 /-! # 銀行法施行令 第十五条の三（短期大量譲渡の基準）
 
 銀行法第五十二条の三第二項の「短期間に大量の議決権を譲渡したものとして政令で定める基準」を定める。
-同項の `«短期間に大量の議決権を譲渡したものとして政令で定める基準»`（入力のプレースホルダー）は本条の
-`«第十五条の三_短期大量譲渡の基準に該当する»` に置き換えられるものである（`defines`。同項は本条に参照される
-ので本条を import できない。）。
+同項の `«短期間に大量の議決権を譲渡したものとして政令で定める基準»`（入力のプレースホルダー。保有者、銀行又は
+銀行持株会社と変更を受け取る。）は本条の `«第十五条の三_短期大量譲渡の基準に該当する»` に置き換えられるもので
+ある（`defines`。同項は本条に参照されるので本条を import できない。）。
 
 読み方（関係による符号化。`Horei.Relation`）:
 
@@ -53,7 +53,7 @@ structure «第十五条の三の事実» extends «第五十二条の三の事�
   銀行持株会社の総株主の議決権の組（計算の基礎となつた日におけるもの）。 -/
   «第十五条の三_提出書類の保有する議決権の数と総株主の議決権» : Ref «第五十二条の三の提出書類» → Nat × Nat
 attribute [provision "15_3/1", term "当該変更報告書に係る銀行議決権保有届出書（法第五十二条の二の十一第一項又は第五十二条の四第一項に規定する銀行議決権保有届出書をいう。）又は当該銀行議決権保有届出書に係る他の変更報告書（法第五十二条の三第一項又は第五十二条の四第二項に規定する変更報告書をいう。）" en "the notification of holding of bank voting rights related to the change report (meaning the notification provided for in Article 52-2-11(1) or 52-4(1) of the Act) or other change reports related to that notification (meaning change reports provided for in Article 52-3(1) or 52-4(2) of the Act)"] «銀行法施行令».«第十五条の三の事実».«第十五条の三_当該変更報告書に係る届出書及び他の変更報告書»
-attribute [provision "15_3/1", term "計算の基礎とする" en "used as the basis of calculation"] «銀行法施行令».«第十五条の三の事実».«第十五条の三_提出書類の計算の基礎となつた日»
+attribute [provision "15_3/1", term "計算の基礎とする" context "以後の日を計算の基礎とするもの" en "used as the basis of calculation"] «銀行法施行令».«第十五条の三の事実».«第十五条の三_提出書類の計算の基礎となつた日»
 attribute [provision "15_3/1", term "記載された又は記載されるべきであつた議決権保有割合" en "voting rights holding ratio stated or to have been stated (number of voting rights held and total voting rights of all shareholders)"] «銀行法施行令».«第十五条の三の事実».«第十五条の三_提出書類の保有する議決権の数と総株主の議決権»
 
 /-! ## 議決権保有割合 -/

@@ -1,6 +1,6 @@
 import Horei
 import Law.L323AC0000000120.Organs
-import Law.L410AC0000000130.Organs
+import Law.L410AC1000000130.Organs
 import Law.L356AC0000000059.Art2
 import Law.L356AC0000000059.Art52_21_2
 
@@ -100,7 +100,7 @@ structure «第三十四条の十四の五の事実» extends «第五十二条�
   （不確定概念）。 -/
   «人的構成に照らし業務を的確かつ公正に遂行することができる» : Ref «第三十四条の十四の五の認可の申請» → Bool
 attribute [provision "34_14_5/1", term "法第五十二条の二十一の二第二項の認可を受けようとする" en "seeks the authorization under Article 52-21-2(2) of the Act"] «銀行法施行規則».«第三十四条の十四の五の事実».«第三十四条の十四の五_認可を受けようとする»
-attribute [provision "34_14_5/1", term "当該認可に係る業務" en "the business to which the authorization pertains"] «銀行法施行規則».«第三十四条の十四の五の事実».«第三十四条の十四の五_認可に係る業務»
+attribute [provision "34_14_5/1/3", term "当該認可に係る業務" en "the business to which the authorization pertains"] «銀行法施行規則».«第三十四条の十四の五の事実».«第三十四条の十四の五_認可に係る業務»
 attribute [provision "34_14_5/1", term "金融庁長官に提出" en "submits to the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第三十四条の十四の五の事実».«第三十四条の十四の五_認可申請書を提出した»
 attribute [provision "34_14_5/1", term "認可申請書に次に掲げる書面を添付" en "attaches the following documents to the application"] «銀行法施行規則».«第三十四条の十四の五の事実».«第三十四条の十四の五_添付した書面»
 attribute [provision "34_14_5/2", term "次に掲げる基準に適合するかどうかを審査する" actor "金融庁長官" en "examines whether the following standards are met"] «銀行法施行規則».«第三十四条の十四の五の事実».«第三十四条の十四の五_基準に適合するかどうかを審査した»

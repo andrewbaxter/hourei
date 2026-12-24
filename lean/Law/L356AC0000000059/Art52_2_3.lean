@@ -35,7 +35,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 出資法第二条: ある者がする一の金銭の受入れ（預り金に当たりうるもの）。 -/
-@[provision "52_2_3/1", term "預り金" en "deposit (receipt of money)", entity]
+@[provision "52_2_3/1", term "預り金" context "業としてする預り金（" en "deposit (receipt of money)", entity]
 structure «第五十二条の二の三の金銭の受入れ» where
   deriving Repr, DecidableEq
 

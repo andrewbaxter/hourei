@@ -2,6 +2,8 @@ import Horei
 import Law.L132AC0000000048.Offices
 import Law.L323AC0000000120.Organs
 import Law.L356AC0000000059.Art2
+import Law.L416AC0000000075.Bankruptcy
+import Law.L356AC0000000059.Art21
 
 /-! # 銀行法 第五十二条の四十（標識の掲示等）
 
@@ -52,7 +54,7 @@ attribute [provision "52_40/3", term "これに類似する標識" en "a sign si
 
 /-- 第五十二条の四十の判断に必要な、ある者とその営業所又は事務所に関する事実。 -/
 @[provision "52_40", situation]
-structure «第五十二条の四十の事実» extends «銀行代理業の事実», «商法».«営業所の事実» where
+structure «第五十二条の四十の事実» extends «銀行代理業の事実», «破産法».«破産法第五条第一項の営業所の事実», «銀行法».«第二十一条第一項の営業所の事実» where
   /-- 当該営業所又は事務所において銀行代理業を営むか。 -/
   «第五十二条の四十_当該営業所又は事務所で銀行代理業を営む» : Ref «商法».«営業所» → Bool
   /-- 当該営業所又は事務所の公衆の見やすい場所に標識を掲示しているか。 -/

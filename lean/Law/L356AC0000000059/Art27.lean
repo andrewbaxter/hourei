@@ -32,7 +32,6 @@ import Law.L356AC0000000059.Art59
   による。
 -/
 
--- lint: allow party 27/1 本項の「当該銀行」は法令等に違反し又は公益を害する行為をした同項冒頭の銀行を指し返すだけで、«第三十七条_事項に係る銀行»（第三十七条の認可事項の決議・合併の当事者である銀行）とは無関係。
 
 open Horei
 
@@ -82,7 +81,7 @@ structure «第二十七条の事実» extends «銀行の事実», «民法».�
   «第二十七条_法令に基づく内閣総理大臣の処分に違反した» : Ref «民法».«人» → Bool
   /-- その者が公益を害する行為をしたか（判断を要する事項）。 -/
   «第二十七条_公益を害する行為をした» : Ref «民法».«人» → Bool
-attribute [provision "27/1", term "法令" en "laws and regulations (has violated them)"] «銀行法».«第二十七条の事実».«第二十七条_法令に違反した»
+attribute [provision "27/1", term "法令" context "銀行が法令、" en "laws and regulations (has violated them)"] «銀行法».«第二十七条の事実».«第二十七条_法令に違反した»
 attribute [provision "27/1", term "定款" en "the articles of incorporation (has violated them)"] «銀行法».«第二十七条の事実».«第二十七条_定款に違反した»
 attribute [provision "27/1", term "法令に基づく内閣総理大臣の処分" en "a disposition of the Prime Minister based on laws and regulations (has violated it)"] «銀行法».«第二十七条の事実».«第二十七条_法令に基づく内閣総理大臣の処分に違反した»
 attribute [provision "27/1", term "公益を害する行為をした" en "has committed an act harmful to the public interest"] «銀行法».«第二十七条の事実».«第二十七条_公益を害する行為をした»
@@ -147,7 +146,7 @@ instance (w : «第二十七条の事実») (p : Ref «民法».«人») (d : «
   unfold «第二十七条の処分をすることができる»; split <;> infer_instance
 
 /-- 第二十七条: 処分をする行政機関（第五十九条により、その権限を当該銀行について行う行政機関）。 -/
-@[provision "27/1", term "内閣総理大臣" en "the Prime Minister (the organ exercising the power under Article 59)"]
+@[provision "27/1", term "内閣総理大臣" context "内閣総理大臣は、銀行が" en "the Prime Minister (the organ exercising the power under Article 59)"]
 def «第二十七条の処分をする行政機関» (w : «第二十七条の事実») («銀行» : Ref «民法».«人»)
     (d : «第二十七条の処分») : Ref «国家行政組織法».«行政機関» :=
   «権限を行う行政機関» w.«to権限の委任の事実»

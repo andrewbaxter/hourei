@@ -28,7 +28,6 @@ import Law.L129AC0000000089.Persons
   その者の別（`«人としての事実»`）を問う。
 -/
 
--- lint: allow reference 14_11_30/2/4 「第二号に規定する信用格付業者」は情報の入手先（特定関係法人を指定させた信用格付業者）を特定するだけで、第二号の事項を告げたかとは関係しない。
 
 open Horei
 
@@ -101,7 +100,7 @@ structure «第十四条の十一の三十の事実» extends «民法».«人�
   /-- 第二項第四号: 方針及び方法の概要に関する情報を第二号に規定する信用格付業者から入手する方法を告げたか。 -/
   «第十四条の十一の三十_概要に関する情報を信用格付業者から入手する方法を告げた» :
     Ref «信用格付の提供» → Bool
-attribute [provision "14_11_30/1/2", term "信用格付" en "credit rating"] «銀行法施行規則».«第十四条の十一の三十の事実».«提供した信用格付»
+attribute [provision "14_11_30/1/2", term "信用格付" context "信用格付（金融商品取引法" en "credit rating"] «銀行法施行規則».«第十四条の十一の三十の事実».«提供した信用格付»
 attribute [provision "14_11_30/1/3", term "信用格付を付与した者" en "person who assigned the credit rating"] «銀行法施行規則».«第十四条の十一の三十の事実».«信用格付を付与した者»
 attribute [provision "14_11_30/1/2/2", term "法人（法人でない団体で代表者又は管理人の定めのあるものを含む。）" en "a juridical person (including an association without legal personality that has a representative or administrator)"] «銀行法施行規則».«第十四条の十一の三十の事実».«第十四条の十一の三十_付与した者の形態»
 attribute [provision "14_11_30/1/2/2", term "代表者又は管理人の定めのある" context "法人でない団体で代表者又は管理人の定めのあるものを含む" en "has a representative or administrator"] «銀行法施行規則».«第十四条の十一の三十の事実».«第十四条の十一の三十_代表者又は管理人の定めがある»
@@ -115,8 +114,8 @@ attribute [provision "14_11_30/1/4", term "信用格付の前提、意義及び�
 attribute [provision "14_11_30/2/2", term "金融庁長官が金融商品取引業等に関する内閣府令第百十六条の三第二項の規定に基づき、その関係法人（同令第二百九十五条第三項第十号に規定する関係法人をいう。第三十四条の二の三十第二項第二号、第三十四条の五十三の十七第二項第二号及び第三十四条の六十三の五十八第二項第二号において同じ。）を当該特定関係法人として指定した信用格付業者の商号又は名称及び登録番号" en "trade name or name and registration number of the credit rating agency whose affiliate the FSA Commissioner designated as the specified affiliated corporation"] «銀行法施行規則».«第十四条の十一の三十の事実».«第十四条の十一の三十_指定に係る信用格付業者の商号又は名称及び登録番号を告げた»
 attribute [provision "14_11_30/2/3", term "当該特定関係法人が信用格付業（金融商品取引法第二条第三十五項に規定する信用格付業をいう。第三十四条の二の三十第二項第三号、第三十四条の五十三の十七第二項第三号及び第三十四条の六十三の五十八第二項第三号において同じ。）を示すものとして使用する呼称" en "designation the specified affiliated corporation uses to indicate credit rating business"] «銀行法施行規則».«第十四条の十一の三十の事実».«第十四条の十一の三十_特定関係法人が信用格付業を示すものとして使用する呼称を告げた»
 attribute [provision "14_11_30/2/4", term "当該概要に関する情報を第二号に規定する信用格付業者から入手する方法" en "how to obtain information on that outline from the credit rating agency in item (ii)"] «銀行法施行規則».«第十四条の十一の三十の事実».«第十四条の十一の三十_概要に関する情報を信用格付業者から入手する方法を告げた»
-attribute [provision "14_11_30/1/2/2", term "法人" en "juridical person"] «銀行法施行規則».«第十四条の十一の三十_付与した者の形態の別».«民法上の人»
-attribute [provision "14_11_30/1/2/2", term "法人でない団体" en "association without legal personality"] «銀行法施行規則».«第十四条の十一の三十_付与した者の形態の別».«法人でない団体»
+attribute [provision "14_11_30/1/2/2", term "法人" context "法人（" en "juridical person"] «銀行法施行規則».«第十四条の十一の三十_付与した者の形態の別».«民法上の人»
+attribute [provision "14_11_30/1/2/2", term "法人でない団体" context "法人でない団体で代表者又は管理人の定めのあるものを含む" en "association without legal personality"] «銀行法施行規則».«第十四条の十一の三十_付与した者の形態の別».«法人でない団体»
 
 /-! ## 信用格付を付与した者 -/
 

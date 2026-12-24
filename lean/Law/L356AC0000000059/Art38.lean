@@ -5,6 +5,8 @@ import Law.L323AC0000000120.Organs
 import Law.L356AC0000000059.Art2
 import Law.L356AC0000000059.Art57
 import Law.L356AC0000000059.Art37
+import Law.L416AC0000000075.Bankruptcy
+import Law.L356AC0000000059.Art21
 
 /-! # 銀行法 第三十八条（廃業等の公告等）
 
@@ -50,7 +52,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 銀行代理業の事実と営業所の事実を拡張する。）。 -/
 @[provision "38", situation]
 structure «第三十八条の事実» extends «第三十七条の事実», «第五十七条の事実», «銀行代理業の事実»,
-    «商法».«営業所の事実» where
+    «破産法».«破産法第五条第一項の営業所の事実», «銀行法».«第二十一条第一項の営業所の事実» where
   /-- 第一項: その事項について公告した日。公告していなければ none。 -/
   «第三十八条_公告した日» : («事項» : Ref «第三十七条の事項») → Option Date
   /-- 第一項: 公告、通知及び掲示にその旨及び当該認可を受けた事項の内容を含むか（三者に共通の目的語。）。 -/
@@ -175,7 +177,7 @@ instance (w : «第三十八条の事実») (b : Ref «民法».«人») (x : Re
 
 /-- 第一項: 銀行は、直ちに、その旨及び当該認可を受けた事項の内容を、一月を下らない期間、全ての営業所の公衆の
 目につきやすい場所に掲示しなければならない（公衆に対するもので、特定の者に対して負うものではない。）。 -/
-@[provision "38/1", term "銀行は、前条第一項の認可を受けたときは、内閣府令で定めるところにより、直ちに、その旨及び当該認可を受けた事項の内容を" "かつ、一月を下らない期間、全ての営業所の公衆の目につきやすい場所に掲示しなければならない"
+@[provision "38/1", term "銀行は、前条第一項の認可を受けたときは、内閣府令で定めるところにより、直ちに、その旨及び当該認可を受けた事項の内容を" "一月を下らない期間、全ての営業所の公衆の目につきやすい場所に掲示しなければならない"
     en "the bank must, as specified by Cabinet Office Order, immediately post that fact and the content of the authorized matter for not less than one month at a place easily visible to the public in all of its business offices"]
 def «第三十八条第一項の掲示義務» (w : «第三十八条の事実») («銀行» : Ref «民法».«人»)
     («事項» : Ref «第三十七条の事項») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=

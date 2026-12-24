@@ -7,6 +7,8 @@ import Law.L356AC0000000059.Art52_37
 import Law.L356AC0000000059.Art52_58
 import Law.L357CO0000000040.Art4_2
 import Law.L357M50000040010.Art1_6
+import Law.L416AC0000000075.Bankruptcy
+import Law.L356AC0000000059.Art21
 
 /-! # 銀行法施行規則 第三十四条の三十四（許可申請書のその他の添付書類）
 
@@ -52,11 +54,7 @@ import Law.L357M50000040010.Art1_6
 -/
 
 
--- lint: allow reference 34_34/1/14 第十四号の「法第五十二条の三十八第一項の規定による審査」は添付書面の目的を示すだけで、書面を添付すべきかは審査の結果や審査義務に左右されない（第三十四条の二十一第一項第四号と同じ。）。
--- lint: allow party 34_34/1/3 申請者は許可を受けようとする者で、まだ銀行代理業者でなく所属銀行（法第二条第十六項。銀行代理業者が代理又は媒介する契約における所属する銀行）はない。既存の定義 «行為が係る所属銀行がある»・«第三十四条の四十八_所属銀行がある» は現にした行為又は銀行代理業者について所属銀行を求めるもので、本号の「所属銀行の委託を受けて銀行代理業を営むとき」（委託契約書の案を添付する。）は許可後に受ける委託の予定であり、申請者の事実として問う。
--- lint: allow party 34_34/1/4 第三号と同じく、申請者はまだ銀行代理業者でなく、再委託について許諾を与える「所属銀行」は許可後の委託の予定の相手方である。既存の定義 «行為が係る所属銀行がある»・«第三十四条の四十八_所属銀行がある» は現にした行為又は銀行代理業者について所属銀行を求めるもので、本号には呼べない。
 
--- lint: allow party 34_34/1/10 第十号の「銀行代理業再委託者の再委託を受ける場合は当該銀行代理業再委託者を含む」は保証を徴する者の範囲を述べる語であり、申請者はまだ銀行代理業者でなく、再委託を受けるかは許可後の予定として «第三十四条の三十四_銀行代理業再委託者の再委託を受ける» が判断する。提案された «第五十二条の五十九の銀行代理業再委託者» は法第五十二条の五十九第三項の損害について、損害を加えた銀行代理業者に再委託をした者を同条の事実から求めるもので、許可の申請には呼べない。
 
 open Horei «銀行法»
 
@@ -96,7 +94,7 @@ inductive «第三十四条の三十四_人に係る書面» where
   deriving Repr, DecidableEq
 attribute [provision "34_34/1/1/1", term "履歴書" en "curriculum vitae"] «銀行法施行規則».«第三十四条の三十四_人に係る書面».«履歴書»
 attribute [provision "34_34/1/2/1", term "当該役員の沿革を記載した書面" en "document stating the history of the officer"] «銀行法施行規則».«第三十四条の三十四_人に係る書面».«沿革を記載した書面»
-attribute [provision "34_34/1/1/1", term "住民票の抄本" en "extract of the resident record"] «銀行法施行規則».«第三十四条の三十四_人に係る書面».«住民票の抄本»
+attribute [provision "34_34/1/1/1", term "住民票の抄本" context "履歴書、住民票の抄本" en "extract of the resident record"] «銀行法施行規則».«第三十四条の三十四_人に係る書面».«住民票の抄本»
 attribute [provision "34_34/1/1/1", term "出入国管理及び難民認定法（昭和二十六年政令第三百十九号）第十九条の三に規定する在留カードの写し" en "copy of the residence card under Article 19-3 of the Immigration Control and Refugee Recognition Act"] «銀行法施行規則».«第三十四条の三十四_人に係る書面».«在留カードの写し»
 attribute [provision "34_34/1/1/1", term "日本国との平和条約に基づき日本の国籍を離脱した者等の出入国管理に関する特例法（平成三年法律第七十一号）第七条第一項に規定する特別永住者証明書の写し" en "copy of the special permanent resident certificate under Article 7(1) of the Special Act on Immigration Control"] «銀行法施行規則».«第三十四条の三十四_人に係る書面».«特別永住者証明書の写し»
 attribute [provision "34_34/1/2/1", term "当該役員の登記事項証明書" en "certificate of registered matters of the officer"] «銀行法施行規則».«第三十四条の三十四_人に係る書面».«登記事項証明書»
@@ -110,7 +108,7 @@ attribute [provision "34_34/1/1/3", term "当該他の法人の商号又は名�
 @[provision "34_34/1", situation]
 structure «第三十四条の三十四の添付書類の事実» extends «銀行代理業の許可申請の事実»,
     «銀行法施行令».«特定関係者の判断の事実», «第五十二条の五十八の事実», «会社法».«会社の事実»,
-    «商法».«営業所の事実» where
+    «破産法».«破産法第五条第一項の営業所の事実», «銀行法».«第二十一条第一項の営業所の事実» where
   /-- 第一号イ〜ハ・第二号イ〜ハ: その申請書に添付した、その者（申請者又は役員）に係る書面（すべてを挙げる。）。 -/
   «第三十四条の三十四_添付した人に係る書面» : («申請書» : Ref «銀行代理業の許可申請書») →
     («者» : Ref «民法».«人») → List «第三十四条の三十四_人に係る書面»
@@ -202,9 +200,9 @@ attribute [provision "34_34/1/2/1", term "第三十四条の三十七第五号�
 attribute [provision "34_34/1/6", term "財産に関する調書" en "statement of assets"] «銀行法施行規則».«第三十四条の三十四の添付書類の事実».«添付した財産に関する調書に係る年»
 attribute [provision "34_34/1/6", term "別紙様式第十六号により作成した" en "prepared using Appended Form No. 16"] «銀行法施行規則».«第三十四条の三十四の添付書類の事実».«財産に関する調書を別紙様式第十六号により作成した»
 attribute [provision "34_34/1/6", term "許可の申請の日" en "date of the application for permission"] «銀行法施行規則».«第三十四条の三十四の添付書類の事実».«第三十四条の三十四_許可の申請の日»
-attribute [provision "34_34/1/7", term "許可の申請の日を含む事業年度" en "business year that includes the date of the application for permission"] «銀行法施行規則».«第三十四条の三十四の添付書類の事実».«許可の申請の日を含む事業年度の初日»
+attribute [provision "34_34/1/7", term "許可の申請の日を含む事業年度" context "許可の申請の日を含む事業年度の前事業年度" en "business year that includes the date of the application for permission"] «銀行法施行規則».«第三十四条の三十四の添付書類の事実».«許可の申請の日を含む事業年度の初日»
 attribute [provision "34_34/1/7", term "当該法人の設立の時" en "time of incorporation of the corporation"] «銀行法施行規則».«第三十四条の三十四の添付書類の事実».«第三十四条の三十四_法人の設立の日»
-attribute [provision "34_34/1/7", term "貸借対照表又はこれに代わる書面" en "balance sheet or substitute document"] «銀行法施行規則».«第三十四条の三十四の添付書類の事実».«添付した貸借対照表又はこれに代わる書面の基準日»
+attribute [provision "34_34/1/7", term "貸借対照表又はこれに代わる書面" context "前事業年度に係る貸借対照表又はこれに代わる書面" en "balance sheet or substitute document"] «銀行法施行規則».«第三十四条の三十四の添付書類の事実».«添付した貸借対照表又はこれに代わる書面の基準日»
 attribute [provision "34_34/1/8", term "許可の申請の日を含む事業年度の前事業年度の会計監査報告（同法第三百九十六条第一項に規定する会計監査報告をいう。第三十四条の六十三の四第八号、第三十四条の六十三の十一第二号及び第三十四条の六十四の四第一号ヘにおいて同じ。）の内容を記載した書面" en "document stating the content of the accounting audit report for the business year preceding the one including the date of the application"] «銀行法施行規則».«第三十四条の三十四の添付書類の事実».«前事業年度の会計監査報告の内容を記載した書面を添付した»
 attribute [provision "34_34/1/3", term "所属銀行の委託を受けて銀行代理業を営む" en "conducts bank agency business on entrustment from the principal bank"] «銀行法施行規則».«第三十四条の三十四の添付書類の事実».«所属銀行の委託を受けて銀行代理業を営む»
 attribute [provision "34_34/1/3", term "当該所属銀行との間の銀行代理業に係る業務の委託契約書の案" en "draft of the bank agency entrustment agreement with the principal bank"] «銀行法施行規則».«第三十四条の三十四の添付書類の事実».«所属銀行との間の委託契約書の案を添付した»
@@ -234,7 +232,7 @@ instance (w : «第三十四条の三十四の添付書類の事実») (p : Ref 
   unfold «第三十四条の三十四_申請者が個人である»; infer_instance
 
 /-- 申請者が法人である（法第五十二条の三十七の申請者）。 -/
-@[provision "34_34/1/2", term "法人である" en "is a corporation"]
+@[provision "34_34/1/2", term "法人である" context "法人であるときは、次に掲げる書類" en "is a corporation"]
 def «第三十四条の三十四_申請者が法人である» (w : «第三十四条の三十四の添付書類の事実») («申請者» : Ref «民法».«人») :
     Prop :=
   «民法».«法人» (w.«人としての事実» «申請者»)
@@ -245,7 +243,7 @@ instance (w : «第三十四条の三十四の添付書類の事実») (p : Ref 
 
 /-- 第一号ニ括弧書・第二号イ: その者が国内に営業所、事務所その他これらに準ずるものを有する（その者が置く
 営業所のいずれかの所在地が外国でない。）。 -/
-@[provision "34_34/1/1/4", term "国内に営業所、事務所その他これらに準ずるものを有し" en "has a business office, office or the like in Japan"]
+@[provision "34_34/1/1/4", term "国内に営業所、事務所その他これらに準ずるものを有し" context "外国におけるこれらに相当するものを含み、国内に営業所、事務所その他これらに準ずるものを有し" en "has a business office, office or the like in Japan"]
 def «第三十四条の三十四_国内に営業所等を有する» (w : «第三十四条の三十四の添付書類の事実») (p : Ref «民法».«人») :
     Prop :=
   ∃ o ∈ w.«置く営業所» p, w.«営業所の所在地» o ≠ .«外国»
@@ -268,7 +266,7 @@ instance (w : «第三十四条の三十四の添付書類の事実») (c : Ref 
 
 /-- 第二号イ: その者が当該法人の役員の地位（業務を執行する社員、取締役、執行役、会計参与、監査役、理事、監事
 又はこれらに準ずる者）に就いている。 -/
-@[provision "34_34/1/2/1", term "役員" en "officer (holding an officer position)"]
+@[provision "34_34/1/2/1", term "役員" context "役員（国内における営業所又は事務所に駐在する" en "officer (holding an officer position)"]
 def «第三十四条の三十四_役員の地位に就いている» (w : «第三十四条の三十四の添付書類の事実»)
     («法人» «者» : Ref «民法».«人») : Prop :=
   (w.«就いている地位» «法人» «者»).any (fun k => decide (k ∈
@@ -794,7 +792,7 @@ instance (w : «第三十四条の三十四の添付書類の事実») (a : Ref 
 
 /-- 第一項: 法第五十二条の三十七第二項第三号に規定する内閣府令で定める書類は、次に掲げる書類とする。
 各号の書類がすべてそろつている。 -/
-@[provision "34_34/1", term "次に掲げる書類" en "the following documents (all attached)"]
+@[provision "34_34/1", term "次に掲げる書類" context "内閣府令で定める書類は、次に掲げる書類とする" en "the following documents (all attached)"]
 def «第三十四条の三十四第一項各号の書類がそろつている» (w : «第三十四条の三十四の添付書類の事実»)
     («申請者» : Ref «民法».«人») («申請書» : Ref «銀行代理業の許可申請書») : Prop :=
   «第三十四条の三十四第一号の書類» w «申請者» «申請書» ∧ «第三十四条の三十四第二号の書類» w «申請者» «申請書» ∧

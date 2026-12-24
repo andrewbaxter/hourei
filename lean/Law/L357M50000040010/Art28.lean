@@ -40,7 +40,6 @@ import Law.L357CO0000000040.Art13
   対して負う義務とした（参照符号化は期限だけを返していた。）。
 -/
 
--- lint: allow reference 28/1/7_2 第七号の二は法第四十七条の二の資産を国内において保有していることを証する書面の添付を求めるだけで、同条の判断（保有額が基準以上か）を用いない。保有額の判断は第二項第一号の定義が同条の定義を呼んでいる。
 
 open Horei «銀行法» «銀行法施行令»
 
@@ -51,7 +50,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 申請に関する事実 -/
 
 /-- 第一項各号: 免許申請書に添付する書面の種類。 -/
-@[provision "28/1", term "書面" en "documents"]
+@[provision "28/1", term "書面" context "次に掲げる書面を添付" en "documents"]
 inductive «第二十八条の添付書面» where
   /-- 第一号: 理由書。 -/
   | «理由書»
@@ -197,7 +196,7 @@ instance (w : «第二十八条の外国銀行の免許申請の事実») (f : R
 @[provision "28/2/1", term "当該申請に係る外国銀行支店の法第四十七条の二に規定する資本金に対応する資産の額が令第十三条第二項に規定する額以上" en "the amount of assets corresponding to the stated capital under Article 47-2 of the Act of the branch to which the application relates is at least the amount prescribed in Article 13(2) of the Order"]
 def «第二十八条第二項第一号_資産の額が令第十三条第二項に規定する額以上» (w : «第二十八条の外国銀行の免許申請の事実»)
     («外国銀行» : Ref «民法».«人») : Prop :=
-  «第四十七条の二_政令で定める額以上の資産を国内において保有している» «第十三条第二項_政令で定める額»
+  «第四十七条の二_政令で定める額以上の資産を国内において保有している» «第十三条第二項_二十億円»
     («第十三条_法第四十七条の二の事実» w.«to第十三条の外国銀行支店の資産の事実» «外国銀行») «外国銀行»
 
 instance (w : «第二十八条の外国銀行の免許申請の事実») (f : Ref «民法».«人») :

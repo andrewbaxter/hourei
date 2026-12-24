@@ -60,7 +60,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 第一項 合併 -/
 
 /-- 第一項: 銀行を全部又は一部の当事者とする一の合併。 -/
-@[provision "30/1", term "合併" en "merger", entity]
+@[provision "30/1", term "合併" context "「合併」という" en "merger", entity]
 structure «合併» where
   deriving Repr, DecidableEq
 
@@ -307,7 +307,7 @@ inductive «第三十条第四項の協同組織金融機関の別» where
   /-- 労働金庫又は労働金庫連合会（労働金庫法）。 -/
   | «労働金庫又は労働金庫連合会»
   deriving Repr, DecidableEq
-attribute [provision "30/4", term "信用金庫" en "shinkin bank (including a federation of shinkin banks)"] «銀行法».«第三十条第四項の協同組織金融機関の別».«信用金庫又は信用金庫連合会»
+attribute [provision "30/4", term "信用金庫" context "銀行が信用金庫、" en "shinkin bank (including a federation of shinkin banks)"] «銀行法».«第三十条第四項の協同組織金融機関の別».«信用金庫又は信用金庫連合会»
 attribute [provision "30/4", term "信用協同組合" en "credit cooperative (including a federation of credit cooperatives)"] «銀行法».«第三十条第四項の協同組織金融機関の別».«信用協同組合又は信用協同組合連合会»
 attribute [provision "30/4", term "労働金庫" en "labour bank (including a federation of labour banks)"] «銀行法».«第三十条第四項の協同組織金融機関の別».«労働金庫又は労働金庫連合会»
 
@@ -486,6 +486,7 @@ def «第三十条第四項_独占禁止法第十六条第二項の届出義務�
 
 /-- 第四項（独占禁止法第十六条第二項の適用）: 届出義務が生ずる場合に、譲受けの日までに計画を公正取引委員会に
 届け出た（届出義務の関数であり、それ自身の span を持たない。）。 -/
+@[provision "30/4"]
 def «第三十条第四項_独占禁止法第十六条第二項の届出義務を満たす» (w : «第三十条第四項の事実»)
     («事業の譲受け» : Ref «銀行法施行令».«会社分割等») : Prop :=
   ∀ d ∈ («第三十条第四項_独占禁止法第十六条第二項の届出義務» w «事業の譲受け»).toList,

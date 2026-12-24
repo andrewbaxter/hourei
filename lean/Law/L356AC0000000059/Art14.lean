@@ -32,8 +32,6 @@ import Law.L417AC0000000086.Company
   できる取締役・出席した取締役・賛成した取締役の数はその事実である。定款で定めた割合は会社の定款の定めであるので、
   会社（人）の事実とする（旧符号化は決議ごとに問うていた。）。 -/
 
--- lint: allow party 14/1 「当該銀行」は本項の主体である銀行自身（第二条第一項の «銀行» で判断する。）を指す。提示された «第三十七条_事項に係る銀行» は第三十七条の届出事項に係る銀行を定める定義であり、本項の「当該銀行」の意味ではない。
--- lint: allow party 14/2 「当該銀行」は本項の主体である銀行自身（第二条第一項の «銀行» で判断する。）を指す。提示された «第三十七条_事項に係る銀行» は第三十七条の届出事項に係る銀行を定める定義であり、本項の「当該銀行」の意味ではない。
 
 open Horei
 
@@ -44,7 +42,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 実体と事実 -/
 
 /-- 第一項・第二項: 銀行の取締役又は執行役が当該銀行から受ける一の信用の供与。 -/
-@[provision "14/1", term "信用の供与" en "extension of credit", entity]
+@[provision "14/1", term "信用の供与" context "受ける信用の供与については" en "extension of credit", entity]
 structure «第十四条の信用の供与» where
   deriving Repr, DecidableEq
 
@@ -84,8 +82,8 @@ attribute [provision "14/2", term "取締役会の承認" en "approval of the bo
 attribute [provision "14/2", applies "417AC0000000086:369/1", term "議決に加わることができる取締役" en "directors who may participate in the vote"] «銀行法».«第十四条の事実».«第十四条の議決に加わることができる取締役の数»
 attribute [provision "14/2", applies "417AC0000000086:369/1", term "出席し" en "are present"] «銀行法».«第十四条の事実».«第十四条の出席した取締役の数»
 attribute [provision "14/2", term "多数" en "majority (those voting in favour)"] «銀行法».«第十四条の事実».«第十四条の賛成した取締役の数»
-attribute [provision "14/2", applies "417AC0000000086:369/1", term "これを上回る割合を定款で定めた場合にあっては、その割合以上" en "where the articles of incorporation set a higher ratio, that ratio or more (quorum)"] «銀行法».«第十四条の事実».«第十四条の定足数について定款で定めた割合»
-attribute [provision "14/2", term "これを上回る割合を定款で定めた場合にあっては、その割合" en "where the articles of incorporation set a higher ratio, that ratio (voting requirement)"] «銀行法».«第十四条の事実».«第十四条の決議要件について定款で定めた割合»
+attribute [provision "14/2", applies "417AC0000000086:369/1", term "これを上回る割合を定款で定めた場合にあっては、その割合以上" context "取締役の過半数（これを上回る割合を定款で定めた場合にあっては、その割合以上）が出席し" en "where the articles of incorporation set a higher ratio, that ratio or more (quorum)"] «銀行法».«第十四条の事実».«第十四条の定足数について定款で定めた割合»
+attribute [provision "14/2", term "これを上回る割合を定款で定めた場合にあっては、その割合" context "その三分の二（これを上回る割合を定款で定めた場合にあっては、その割合）以上" en "where the articles of incorporation set a higher ratio, that ratio (voting requirement)"] «銀行法».«第十四条の事実».«第十四条の決議要件について定款で定めた割合»
 
 /-! ## 取締役又は執行役 -/
 
@@ -164,6 +162,7 @@ instance (w : «第十四条の事実») (y : Ref «第十四条の取締役会�
     reading "その過半数（これを上回る割合を定款で定めた場合にあっては、その割合以上）"
       "その三分の二（これを上回る割合を定款で定めた場合にあっては、その割合）以上に当たる多数",
     term "その三分の二（これを上回る割合を定款で定めた場合にあっては、その割合）以上に当たる多数"
+    context "出席し、その三分の二（これを上回る割合を定款で定めた場合にあっては、その割合）以上に当たる多数"
     en "a majority of two thirds (or a higher ratio set by the articles) or more of them"]
 def «第十四条_三分の二以上に当たる多数» (w : «第十四条の事実») (y : Ref «第十四条の取締役会の決議») : Prop :=
   2 * w.«第十四条の出席した取締役の数» y ≤ 3 * w.«第十四条の賛成した取締役の数» y ∧

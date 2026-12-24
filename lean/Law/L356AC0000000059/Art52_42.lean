@@ -35,7 +35,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 第一項: 銀行代理業者が営む一の業務。 -/
-@[provision "52_42/3", term "業務" en "business", entity]
+@[provision "52_42/3", term "業務" context "第一項の規定により営む業務のほか" en "business", entity]
 structure «第五十二条の四十二の業務» where
   deriving Repr, DecidableEq
 
@@ -69,7 +69,7 @@ structure «第五十二条の四十二の業務の事実» extends «銀行代�
   /-- 第二項: 内閣総理大臣が承認しなかつたか。 -/
   «第五十二条の四十二_承認しなかつた» : Ref «第五十二条の四十二の承認の申請» → Bool
 attribute [provision "52_42/1", term "銀行代理業及び銀行代理業に付随する業務のほか、内閣総理大臣の承認を受けた業務を営む" en "conducts the business"] «銀行法».«第五十二条の四十二の業務の事実».«第五十二条の四十二_営む業務»
-attribute [provision "52_42/1", term "銀行代理業" en "bank agency service"] «銀行法».«第五十二条の四十二の業務の事実».«第五十二条の四十二_銀行代理業»
+attribute [provision "52_42/1", term "銀行代理業" context "銀行代理業及び" en "bank agency service"] «銀行法».«第五十二条の四十二の業務の事実».«第五十二条の四十二_銀行代理業»
 attribute [provision "52_42/1", term "銀行代理業に付随する業務" en "business incidental to bank agency service"] «銀行法».«第五十二条の四十二の業務の事実».«第五十二条の四十二_銀行代理業に付随する業務»
 attribute [provision "52_42/1", term "内閣総理大臣の承認を受けた" en "has obtained the approval of the Prime Minister"] «銀行法».«第五十二条の四十二の業務の事実».«第五十二条の四十二_内閣総理大臣の承認を受けた»
 attribute [provision "52_42/4", term "業務を営む旨の記載がある" en "the application for permission states that the business will be conducted"] «銀行法».«第五十二条の四十二の業務の事実».«第五十二条の四十二_許可の申請書に当該業務を営む旨の記載がある»

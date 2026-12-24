@@ -1,4 +1,5 @@
 import Horei
+import Law.L129AC0000000089.Art141
 import Law.L129AC0000000089.Persons
 import Law.L325AC0000000147.Nationality
 import Law.L356AC0000000059.Art2
@@ -55,7 +56,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 この法令で定義されない借用概念）。日本の国籍を有するかは個人である場合に限つて問う。 -/
 @[provision "34_4/2/2", term "外国人" en "foreign national"]
 def «第三十四条の四の外国人» (w : «民法».«人の事実») (p : Ref «民法».«人») : Prop :=
-  «民法».«個人» (w.«人としての事実» p) ∧ «国籍法».«外国人» ⟨w.«日本の国籍を有する» p⟩
+  «民法».«個人» (w.«人としての事実» p) ∧ «国籍法».«外国人» ⟨w.«日本の国籍を有する»⟩ p
 
 instance (w : «民法».«人の事実») (p : Ref «民法».«人») : Decidable («第三十四条の四の外国人» w p) := by
   unfold «第三十四条の四の外国人»; infer_instance
@@ -164,7 +165,7 @@ instance (v : «銀行議決権の保有者の事実») (w : «第三十四条�
   unfold «第三十四条の四第二項第二号の場合»; infer_instance
 
 /-- 第二項第一号: 五日。 -/
-@[provision "34_4/2/1", term "五日を経過した日" en "the day on which five days have elapsed"]
+@[provision "34_4/2/1", term "五日を経過した日" context "知つた日から五日を経過した日" en "the day on which five days have elapsed"]
 def «第三十四条の四第二項第一号の期間» : Period := .days 5
 
 /-- 第二項第二号・第三号: 一月。 -/
@@ -181,8 +182,14 @@ def «第三十四条の四第二項第一号に定める日» (w : «第三十�
     Date :=
   let p := «第三十四条の四第二項第一号の期間»
   let e := w.«前条第一項各号に掲げる事項の変更があつた日» «変更»
-  let a := (Period.lastDay (w.«議決権保有割合が百分の一以上増加し又は減少したことを知つた日» «変更») p).addDays 1
-  let b := (Period.endFrom { (e.addMonths 1) with day := 15 } p).addDays 1
+  let a := («民法».«期間の末日»
+    { «期間» := p,
+      «期間の初日» := w.«議決権保有割合が百分の一以上増加し又は減少したことを知つた日» «変更»,
+      «午前零時から始まる» := false }).addDays 1
+  let b := («民法».«期間の末日»
+    { «期間» := p,
+      «期間の初日» := { (e.addMonths 1) with day := 15 },
+      «午前零時から始まる» := true }).addDays 1
   if a ≤ b then a else b
 
 /-- 第二項第二号に定める日: 法第五十二条の二の十一第一項各号に掲げる事項の変更があつた日から一月を経過した
@@ -191,8 +198,10 @@ def «第三十四条の四第二項第一号に定める日» (w : «第三十�
     en "the day on which one month has elapsed from the day of the change in the matters listed in the items of Article 52-2-11(1) of the Act"]
 def «第三十四条の四第二項第二号に定める日» (w : «第三十四条の四の事実») («変更» : Ref «第五十二条の三の変更») :
     Date :=
-  (Period.lastDay (w.«前条第一項各号に掲げる事項の変更があつた日» «変更»)
-    «第三十四条の四第二項第二号及び第三号の期間»).addDays 1
+  («民法».«期間の末日»
+    { «期間» := «第三十四条の四第二項第二号及び第三号の期間»,
+      «期間の初日» := w.«前条第一項各号に掲げる事項の変更があつた日» «変更»,
+      «午前零時から始まる» := false }).addDays 1
 
 /-- 第二項第三号に定める日: 知つた日から一月を経過した日又は翌月十五日から一月を経過した日のいずれか
 早い日（数え方は第一号に同じ。）。 -/
@@ -202,8 +211,14 @@ def «第三十四条の四第二項第三号に定める日» (w : «第三十�
     Date :=
   let p := «第三十四条の四第二項第二号及び第三号の期間»
   let e := w.«前条第一項各号に掲げる事項の変更があつた日» «変更»
-  let a := (Period.lastDay (w.«議決権保有割合が百分の一以上増加し又は減少したことを知つた日» «変更») p).addDays 1
-  let b := (Period.endFrom { (e.addMonths 1) with day := 15 } p).addDays 1
+  let a := («民法».«期間の末日»
+    { «期間» := p,
+      «期間の初日» := w.«議決権保有割合が百分の一以上増加し又は減少したことを知つた日» «変更»,
+      «午前零時から始まる» := false }).addDays 1
+  let b := («民法».«期間の末日»
+    { «期間» := p,
+      «期間の初日» := { (e.addMonths 1) with day := 15 },
+      «午前零時から始まる» := true }).addDays 1
   if a ≤ b then a else b
 
 /-- 第二項: 法第五十二条の三第一項本文に規定する内閣府令で定める場合及び内閣府令で定める日は、次の各号に

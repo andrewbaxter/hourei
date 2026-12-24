@@ -1,4 +1,5 @@
 import Horei
+import Law.L129AC0000000089.Art141
 import Law.L129AC0000000089.Persons
 import Law.L356AC0000000059.Art2
 
@@ -44,7 +45,6 @@ import Law.L356AC0000000059.Art2
 * 枝番号の号（第五号の二、第五号の三、第八号の二、第十号の二）は e-Gov の表記どおり `10/2/5_2` 等で
   引用する。 -/
 
--- lint: allow reference 10/2/8 「次号」は第八号の二であり第九号ではない。外国銀行の業務の代理又は媒介は «外国銀行» の除外により第八号から外れている。
 
 open Horei
 
@@ -55,12 +55,12 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 実体と列挙 -/
 
 /-- 第二項第二号・第四号〜第六号・第十六号: 業務又は取引の対象である一の有価証券又は金銭債権。 -/
-@[provision "10/2/16", term "有価証券" en "securities", entity]
+@[provision "10/2/16", term "有価証券" context "に係る有価証券が" en "securities", entity]
 structure «有価証券又は金銭債権» where
   deriving Repr, DecidableEq
 
 /-- 第二項第二号・第十二号〜第十七号: 業務に係る一の取引（売買、デリバティブ取引その他の取引）。 -/
-@[provision "10/2/14", term "取引" en "transaction", entity]
+@[provision "10/2/14", term "取引" context "金銭の授受を約する取引" en "transaction", entity]
 structure «取引» where
   deriving Repr, DecidableEq
 
@@ -98,7 +98,7 @@ attribute [provision "10/3/8", term "外国法人の発行する債券" en "bond
 /-- 第四項・第十項: 金融商品取引法第二条第二十項のデリバティブ取引の区分（デリバティブ取引でないものは none
 とする。）。有価証券関連店頭デリバティブ取引（同法第二十八条第八項第四号）は有価証券関連デリバティブ取引
 （同項第六号）に、有価証券関連デリバティブ取引はデリバティブ取引に含まれるので、一つの列挙とする。 -/
-@[provision "10/10", term "デリバティブ取引" en "derivative transactions"]
+@[provision "10/10", term "デリバティブ取引" context "の「デリバティブ取引」" en "derivative transactions"]
 inductive «取引の区分» where
   /-- 金融商品取引法第二十八条第八項第四号に掲げる行為（有価証券関連店頭デリバティブ取引）。 -/
   | «有価証券関連店頭デリバティブ取引»
@@ -119,7 +119,7 @@ inductive «引受け等の別» where
   /-- 当該引受けに係る募集の取扱い。 -/
   | «当該引受けに係る募集の取扱い»
   deriving Repr, DecidableEq
-attribute [provision "10/2/4", term "引受け" en "underwriting"] «銀行法».«引受け等の別».«引受け»
+attribute [provision "10/2/4", term "引受け" context "の引受け（" en "underwriting"] «銀行法».«引受け等の別».«引受け»
 attribute [provision "10/2/4", term "当該引受けに係る国債等の募集の取扱い" en "handling of public offerings of the underwritten bonds"] «銀行法».«引受け等の別».«当該引受けに係る募集の取扱い»
 
 /-- 第二項第四号・第五項: 債券の別（国債、地方債、社債その他の債券のいずれでもないものは none とする。）。 -/
@@ -132,7 +132,7 @@ inductive «債券の別» where
   /-- 社債その他の債券。 -/
   | «社債その他の債券»
   deriving Repr, DecidableEq
-attribute [provision "10/2/4", term "国債" en "national government bonds"] «銀行法».«債券の別».«国債»
+attribute [provision "10/2/4", term "国債" context "国債、地方債" en "national government bonds"] «銀行法».«債券の別».«国債»
 attribute [provision "10/2/4", term "地方債" en "local government bonds"] «銀行法».«債券の別».«地方債»
 attribute [provision "10/5", term "社債その他の債券" en "corporate bonds or other bonds"] «銀行法».«債券の別».«社債その他の債券»
 
@@ -159,8 +159,9 @@ inductive «金融業の別» where
 attribute [provision "10/2/8", term "外国の法令に準拠して外国において銀行業を営む者" en "person carrying on banking business in a foreign state under foreign laws"] «銀行法».«金融業の別».«外国の法令に準拠して外国において銀行業を営む者»
 attribute [provision "10/2/8", term "その他金融業を行う者" en "other person engaged in financial business"] «銀行法».«金融業の別».«その他金融業を行う者»
 
-/-- 銀行が営む一つの業務の類型。第一項各号・第二項各号の類型のいずれか、又はその他の業務。 -/
-@[provision "10", term "業務" en "business"]
+/-- 銀行が営む一つの業務の類型。第一項各号・第二項各号の類型のいずれか、又はその他の業務（第二項柱書が
+「前項各号に掲げる業務のほか、次に掲げる業務その他の銀行業に付随する業務」として列挙する三つの部分）。 -/
+@[provision "10/2", term "前項各号に掲げる業務のほか、次に掲げる業務その他の銀行業に付随する業務" en "the business listed in the items of the preceding paragraph, the following business, and other business incidental to banking business (type of business)"]
 inductive «銀行の業務の類型» where
   /-- 第一項第一号: 預金又は定期積金等の受入れ。 -/
   | «預金又は定期積金等の受入れ»
@@ -228,16 +229,16 @@ attribute [provision "10/6", term "第二項第五号に掲げる業務" en "bus
 attribute [provision "10/6", term "同項第五号の三に掲げる業務" en "acquisition or transfer of short-term corporate bonds etc."] «銀行法».«銀行の業務の類型».«短期社債等の取得又は譲渡等»
 attribute [provision "10/2/6", term "私募の取扱い" en "handling of private placements of securities"] «銀行法».«銀行の業務の類型».«私募の取扱い»
 attribute [provision "10/2/7", term "地方債又は社債その他の債券の募集又は管理の受託" en "entrustment of public offering or management of local government bonds, corporate bonds or other bonds"] «銀行法».«銀行の業務の類型».«債券の募集又は管理の受託»
-attribute [provision "10/2/8_2", term "業務の代理又は媒介" en "agency or intermediation for business"] «銀行法».«銀行の業務の類型».«業務の代理又は媒介»
+attribute [provision "10/2/8_2", term "業務の代理又は媒介" context "外国銀行の業務の代理又は媒介（" en "agency or intermediation for business"] «銀行法».«銀行の業務の類型».«業務の代理又は媒介»
 attribute [provision "10/2/9", term "国、地方公共団体、会社等の金銭の収納その他金銭に係る事務の取扱い" en "handling of affairs relating to money"] «銀行法».«銀行の業務の類型».«金銭に係る事務の取扱い»
 attribute [provision "10/2/10", term "有価証券、貴金属その他の物品の保護預り" en "safe custody of securities, precious metals and other goods"] «銀行法».«銀行の業務の類型».«保護預り»
-attribute [provision "10/9", term "振替業" en "book-entry transfer business"] «銀行法».«銀行の業務の類型».«振替業»
+attribute [provision "10/9", term "振替業" context "の「振替業」" en "book-entry transfer business"] «銀行法».«銀行の業務の類型».«振替業»
 attribute [provision "10/2/11", term "両替" en "money exchange"] «銀行法».«銀行の業務の類型».«両替»
-attribute [provision "10/2/12", term "デリバティブ取引" en "derivative transactions"] «銀行法».«銀行の業務の類型».«デリバティブ取引»
+attribute [provision "10/2/12", term "デリバティブ取引" context "デリバティブ取引（有価証券関連" en "derivative transactions"] «銀行法».«銀行の業務の類型».«デリバティブ取引»
 attribute [provision "10/2/13", term "媒介、取次ぎ又は代理" en "intermediation, brokerage or agency for derivative transactions"] «銀行法».«銀行の業務の類型».«デリバティブ取引の媒介等»
 attribute [provision "10/2/14", term "金融等デリバティブ取引" en "financial and other derivative transactions"] «銀行法».«銀行の業務の類型».«金融等デリバティブ取引»
 attribute [provision "10/2/15", term "金融等デリバティブ取引の媒介、取次ぎ又は代理" en "intermediation, brokerage or agency for financial and other derivative transactions"] «銀行法».«銀行の業務の類型».«金融等デリバティブ取引の媒介等»
-attribute [provision "10/2/16", term "有価証券関連店頭デリバティブ取引" en "securities-related over-the-counter derivative transactions"] «銀行法».«銀行の業務の類型».«有価証券関連店頭デリバティブ取引»
+attribute [provision "10/2/16", term "有価証券関連店頭デリバティブ取引" context "有価証券関連店頭デリバティブ取引（当該" en "securities-related over-the-counter derivative transactions"] «銀行法».«銀行の業務の類型».«有価証券関連店頭デリバティブ取引»
 attribute [provision "10/2/17", term "媒介、取次ぎ又は代理" en "intermediation, brokerage or agency for securities-related over-the-counter derivative transactions"] «銀行法».«銀行の業務の類型».«有価証券関連店頭デリバティブ取引の媒介等»
 attribute [provision "10/2/18", term "当該物件を使用させる業務" en "business of letting the property be used"] «銀行法».«銀行の業務の類型».«物件を使用させる業務»
 attribute [provision "10/2/19", term "代理又は媒介" en "agency or intermediation for the business listed in the preceding item"] «銀行法».«銀行の業務の類型».«物件を使用させる業務の代理又は媒介»
@@ -381,11 +382,11 @@ structure «第十条の事実» extends «銀行の事実», «民法».«人�
   /-- 第十八号ハ: 使用期間が満了した後、リース物件の所有権又はリース物件の使用及び収益を目的とする権利が
   相手方に移転する旨の定めがあるか。 -/
   «所有権又は使用収益権が相手方に移転する旨の定めがある» : Ref «リース契約» → Bool
-attribute [provision "10", term "業務" en "type of business"] «銀行法».«第十条の事実».«業務の類型»
+attribute [provision "10/2", term "前項各号に掲げる業務のほか、次に掲げる業務その他の銀行業に付随する業務" en "type of business (which of the preceding paragraph's items, the following items, or other incidental business)"] «銀行法».«第十条の事実».«業務の類型»
 attribute [provision "10/1/1", term "預金又は定期積金等の受入れ" en "acceptance of deposits or installment savings etc."] «銀行法».«第十条の事実».«業務に係る受け入れる金銭»
 attribute [provision "10/2/5", term "金銭債権（譲渡性預金証書その他の内閣府令で定める証書をもつて表示されるものを含む。）の取得又は譲渡" en "acquisition or transfer of monetary claims (object of the business)"] «銀行法».«第十条の事実».«業務の対象»
 attribute [provision "10/8", term "第二項第六号の「有価証券の私募の取扱い」とは、有価証券の私募（金融商品取引法第二条第三項に規定する有価証券の私募をいう。）の取扱いをいう" en "is handling of private placements of securities as defined in paragraph (8)"] «銀行法».«第十条の事実».«金融商品取引法第二条第三項の有価証券の私募の取扱いである»
-attribute [provision "10/2/8_2", term "外国銀行の業務の代理又は媒介" en "person whose business is the subject of the agency or intermediation"] «銀行法».«第十条の事実».«代理又は媒介に係る業務を営む者»
+attribute [provision "10/2/8_2", term "外国銀行の業務の代理又は媒介" context "外国銀行の業務の代理又は媒介（" en "person whose business is the subject of the agency or intermediation"] «銀行法».«第十条の事実».«代理又は媒介に係る業務を営む者»
 attribute [provision "10/2/8", term "内閣府令で定めるもの" en "specified by Cabinet Office Ordinance (item viii)"] «銀行法».«第十条の事実».«第八号の内閣府令で定めるものに該当する»
 attribute [provision "10/2/8_2", term "銀行の子会社である外国銀行の業務の代理又は媒介を当該銀行が行う場合における当該代理又は媒介その他の内閣府令で定めるもの" en "specified by Cabinet Office Ordinance (item viii-2)"] «銀行法».«第十条の事実».«第八号の二の内閣府令で定めるものに該当する»
 attribute [provision "10/9", term "社債、株式等の振替に関する法律第二条第四項（定義）の口座管理機関として行う振替業" en "is book-entry transfer business conducted as an account management institution"] «銀行法».«第十条の事実».«口座管理機関として行う振替業である»
@@ -397,7 +398,7 @@ attribute [provision "10/2/21", term "持続可能な社会の構築に資する
 attribute [provision "10/2", term "銀行業に付随する業務" en "is business incidental to banking business"] «銀行法».«第十条の事実».«銀行業に付随する業務である»
 attribute [provision "10/2/8", term "銀行その他金融業を行う者" en "kind of financial business the person engages in"] «銀行法».«第十条の事実».«金融業を行う者としての別»
 attribute [provision "10/2/8", term "第四条第五項に規定する銀行等" en "is a bank etc. under Article 4(5)"] «銀行法».«第十条の事実».«第四条第五項に規定する銀行等に該当する»
-attribute [provision "10/2/2", term "有価証券" en "is a security"] «銀行法».«第十条の事実».«金融商品取引法の有価証券に該当する»
+attribute [provision "10/2/2", term "有価証券" context "有価証券（第五号に" en "is a security"] «銀行法».«第十条の事実».«金融商品取引法の有価証券に該当する»
 attribute [provision "10/2/5", term "金銭債権" en "is a monetary claim"] «銀行法».«第十条の事実».«金銭債権である»
 attribute [provision "10/2/5", term "譲渡性預金証書その他の内閣府令で定める証書をもつて表示されるもの" en "is represented by a negotiable certificate of deposit or other certificate specified by Cabinet Office Ordinance"] «銀行法».«第十条の事実».«内閣府令で定める証書をもつて表示される金銭債権に該当する»
 attribute [provision "10/3", term "次に掲げるもの" en "type of short-term bond etc."] «銀行法».«第十条の事実».«短期社債等としての別»
@@ -417,7 +418,7 @@ attribute [provision "10/2/5_2", term "特定短期社債" en "is a specified sh
 attribute [provision "10/2/5_2", term "資産流動化計画において当該特定社債の発行により得られる金銭をもつて金銭債権（民法（明治二十九年法律第八十九号）第三編第一章第七節第一款（指図証券）に規定する指図証券、同節第二款（記名式所持人払証券）に規定する記名式所持人払証券、同節第三款（その他の記名証券）に規定するその他の記名証券及び同節第四款（無記名証券）に規定する無記名証券に係る債権並びに電子記録債権法（平成十九年法律第百二号）第二条第一項（定義）に規定する電子記録債権を除く。以下この号において同じ。）又は金銭債権を信託する信託の受益権のみを取得するもの" en "the asset securitization plan provides for acquiring only monetary claims or beneficial interests in trusts of monetary claims with the proceeds of the issue"] «銀行法».«第十条の事実».«発行により得られる金銭をもつて金銭債権又はその信託の受益権のみを取得する»
 attribute [provision "10/2/5_2", term "特定社債に準ずる有価証券として内閣府令で定めるもの" en "securities equivalent to specified bonds specified by Cabinet Office Ordinance"] «銀行法».«第十条の事実».«特定社債に準ずる有価証券として内閣府令で定めるものに該当する»
 attribute [provision "10/2/16", term "当該有価証券関連店頭デリバティブ取引に係る有価証券" en "securities to which the transaction relates"] «銀行法».«第十条の事実».«取引に係る有価証券»
-attribute [provision "10/10", term "デリバティブ取引" en "derivative transactions (which kind, if any)"] «銀行法».«第十条の事実».«金融商品取引法上の区分»
+attribute [provision "10/10", term "デリバティブ取引" context "規定するデリバティブ取引" en "derivative transactions (which kind, if any)"] «銀行法».«第十条の事実».«金融商品取引法上の区分»
 attribute [provision "10/2/2", term "投資の目的をもつてする" en "is for investment purposes"] «銀行法».«第十条の事実».«投資の目的をもつてする»
 attribute [provision "10/4", term "「書面取次ぎ行為」" "同法第三十三条第二項（金融機関の有価証券関連業の禁止等）に規定する書面取次ぎ行為" en "is written brokerage"] «銀行法».«第十条の事実».«金融商品取引法第三十三条第二項の書面取次ぎ行為に該当する»
 attribute [provision "10/2/12", term "第五号に掲げる業務に該当するもの" en "falls under the business listed in item 5"] «銀行法».«第十条の事実».«金銭債権の取得又は譲渡に該当する»
@@ -446,12 +447,13 @@ instance (w : «第十条の事実») (s : Ref «有価証券又は金銭債権�
   unfold «第八号イ_一億円以上»; infer_instance
 
 /-- 第三項第八号ロ: 元本の償還について、権利の総額の払込みのあつた日から一年未満の日とする
-確定期限の定めがあり、かつ、分割払の定めがないこと。払込日から一年の期間（初日不算入）の
-末日（応当日）より前の日であることを一年未満とする。 -/
+確定期限の定めがあり、かつ、分割払の定めがないこと。払込日から一年の期間（初日不算入、民法第百四十条・
+第百四十一条・第百四十三条）の末日より前の日であることを一年未満とする。 -/
 @[provision "10/3/8/2", term "元本の償還について、権利の総額の払込みのあつた日から一年未満の日とする確定期限の定めがあり、かつ、分割払の定めがないこと" en "there is a fixed due date for redemption of principal less than one year from the payment date and no provision for payment in installments"]
 def «第八号ロ_一年未満の確定期限» (w : «第十条の事実») (s : Ref «有価証券又は金銭債権») : Prop :=
   (∃ d ∈ (w.«元本の償還の確定期限» s).toList,
-    d < Period.lastDay (w.«権利の総額の払込みのあつた日» s) (.years 1)) ∧
+    d < «民法».«期間の末日»
+      { «期間» := .years 1, «期間の初日» := w.«権利の総額の払込みのあつた日» s, «午前零時から始まる» := false }) ∧
   w.«分割払の定めがある» s = false
 
 instance (w : «第十条の事実») (s : Ref «有価証券又は金銭債権») :
@@ -497,7 +499,7 @@ instance (w : «第十条の事実») (s : Ref «有価証券又は金銭債権�
 /-! ## 有価証券・金銭債権 -/
 
 /-- 金融商品取引法第二条第一項又は第二項に規定する有価証券。この法律は有価証券を定義しない。 -/
-@[provision "10/2/2", term "有価証券" en "securities" status "external"]
+@[provision "10/2/2", term "有価証券" context "有価証券（第五号に" en "securities" status "external"]
 def «有価証券» (w : «第十条の事実») (s : Ref «有価証券又は金銭債権») : Prop :=
   w.«金融商品取引法の有価証券に該当する» s = true
 
@@ -627,7 +629,7 @@ inductive «第十条第二項第五号の二_債権の別» where
   deriving Repr, DecidableEq
 attribute [provision "10/2/5_2", term "民法（明治二十九年法律第八十九号）第三編第一章第七節第一款（指図証券）に規定する指図証券、同節第二款（記名式所持人払証券）に規定する記名式所持人払証券、同節第三款（その他の記名証券）に規定するその他の記名証券及び同節第四款（無記名証券）に規定する無記名証券に係る債権" en "claims on instruments to order, bearer instruments with named holders, other named instruments and bearer instruments"] «銀行法».«第十条第二項第五号の二_債権の別».«指図証券等に係る債権»
 attribute [provision "10/2/5_2", term "電子記録債権法（平成十九年法律第百二号）第二条第一項（定義）に規定する電子記録債権" en "electronically recorded monetary claims"] «銀行法».«第十条第二項第五号の二_債権の別».«電子記録債権»
-attribute [provision "10/2/5_2", term "金銭債権" en "monetary claims"] «銀行法».«第十条第二項第五号の二_債権の別».«金銭債権»
+attribute [provision "10/2/5_2", term "金銭債権" context "金銭をもつて金銭債権" en "monetary claims"] «銀行法».«第十条第二項第五号の二_債権の別».«金銭債権»
 
 /-- 第二項第五号の二括弧書: 金銭債権（指図証券等に係る債権及び電子記録債権を除く。）である。施行規則第十二条の二等が
 「法第十条第二項第五号の二に規定する金銭債権」として用いる。 -/
@@ -657,7 +659,7 @@ instance (w : «第十条の事実») (s : Ref «有価証券又は金銭債権�
 
 /-- 第五号の二・第七項: 資産流動化計画（資産の流動化に関する法律第二条第四項）において発行により得られる金銭を
 もつて金銭債権又は金銭債権を信託する信託の受益権のみを取得するもの。 -/
-@[provision "10/7", term "「資産流動化計画」" "第四項" "資産流動化計画" en "\"asset securitization plan\" means that under Article 2(4) of the Act on the Securitization of Assets"]
+@[provision "10/7", term "「資産流動化計画」" "とは、それぞれ資産の流動化に関する法律第二条" "第四項" "に規定する" "資産流動化計画" en "\"asset securitization plan\" means that under Article 2(4) of the Act on the Securitization of Assets"]
 def «金銭債権等のみを取得する資産流動化計画» (w : «第十条の事実») (s : Ref «有価証券又は金銭債権») : Prop :=
   w.«発行により得られる金銭をもつて金銭債権又はその信託の受益権のみを取得する» s = true
 

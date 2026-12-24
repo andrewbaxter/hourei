@@ -103,12 +103,12 @@ structure «第三十四条の四十五の事実» extends «第十三条の五�
   «第三十四条の四十五_行わない窓口を行う窓口と誤認させないための措置を講じている» : Ref «商法».«営業所» → Bool
   /-- 第五項: 掲示の内容を当該銀行代理業者のウェブサイトに掲載する方法により公衆の閲覧に供しているか。 -/
   «第三十四条の四十五_掲示の内容をウェブサイトに掲載して公衆の閲覧に供している» : Ref «民法».«人» → Bool
-attribute [provision "34_45/2", term "銀行代理行為を行う" en "handles bank agency acts"] «銀行法施行規則».«第三十四条の四十五の事実».«第三十四条の四十五_窓口で銀行代理行為を行う»
+attribute [provision "34_45/2", term "銀行代理行為を行う" context "銀行代理行為を行う営業所又は事務所の窓口" en "handles bank agency acts"] «銀行法施行規則».«第三十四条の四十五の事実».«第三十四条の四十五_窓口で銀行代理行為を行う»
 attribute [provision "34_45/1", term "金融商品の販売（金融サービスの提供及び利用環境の整備等に関する法律第三条第一項に規定する金融商品の販売をいい、同項第一号及び第二号に掲げる行為を除く。）又はその代理若しくは媒介を行" en "sells financial instruments or acts as agent or intermediary therefor"] «銀行法施行規則».«第三十四条の四十五の事実».«第三十四条の四十五_金融商品の販売又はその代理若しくは媒介を行つている»
 attribute [provision "34_45/2", term "営業所又は事務所の窓口" en "windows of the business office or office"] «銀行法施行規則».«第三十四条の四十五の事実».«第三十四条の四十五_営業所又は事務所の窓口»
 attribute [provision "34_45/2", term "顧客の目につきやすいように掲示" en "has posted in a manner easily visible to customers"] «銀行法施行規則».«第三十四条の四十五の事実».«第三十四条の四十五_銀行代理行為を行う旨を顧客の目につきやすいように掲示している»
 attribute [provision "34_45/1", applies "13_5/1", term "次に掲げる商品を取り扱う" en "handles the following products (at the window)"] «銀行法施行規則».«第三十四条の四十五の事実».«第三十四条の四十五_窓口における商品の取扱い»
-attribute [provision "34_45/1", applies "13_5/4", term "信託契約の締結又はその代理若しくは媒介" en "conclusion of trust contracts or agency or intermediation therefor (at the window)"] «銀行法施行規則».«第三十四条の四十五の事実».«第三十四条の四十五_窓口において行う信託契約の締結等»
+attribute [provision "34_45/1", applies "13_5/4", term "信託契約の締結又はその代理若しくは媒介" context "元本の補塡の契約をしていない信託契約の締結又はその代理若しくは媒介を行う場合には" en "conclusion of trust contracts or agency or intermediation therefor (at the window)"] «銀行法施行規則».«第三十四条の四十五の事実».«第三十四条の四十五_窓口において行う信託契約の締結等»
 attribute [provision "34_45/1", applies "13_5/4", term "元本の補塡の契約をしていないことを当該営業所内において顧客の目につきやすい場所に適切に掲示" en "has appropriately posted, at a place easily visible to customers, that no contract for compensation of principal has been made"] «銀行法施行規則».«第三十四条の四十五の事実».«第三十四条の四十五_元本の補塡の契約をしていないことを窓口において適切に掲示している»
 attribute [provision "34_45/4", term "銀行代理行為を行わない窓口を銀行代理行為を行う窓口と誤認させないための措置を講じ" en "has taken measures to prevent mistaking windows that do not handle bank agency acts for windows that do"] «銀行法施行規則».«第三十四条の四十五の事実».«第三十四条の四十五_行わない窓口を行う窓口と誤認させないための措置を講じている»
 attribute [provision "34_45/5", term "これらの規定による掲示の内容を当該銀行代理業者のウェブサイトに掲載する方法により公衆の閲覧に供し" en "makes the posted content available for public inspection by posting it on its own website"] «銀行法施行規則».«第三十四条の四十五の事実».«第三十四条の四十五_掲示の内容をウェブサイトに掲載して公衆の閲覧に供している»
@@ -268,7 +268,7 @@ instance (w : «第三十四条の四十五の事実») (a : Ref «民法».«�
 営業所内（窓口）において顧客の目につきやすい場所に適切に掲示しなければならない（窓口ごと。特定の者に対して負う
 ものではない継続的な義務）。 -/
 @[provision "34_45/1", applies "13_5/4",
-  term "銀行は、法第十条第二項第八号又は法第十二条の規定に基づき元本の補塡の契約をしていない信託契約の締結又はその代理若しくは媒介を行う場合には、元本の補塡の契約をしていないことを当該営業所内において顧客の目につきやすい場所に適切に掲示し" "なければならない"
+  term "銀行は、法第十条第二項第八号又は法第十二条の規定に基づき元本の補塡の契約をしていない信託契約の締結又はその代理若しくは媒介を行う場合には、元本の補塡の契約をしていないことを当該営業所内において顧客の目につきやすい場所に適切に掲示し"
     en "a bank (here the bank agent) concluding trust contracts without principal compensation must post that fact appropriately"]
 def «第三十四条の四十五_第十三条の五第四項の掲示義務» (w : «第三十四条の四十五の事実»)
     («銀行代理業者» : Ref «民法».«人») («窓口» : Ref «第三十四条の四十五の窓口») :
@@ -294,7 +294,7 @@ instance (w : «第三十四条の四十五の事実») (k : Ref «第三十四�
 媒介を行う場合（信託業法施行規則第七十八条各号に掲げる場合を除く。）には、第十三条の五第二項各号に掲げる事項を説明しな
 ければならない（窓口において行う一の信託契約の締結等についての継続的な義務。説明の相手方は本文に名がない。）。 -/
 @[provision "34_45/1", applies "13_5/4",
-  term "銀行は" "元本の補塡の契約をしていない金銭信託に係る信託契約の締結又はその代理若しくは媒介を行う場合（信託業法施行規則（平成十六年内閣府令第百七号）第七十八条各号に掲げる場合を除く。）には、第二項各号に掲げる事項を説明しなければならない"
+  term "元本の補塡の契約をしていない金銭信託に係る信託契約の締結又はその代理若しくは媒介を行う場合（信託業法施行規則（平成十六年内閣府令第百七号）第七十八条各号に掲げる場合を除く。）には、第二項各号に掲げる事項を説明しなければならない"
     en "a bank (here the bank agent) concluding money trust contracts without principal compensation must explain the matters in paragraph 2"]
 def «第三十四条の四十五_第十三条の五第四項の説明義務» (w : «第三十四条の四十五の事実»)
     («銀行代理業者» : Ref «民法».«人») («窓口» : Ref «第三十四条の四十五の窓口»)
@@ -309,8 +309,9 @@ def «第三十四条の四十五_第十三条の五第四項の説明義務» (
 
 /-- 第一項（第十三条の五第四項の準用）: すべての窓口について、掲示義務と、すべての信託契約の締結等について説明義務
 （第二項各号に掲げる事項）を履行している。 -/
-@[provision "34_45/1", applies "13_5/4", term "元本の補塡の契約をしていないことを当該営業所内において顧客の目につきやすい場所に適切に掲示し" "第二項各号に掲げる事項を説明し"
-    en "posts and explains as required (duties met)", defines part «銀行法».«第五十二条の四十四第三項の重要な事項の説明の措置», part «銀行法».«第五十二条の四十四第三項のその他の健全かつ適切な運営を確保するための措置»]
+@[provision "34_45/1", applies "13_5/4",
+  term "銀行は、法第十条第二項第八号又は法第十二条の規定に基づき元本の補塡の契約をしていない信託契約の締結又はその代理若しくは媒介を行う場合には、元本の補塡の契約をしていないことを当該営業所内において顧客の目につきやすい場所に適切に掲示し、元本の補塡の契約をしていない金銭信託に係る信託契約の締結又はその代理若しくは媒介を行う場合（信託業法施行規則（平成十六年内閣府令第百七号）第七十八条各号に掲げる場合を除く。）には、第二項各号に掲げる事項を説明しなければならない"
+    en "posts and explains as required (both duties of Article 13-5(4) met)", defines part «銀行法».«第五十二条の四十四第三項の重要な事項の説明の措置», part «銀行法».«第五十二条の四十四第三項のその他の健全かつ適切な運営を確保するための措置»]
 def «第三十四条の四十五_第十三条の五第四項の義務を履行している» (w : «第三十四条の四十五の事実»)
     («銀行代理業者» : Ref «民法».«人») : Prop :=
   ∀ o ∈ w.«置く営業所» «銀行代理業者», ∀ k ∈ w.«第三十四条の四十五_営業所又は事務所の窓口» o,

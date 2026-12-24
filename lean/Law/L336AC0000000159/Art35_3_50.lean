@@ -38,7 +38,6 @@ import Law.L336AC0000000159.Art48
 * 第二項の公示には期限の定めがないので `.continuing` とし、届出の日以後に官報で公示したことで履行とする。
 -/
 
--- lint: allow reference 35_3_50/1 第三十五条の三の三十七第一項第一号〜第三号の定義（«第三十五条の三の三十七».«第一号» 等）は申請書に事項を記載したかを問うものであり、本項は事項に変更があつたかを問う。事項の別は «第三十五条の三の三十七第一項各号に掲げる事項» が同項の各号に対応させる。
 
 open Horei
 
@@ -76,8 +75,8 @@ structure «第三十五条の三の五十の事実» extends «第三十五条�
   «第三十五条の三の五十_官報で公示した日» : Ref «第三十五条の三の五十の変更» → Option Date
 
 attribute [provision "35_3_50/1", term "指定信用情報機関は、第三十五条の三の三十七第一項第一号から第三号までのいずれかに掲げる事項に変更があつた" en "the designated credit information agency has had a change in the matters listed in items (i) to (iii) of Article 35-3-37(1) (whose change it is)"] «割賦販売法».«第三十五条の三の五十».«第三十五条の三の五十の事実».«第三十五条の三の五十_変更をした者»
-attribute [provision "35_3_50/1", term "があつた" en "(date on which it) occurred"] «割賦販売法».«第三十五条の三の五十».«第三十五条の三の五十の事実».«第三十五条の三の五十_変更があつた日»
-attribute [provision "35_3_50/1", term "第三十五条の三の三十七第一項第一号から第三号までのいずれかに掲げる事項に変更" en "change in the matters listed in items (i) to (iii) of Article 35-3-37(1) (which matter changed)"] «割賦販売法».«第三十五条の三の五十».«第三十五条の三の五十の事実».«第三十五条の三の五十_変更があつた事項»
+attribute [provision "35_3_50/1", term "変更があつた" en "a change has occurred (date on which it occurred)"] «割賦販売法».«第三十五条の三の五十».«第三十五条の三の五十の事実».«第三十五条の三の五十_変更があつた日»
+attribute [provision "35_3_50/1", term "第三十五条の三の三十七第一項第一号から第三号までのいずれかに掲げる事項" en "the matters listed in items (i) to (iii) of Article 35-3-37(1) (which matter changed)"] «割賦販売法».«第三十五条の三の五十».«第三十五条の三の五十の事実».«第三十五条の三の五十_変更があつた事項»
 attribute [provision "35_3_50/2", term "主たる営業所若しくは事務所の所在地" en "location of the principal business office or office (whether the change is of it)"] «割賦販売法».«第三十五条の三の五十».«第三十五条の三の五十の事実».«第三十五条の三の五十_主たる営業所又は事務所の所在地の変更»
 attribute [provision "35_3_50/1", term "その旨を経済産業大臣に届け出" en "notify the Minister of Economy, Trade and Industry to that effect (date notified)"] «割賦販売法».«第三十五条の三の五十».«第三十五条の三の五十の事実».«第三十五条の三の五十_届け出た日»
 attribute [provision "35_3_50/1", term "遅滞なく" en "without delay (whether the notification was made without delay)" status "open"] «割賦販売法».«第三十五条の三の五十».«第三十五条の三の五十の事実».«第三十五条の三の五十_遅滞なく届け出た»

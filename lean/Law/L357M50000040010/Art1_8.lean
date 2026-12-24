@@ -42,11 +42,10 @@ import Law.L417AC0000000086.Company
 * 第三項は、法第四条第二項の審査義務が生ずる申請（`Ref «銀行業の免許の申請»`）について内閣総理大臣の配慮義務
   （期限の定めがないので `.continuing`）を置く。義務を負うのは法第五十九条により法第四条第一項の免許の権限を行う
   行政機関であり、審査と同じく申請者に対して負う。「申請者」（第一号）は `«第一条の八第三項の申請者»`。第一号の
-  「令第三条に規定する額」は銀行法施行令第三条の `«第三条_最低資本金の額»` を呼ぶ。第一号後段から第五号までの
+  「令第三条に規定する額」は銀行法施行令第三条の `«第三条_二十億円»` を呼ぶ。第一号後段から第五号までの
   事項は判断を要する事項（`status "open"`）であり、申請者についての事実とする。
 -/
 
--- lint: allow reference 1_8/1/4 「法第四条第二項及び第三項」の第三項は法第四条第三項であり、本条第三項ではない。本号は審査の参考となるべき事項を記載した書面の添付を求めるだけで、審査の判断を用いない。
 
 open Horei «銀行法»
 
@@ -72,7 +71,7 @@ attribute [provision "1_8/1/2/5", term "監査等委員会設置会社にあつ�
 attribute [provision "1_8/1/2/5", term "指名委員会等設置会社にあつては取締役及び執行役" en "for a company with a nominating committee, etc., directors and executive officers"] «銀行法施行規則».«第一条の八の役員の履歴書の別».«取締役及び執行役»
 
 /-- 第一項第三号イ〜ニ: 一の子会社等に関する書面の種類。 -/
-@[provision "1_8/1/3", term "書面" en "documents"]
+@[provision "1_8/1/3", term "書面" context "を有する場合には、次に掲げる書面" en "documents"]
 inductive «第一条の八の子会社等に関する書面» where
   /-- 第一項第三号イ: 当該子会社等の名称及び主たる営業所又は事務所の位置を記載した書面。 -/
   | «子会社等の名称及び主たる営業所又は事務所の位置を記載した書面»
@@ -91,7 +90,7 @@ attribute [provision "1_8/1/3/3", term "当該子会社等の最終の貸借対�
 attribute [provision "1_8/1/3/4", term "当該子会社等の役員（役員が法人であるときは、その職務を行うべき者を含む。）の役職名及び氏名又は名称を記載した書面" en "a document stating the titles and names of the officers of the subsidiary, etc. (including, where an officer is a corporation, the person who is to perform its duties)"] «銀行法施行規則».«第一条の八の子会社等に関する書面».«子会社等の役員の役職名及び氏名又は名称を記載した書面»
 
 /-- 第一項・第二項: 免許申請書に添付する書面の種類（第一項第三号イ〜ニの書面は子会社等ごと）。 -/
-@[provision "1_8/1", term "書面" en "documents"]
+@[provision "1_8/1", term "書面" context "次に掲げる書面を添付して" en "documents"]
 inductive «第一条の八の書面» where
   /-- 第一項第一号: 理由書。 -/
   | «理由書»
@@ -244,9 +243,9 @@ attribute [provision "1_8/3", term "次に掲げる事項に配慮" actor "内�
 /-! ## 用語 -/
 
 /-- 第一項: 申請者が株式会社（会社法）である。 -/
-@[provision "1_8/1", term "株式会社" en "stock company"]
+@[provision "1_8/1", term "株式会社" context "営業の免許を受けようとする株式会社は" en "stock company"]
 def «第一条の八_申請者が株式会社である» (w : «第一条の八の事実») («申請者» : Ref «民法».«人») : Prop :=
-  «会社法».«株式会社» (w.«会社としての事実» «申請者»)
+  (w.«会社としての事実» «申請者»).«種類» = .«株式会社»
 
 instance (w : «第一条の八の事実») (p : Ref «民法».«人») : Decidable («第一条の八_申請者が株式会社である» w p) := by
   unfold «第一条の八_申請者が株式会社である»; infer_instance
@@ -373,7 +372,7 @@ def «第一条の八第一項第三号の書面» (w : «第一条の八の事�
 
 /-- 第一項各号: 免許申請書に添付すべき次に掲げる書面（子会社等ごとの書面を含む。第二項に当たる申請では
 第二号ハを除く。）。 -/
-@[provision "1_8/1", term "次に掲げる書面" en "the following documents"]
+@[provision "1_8/1", term "次に掲げる書面" context "免許申請書に次に掲げる書面を添付して" en "the following documents"]
 def «第一条の八第一項の添付書面» (w : «第一条の八の事実») («申請者» : Ref «民法».«人») :
     List «第一条の八の書面» :=
   [.«理由書»] ++ «第一条の八第一項第二号の書面» w «申請者» ++
@@ -466,7 +465,7 @@ instance (w : «第一条の八の事実») (p : Ref «民法».«人») (a : Re
     en "the amount of stated capital is not less than the amount prescribed in Article 3 of the Order"]
 def «第一条の八第三項第一号_資本金の額が令第三条に規定する額以上» (w : «第一条の八の事実»)
     («申請者» : Ref «民法».«人») : Prop :=
-  w.«第一条の八_申請者の資本金の額» «申請者» ≥ «銀行法施行令».«第三条_最低資本金の額»
+  w.«第一条の八_申請者の資本金の額» «申請者» ≥ «銀行法施行令».«第三条_二十億円»
 
 instance (w : «第一条の八の事実») (p : Ref «民法».«人») :
     Decidable («第一条の八第三項第一号_資本金の額が令第三条に規定する額以上» w p) := by

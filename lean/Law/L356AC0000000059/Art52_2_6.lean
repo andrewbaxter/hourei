@@ -9,6 +9,7 @@ import Law.L356AC0000000059.Art52_2
 import Law.L356AC0000000059.Art52_2_2
 import Law.L356AC0000000059.Art52_2_5
 import Law.L356AC0000000059.Art52_29
+import Law.L416AC0000000075.Bankruptcy
 
 /-! # 銀行法 第五十二条の二の六（所属外国銀行に係る説明書類等の縦覧）
 
@@ -91,7 +92,7 @@ structure «第五十二条の二の六の書面» where
 /-- 第五十二条の二の六の判断に必要な、外国銀行代理業務、所属外国銀行及び外国銀行持株会社が作成した書面、
 外国銀行代理銀行の営業所における縦覧と措置に関する事実。 -/
 @[provision "52_2_6", situation]
-structure «第五十二条の二の六の事実» extends «第五十二条の二の二の事実», «商法».«営業所の事実» where
+structure «第五十二条の二の六の事実» extends «第五十二条の二の二の事実», «破産法».«破産法第五条第一項の営業所の事実», «銀行法».«第二十一条第一項の営業所の事実» where
   /-- 第一項: その者（所属外国銀行又は外国銀行持株会社）が作成した書面（すべてを挙げる。）。 -/
   «第五十二条の二の六_作成した書面» : Ref «民法».«人» → List (Ref «第五十二条の二の六の書面»)
   /-- 第一項: その書面がその事業年度ごとに作成したものであるか。 -/
@@ -109,8 +110,9 @@ structure «第五十二条の二の六の事実» extends «第五十二条の�
   /-- 第一項括弧書: その書面を記載した言語（`«第五十二条の二の六_日本語又は英語により記載した»` が成り立つときに
   限り読む。）。 -/
   «第五十二条の二の六_記載した言語» : Ref «第五十二条の二の六の書面» → Option «第五十二条の二の六_記載の言語»
-  /-- 第二項: その書面を作成した方式（書面又は電磁的記録）。 -/
-  «第五十二条の二の六_書面を作成した方式» : Ref «第五十二条の二の六の書面» → «第二十条_作成の方式»
+  /-- 第二項: その書面が、電子的方式、磁気的方式その他人の知覚によつては認識することができない方式で作られる記録
+  （法第二十条第三項）であるか（書面で作成したものは false。）。 -/
+  «第五十二条の二の六_書面が人の知覚によつては認識することができない方式で作られる記録である» : Ref «第五十二条の二の六の書面» → Bool
   /-- 第二項: その書面の記録が、電子計算機による情報処理の用に供されるものとして内閣府令で定めるもの（第二十条第三項の
   電磁的記録の定義）であるか（委任事項。電子的方式等で作られる記録である場合に限つて問う。）。 -/
   «第五十二条の二の六_書面が電子計算機による情報処理の用に供されるものとして内閣府令で定めるものである» : Ref «第五十二条の二の六の書面» → Bool
@@ -136,7 +138,7 @@ attribute [provision "52_2_6/1", term "業務及び財産の状況に関する�
 attribute [provision "52_2_6/1", term "日本語又は英語" en "Japanese or English (the language in which it is written)"] «銀行法».«第五十二条の二の六の事実».«第五十二条の二の六_記載した言語»
 attribute [provision "52_2_6/1", term "第二十一条第一項及び第二項並びに第五十二条の二十九第一項に規定する事業年度に係る説明書類又はこれに類するもの" en "explanatory documents for a business year under Article 21(1) and (2) and Article 52-29(1), or similar documents (whether the document is one)"] «銀行法».«第五十二条の二の六の事実».«第五十二条の二の六_説明書類又はこれに類するものである»
 attribute [provision "52_2_6/1", term "日本語又は英語により記載した" en "written in Japanese or English (whether it is)"] «銀行法».«第五十二条の二の六の事実».«第五十二条の二の六_日本語又は英語により記載した»
-attribute [provision "52_2_6/2", term "電磁的記録をもつて作成されている" en "prepared in the form of an electronic or magnetic record (form of preparation)"] «銀行法».«第五十二条の二の六の事実».«第五十二条の二の六_書面を作成した方式»attribute [provision "52_2_6/2", term "電磁的記録" en "electronic or magnetic record (whether the record is one specified by Cabinet Office Order under Article 20(3))" status "delegated"] «銀行法».«第五十二条の二の六の事実».«第五十二条の二の六_書面が電子計算機による情報処理の用に供されるものとして内閣府令で定めるものである»
+attribute [provision "52_2_6/2", term "電磁的記録をもつて作成されている" en "prepared in the form of an electronic or magnetic record (form of preparation)"] «銀行法».«第五十二条の二の六の事実».«第五十二条の二の六_書面が人の知覚によつては認識することができない方式で作られる記録である»attribute [provision "52_2_6/2", term "電磁的記録" en "electronic or magnetic record (whether the record is one specified by Cabinet Office Order under Article 20(3))" status "delegated"] «銀行法».«第五十二条の二の六の事実».«第五十二条の二の六_書面が電子計算機による情報処理の用に供されるものとして内閣府令で定めるものである»
 
 attribute [provision "52_2_6/1", term "当該所属外国銀行のために外国銀行代理業務を営む" en "carries on foreign bank agency services for the principal foreign bank concerned"] «銀行法».«第五十二条の二の六の事実».«第五十二条の二の六_所属外国銀行のために外国銀行代理業務を営む»
 attribute [provision "52_2_6/1", term "備え置き、公衆の縦覧に供し" en "kept the document and made it available for public inspection"] «銀行法».«第五十二条の二の六の事実».«第五十二条の二の六_備え置き縦覧に供した»
@@ -268,7 +270,7 @@ instance (w : «第五十二条の二の六の事実») (b : Ref «民法».«�
     en "the document under the preceding paragraph is prepared in the form of an electronic or magnetic record"]
 def «第五十二条の二の六第二項_電磁的記録をもつて作成されている» (w : «第五十二条の二の六の事実»)
     («書面» : Ref «第五十二条の二の六の書面») : Prop :=
-  w.«第五十二条の二の六_書面を作成した方式» «書面» = .«電子的方式等で作られる記録» ∧
+  w.«第五十二条の二の六_書面が人の知覚によつては認識することができない方式で作られる記録である» «書面» = true ∧
     w.«第五十二条の二の六_書面が電子計算機による情報処理の用に供されるものとして内閣府令で定めるものである» «書面» = true
 
 instance (w : «第五十二条の二の六の事実») (d : Ref «第五十二条の二の六の書面») :

@@ -1,4 +1,5 @@
 import Horei
+import Law.L129AC0000000089.Art141
 import Law.L323AC0000000120.Organs
 import Law.L336AC0000000159.Art23
 
@@ -13,7 +14,8 @@ import Law.L336AC0000000159.Art23
 * 第一項の要件は第十五条第一項第三号（`«第十五条».«第一項第三号»`）を、状況（判断の時点の世界）の同じ人について
   呼ぶ。命令は第二十三条の実体 `«第二十三条».«第二十条第一項の命令»` であり、業者が受けた命令（すべて）、命令の日、
   第二項の規定により取り消された日は同条の事実（`«第二十三条_受けた第二十条第一項の命令»` 等）である。
-* ただし書の「購入者の保護に欠けることとなる場合」は判断を要する事項（`status "open"`）で、業者についての事実。
+* ただし書の「購入者の保護に欠けることとなる場合」は判断を要する事項（`status "open"`）で、業者についての事実。本文と
+  ただし書は一の義務の定義（`«第一項の義務»`）が併せて述べる。第二項の「六月以内」の末日は民法第百四十一条による。
 * 命令をすべき義務・取り消すべき義務には期限の定めがない（`Deadline.continuing`）。いずれも経済産業大臣の権限
   （`«第二十条第一項の命令の権限»`・`«第二十条第二項の命令の取消しの権限»`）の行使に係り、その権限を第四十八条に
   より行使する行政機関（`«第四十八条_行使者»`）が負う。命令をすべき義務は購入者の保護のためのもので特定の者に
@@ -52,16 +54,6 @@ attribute [provision "20/1", term "その命令をすることによつて購入
 
 /-! ## 第一項 -/
 
-/-- 第一項ただし書: その命令をすることによつて購入者の保護に欠けることとなる場合。 -/
-@[provision "20/1", term "ただし、その命令をすることによつて購入者の保護に欠けることとなる場合は、この限りでない"
-    en "provided that this does not apply where issuing the order would leave purchasers unprotected"
-    status "open"]
-def «第一項ただし書» (w : «第二十条の事実») («許可割賦販売業者» : Ref «民法».«人») : Prop :=
-  w.«第二十条_命令をすることによつて購入者の保護に欠けることとなる» «許可割賦販売業者» = true
-
-instance (w : «第二十条の事実») (p : Ref «民法».«人») : Decidable («第一項ただし書» w p) := by
-  unfold «第一項ただし書»; infer_instance
-
 /-- 第一項: 許可割賦販売業者が第十五条第一項第三号の規定に該当することとなつた。 -/
 @[provision "20/1", term "許可割賦販売業者が第十五条第一項第三号の規定に該当することとなつたときは"
     en "when a licensed installment seller has come to fall under Article 15(1)(iii)"]
@@ -76,11 +68,12 @@ instance (w : «第二十条の事実») (p : Ref «民法».«人») : Decidabl
 当該許可割賦販売業者に対し、前払式割賦販売の契約を締結してはならない旨を命じなければならない。ただし、
 その命令をすることによつて購入者の保護に欠けることとなる場合は、この限りでない（命令の権限を第四十八条により
 行使する行政機関が負う。期限の定めはなく、特定の者に対して負うものではない。）。 -/
-@[provision "20/1", term "経済産業大臣は、許可割賦販売業者が第十五条第一項第三号の規定に該当することとなつたときは、当該許可割賦販売業者に対し、前払式割賦販売の契約を締結してはならない旨を命じなければならない"
-    en "when a licensed installment seller has come to fall under Article 15(1)(iii), the Minister of Economy, Trade and Industry must order it not to conclude prepaid installment sale contracts"]
+@[provision "20/1", term "経済産業大臣は、許可割賦販売業者が第十五条第一項第三号の規定に該当することとなつたときは、当該許可割賦販売業者に対し、前払式割賦販売の契約を締結してはならない旨を命じなければならない。ただし、その命令をすることによつて購入者の保護に欠けることとなる場合は、この限りでない"
+    en "when a licensed installment seller has come to fall under Article 15(1)(iii), the Minister of Economy, Trade and Industry must order it not to conclude prepaid installment sale contracts; provided that this does not apply where issuing the order would leave purchasers unprotected"]
 def «第一項の義務» (w : «第二十条の事実») («許可割賦販売業者» : Ref «民法».«人») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «第一項の要件» w «許可割賦販売業者» ∧ ¬ «第一項ただし書» w «許可割賦販売業者» then
+  if «第一項の要件» w «許可割賦販売業者» ∧
+      ¬ w.«第二十条_命令をすることによつて購入者の保護に欠けることとなる» «許可割賦販売業者» = true then
     some { obligor := .organ («第四十八条_行使者» w.«to第四十八条の権限の事実»
              «第二十条第一項の命令の権限» «許可割賦販売業者»)
            owedTo := .none
@@ -108,7 +101,10 @@ def «第二項の要件» («日» : Date) (w : «第二十条の事実») («�
     («命令» : Ref «第二十三条».«第二十条第一項の命令») : Prop :=
   «割賦販売法».«許可割賦販売業者» w.«to前払式割賦販売の事実» «許可割賦販売業者» ∧
   «命令» ∈ w.«第二十三条_受けた第二十条第一項の命令» «許可割賦販売業者» ∧
-  withinPeriod (w.«第二十三条_第二十条第一項の命令の日» «命令») (.months 6) «日» ∧
+  w.«第二十三条_第二十条第一項の命令の日» «命令» ≤ «日» ∧
+  ¬ «民法».«期間が満了した»
+    { «期間» := .months 6, «期間の初日» := w.«第二十三条_第二十条第一項の命令の日» «命令»,
+      «午前零時から始まる» := false } «日» ∧
   ¬ «第十五条».«第一項第三号» w.«to第十五条の事実» «許可割賦販売業者»
 
 instance («日» : Date) (w : «第二十条の事実») (p : Ref «民法».«人») (o : Ref «第二十三条».«第二十条第一項の命令») :

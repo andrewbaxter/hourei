@@ -48,7 +48,7 @@ structure «第三十四条の六十四の三の事実» extends «第三十四�
   /-- 第一項第一号: 書類に、法第二条第二十一項各号に掲げる行為のいずれを行うかの別を記載したか。 -/
   «第三十四条の六十四の三_いずれを行うかの別を記載した» : Ref «民法».«人» → Bool
   /-- 第一項第一号括弧書: 書類に、いずれも行う旨を記載したか。 -/
-  «第三十四条の六十四の三_その旨を記載した» : Ref «民法».«人» → Bool
+  «第三十四条の六十四の三_いずれも行う旨を記載した» : Ref «民法».«人» → Bool
   /-- 第一項第二号: 取り扱う電子決済等代行業に係る業務の概要を記載したか。 -/
   «第三十四条の六十四の三_業務の概要を記載した» : Ref «民法».«人» → Bool
   /-- 第一項第三号: 電子決済等代行業の実施体制を記載したか。 -/
@@ -65,7 +65,7 @@ structure «第三十四条の六十四の三の事実» extends «第三十四�
   /-- 第二項第三号: 電子決済等代行業を管理する責任者の氏名及び役職名を記載したか。 -/
   «第三十四条の六十四の三_管理する責任者の氏名及び役職名を記載した» : Ref «民法».«人» → Bool
 attribute [provision "34_64_3/1/1", term "法第二条第二十一項各号に掲げる行為（第一条の三の三に定める行為を除く。）のいずれを行うかの別" en "which of the acts listed in the items of Article 2, paragraph (21) of the Act (excluding the acts specified in Article 1-3-3) it performs (stated in the document)"] «銀行法施行規則».«第三十四条の六十四の三の事実».«第三十四条の六十四の三_いずれを行うかの別を記載した»
-attribute [provision "34_64_3/1/1", term "その旨" en "that fact (stated in the document)"] «銀行法施行規則».«第三十四条の六十四の三の事実».«第三十四条の六十四の三_その旨を記載した»
+attribute [provision "34_64_3/1/1", term "同項各号に掲げる行為（第一条の三の三に定める行為を除く。）のいずれも行う場合は、その旨" en "where it performs both of the acts listed in the items of that paragraph (excluding the acts specified in Article 1-3-3), that fact (stated in the document)"] «銀行法施行規則».«第三十四条の六十四の三の事実».«第三十四条の六十四の三_いずれも行う旨を記載した»
 attribute [provision "34_64_3/1/2", term "取り扱う電子決済等代行業に係る業務の概要" en "an outline of the electronic payment intermediary business it handles (stated in the document)"] «銀行法施行規則».«第三十四条の六十四の三の事実».«第三十四条の六十四の三_業務の概要を記載した»
 attribute [provision "34_64_3/1/3", term "電子決済等代行業の実施体制" en "the framework for conducting electronic payment intermediary services (stated in the document)"] «銀行法施行規則».«第三十四条の六十四の三の事実».«第三十四条の六十四の三_実施体制を記載した»
 attribute [provision "34_64_3/2/1", term "電子決済等代行業に関して取得した利用者に関する情報の適正な取扱い及び安全管理のための体制" en "the framework for proper handling and security management of user information acquired in relation to electronic payment intermediary services (stated in the document)"] «銀行法施行規則».«第三十四条の六十四の三の事実».«第三十四条の六十四の三_利用者に関する情報の適正な取扱い及び安全管理のための体制を記載した»
@@ -99,7 +99,7 @@ def «第三十四条の六十四の三第一項第一号の事項を記載し�
     («登録申請者» : Ref «民法».«人») : Prop :=
   w.«第三十四条の六十四の三_いずれを行うかの別を記載した» «登録申請者» = true ∧
   («第三十四条の六十四の三_いずれも行う» w «登録申請者» →
-    w.«第三十四条の六十四の三_その旨を記載した» «登録申請者» = true)
+    w.«第三十四条の六十四の三_いずれも行う旨を記載した» «登録申請者» = true)
 
 instance (w : «第三十四条の六十四の三の事実») (p : Ref «民法».«人») :
     Decidable («第三十四条の六十四の三第一項第一号の事項を記載している» w p) := by

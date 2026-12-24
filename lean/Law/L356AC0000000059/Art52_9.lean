@@ -1,4 +1,5 @@
 import Horei
+import Law.L129AC0000000089.Art141
 import Law.L356AC0000000059.Art2
 import Law.L356AC0000000059.Art52_17
 import Law.L356AC0000000059.Art52_2_11
@@ -113,7 +114,7 @@ attribute [provision "52_9/1", term "銀行の主要株主基準値以上の数�
 attribute [provision "52_9/2", term "事由の生じた日" en "date on which the event occurred (for a transaction or act, the date on which it is done)"] «銀行法».«第五十二条の九の事実».«主要株主となる取引等をし又は事由の生じた日»
 attribute [provision "52_9/1", term "内閣総理大臣の認可を受け" en "obtained the authorization of the Prime Minister (date)"] «銀行法».«第五十二条の九の事実».«主要株主に係る第一項の認可を受けた日»
 attribute [provision "52_9/2", term "当該事由の生じた日の属する当該銀行の事業年度の終了の日" en "last day of the bank's business year that includes the date of the event"] «銀行法».«第五十二条の九の事実».«事由の生じた日の属する当該銀行の事業年度の終了の日»
-attribute [provision "52_9/3", term "銀行の主要株主基準値以上の数の議決権の保有者でなくなつた" en "has ceased to be a holder of voting rights in a bank at or above the major shareholder threshold (date)"] «銀行法».«第五十二条の九の事実».«主要株主基準値以上の議決権の保有者でなくなつた日»
+attribute [provision "52_9/3", term "銀行の主要株主基準値以上の数の議決権の保有者でなくなつた" context "前項の規定による措置により銀行の主要株主基準値以上の数の議決権の保有者でなくなつた" en "has ceased to be a holder of voting rights in a bank at or above the major shareholder threshold (date)"] «銀行法».«第五十二条の九の事実».«主要株主基準値以上の議決権の保有者でなくなつた日»
 attribute [provision "52_9/3", term "その旨を内閣総理大臣に届け出" en "notified the Prime Minister to that effect (date)"] «銀行法».«第五十二条の九の事実».«保有者でなくなつた旨を届け出た日»
 attribute [provision "52_9/3", term "遅滞なく" en "without delay (the notification was so made)"] «銀行法».«第五十二条の九の事実».«保有者でなくなつた旨を遅滞なく届け出た»
 
@@ -426,7 +427,9 @@ instance («取引等の前» w : «第五十二条の九の事実») (t : Ref �
 @[provision "52_9/2", term "当該事由の生じた日の属する当該銀行の事業年度の終了の日から一年を経過する日（以下この項及び第四項において「猶予期限日」という"
     en "grace deadline: the day on which one year elapses from the end of the bank's business year that includes the date of the event"]
 def «特定主要株主の猶予期限日» (w : «第五十二条の九の事実») («取引等» : Ref «主要株主となる取引等») : Date :=
-  Period.lastDay (w.«事由の生じた日の属する当該銀行の事業年度の終了の日» «取引等») (.years 1)
+  «民法».«期間の末日»
+    { «期間» := .years 1, «期間の初日» := w.«事由の生じた日の属する当該銀行の事業年度の終了の日» «取引等»,
+      «午前零時から始まる» := false }
 
 /-- 第二項ただし書: 当該特定主要株主が、猶予期限日後も引き続き銀行の主要株主基準値以上の数の議決権の
 保有者であることについて内閣総理大臣の認可を受けた（第二条第十項の「同条第二項ただし書の認可を受けて

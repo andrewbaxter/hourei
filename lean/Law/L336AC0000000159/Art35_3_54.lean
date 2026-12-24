@@ -1,5 +1,6 @@
 import Horei
 import Law.L129AC0000000089.Persons
+import Law.L129AC0000000089.Art141
 import Law.L323AC0000000120.Organs
 import Law.L356AC0000000059.Art52_84
 import Law.L336AC0000000159.Art30_2
@@ -36,7 +37,7 @@ import Law.L336AC0000000159.Art48
   （循環を避けるため両条は本条を import しない。）。本条の処分がそれらの実体に当たること（同じ相手方、根拠が本条
   第一項、日が処分の日）を `«処分による指定の取消しの記録»`・`«処分による解任の命令の記録»` で判断する（参照符号化は
   処分から記録の値を作つていた。）。
-* 第一項の権限（指定の取消し、承認の取消し、業務の停止の命令、役員の解任の命令）と第二項の公示の権限は経済産業大臣の
+* 第一項の権限（指定若しくは承認の取消し、業務の停止の命令、役員の解任の命令）と第二項の公示の権限は経済産業大臣の
   権限（第四十八条の権限の定数）であり、第二項の公示の義務は、公示の権限を第四十八条により行使する行政機関が負い、
   特定の者に対して負うものではない（参照符号化は期限のみを返していた。）。
 * 参照符号化の `lint: allow duplicate-field`（銀行法第五十二条の八十四の事実・登録取消し処分・指定の公示との区別）は、
@@ -60,14 +61,13 @@ namespace «第三十五条の三の五十四»
 /-! ## 実体・事実 -/
 
 /-- 第一項: 経済産業大臣がする一の処分又は命令。 -/
-@[provision "35_3_54/1", term "取り消し" "命じ" "命ずる"
-    en "revoke, or order (a disposition or order by the Minister)", entity]
+@[provision "35_3_54/1", term "第三十五条の三の三十六第一項の規定による指定若しくは第三十五条の三の四十一第一項ただし書の承認を取り消し、六月以内の期間を定めて、特定信用情報提供等業務の全部若しくは一部の停止を命じ、又はその役員の解任を命ずる"
+    en "revoke the designation or the approval, order suspension of the business, or order dismissal of its officer (a disposition or order by the Minister)", entity]
 structure «第三十五条の三の五十四の処分» where
   deriving Repr, DecidableEq
 
 /-- 第一項: 処分又は命令の内容。 -/
-@[provision "35_3_54/1", term "取り消し" "停止を命じ" "解任を命ずる"
-    en "revoke, order suspension, or order dismissal (the content of the disposition)"]
+@[provision "35_3_54/1"]
 inductive «第三十五条の三の五十四の処分の内容» where
   /-- 第三十五条の三の三十六第一項の規定による指定の取消し。 -/
   | «指定の取消し»
@@ -78,8 +78,7 @@ inductive «第三十五条の三の五十四の処分の内容» where
   /-- 役員の解任の命令（解任を命ずる者）。 -/
   | «役員の解任の命令» («解任を命ずる者» : Ref «民法».«人»)
   deriving Repr, DecidableEq
-attribute [provision "35_3_54/1", term "第三十五条の三の三十六第一項の規定による指定" "を取り消し" en "revoke the designation under Article 35-3-36(1)"] «割賦販売法».«第三十五条の三の五十四».«第三十五条の三の五十四の処分の内容».«指定の取消し»
--- lint: allow span-overlap 35_3_54/1 LINT BUG: 第三十五条の三の四十一の «第三十五条の三の四十一_承認の取消しの日» はこの構成子が表す承認の取消しという行為の日（brief: 行為の日のフィールドは行為と同じ span を持つことができる）。lint はフィールドと宣言が deps で結ばれているときだけ同じ span を許すが、第三十五条の三の四十一は本条を import できない（本条が同条を import する）ので、フィールドの型からこの構成子を参照して結ぶことができない。
+attribute [provision "35_3_54/1", term "第三十五条の三の三十六第一項の規定による指定" "を取り消し" context "第三十五条の三の三十六第一項の規定による指定若しくは" en "revoke the designation under Article 35-3-36(1)"] «割賦販売法».«第三十五条の三の五十四».«第三十五条の三の五十四の処分の内容».«指定の取消し»
 attribute [provision "35_3_54/1", term "第三十五条の三の四十一第一項ただし書の承認を取り消し" en "revoke the approval under the proviso to Article 35-3-41(1)"] «割賦販売法».«第三十五条の三の五十四».«第三十五条の三の五十四の処分の内容».«承認の取消し»
 attribute [provision "35_3_54/1", term "特定信用情報提供等業務の全部若しくは一部の停止を命じ" en "order suspension of all or part of the specified credit information provision business"] «割賦販売法».«第三十五条の三の五十四».«第三十五条の三の五十四の処分の内容».«業務の停止の命令»
 attribute [provision "35_3_54/1", term "役員の解任" en "dismissal of its officer"] «割賦販売法».«第三十五条の三の五十四».«第三十五条の三の五十四の処分の内容».«役員の解任の命令»
@@ -105,8 +104,8 @@ structure «第三十五条の三の五十四の事実» extends «第三十五�
   /-- 第一項第三号: その者が法令又は法令に基づく処分に違反したか。 -/
   «第三十五条の三の五十四_法令又は法令に基づく処分に違反した» : Ref «民法».«人» → Bool
 attribute [provision "35_3_54/1", term "指定信用情報機関" en "the designated credit information agency (the one subject to the disposition or order)"] «割賦販売法».«第三十五条の三の五十四».«第三十五条の三の五十四の事実».«第三十五条の三の五十四_処分を受けた者»
-attribute [provision "35_3_54/1", term "取り消し" "停止を命じ" "解任を命ずる" en "revoke, order suspension, or order dismissal (the content of the disposition)"] «割賦販売法».«第三十五条の三の五十四».«第三十五条の三の五十四の事実».«第三十五条の三の五十四_処分の内容»
-attribute [provision "35_3_54/1", term "取り消し" "命じ" "命ずる" en "revoke or order (the date of the disposition)"] «割賦販売法».«第三十五条の三の五十四».«第三十五条の三の五十四の事実».«第三十五条の三の五十四_処分の日»
+attribute [provision "35_3_54/1"] «割賦販売法».«第三十五条の三の五十四».«第三十五条の三の五十四の事実».«第三十五条の三の五十四_処分の内容»
+attribute [provision "35_3_54/1", term "第三十五条の三の三十六第一項の規定による指定若しくは第三十五条の三の四十一第一項ただし書の承認を取り消し、六月以内の期間を定めて、特定信用情報提供等業務の全部若しくは一部の停止を命じ、又はその役員の解任を命ずる" en "revoke, order suspension or order dismissal (the date of the disposition)"] «割賦販売法».«第三十五条の三の五十四».«第三十五条の三の五十四の事実».«第三十五条の三の五十四_処分の日»
 attribute [provision "35_3_54/2", term "官報で公示し" actor "経済産業大臣" en "gave public notice in the Official Gazette (date)"] «割賦販売法».«第三十五条の三の五十四».«第三十五条の三の五十四の事実».«第三十五条の三の五十四_官報で公示した日»
 attribute [provision "35_3_54/1/1", term "指定を受けた時点において同項各号のいずれかに該当していなかつたことが判明した" en "has been found not to have met any of the requirements at the time of designation"] «割賦販売法».«第三十五条の三の五十四».«第三十五条の三の五十四の事実».«第三十五条の三の五十四_指定時に要件に該当していなかつたことが判明した»
 attribute [provision "35_3_54/1/2", term "不正の手段により第三十五条の三の三十六第一項の規定による指定を受けた" en "obtained the designation under Article 35-3-36(1) by wrongful means"] «割賦販売法».«第三十五条の三の五十四».«第三十五条の三の五十四の事実».«第三十五条の三の五十四_不正の手段により指定を受けた»
@@ -114,17 +113,12 @@ attribute [provision "35_3_54/1/3", term "法令又は法令に基づく処分�
 
 /-! ## 権限 -/
 
-/-- 第一項: 指定を取り消す経済産業大臣の権限。 -/
-@[provision "35_3_54/1", term "第三十五条の三の三十六第一項の規定による指定" "を取り消し" "ことができる" actor "経済産業大臣"
-    en "may revoke the designation under Article 35-3-36(1)"]
-def «第三十五条の三の五十四第一項の指定の取消しの権限» : Ref «第四十八条の権限» :=
-  named% "割賦販売法第三十五条の三の五十四第一項の指定の取消し"
-
-/-- 第一項: 第三十五条の三の四十一第一項ただし書の承認を取り消す経済産業大臣の権限。 -/
-@[provision "35_3_54/1", term "第三十五条の三の四十一第一項ただし書の承認を取り消し" "ことができる" actor "経済産業大臣"
-    en "may revoke the approval under the proviso to Article 35-3-41(1)"]
-def «第三十五条の三の五十四第一項の承認の取消しの権限» : Ref «第四十八条の権限» :=
-  named% "割賦販売法第三十五条の三の五十四第一項の承認の取消し"
+/-- 第一項: 第三十五条の三の三十六第一項の規定による指定又は第三十五条の三の四十一第一項ただし書の承認を取り消す
+経済産業大臣の権限（一の「取り消し」による一の権限。処分の内容がいずれの取消しであるかは `«第三十五条の三の五十四の処分の内容»`）。 -/
+@[provision "35_3_54/1", term "第三十五条の三の三十六第一項の規定による指定若しくは第三十五条の三の四十一第一項ただし書の承認を取り消し" actor "経済産業大臣"
+    en "revoke the designation under Article 35-3-36(1) or the approval under the proviso to Article 35-3-41(1)"]
+def «第三十五条の三の五十四第一項の取消しの権限» : Ref «第四十八条の権限» :=
+  named% "割賦販売法第三十五条の三の五十四第一項の取消し"
 
 /-- 第一項: 特定信用情報提供等業務の停止を命ずる経済産業大臣の権限。 -/
 @[provision "35_3_54/1", term "六月以内の期間を定めて、特定信用情報提供等業務の全部若しくは一部の停止を命じ" "ことができる" actor "経済産業大臣"
@@ -133,7 +127,7 @@ def «第三十五条の三の五十四第一項の業務の停止の命令の�
   named% "割賦販売法第三十五条の三の五十四第一項の業務の停止の命令"
 
 /-- 第一項: 役員の解任を命ずる経済産業大臣の権限。 -/
-@[provision "35_3_54/1", term "その役員の解任を命ずることができる" actor "経済産業大臣"
+@[provision "35_3_54/1", term "その役員の解任を命ずる" "ことができる" actor "経済産業大臣"
     en "may order the dismissal of its officer"]
 def «第三十五条の三の五十四第一項の役員の解任の命令の権限» : Ref «第四十八条の権限» :=
   named% "割賦販売法第三十五条の三の五十四第一項の役員の解任の命令"
@@ -233,7 +227,8 @@ def «停止の期間の上限» : Period := .months 6
 @[provision "35_3_54/1", term "六月以内の期間を定めて"
     en "fixing a period of up to six months"]
 def «六月以内の期間を定めた» («初日» «末日» : Date) : Prop :=
-  «初日» ≤ «末日» ∧ «末日» ≤ Period.endFrom «初日» «停止の期間の上限»
+  «初日» ≤ «末日» ∧
+  «末日» ≤ «民法».«期間の末日» { «期間» := «停止の期間の上限», «期間の初日» := «初日», «午前零時から始まる» := true }
 
 instance («初日» «末日» : Date) : Decidable («六月以内の期間を定めた» «初日» «末日») := by
   unfold «六月以内の期間を定めた»; infer_instance

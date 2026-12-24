@@ -1,4 +1,5 @@
 import Horei
+import Law.L129AC0000000089.Art141
 import Law.L356AC0000000059.Art52_60_17
 import Law.L357M50000040010.Art14_11_12
 
@@ -44,7 +45,7 @@ instance (s e : Date) : Decidable («第三十四条の六十三の三十七第�
 十二第一項第一号と同じ読み方で、期限日が承諾日から起算して一年を経過する日より前であること）。 -/
 @[provision "34_63_37/1/1", term "承諾日から期限日までの期間が一年に満たない場合（次号に掲げる場合を除く。）" en "where the period from the consent date to the expiry date is less than one year (excluding the case in the following item)"]
 def «第三十四条の六十三の三十七第一項第一号の場合» (s e : Date) : Prop :=
-  unless' (e < Period.endFrom s (.years 1)) («第三十四条の六十三の三十七第一項第二号の場合» s e)
+  unless' (e < «民法».«期間の末日» { «期間» := .years 1, «期間の初日» := s, «午前零時から始まる» := true }) («第三十四条の六十三の三十七第一項第二号の場合» s e)
 
 instance (s e : Date) : Decidable («第三十四条の六十三の三十七第一項第一号の場合» s e) := by
   unfold «第三十四条の六十三の三十七第一項第一号の場合»; infer_instance
@@ -74,13 +75,13 @@ def «第三十四条の六十三の三十七第一項の期間» (s e : Date) :
 
 /-- 第二項: 法第五十二条の六十の十七において準用する金融商品取引法第三十四条の三第八項に規定する場合（申出が
 更新申出によるものである場合）における前項の規定の適用については、同項各号中「承諾日」とあるのは「前回の期限日の
-翌日」とする。r は申出、a はその承諾日。起算日は Art52_60_17 の `«第五十二条の六十の十七_第三十四条の三の起算日»`
+翌日」とする。«電子決済等取扱業者» は申出を受けた電子決済等取扱業者、r は申出、a はその承諾日。起算日は Art52_60_17 の `«第五十二条の六十の十七_第三十四条の三の起算日»`
 （前回の期限日の翌日）による。 -/
 @[provision "34_63_37/2", term "準用金融商品取引法第三十四条の三第八項に規定する場合における前項の規定の適用については、同項各号中「承諾日」とあるのは、「前回の期限日の翌日」とする" en "for the application of the preceding paragraph in the case under Article 34-3, paragraph 8 of the applied Financial Instruments and Exchange Act, \"consent date\" in its items reads as \"the day after the previous expiry date\""]
 def «第三十四条の六十三の三十七第二項_更新申出の場合の期間» (w : «第五十二条の六十の十七_第三十四条の三の申出の事実»)
-    (r : Ref «第五十二条の六十の十七_特定投資家として取り扱う申出») (a : Date) : Period :=
+    («電子決済等取扱業者» : Ref «民法».«人») (r : Ref «第五十二条の六十の十七_特定投資家として取り扱う申出») (a : Date) : Period :=
   «第三十四条の六十三の三十七第一項の期間» («第五十二条の六十の十七_第三十四条の三の起算日» w r a)
-    («第五十二条の六十の十七_第三十四条の三の期限日とすべき日» w r a)
+    («第五十二条の六十の十七_第三十四条の三の期限日とすべき日» w «電子決済等取扱業者» r a)
 
 /-! ## 法第五十二条の六十の十七（金融商品取引法第三十四条の三第七項）の期間 -/
 
@@ -91,9 +92,9 @@ def «第三十四条の六十三の三十七第二項_更新申出の場合の�
     en "the period specified by Cabinet Office Order under Article 34-3, paragraph 7 of the applied Financial Instruments and Exchange Act is eleven months (or, in the cases listed in the following items, the period specified in each item)",
   defines «銀行法».«第五十二条の六十の十七_第三十四条の三の申出の事実».«第三十四条の三第七項の内閣府令で定める期間»]
 def «第三十四条の六十三の三十七_内閣府令で定める期間» (w : «第五十二条の六十の十七_第三十四条の三の申出の事実»)
-    (r : Ref «第五十二条の六十の十七_特定投資家として取り扱う申出») (a : Date) : Period :=
+    («電子決済等取扱業者» : Ref «民法».«人») (r : Ref «第五十二条の六十の十七_特定投資家として取り扱う申出») (a : Date) : Period :=
   if (w.«更新申出に係る前回の期限日» r).isSome then
-    «第三十四条の六十三の三十七第二項_更新申出の場合の期間» w r a
-  else «第三十四条の六十三の三十七第一項の期間» a («第五十二条の六十の十七_第三十四条の三の期限日とすべき日» w r a)
+    «第三十四条の六十三の三十七第二項_更新申出の場合の期間» w «電子決済等取扱業者» r a
+  else «第三十四条の六十三の三十七第一項の期間» a («第五十二条の六十の十七_第三十四条の三の期限日とすべき日» w «電子決済等取扱業者» r a)
 
 end «銀行法施行規則»

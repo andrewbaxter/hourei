@@ -49,7 +49,7 @@ def «福岡財務支局長» : Ref «国家行政組織法».«行政機関» :
 @[provision "5/1", situation]
 structure «金融庁長官等の事実» where
   /-- 第五条第一項: その行政機関が財務局長であるか。 -/
-  «財務局長である» : Ref «国家行政組織法».«行政機関» → Bool := fun _ => false
+  «財務局長である» : Ref «国家行政組織法».«行政機関» → Bool
 attribute [provision "5/1", term "財務局長" en "Director-General of a Local Finance Bureau" status "external"] «銀行法施行規則».«金融庁長官等の事実».«財務局長である»
 
 /-- 第五条第一項: 財務局長（財務局の長。いずれの財務局長であるかは問わない。）。 -/

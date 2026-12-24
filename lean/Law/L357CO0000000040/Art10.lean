@@ -10,7 +10,7 @@ import Law.L356AC0000000059.Art47
 要しないこと（第一項）を符号化する。
 
 * 本条は法第四十七条第四項の「外国銀行に対する第四条第一項の免許に係る特例…は、政令で定める」の一部を
-  定める（`defines part` 属性）。
+  定める（本条の文を実体 `«第十条の特例»` とし、それに `defines part` 属性を置く。）。
 * 「法第四十七条第一項の規定に基づき法第四条第一項の免許を申請する者」は、法第四十七条の
   `«第四十七条第一項_外国銀行が日本において銀行業を営もうとする»`（同項の免許を受ける義務が生ずる者）に
   当たる者とする。
@@ -25,7 +25,6 @@ import Law.L356AC0000000059.Art47
   外国銀行の事実の記録に外国の者の記録を持たせ、その中の主体の記録で株式会社を判断していた。）。
 -/
 
--- lint: allow party 10/1 本項は免許を申請する者が「株式会社であることを要しない」と定めるものであり、その者が株式会社であるか（«株式会社»）は判断に関わらない（株式会社であることを要件とする法第四条の二の適用を外す特例）。
 
 open Horei «銀行法»
 
@@ -44,9 +43,16 @@ instance (w : «第四十七条の外国銀行の事実») (p : Ref «民法».�
     Decidable («第十条_法第四十七条第一項の規定に基づき免許を申請する者» w p) := by
   unfold «第十条_法第四十七条第一項の規定に基づき免許を申請する者»; infer_instance
 
+/-- 第一項: 法第四十七条第一項の規定に基づき法第四条第一項の内閣総理大臣の免許を申請する者は、株式会社であることを
+要しないものとする（法第四十七条第四項の「外国銀行に対する第四条第一項の内閣総理大臣の免許に係る特例」の一つ。
+`defines part`）。その内容の規則 `«第十条_株式会社であることを要しない»` はこの文の中にある。 -/
+@[provision "10/1", term "法第四十七条第一項の規定に基づき法第四条第一項の内閣総理大臣の免許を申請する者は、株式会社であることを要しないものとする" en "a person who applies for the Prime Minister's license under Article 4(1) of the Act pursuant to Article 47(1) of the Act is not required to be a stock company", entity, defines part «銀行法».«第四十七条第四項_政令で定める事項»]
+structure «第十条の特例» where
+  deriving Repr, DecidableEq
+
 /-- 第一項: 法第四十七条第一項の規定に基づき法第四条第一項の内閣総理大臣の免許を申請する者は、
 株式会社であることを要しないものとする。 -/
-@[provision "10/1", term "法第四十七条第一項の規定に基づき法第四条第一項の内閣総理大臣の免許を申請する者は、株式会社であることを要しないものとする" en "a person who applies for the Prime Minister's license under Article 4(1) of the Act pursuant to Article 47(1) of the Act is not required to be a stock company", defines part «銀行法».«第四十七条第四項_政令で定める事項»]
+@[provision "10/1", term "株式会社であることを要しないものとする" en "is not required to be a stock company"]
 def «第十条_株式会社であることを要しない» (w : «第四十七条の外国銀行の事実»)
     («免許を申請する者» : Ref «民法».«人») : Prop :=
   «第十条_法第四十七条第一項の規定に基づき免許を申請する者» w «免許を申請する者»

@@ -1,5 +1,5 @@
 import Horei
-import Law.L129AC0000000089.Officers
+import Law.L129AC0000000089.Persons
 import Law.L356AC0000000059.Art2
 import Law.L357CO0000000040.Art4_2
 import Law.L357CO0000000040.Art16_8_2
@@ -19,11 +19,10 @@ import Law.L357CO0000000040.Art16_8_2
   番号による参照（`«主体»`・`«関係者»`）と、組ごとの判断の記録（`«…の支配の判断の事実»`・`«…の影響の判断の事実»`）、
   他の会社等の別の列挙（特別目的会社の記録を持つ。）はなくなつた。
 * 会社等（令第十六条の八の二第四項）は同条の `«第十六条の八の二_会社等»`、子会社等は `«第十六条の八の二_子会社等»` を
-  呼ぶ。令第十六条の八の二は親会社等・子会社等・関連会社等を令第四条の二の支配・重要な影響の関係（実体
-  `«法人等の間の関係»`）から求めるので、本条は、一の関係が本条の定める関係（会社等が単独で支配し又は影響を与え、相手方の
-  他の会社等が本条に当たる。）であるかを定め（`defines part` 属性。同条の側の関係は第十四条の七が定める。）、本条に当たる
-  組がすべて令の入力の関係として挙げられていることを `«…の入力が本条に適合する»` が表す（参照符号化は組ごとの記録から
-  関係の一覧を作り、令第十六条の八の二の読替えの記録の欄に答えていた。その定義は移行でなくなつた。）。
+  呼ぶ。令第十六条の八の二は親会社等・子会社等・関連会社等を令第四条の二の支配・重要な影響の関係から求めるので、本条は、
+  その委任（`«内閣府令で定める意思決定機関の支配»`・`«内閣府令で定める重要な影響»`）に同じ型で答える（`defines part`
+  属性。令第四条の二の側は第十四条の七が定める。）。関係の実体ごとの判断と「入力が本条に適合する」の定義は、委任への
+  答えに代わつてなくなつた。
 * 議決権の数は銀行法第二条の議決権の保有（`«保有する議決権»`）による。「自己の計算において保有している」議決権は、保有の
   態様が `«通常の保有»`（自己の財産として保有し、他人名義のものを含む。）のものとする。過半数・百分率は他の会社等の
   `«総株主等の議決権»` に対して判断し、それが零の会社等については百分率の要件を満たさないものとする。
@@ -140,7 +139,7 @@ attribute [provision "34_63_24/2/2/3", term "当該会社等から重要な技�
 attribute [provision "34_63_24/2/2/4", term "当該会社等との間に重要な販売、仕入れその他の営業上又は事業上の取引があること" en "has significant sales, purchases or other operating or business transactions with the entity"] «銀行法施行規則».«第三十四条の六十三の二十四の事実».«第三十四条の六十三の二十四_重要な取引がある»
 attribute [provision "34_63_24/2/2/5", term "その他当該会社等がその財務及び営業又は事業の方針の決定に対して重要な影響を与えることができることが推測される事実が存在すること" en "other facts exist from which it is inferred that the entity can exert significant influence over its financial and operating or business policy decisions"] «銀行法施行規則».«第三十四条の六十三の二十四の事実».«第三十四条の六十三の二十四_影響が推測される事実が存在する»
 attribute [provision "34_63_24/2", term "財務上又は営業上若しくは事業上の関係からみて会社等（当該会社等の子会社等（同条第四項に規定する子会社等をいう。以下この条において同じ。）を含む。）が子会社等以外の他の会社等の財務及び営業又は事業の方針の決定に対して重要な影響を与えることができないことが明らかであると認められる" en "it is recognised as clear, in view of financial, operating or business relationships, that the entity (including its subsidiaries, etc.) cannot exert significant influence over the non-subsidiary entity's policy decisions"] «銀行法施行規則».«第三十四条の六十三の二十四の事実».«第三十四条の六十三の二十四_重要な影響を与えることができないことが明らか»
-attribute [provision "34_63_24/3", term "特別目的会社" en "special purpose company"] «銀行法施行規則».«第三十四条の六十三の二十四の事実».«第三十四条の六十三の二十四_特別目的会社である»
+attribute [provision "34_63_24/3", term "特別目的会社" context "特別目的会社については" en "special purpose company"] «銀行法施行規則».«第三十四条の六十三の二十四の事実».«第三十四条の六十三の二十四_特別目的会社である»
 attribute [provision "34_63_24/3", term "適正な価額で譲り受けた資産から生ずる収益を当該特別目的会社が発行する証券の所有者（資産の流動化に関する法律第二条第十二項に規定する特定借入れに係る債権者を含む。）に享受させることを目的として設立されて" en "was established for the purpose of letting the holders of securities it issues (including creditors of specified borrowings under Article 2(12) of the Act on Securitization of Assets) enjoy the income from assets acquired at a fair price"] «銀行法施行規則».«第三十四条の六十三の二十四の事実».«第三十四条の六十三の二十四_収益を証券の所有者に享受させる目的で設立»
 attribute [provision "34_63_24/3", term "当該特別目的会社の事業がその目的に従つて適切に遂行されている" en "the business of the special purpose company is properly conducted in accordance with that purpose"] «銀行法施行規則».«第三十四条の六十三の二十四の事実».«第三十四条の六十三の二十四_事業が目的に従つて適切に遂行されている»
 attribute [provision "34_63_24/3", term "当該特別目的会社に資産を譲渡した会社等（以下この項において「譲渡会社等」という" en "entity that transferred assets to the special purpose company (\"transferor entity\")"] «銀行法施行規則».«第三十四条の六十三の二十四の事実».«第三十四条の六十三の二十四_資産を譲渡した»
@@ -185,7 +184,7 @@ def «第三十四条の六十三の二十四_緊密な者及び同意してい�
     «他の会社等»
 
 /-- 他の会社等の総株主等の議決権（銀行法第二条）。 -/
-@[provision "34_63_24/1/2", term "他の会社等の議決権"
+@[provision "34_63_24/1/2", term "他の会社等の議決権" context "他の会社等の議決権の百分の四十以上"
     en "voting rights of the other entity (all shareholders' voting rights)"]
 def «第三十四条の六十三の二十四_他の会社等の議決権» (w : «第三十四条の六十三の二十四の事実») («他の会社等» : Ref «民法».«人») :
     Nat :=
@@ -213,7 +212,7 @@ instance (w : «第三十四条の六十三の二十四の事実») (p q : Ref �
 def «第三十四条の六十三の二十四_役員若しくは使用人である者又はこれらであつた者» (w : «第三十四条の六十三の二十四の事実»)
     («会社等» «者» : Ref «民法».«人») : Prop :=
   «第三十四条の六十三の二十四_役員» w «会社等» «者» ∨ w.«法人の職員である» «会社等» «者» = true ∨
-  «民法».«通常の意味の役員であつた» w.«to人の事実» «会社等» «者» ∨
+  (∃ p ∈ [«民法».«法人における地位».«取締役», .«執行役», .«会計参与», .«監査役», .«理事», .«監事», .«業務を執行する社員», .«これらに準ずる者»], (w.«地位を退いた日» «会社等» «者» p).isSome = true) ∨
   («民法».«外国法人» (w.«人としての事実» «会社等») ∧
     (w.«地位を退いた日» «会社等» «者» .«日本における代表者»).isSome = true) ∨
   (w.«職員の職を退いた日» «会社等» «者»).isSome = true
@@ -465,37 +464,18 @@ instance (w : «第三十四条の六十三の二十四の事実») (p c : Ref �
     Decidable («第三十四条の六十三の二十四第一項_意思決定機関を支配している会社等» w p c) := by
   unfold «第三十四条の六十三の二十四第一項_意思決定機関を支配している会社等»; infer_instance
 
-/-- 第一項・第二項: 関係（令第四条の二の `«法人等の間の関係»`）の相手方である他の会社等。 -/
-@[provision "34_63_24/1", term "他の会社等" en "other entity"]
-def «第三十四条の六十三の二十四_他の会社等» (w : «第三十四条の六十三の二十四の事実»)
-    (r : Ref «銀行法施行令».«法人等の間の関係») : Ref «民法».«人» :=
-  w.«相手方の法人等» r
-
-/-- 第一項: 一の関係が、令第十六条の八の二第四項の内閣府令で定める意思決定機関の支配の関係（会社等が単独で支配する者
-であり、相手方の他の会社等について意思決定機関を支配している会社等に当たる。）である。 -/
-@[provision "34_63_24/1", term "令第十六条の八の二第四項に規定する内閣府令で定めるもの"
-    en "those specified by Cabinet Office Order under Article 16-8-2(4) of the Order", defines part «銀行法施行令».«内閣府令で定める意思決定機関の支配»]
-def «第三十四条の六十三の二十四第一項_支配の関係» (w : «第三十四条の六十三の二十四の事実»)
-    (r : Ref «銀行法施行令».«法人等の間の関係») : Prop :=
-  ∃ f ∈ w.«支配等をする法人等» r, w.«支配等をする法人等» r = [f] ∧
-    «第三十四条の六十三の二十四第一項_意思決定機関を支配している会社等» w f («第三十四条の六十三の二十四_他の会社等» w r)
-
-instance (w : «第三十四条の六十三の二十四の事実») (r : Ref «銀行法施行令».«法人等の間の関係») :
-    Decidable («第三十四条の六十三の二十四第一項_支配の関係» w r) := by
-  unfold «第三十四条の六十三の二十四第一項_支配の関係»; infer_instance
-
-/-- 第一項: この状況の人のうち、会社等が他の会社等の意思決定機関を支配している会社等に当たる組はすべて、令の入力（その
-会社等の `«意思決定機関の支配の関係»`）に、その会社等が単独で支配する関係として挙げられている。 -/
+/-- 第一項: 会社等たち（令第十六条の八の二第四項の親会社等及び子会社等又は子会社等）のいずれかが、他の会社等の意思決定
+機関を支配している会社等（令第十六条の八の二第四項に規定する内閣府令で定めるもの）に当たる。 -/
 @[provision "34_63_24/1", term "令第十六条の八の二第四項に規定する内閣府令で定めるものは、次に掲げる会社等（同項に規定する会社等をいう。以下この条及び次条において同じ。）とする。ただし、財務上又は営業上若しくは事業上の関係からみて他の会社等の意思決定機関（同項に規定する意思決定機関をいう。第二号ホにおいて同じ。）を支配していないことが明らかであると認められるときは、この限りでない"
-    en "those specified by Cabinet Office Order under Article 16-8-2(4) of the Order shall be the following entities, unless the entity clearly does not control the other entity's decision-making body"]
-def «第三十四条の六十三の二十四第一項_支配の関係の入力が本条に適合する» (w : «第三十四条の六十三の二十四の事実») : Prop :=
-  ∀ f ∈ w.«この状況の人», ∀ c ∈ w.«この状況の人»,
-    «第三十四条の六十三の二十四第一項_意思決定機関を支配している会社等» w f c →
-      ∃ r ∈ w.«意思決定機関の支配の関係» f, w.«支配等をする法人等» r = [f] ∧ w.«相手方の法人等» r = c
+    en "what is specified by Cabinet Office Order under Article 16-8-2(4) of the Order is the following entities; however, this does not apply where, in light of financial, operational or business relationships, the entity is clearly found not to control the decision-making body of the other entity",
+    defines part «銀行法施行令».«内閣府令で定める意思決定機関の支配»]
+def «第三十四条の六十三の二十四第一項_令第十六条の八の二第四項の内閣府令で定めるもの» (w : «第三十四条の六十三の二十四の事実»)
+    («会社等たち» : List (Ref «民法».«人»)) («他の会社等» : Ref «民法».«人») : Prop :=
+  ∃ f ∈ «会社等たち», «第三十四条の六十三の二十四第一項_意思決定機関を支配している会社等» w f «他の会社等»
 
-instance (w : «第三十四条の六十三の二十四の事実») :
-    Decidable («第三十四条の六十三の二十四第一項_支配の関係の入力が本条に適合する» w) := by
-  unfold «第三十四条の六十三の二十四第一項_支配の関係の入力が本条に適合する»; infer_instance
+instance (w : «第三十四条の六十三の二十四の事実») (ps : List (Ref «民法».«人»)) (c : Ref «民法».«人») :
+    Decidable («第三十四条の六十三の二十四第一項_令第十六条の八の二第四項の内閣府令で定めるもの» w ps c) := by
+  unfold «第三十四条の六十三の二十四第一項_令第十六条の八の二第四項の内閣府令で定めるもの»; infer_instance
 
 /-! ## 第二項（重要な影響を与えることができる他の会社等） -/
 
@@ -663,8 +643,9 @@ instance (w : «第三十四条の六十三の二十四の事実») (p c : Ref �
 
 /-- 第二項: 子会社等以外の他の会社等が、会社等（その子会社等を含む。）について第二項各号のいずれかに該当し（ただし書の
 場合を除く。）、令第十六条の八の二第五項に規定する内閣府令で定めるものに当たる。 -/
-@[provision "34_63_24/2", term "次に掲げる会社等とする。ただし、財務上又は営業上若しくは事業上の関係からみて会社等（当該会社等の子会社等（同条第四項に規定する子会社等をいう。以下この条において同じ。）を含む。）が子会社等以外の他の会社等の財務及び営業又は事業の方針の決定に対して重要な影響を与えることができないことが明らかであると認められるときは、この限りでない"
-    en "shall be the following entities, unless the entity clearly cannot exert significant influence over the non-subsidiary entity's policy decisions"]
+@[provision "34_63_24/2", term "令第十六条の八の二第五項に規定する内閣府令で定めるものは、次に掲げる会社等とする。ただし、財務上又は営業上若しくは事業上の関係からみて会社等（当該会社等の子会社等（同条第四項に規定する子会社等をいう。以下この条において同じ。）を含む。）が子会社等以外の他の会社等の財務及び営業又は事業の方針の決定に対して重要な影響を与えることができないことが明らかであると認められるときは、この限りでない"
+    en "what is specified by Cabinet Office Order under Article 16-8-2(5) of the Order is the following entities; however, this does not apply where the entity (including its subsidiaries, etc.) is clearly found unable to exert significant influence over the non-subsidiary entity's policy decisions",
+    defines part «銀行法施行令».«内閣府令で定める重要な影響»]
 def «第三十四条の六十三の二十四第二項_重要な影響を与えることができる他の会社等» (w : «第三十四条の六十三の二十四の事実»)
     («会社等» «他の会社等» : Ref «民法».«人») : Prop :=
   «他の会社等» ≠ «会社等» ∧
@@ -680,33 +661,5 @@ def «第三十四条の六十三の二十四第二項_重要な影響を与え�
 instance (w : «第三十四条の六十三の二十四の事実») (p c : Ref «民法».«人») :
     Decidable («第三十四条の六十三の二十四第二項_重要な影響を与えることができる他の会社等» w p c) := by
   unfold «第三十四条の六十三の二十四第二項_重要な影響を与えることができる他の会社等»; infer_instance
-
-/-- 第二項: 一の関係が、令第十六条の八の二第五項の内閣府令で定める重要な影響の関係（会社等が単独で影響を与える者であり、
-相手方の他の会社等が重要な影響を与えることができる他の会社等に当たる。）である。 -/
-@[provision "34_63_24/2", term "令第十六条の八の二第五項に規定する内閣府令で定めるもの"
-    en "those specified by Cabinet Office Order under Article 16-8-2(5) of the Order", defines part «銀行法施行令».«内閣府令で定める重要な影響»]
-def «第三十四条の六十三の二十四第二項_重要な影響の関係» (w : «第三十四条の六十三の二十四の事実»)
-    (r : Ref «銀行法施行令».«法人等の間の関係») : Prop :=
-  ∃ f ∈ w.«支配等をする法人等» r, w.«支配等をする法人等» r = [f] ∧
-    «第三十四条の六十三の二十四第二項_重要な影響を与えることができる他の会社等» w f
-      («第三十四条の六十三の二十四_他の会社等» w r)
-
-instance (w : «第三十四条の六十三の二十四の事実») (r : Ref «銀行法施行令».«法人等の間の関係») :
-    Decidable («第三十四条の六十三の二十四第二項_重要な影響の関係» w r) := by
-  unfold «第三十四条の六十三の二十四第二項_重要な影響の関係»; infer_instance
-
-/-- 第二項: この状況の人のうち、他の会社等が会社等について重要な影響を与えることができる他の会社等に当たる組はすべて、
-令の入力（その会社等の `«重要な影響の関係»`）に、その会社等が単独で影響を与える関係として挙げられている。 -/
-@[provision "34_63_24/2", term "令第十六条の八の二第五項に規定する内閣府令で定めるものは、次に掲げる会社等とする。ただし、財務上又は営業上若しくは事業上の関係からみて会社等（当該会社等の子会社等（同条第四項に規定する子会社等をいう。以下この条において同じ。）を含む。）が子会社等以外の他の会社等の財務及び営業又は事業の方針の決定に対して重要な影響を与えることができないことが明らかであると認められるときは、この限りでない"
-    en "those specified by Cabinet Office Order under Article 16-8-2(5) of the Order shall be the following entities, unless the entity clearly cannot exert significant influence"]
-def «第三十四条の六十三の二十四第二項_重要な影響の関係の入力が本条に適合する» (w : «第三十四条の六十三の二十四の事実») :
-    Prop :=
-  ∀ f ∈ w.«この状況の人», ∀ c ∈ w.«この状況の人»,
-    «第三十四条の六十三の二十四第二項_重要な影響を与えることができる他の会社等» w f c →
-      ∃ r ∈ w.«重要な影響の関係» f, w.«支配等をする法人等» r = [f] ∧ w.«相手方の法人等» r = c
-
-instance (w : «第三十四条の六十三の二十四の事実») :
-    Decidable («第三十四条の六十三の二十四第二項_重要な影響の関係の入力が本条に適合する» w) := by
-  unfold «第三十四条の六十三の二十四第二項_重要な影響の関係の入力が本条に適合する»; infer_instance
 
 end «銀行法施行規則»

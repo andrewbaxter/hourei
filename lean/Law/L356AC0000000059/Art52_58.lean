@@ -57,7 +57,7 @@ structure «第五十二条の五十八の事実» extends «銀行代理業の�
   «内閣府令で定めるところにより銀行代理業の健全かつ適切な運営を確保するための措置を講じている» :
     («措置を講ずる者» : Ref «民法».«人») → («銀行代理業者» : Ref «民法».«人») → Bool
 attribute [provision "52_58/2", term "銀行代理業を再委託" en "re-entrusting of bank agency services (those to which the person is a party)"] «銀行法».«第五十二条の五十八の事実».«当事者である銀行代理業の再委託»
-attribute [provision "52_58/2", term "銀行代理業再委託者" en "bank agency re-entrustor"] «銀行法».«第五十二条の五十八の事実».«銀行代理業を再委託した銀行代理業者»
+attribute [provision "52_58/2", term "銀行代理業再委託者" context "銀行代理業再委託者の再委託を受けて" en "bank agency re-entrustor"] «銀行法».«第五十二条の五十八の事実».«銀行代理業を再委託した銀行代理業者»
 attribute [provision "52_58/2", term "銀行代理業再受託者" en "bank agency re-entrustee"] «銀行法».«第五十二条の五十八の事実».«銀行代理業の再委託を受けた銀行代理業者»
 attribute [provision "52_58/1", term "銀行代理業に係る業務の指導その他の健全かつ適切な運営を確保するための措置" en "measures to ensure sound and appropriate operation, including guidance on bank agency services"] «銀行法».«第五十二条の五十八の事実».«内閣府令で定めるところにより銀行代理業の健全かつ適切な運営を確保するための措置を講じている»
 

@@ -1,4 +1,5 @@
 import Horei
+import Law.L129AC0000000089.Art141
 import Law.L129AC0000000089.Persons
 import Law.L323AC0000000120.Organs
 import Law.L356AC0000000059.Art2
@@ -48,17 +49,6 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 
 /-! ## 事実 -/
 
-/-- 第三項・第四項: 公告した内容の範囲。 -/
-@[provision "52_28/4", term "要旨を公告" en "what is publicly notified (the statements or their summary)"]
-inductive «第五十二条の二十八_公告した内容» where
-  /-- 書類の全部を公告した。 -/
-  | «書類の全部»
-  /-- 書類の要旨のみを公告した。 -/
-  | «書類の要旨»
-  deriving Repr, DecidableEq
-attribute [provision "52_28/3", term "これらの書類の公告" en "public notice of these statements themselves"] «銀行法».«第五十二条の二十八_公告した内容».«書類の全部»
-attribute [provision "52_28/4", term "要旨" en "summary"] «銀行法».«第五十二条の二十八_公告した内容».«書類の要旨»
-
 /-- 第一項: 書類の種類。 -/
 @[provision "52_28/2", term "中間連結貸借対照表等及び連結貸借対照表等" en "interim consolidated balance sheet, etc. and consolidated balance sheet, etc. (kind of statements)"]
 inductive «第五十二条の二十八_書類の種類» where
@@ -87,15 +77,16 @@ structure «第五十二条の二十八の事実» extends «第五十七条の�
   «第五十二条の二十八_書類の別» : Ref «第五十二条の二十八の書類» → «第五十二条の二十八_書類の種類»
   /-- 第一項: その書類に係る事業年度（その初日（四月一日）の属する年）。 -/
   «第五十二条の二十八_書類に係る事業年度» : Ref «第五十二条の二十八の書類» → Nat
-  /-- 第一項・第二項: 当該書類を作成したか、作成したときは電磁的記録をもつて作成したか（作成していなければ none、
-  電磁的記録をもつて作成したときは some true）。 -/
-  «第五十二条の二十八_書類を作成した方法» : Ref «第五十二条の二十八の書類» → Option Bool
+  /-- 第一項: 当該書類を作成したか。 -/
+  «第五十二条の二十八_書類の作成をした» : Ref «第五十二条の二十八の書類» → Bool
+  /-- 第二項: 当該書類を電磁的記録をもつて作成したか。 -/
+  «第五十二条の二十八_電磁的記録をもつて作成した» : Ref «第五十二条の二十八の書類» → Bool
   /-- 第一項: 当該書類を内閣府令で定めるところにより作成したか。 -/
   «第五十二条の二十八_書類を内閣府令で定めるところにより作成した» : Ref «第五十二条の二十八の書類» → Bool
   /-- 第三項・第四項: 当該書類（又はその要旨）を公告した日（公告していなければ none）。 -/
   «第五十二条の二十八_書類を公告した日» : Ref «第五十二条の二十八の書類» → Option Date
-  /-- 第三項・第四項: 公告した内容（書類の全部か要旨か）。 -/
-  «第五十二条の二十八_書類の公告した内容» : Ref «第五十二条の二十八の書類» → «第五十二条の二十八_公告した内容»
+  /-- 第四項: 当該書類の要旨（全部でなく）を公告したか。 -/
+  «第五十二条の二十八_要旨を公告した» : Ref «第五十二条の二十八の書類» → Bool
   /-- 第三項・第四項: 公告を内閣府令で定めるところにより行つたか。 -/
   «第五十二条の二十八_書類を内閣府令で定めるところにより公告した» : Ref «第五十二条の二十八の書類» → Bool
   /-- 第三項ただし書: やむを得ない理由により当該三月以内に公告をすることができないか（判断を要する。）。 -/
@@ -113,11 +104,12 @@ structure «第五十二条の二十八の事実» extends «第五十七条の�
 attribute [provision "52_28/6", term "金融商品取引法第二十四条第一項（有価証券報告書の提出）の規定により有価証券報告書を内閣総理大臣に提出しなければならない" en "required to submit an annual securities report to the Prime Minister under Article 24(1) of the Financial Instruments and Exchange Act" status "external"] «銀行法».«第五十二条の二十八の事実».«同項の規定により有価証券報告書を内閣総理大臣に提出しなければならない»
 attribute [provision "52_28/1", term "銀行持株会社は" en "a bank holding company (that prepares the statements)"] «銀行法».«第五十二条の二十八の事実».«第五十二条の二十八_書類を作成すべき者»
 attribute [provision "52_28/2", term "中間連結貸借対照表等及び連結貸借対照表等" en "interim consolidated balance sheet, etc. or consolidated balance sheet, etc. (which one)"] «銀行法».«第五十二条の二十八の事実».«第五十二条の二十八_書類の別»
-attribute [provision "52_28/1", term "当該事業年度" en "the business year to which the statements relate"] «銀行法».«第五十二条の二十八の事実».«第五十二条の二十八_書類に係る事業年度»
-attribute [provision "52_28/2", term "電磁的記録をもつて作成" en "prepared (and whether in the form of an electronic or magnetic record)"] «銀行法».«第五十二条の二十八の事実».«第五十二条の二十八_書類を作成した方法»
+attribute [provision "52_28/1", term "当該事業年度" context "記載した当該事業年度" en "the business year to which the statements relate"] «銀行法».«第五十二条の二十八の事実».«第五十二条の二十八_書類に係る事業年度»
+attribute [provision "52_28/1", term "作成し" en "prepared"] «銀行法».«第五十二条の二十八の事実».«第五十二条の二十八_書類の作成をした»
+attribute [provision "52_28/2", term "電磁的記録をもつて作成" en "prepared in the form of an electronic or magnetic record"] «銀行法».«第五十二条の二十八の事実».«第五十二条の二十八_電磁的記録をもつて作成した»
 attribute [provision "52_28/1", term "内閣府令で定めるところにより" en "as provided by Cabinet Office Order (preparation)" status "delegated"] «銀行法».«第五十二条の二十八の事実».«第五十二条の二十八_書類を内閣府令で定めるところにより作成した»
 attribute [provision "52_28/3", term "公告し" en "(the date of) giving public notice"] «銀行法».«第五十二条の二十八の事実».«第五十二条の二十八_書類を公告した日»
-attribute [provision "52_28/4", term "要旨を公告" en "what is publicly notified (the statements or their summary)"] «銀行法».«第五十二条の二十八の事実».«第五十二条の二十八_書類の公告した内容»
+attribute [provision "52_28/4", term "要旨を公告" en "gave public notice of the summary (rather than the statements themselves)"] «銀行法».«第五十二条の二十八の事実».«第五十二条の二十八_要旨を公告した»
 attribute [provision "52_28/3", term "内閣府令で定めるところにより" en "as provided by Cabinet Office Order (public notice)" status "delegated"] «銀行法».«第五十二条の二十八の事実».«第五十二条の二十八_書類を内閣府令で定めるところにより公告した»
 attribute [provision "52_28/3", term "やむを得ない理由により当該三月以内にこれらの書類の公告をすることができない" en "cannot give public notice within the three months for an unavoidable reason" status "open"] «銀行法».«第五十二条の二十八の事実».«第五十二条の二十八_やむを得ない理由により三月以内に公告をすることができない»
 attribute [provision "52_28/3", term "内閣総理大臣の承認を受けて、当該公告を延期" en "(the date to which) the public notice is postponed with the approval of the Prime Minister"] «銀行法».«第五十二条の二十八の事実».«第五十二条の二十八_内閣総理大臣の承認を受けた延期後の公告の期日»
@@ -143,7 +135,7 @@ instance (w : «第五十二条の二十八の事実») (p : Ref «民法».«�
   unfold «金融商品取引法第二十四条第一項_有価証券報告書を提出しなければならない»; infer_instance
 
 /-- その者が銀行持株会社である。 -/
-@[provision "52_28/1", term "銀行持株会社" en "bank holding company"]
+@[provision "52_28/1", term "銀行持株会社" context "銀行持株会社は、事業年度ごとに" en "bank holding company"]
 def «第五十二条の二十八_銀行持株会社である» (w : «第五十二条の二十八の事実») (p : Ref «民法».«人») : Prop :=
   «銀行持株会社» w.«to持株会社の事実» p
 
@@ -228,13 +220,13 @@ def «第五十二条の二十八第一項_連結貸借対照表等の作成義�
     some { obligor := .person «銀行持株会社», owedTo := .none, deadline := .continuing }
   else none
 
-/-- 第二項: 中間連結貸借対照表等及び連結貸借対照表等は、電磁的記録をもつて作成することができる。その書類を作成した
-方法が電磁的記録である（`some true`）。 -/
+/-- 第二項: 中間連結貸借対照表等及び連結貸借対照表等は、電磁的記録をもつて作成することができる。その書類を電磁的記録を
+もつて作成した。 -/
 @[provision "52_28/2", term "中間連結貸借対照表等及び連結貸借対照表等は、電磁的記録をもつて作成することができる"
     en "the interim consolidated balance sheet, etc. and consolidated balance sheet, etc. may be prepared in the form of an electronic or magnetic record (prepared so)"]
 def «第五十二条の二十八第二項_電磁的記録をもつて作成した» (w : «第五十二条の二十八の事実»)
     («書類» : Ref «第五十二条の二十八の書類») : Prop :=
-  w.«第五十二条の二十八_書類を作成した方法» «書類» = some true
+  w.«第五十二条の二十八_電磁的記録をもつて作成した» «書類» = true
 
 instance (w : «第五十二条の二十八の事実») (d : Ref «第五十二条の二十八の書類») :
     Decidable («第五十二条の二十八第二項_電磁的記録をもつて作成した» w d) := by
@@ -254,13 +246,12 @@ instance (w : «第五十二条の二十八の事実») (d : Ref «第五十二�
 @[provision "52_28/1", term "作成し" en "prepared (as provided by Cabinet Office Order)"]
 def «第五十二条の二十八_書類を作成した» (w : «第五十二条の二十八の事実») («書類» : Ref «第五十二条の二十八の書類») :
     Prop :=
-  match w.«第五十二条の二十八_書類を作成した方法» «書類» with
-  | some _ => «第五十二条の二十八第一項_内閣府令で定めるところにより作成した» w «書類»
-  | none => False
+  w.«第五十二条の二十八_書類の作成をした» «書類» = true ∧
+    «第五十二条の二十八第一項_内閣府令で定めるところにより作成した» w «書類»
 
 instance (w : «第五十二条の二十八の事実») (d : Ref «第五十二条の二十八の書類») :
     Decidable («第五十二条の二十八_書類を作成した» w d) := by
-  unfold «第五十二条の二十八_書類を作成した»; split <;> infer_instance
+  unfold «第五十二条の二十八_書類を作成した»; infer_instance
 
 /-- 第一項: 書類の作成義務（中間連結貸借対照表等又は連結貸借対照表等）が履行された。 -/
 @[provision "52_28/1", term "銀行持株会社は、事業年度ごとに、内閣府令で定めるところにより、当該銀行持株会社及びその子会社等につき連結して記載した当該事業年度の中間事業年度に係る貸借対照表及び損益計算書（以下この条において「中間連結貸借対照表等」という。）並びに当該事業年度に係る貸借対照表及び損益計算書（以下この条において「連結貸借対照表等」という。）を作成しなければならない"
@@ -279,9 +270,10 @@ instance (w : «第五十二条の二十八の事実») (p : Ref «民法».«�
 /-! ## 第三項 公告 -/
 
 /-- 第三項: 期間の末日（中間事業年度又は事業年度の末日）の経過後三月以内（末日の翌日から三月の期間）。 -/
-@[provision "52_28/3", term "経過後三月以内" en "within three months after the end"]
+@[provision "52_28/3", term "経過後三月以内" context "中間事業年度経過後三月以内" en "within three months after the end"]
 def «第五十二条の二十八第三項_経過後三月以内» («末日» : Date) : Deadline :=
-  .between («末日».addDays 1) (Period.lastDay «末日» (.months 3))
+  .between («末日».addDays 1)
+    («民法».«期間の末日» { «期間» := .months 3, «期間の初日» := «末日», «午前零時から始まる» := false })
 
 /-- 第三項ただし書: やむを得ない理由により当該三月以内に公告をすることができない（判断を要する。）。 -/
 @[provision "52_28/3", term "やむを得ない理由により当該三月以内にこれらの書類の公告をすることができない"
@@ -293,6 +285,11 @@ def «第五十二条の二十八第三項_やむを得ない理由により公�
 instance (w : «第五十二条の二十八の事実») (d : Ref «第五十二条の二十八の書類») :
     Decidable («第五十二条の二十八第三項_やむを得ない理由により公告をすることができない» w d) := by
   unfold «第五十二条の二十八第三項_やむを得ない理由により公告をすることができない»; infer_instance
+
+/-- 第三項ただし書: 公告の延期の承認の権限（内閣総理大臣の権限。第五十九条により委任される。令第十七条の三
+第一項第一号の長官権限。）。 -/
+@[provision "52_28/3", term "内閣総理大臣の承認" en "(authority to give) the approval of the Prime Minister (postponement of public notice)"]
+def «第五十二条の二十八第三項の承認の権限» : Ref «権限» := named% "銀行法第五十二条の二十八第三項の承認"
 
 /-- 第三項ただし書: やむを得ない理由により三月以内に公告をすることができない場合には、内閣総理大臣の承認を
 受けて、当該公告を延期することができる。延期した公告の期日（延期しないときは none）。 -/
@@ -372,7 +369,7 @@ instance (w : «第五十二条の二十八の事実») (d : Ref «第五十二�
     en "has given public notice of the statements within the period"]
 def «第五十二条の二十八第三項_書類を期限内に公告した» (dl : Deadline) (w : «第五十二条の二十八の事実»)
     («書類» : Ref «第五十二条の二十八の書類») : Prop :=
-  w.«第五十二条の二十八_書類の公告した内容» «書類» = .«書類の全部» ∧
+  w.«第五十二条の二十八_要旨を公告した» «書類» = false ∧
     «第五十二条の二十八第三項_内閣府令で定めるところにより公告した» w «書類» ∧
     ∃ f ∈ (w.«第五十二条の二十八_書類を公告した日» «書類»).toList, dl.metBy f false = true
 

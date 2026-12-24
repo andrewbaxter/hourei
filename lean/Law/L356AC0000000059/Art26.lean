@@ -33,7 +33,6 @@ import Law.L356AC0000000059.Art52_84
 -/
 
 
--- lint: allow party 26/1 本項の「当該銀行」は業務若しくは財産の状況を照らされる同項冒頭の銀行を指し返すだけで、«第三十七条_事項に係る銀行»（第三十七条の認可事項の決議・合併の当事者である銀行）とは無関係。
 
 open Horei
 
@@ -87,7 +86,7 @@ attribute [provision "26/1", term "当該銀行の財産の供託" en "deposit o
 attribute [provision "26/1", term "その他監督上必要な措置" en "other measures necessary for supervision"] «銀行法».«第二十六条第一項の命令».«その他監督上必要な措置の命令»
 
 /-- 第二項: 命令の根拠とした自己資本の充実の状況。 -/
-@[provision "26/2", term "銀行又は銀行及びその子会社等の自己資本の充実の状況"
+@[provision "26/2", term "銀行又は銀行及びその子会社等の自己資本の充実の状況" context "銀行又は銀行及びその子会社等の自己資本の充実の状況によつて"
     en "capital adequacy status of the bank, or of the bank and its subsidiaries, etc."]
 inductive «第二十六条第二項の自己資本の充実の状況» where
   /-- 銀行の自己資本の充実の状況。 -/
@@ -95,8 +94,8 @@ inductive «第二十六条第二項の自己資本の充実の状況» where
   /-- 銀行及びその子会社等の自己資本の充実の状況。 -/
   | «銀行及びその子会社等の自己資本の充実の状況»
   deriving Repr, DecidableEq
-attribute [provision "26/2", term "銀行" "の自己資本の充実の状況" en "capital adequacy status of the bank"] «銀行法».«第二十六条第二項の自己資本の充実の状況».«銀行の自己資本の充実の状況»
-attribute [provision "26/2", term "銀行及びその子会社等の自己資本の充実の状況" en "capital adequacy status of the bank and its subsidiaries, etc."] «銀行法».«第二十六条第二項の自己資本の充実の状況».«銀行及びその子会社等の自己資本の充実の状況»
+attribute [provision "26/2", term "銀行" context "であつて、銀行又は" en "the bank (alone, whose capital adequacy status is concerned)"] «銀行法».«第二十六条第二項の自己資本の充実の状況».«銀行の自己資本の充実の状況»
+attribute [provision "26/2", term "銀行及びその子会社等" context "銀行又は銀行及びその子会社等の自己資本の充実の状況によつて" en "the bank and its subsidiaries, etc. (whose capital adequacy status is concerned)"] «銀行法».«第二十六条第二項の自己資本の充実の状況».«銀行及びその子会社等の自己資本の充実の状況»
 
 /-- 第一項: 内閣総理大臣が銀行に対してし、又はしようとする一の命令（改善計画の提出の求めを含む。）。 -/
 @[provision "26/2", term "前項の規定による命令（改善計画の提出を求めることを含む。）"

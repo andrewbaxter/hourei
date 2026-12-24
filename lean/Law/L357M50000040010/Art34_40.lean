@@ -63,7 +63,7 @@ attribute [provision "34_40/3/3", term "その営む銀行代理業が一の銀�
 attribute [provision "34_40/3/3", term "当該銀行代理業再委託者が、当該銀行代理業を営む者が公衆の閲覧に供すべき事項を当該銀行代理業再委託者のウェブサイトに掲載する方法により公衆の閲覧に供する" en "the re-entrusting bank agent makes the matters available for public inspection by posting them on its own website"] «銀行法施行規則».«第三十四条の四十の事実».«第三十四条の四十_再委託者がそのウェブサイトに掲載する方法により閲覧に供している»
 
 /-- その者が銀行代理業者である（法第二条第十五項）。 -/
-@[provision "34_40/2", term "銀行代理業者" en "bank agent"]
+@[provision "34_40/2", term "銀行代理業者" context "銀行代理業者は、法第五十二条の四十第二項" en "bank agent"]
 def «第三十四条の四十_銀行代理業者である» (w : «第三十四条の四十の事実») (p : Ref «民法».«人») : Prop :=
   «第五十二条の四十_銀行代理業者である» w.«to第五十二条の四十の事実» p
 

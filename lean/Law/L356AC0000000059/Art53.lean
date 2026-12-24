@@ -1,6 +1,7 @@
 import Horei
 import Law.L323AC0000000120.Organs
 import Law.L356AC0000000059.Art2
+import Law.L356AC0000000059.Art15
 import Law.L356AC0000000059.Art16_2
 import Law.L356AC0000000059.Art30
 import Law.L356AC0000000059.Art52_17
@@ -61,6 +62,7 @@ import Law.L356AC0000000059.Art59
   なつた、銀行を子会社とする持株会社でなくなつた）を同じ事由の前後の状況で判断する。
 -/
 
+
 open Horei
 
 namespace «銀行法»
@@ -70,7 +72,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 共通 -/
 
 /-- 第五十三条: 届出の対象となる一の事由（ある者に生じた事由）。 -/
-@[provision "53/1", term "次の各号のいずれかに該当する" en "falling under any of the following items (one occurrence)", entity]
+@[provision "53/1", term "次の各号のいずれかに該当するとき" en "an occasion of falling under any of the following items (one occurrence)", entity]
 structure «第五十三条の届出事由» where
   deriving Repr, DecidableEq
 
@@ -141,7 +143,7 @@ attribute [provision "53/2/2", term "銀行の総株主の議決権の百分の�
 attribute [provision "53/2/3", term "銀行の主要株主基準値以上の数の議決権の保有者でなくなつた" en "has ceased to be a holder of voting rights at or above the major shareholder threshold of a bank"] «銀行法».«第五十三条第二項の事由の種類».«主要株主基準値以上の数の議決権の保有者でなくなつた»
 attribute [provision "53/2/4", term "銀行の総株主の議決権の百分の五十を超える議決権の保有者でなくなつた" en "has ceased to be a holder of voting rights exceeding 50/100 of all shareholders' voting rights of a bank"] «銀行法».«第五十三条第二項の事由の種類».«百分の五十を超える議決権の保有者でなくなつた»
 attribute [provision "53/2/5", term "解散した" en "has dissolved"] «銀行法».«第五十三条第二項の事由の種類».«解散»
-attribute [provision "53/2/5", term "設立" en "incorporation (judgment invalidating it has become final)"] «銀行法».«第五十三条第二項の事由の種類».«設立を無効とする判決の確定»
+attribute [provision "53/2/5", term "設立" context "（設立、株式移転" en "incorporation (judgment invalidating it has become final)"] «銀行法».«第五十三条第二項の事由の種類».«設立を無効とする判決の確定»
 attribute [provision "53/2/5", term "株式移転" en "share transfer (judgment invalidating it has become final)"] «銀行法».«第五十三条第二項の事由の種類».«株式移転を無効とする判決の確定»
 attribute [provision "53/2/5", term "合併（当該合併により銀行の主要株主基準値以上の数の議決権の保有者となる会社その他の法人を設立する場合に限る。）" en "merger (limited to one incorporating a company or other juridical person that becomes a holder of voting rights at or above the major shareholder threshold of a bank; judgment invalidating it has become final)"] «銀行法».«第五十三条第二項の事由の種類».«合併を無効とする判決の確定»
 attribute [provision "53/2/5", term "新設分割" en "incorporation-type company split (judgment invalidating it has become final)"] «銀行法».«第五十三条第二項の事由の種類».«新設分割を無効とする判決の確定»
@@ -191,7 +193,7 @@ attribute [provision "53/3/3", term "子会社としようとする" en "intends
 attribute [provision "53/3/4", term "その子会社が子会社でなくなつた" en "its subsidiary has ceased to be a subsidiary"] «銀行法».«第五十三条第三項の事由の種類».«子会社が子会社でなくなつた»
 attribute [provision "53/3/4", term "子会社対象銀行等に該当する子会社が当該子会社対象銀行等に該当しない子会社になつたとき、若しくは特例子会社対象会社に該当する持株特定子会社が当該特例子会社対象会社に該当しない持株特定子会社になつた" en "a subsidiary that is a bank etc. eligible as a subsidiary has become one that is not, or a specified holding-company subsidiary that is a special subsidiary-eligible company has become one that is not"] «銀行法».«第五十三条第三項の事由の種類».«子会社の区分の変更»
 attribute [provision "53/3/5", term "解散した" en "has dissolved"] «銀行法».«第五十三条第三項の事由の種類».«解散»
-attribute [provision "53/3/5", term "設立" en "incorporation (judgment invalidating it has become final)"] «銀行法».«第五十三条第三項の事由の種類».«設立を無効とする判決の確定»
+attribute [provision "53/3/5", term "設立" context "（設立、株式移転" en "incorporation (judgment invalidating it has become final)"] «銀行法».«第五十三条第三項の事由の種類».«設立を無効とする判決の確定»
 attribute [provision "53/3/5", term "株式移転" en "share transfer (judgment invalidating it has become final)"] «銀行法».«第五十三条第三項の事由の種類».«株式移転を無効とする判決の確定»
 attribute [provision "53/3/5", term "合併（当該合併により銀行を子会社とする持株会社を設立するものに限る。）" en "merger (limited to one incorporating a holding company having a bank as its subsidiary; judgment invalidating it has become final)"] «銀行法».«第五十三条第三項の事由の種類».«合併を無効とする判決の確定»
 attribute [provision "53/3/5", term "新設分割" en "incorporation-type company split (judgment invalidating it has become final)"] «銀行法».«第五十三条第三項の事由の種類».«新設分割を無効とする判決の確定»
@@ -239,8 +241,8 @@ attribute [provision "53/6", term "電子決済等代行業を開始した" en "
 attribute [provision "53/6", term "銀行との間で第五十二条の六十一の十第一項の契約を締結した" en "has concluded the contract under Article 52-61-10(1) with a bank"] «銀行法».«第五十三条第六項の事由の種類».«銀行との契約の締結»
 attribute [provision "53/6", term "その他内閣府令で定める場合" en "other cases specified by Cabinet Office Order"] «銀行法».«第五十三条第六項の事由の種類».«その他»
 
-/-- 第五十三条: その旨（いずれの項の届出をする者に生じた、いずれの号等の事由か）。 -/
-@[provision "53/1", term "その旨" en "to that effect (which event)"]
+/-- 第五十三条: 次の各号のいずれか（いずれの項の届出をする者に生じた、いずれの号等の事由か）。 -/
+@[provision "53/1", term "次の各号のいずれか" en "which one of the following items (of which paragraph)"]
 inductive «第五十三条の事由の種類» where
   /-- 第一項（銀行）の事由。 -/
   | «第一項» («第五十三条_第一項の種類» : «第五十三条第一項の事由の種類»)
@@ -255,9 +257,9 @@ inductive «第五十三条の事由の種類» where
   /-- 第六項（電子決済等代行業者）の事由。 -/
   | «第六項» («第五十三条_第六項の種類» : «第五十三条第六項の事由の種類»)
   deriving Repr, DecidableEq
-attribute [provision "53/1", term "銀行" en "(an event of) a bank"] «銀行法».«第五十三条の事由の種類».«第一項»
-attribute [provision "53/2", term "銀行主要株主" en "(an event of) a bank major shareholder"] «銀行法».«第五十三条の事由の種類».«第二項»
-attribute [provision "53/3", term "銀行持株会社" en "(an event of) a bank holding company"] «銀行法».«第五十三条の事由の種類».«第三項»
+attribute [provision "53/1", term "銀行" context "銀行は、" en "(an event of) a bank"] «銀行法».«第五十三条の事由の種類».«第一項»
+attribute [provision "53/2", term "銀行主要株主" context "銀行主要株主（" en "(an event of) a bank major shareholder"] «銀行法».«第五十三条の事由の種類».«第二項»
+attribute [provision "53/3", term "銀行持株会社" context "銀行持株会社（" en "(an event of) a bank holding company"] «銀行法».«第五十三条の事由の種類».«第三項»
 attribute [provision "53/4", term "銀行代理業者" en "(an event of) a bank agent"] «銀行法».«第五十三条の事由の種類».«第四項»
 attribute [provision "53/5", term "電子決済等取扱業者" en "(an event of) an electronic payment handling service provider"] «銀行法».«第五十三条の事由の種類».«第五項»
 attribute [provision "53/6", term "電子決済等代行業者" en "(an event of) an electronic payment intermediary service provider"] «銀行法».«第五十三条の事由の種類».«第六項»
@@ -277,46 +279,43 @@ structure «第五十三条の届出事由の事実» extends «民法».«人�
   «第五十三条_内閣府令で定めるところにより届け出た» : Ref «第五十三条の届出事由» → Bool
   /-- 第一項第二号・第三号、第三項第三号・第四号: 事由に係る会社（子会社としようとする会社、子会社でなくなつた
   会社、区分が変わつた子会社）。これらの事由に限つて問う。 -/
-  «第五十三条_事由に係る会社» : Ref «第五十三条の届出事由» → Ref «民法».«人» := fun _ => ⟨0⟩
+  «第五十三条_事由に係る会社» : Ref «第五十三条の届出事由» → Ref «民法».«人»
   /-- 第一項第三号・第三項第四号: 子会社でなくなつた原因となつた会社分割又は事業の譲渡（すべてを挙げる。その他の
   原因によるときは空）。子会社でなくなつた事由に限つて問う。 -/
-  «第五十三条_原因となつた会社分割等» : Ref «第五十三条の届出事由» → List (Ref «銀行法施行令».«会社分割等») :=
-    fun _ => []
+  «第五十三条_原因となつた会社分割等» : Ref «第五十三条の届出事由» → List (Ref «銀行法施行令».«会社分割等»)
   /-- 第五項: 委託銀行との間で締結した契約。契約の締結の事由に限つて問う。 -/
-  «第五十三条_締結した電子決済等取扱業に係る契約» : Ref «第五十三条の届出事由» → Ref «電子決済等取扱業に係る契約» :=
-    fun _ => ⟨0⟩
+  «第五十三条_締結した電子決済等取扱業に係る契約» : Ref «第五十三条の届出事由» → Ref «電子決済等取扱業に係る契約»
   /-- 第六項: 銀行との間で締結した契約。契約の締結の事由に限つて問う。 -/
-  «第五十三条_締結した電子決済等代行業に係る契約» : Ref «第五十三条の届出事由» → Ref «電子決済等代行業に係る契約» :=
-    fun _ => ⟨0⟩
+  «第五十三条_締結した電子決済等代行業に係る契約» : Ref «第五十三条の届出事由» → Ref «電子決済等代行業に係る契約»
   /-- 第一項第三号後段: その事由（子会社対象銀行等に該当しない子会社になつた）が第五号の場合（この法律の規定による
   認可を受けた事項の実行によるもの）であるか。 -/
-  «第五十三条_第一項第五号の場合である» : Ref «第五十三条の届出事由» → Bool := fun _ => false
+  «第五十三条_第一項第五号の場合である» : Ref «第五十三条の届出事由» → Bool
   /-- 第三項第四号後段: その事由（子会社の区分の変更）が第七号の場合（この法律の規定による認可を受けた事項の
   実行によるもの）であるか。 -/
-  «第五十三条_第三項第七号の場合である» : Ref «第五十三条の届出事由» → Bool := fun _ => false
+  «第五十三条_第三項第七号の場合である» : Ref «第五十三条の届出事由» → Bool
   /-- 第二項第五号: 無効とする判決が確定した合併が、当該合併により銀行の主要株主基準値以上の数の議決権の保有者と
   なる会社その他の法人（届出をする者）を設立するものであつたか。 -/
   «第五十三条_当該合併により主要株主基準値以上の議決権の保有者となる法人を設立した» :
-    Ref «第五十三条の届出事由» → Bool := fun _ => false
+    Ref «第五十三条の届出事由» → Bool
   /-- 第三項第五号: 無効とする判決が確定した合併が、当該合併により銀行を子会社とする持株会社（届出をする者）を
   設立するものであつたか。 -/
-  «第五十三条_当該合併により銀行を子会社とする持株会社を設立した» : Ref «第五十三条の届出事由» → Bool := fun _ => false
+  «第五十三条_当該合併により銀行を子会社とする持株会社を設立した» : Ref «第五十三条の届出事由» → Bool
   /-- 第三項第七号: 実行した事項に係る認可が第一号に規定する認可（第五十二条の十七第一項の認可）であるか。 -/
-  «第五十三条_実行した事項が第一号に規定する認可に係る» : Ref «第五十三条の届出事由» → Bool := fun _ => false
+  «第五十三条_実行した事項が第一号に規定する認可に係る» : Ref «第五十三条の届出事由» → Bool
   /-- 第一項第八号: その事由が内閣府令（金融破綻処理制度及び金融危機管理に係るものについては、内閣府令・財務省令）で
   定める場合に該当するか（委任事項）。 -/
-  «第五十三条_第一項第八号の内閣府令で定める場合に該当する» : Ref «第五十三条の届出事由» → Bool := fun _ => false
+  «第五十三条_第一項第八号の内閣府令で定める場合に該当する» : Ref «第五十三条の届出事由» → Bool
   /-- 第二項第七号: その事由が内閣府令で定める場合に該当するか（委任事項）。 -/
-  «第五十三条_第二項第七号の内閣府令で定める場合に該当する» : Ref «第五十三条の届出事由» → Bool := fun _ => false
+  «第五十三条_第二項第七号の内閣府令で定める場合に該当する» : Ref «第五十三条の届出事由» → Bool
   /-- 第三項第九号: その事由が内閣府令で定める場合に該当するか（委任事項）。 -/
-  «第五十三条_第三項第九号の内閣府令で定める場合に該当する» : Ref «第五十三条の届出事由» → Bool := fun _ => false
+  «第五十三条_第三項第九号の内閣府令で定める場合に該当する» : Ref «第五十三条の届出事由» → Bool
   /-- 第四項: その事由が内閣府令で定める場合に該当するか（委任事項）。 -/
-  «第五十三条_第四項の内閣府令で定める場合に該当する» : Ref «第五十三条の届出事由» → Bool := fun _ => false
+  «第五十三条_第四項の内閣府令で定める場合に該当する» : Ref «第五十三条の届出事由» → Bool
   /-- 第五項: その事由が内閣府令で定める場合に該当するか（委任事項）。 -/
-  «第五十三条_第五項の内閣府令で定める場合に該当する» : Ref «第五十三条の届出事由» → Bool := fun _ => false
+  «第五十三条_第五項の内閣府令で定める場合に該当する» : Ref «第五十三条の届出事由» → Bool
   /-- 第六項: その事由が内閣府令で定める場合に該当するか（委任事項）。 -/
-  «第五十三条_第六項の内閣府令で定める場合に該当する» : Ref «第五十三条の届出事由» → Bool := fun _ => false
-attribute [provision "53/1", term "次の各号のいずれかに該当する" en "events falling under any of the following items"] «銀行法».«第五十三条の届出事由の事実».«第五十三条_生じた事由»
+  «第五十三条_第六項の内閣府令で定める場合に該当する» : Ref «第五十三条の届出事由» → Bool
+attribute [provision "53/1", term "次の各号のいずれかに該当するとき" en "occasions of falling under any of the following items"] «銀行法».«第五十三条の届出事由の事実».«第五十三条_生じた事由»
 attribute [provision "53/1/3", term "第五号の場合" en "the case of item (v) (the event is one of carrying out an authorised matter)"] «銀行法».«第五十三条の届出事由の事実».«第五十三条_第一項第五号の場合である»
 attribute [provision "53/3/4", term "第七号の場合" en "the case of item (vii) (the event is one of carrying out an authorised matter)"] «銀行法».«第五十三条の届出事由の事実».«第五十三条_第三項第七号の場合である»
 attribute [provision "53/2/5", term "当該合併により銀行の主要株主基準値以上の数の議決権の保有者となる会社その他の法人を設立する" en "the merger incorporates a company or other juridical person that becomes a holder of voting rights at or above the major shareholder threshold of a bank"] «銀行法».«第五十三条の届出事由の事実».«第五十三条_当該合併により主要株主基準値以上の議決権の保有者となる法人を設立した»
@@ -328,8 +327,7 @@ attribute [provision "53/3/9", term "内閣府令で定める場合" en "a case 
 attribute [provision "53/4", term "内閣府令で定める場合" en "a case specified by Cabinet Office Order" status "delegated"] «銀行法».«第五十三条の届出事由の事実».«第五十三条_第四項の内閣府令で定める場合に該当する»
 attribute [provision "53/5", term "内閣府令で定める場合" en "a case specified by Cabinet Office Order" status "delegated"] «銀行法».«第五十三条の届出事由の事実».«第五十三条_第五項の内閣府令で定める場合に該当する»
 attribute [provision "53/6", term "内閣府令で定める場合" en "a case specified by Cabinet Office Order" status "delegated"] «銀行法».«第五十三条の届出事由の事実».«第五十三条_第六項の内閣府令で定める場合に該当する»
-attribute [provision "53/1", term "その旨" en "to that effect (which event)"] «銀行法».«第五十三条の届出事由の事実».«第五十三条_事由の種類»
-attribute [provision "53/1", term "該当するとき" en "when it falls under (the date)"] «銀行法».«第五十三条の届出事由の事実».«第五十三条_事由の日»
+attribute [provision "53/1", term "該当するとき" context "いずれかに該当するときは" en "when it falls under (the date)"] «銀行法».«第五十三条の届出事由の事実».«第五十三条_事由の日»
 attribute [provision "53/1", term "その旨を内閣総理大臣に届け出" en "notify the Prime Minister to that effect (date)"] «銀行法».«第五十三条の届出事由の事実».«第五十三条_届出の日»
 attribute [provision "53/1", term "内閣府令で定めるところにより" en "as specified by Cabinet Office Order (the notification)"] «銀行法».«第五十三条の届出事由の事実».«第五十三条_内閣府令で定めるところにより届け出た»
 attribute [provision "53/1/2", term "第十六条の二第一項第十一号から第十四号までに掲げる会社" en "the company concerned (to be made, or ceasing to be, a subsidiary)"] «銀行法».«第五十三条の届出事由の事実».«第五十三条_事由に係る会社»
@@ -417,17 +415,18 @@ structure «第五十三条第一項の事実» extends «第五十三条の届�
 /-- 第一項第二号: 当該会社が第十六条の二第一項第十一号から第十四号までに掲げる会社（同条第四項の規定により子会社と
 することについて認可を受けなければならないとされるもの、すなわち子会社対象銀行等を除く。）である。 -/
 @[provision "53/1/2", term "第十六条の二第一項第十一号から第十四号までに掲げる会社（同条第四項の規定により子会社とすることについて認可を受けなければならないとされるものを除く。）" en "a company listed in Article 16-2(1)(xi) to (xiv) (excluding one that requires authorisation under paragraph (4) of that Article to be made a subsidiary)"]
-def «第五十三条第一項第二号の会社» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
+def «第五十三条第一項第二号の会社» (w : «第十六条の二の事実») («当該銀行» «当該会社» : Ref «民法».«人»)
+    («判断の日» : Date) :
     Prop :=
   «会社» w.«to人及び法人の事実» «当該会社» ∧
   («第十六条の二第一項第十一号に掲げる会社» w «当該銀行» «当該会社» ∨
-    «第十六条の二第一項第十二号に掲げる会社» w «当該銀行» «当該会社» ∨
-    «第十六条の二第一項第十三号に掲げる会社» w «当該銀行» «当該会社» ∨
-    «第十六条の二第一項第十四号に掲げる会社» w «当該銀行» «当該会社») ∧
-  ¬ «子会社対象銀行等» w «当該銀行» «当該会社»
+    «第十六条の二第一項第十二号に掲げる会社» «判断の日» w «当該銀行» «当該会社» ∨
+    «第十六条の二第一項第十三号に掲げる会社» «判断の日» w «当該銀行» «当該会社» ∨
+    «第十六条の二第一項第十四号に掲げる会社» «判断の日» w «当該銀行» «当該会社») ∧
+  ¬ «子会社対象銀行等» «判断の日» w «当該銀行» «当該会社»
 
-instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
-    Decidable («第五十三条第一項第二号の会社» w b c) := by
+instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») (d : Date) :
+    Decidable («第五十三条第一項第二号の会社» w b c d) := by
   unfold «第五十三条第一項第二号の会社»; infer_instance
 
 /-- 第一項第二号: 第十六条の二第一項第十一号から第十四号までに掲げる会社（同条第四項の規定により子会社とすること
@@ -438,7 +437,8 @@ instance (w : «第十六条の二の事実») (b c : Ref «民法».«人») :
 def «第五十三条第一項第二号該当» (w : «第五十三条第一項の事実») («銀行» : Ref «民法».«人»)
     (e : Ref «第五十三条の届出事由») : Prop :=
   w.«第五十三条_事由の種類» e = .«第一項» .«会社を子会社としようとする» ∧
-  «第五十三条第一項第二号の会社» w.«to第十六条の二の事実» «銀行» (w.«第五十三条_事由に係る会社» e) ∧
+  «第五十三条第一項第二号の会社» w.«to第十六条の二の事実» «銀行» (w.«第五十三条_事由に係る会社» e)
+    (w.«第五十三条_事由の日» e) ∧
   ¬ «合併等の認可を受ける場合» w.«to第十六条の二の事実» «銀行» (w.«第五十三条_事由に係る会社» e)
 
 instance (w : «第五十三条第一項の事実») (b : Ref «民法».«人») (e : Ref «第五十三条の届出事由») :
@@ -476,9 +476,9 @@ def «第五十三条第一項第三号該当» («事由の前» w : «第五�
   | .«第一項» .«子会社対象銀行等に該当しない子会社になつた» =>
       w.«第五十三条_第一項第五号の場合である» e = false ∧
       «子会社» «事由の前».«to子会社の事実» «銀行» (w.«第五十三条_事由に係る会社» e) ∧
-      «子会社対象銀行等» «事由の前».«to第十六条の二の事実» «銀行» (w.«第五十三条_事由に係る会社» e) ∧
+      «子会社対象銀行等» (w.«第五十三条_事由の日» e) «事由の前».«to第十六条の二の事実» «銀行» (w.«第五十三条_事由に係る会社» e) ∧
       «子会社» w.«to子会社の事実» «銀行» (w.«第五十三条_事由に係る会社» e) ∧
-      ¬ «子会社対象銀行等» w.«to第十六条の二の事実» «銀行» (w.«第五十三条_事由に係る会社» e)
+      ¬ «子会社対象銀行等» (w.«第五十三条_事由の日» e) w.«to第十六条の二の事実» «銀行» (w.«第五十三条_事由に係る会社» e)
   | _ => False
 
 instance (w0 w : «第五十三条第一項の事実») (b : Ref «民法».«人») (e : Ref «第五十三条の届出事由») :
@@ -500,30 +500,35 @@ instance (w0 w : «第五十三条第一項の事実») (b : Ref «民法».«�
   unfold «第五十三条第一項第七号該当»; infer_instance
 
 /-- 第一項第八号: その他内閣府令（金融破綻処理制度及び金融危機管理に係るものについては、内閣府令・財務省令）で
-定める場合に該当するとき（委任事項）。 -/
-@[provision "53/1/8", term "その他内閣府令（金融破綻処理制度及び金融危機管理に係るものについては、内閣府令・財務省令）で定める場合に該当するとき" en "when it falls under any other case specified by Cabinet Office Order (or Cabinet Office Order and Order of the Ministry of Finance)" status "delegated"]
-def «第五十三条第一項第八号該当» (w : «第五十三条の届出事由の事実») (e : Ref «第五十三条の届出事由») : Prop :=
+定める場合に該当するとき（委任事項）。内閣府令（銀行法施行規則第三十五条第一項）の定める場合は、事由の前後の状況
+（`«事由の前»` と `w`）、第十五条第一項の政令で定める日の一覧（同条の休日以外の日の営業時間で判断する号があるため、
+どの状況の欄でもない規定の引数）及び事由がその者に生じた銀行によつて決まるので、これらを受け取る。 -/
+@[provision "53/1/8", term "その他内閣府令（金融破綻処理制度及び金融危機管理に係るものについては、内閣府令・財務省令）で定める場合に該当するとき" en "when it falls under any other case specified by Cabinet Office Order (or Cabinet Office Order and Order of the Ministry of Finance)"]
+def «第五十三条第一項第八号該当» («事由の前» w : «第五十三条の届出事由の事実») (h : List Date)
+    («銀行» : Ref «民法».«人») (e : Ref «第五十三条の届出事由») : Prop :=
+  e ∈ w.«第五十三条_生じた事由» «銀行» ∧
   w.«第五十三条_事由の種類» e = .«第一項» .«その他» ∧ w.«第五十三条_第一項第八号の内閣府令で定める場合に該当する» e = true
 
-instance (w : «第五十三条の届出事由の事実») (e : Ref «第五十三条の届出事由») :
-    Decidable («第五十三条第一項第八号該当» w e) := by
+instance (w0 w : «第五十三条の届出事由の事実») (h : List Date) (b : Ref «民法».«人»)
+    (e : Ref «第五十三条の届出事由») : Decidable («第五十三条第一項第八号該当» w0 w h b e) := by
   unfold «第五十三条第一項第八号該当»; infer_instance
 
 /-- 第一項: 銀行は、次の各号のいずれかに該当するとき（当該者が銀行であり、その者に生じた事由が各号のいずれかに
 該当する。）。 -/
 @[provision "53/1", term "銀行は、次の各号のいずれかに該当するとき" en "where a bank falls under any of the following items"]
-def «第五十三条第一項各号のいずれかに該当する» («事由の前» w : «第五十三条第一項の事実») («銀行» : Ref «民法».«人»)
-    (e : Ref «第五十三条の届出事由») : Prop :=
+def «第五十三条第一項各号のいずれかに該当する» («事由の前» w : «第五十三条第一項の事実») (h : List Date)
+    («銀行» : Ref «民法».«人») (e : Ref «第五十三条の届出事由») : Prop :=
   «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧ e ∈ w.«第五十三条_生じた事由» «銀行» ∧
   (w.«第五十三条_事由の種類» e = .«第一項» .«営業の開始» ∨ «第五十三条第一項第二号該当» w «銀行» e ∨
     «第五十三条第一項第三号該当» «事由の前» w «銀行» e ∨
     w.«第五十三条_事由の種類» e = .«第一項» .«資本金の額の増加» ∨
     w.«第五十三条_事由の種類» e = .«第一項» .«認可を受けた事項の実行» ∨
     w.«第五十三条_事由の種類» e = .«第一項» .«外国における駐在員事務所の設置» ∨
-    «第五十三条第一項第七号該当» «事由の前» w «銀行» e ∨ «第五十三条第一項第八号該当» w.«to第五十三条の届出事由の事実» e)
+    «第五十三条第一項第七号該当» «事由の前» w «銀行» e ∨
+    «第五十三条第一項第八号該当» «事由の前».«to第五十三条の届出事由の事実» w.«to第五十三条の届出事由の事実» h «銀行» e)
 
-instance (w0 w : «第五十三条第一項の事実») (b : Ref «民法».«人») (e : Ref «第五十三条の届出事由») :
-    Decidable («第五十三条第一項各号のいずれかに該当する» w0 w b e) := by
+instance (w0 w : «第五十三条第一項の事実») (h : List Date) (b : Ref «民法».«人»)
+    (e : Ref «第五十三条の届出事由») : Decidable («第五十三条第一項各号のいずれかに該当する» w0 w h b e) := by
   unfold «第五十三条第一項各号のいずれかに該当する»; infer_instance
 
 /-- 第一項: 銀行は、次の各号のいずれかに該当するときは、内閣府令で定めるところにより、その旨を内閣総理大臣に
@@ -531,9 +536,9 @@ instance (w0 w : «第五十三条第一項の事実») (b : Ref «民法».«�
 その他は法律に期限の定めがないので内閣府令で定めるところにより届け出る。届出を受理する権限を行う行政機関に
 対して負う。 -/
 @[provision "53/1", term "銀行は、次の各号のいずれかに該当するときは、内閣府令で定めるところにより、その旨を内閣総理大臣に届け出なければならない" en "a bank shall, when it falls under any of the following items, notify the Prime Minister to that effect as specified by Cabinet Office Order"]
-def «第五十三条第一項の届出義務» («事由の前» w : «第五十三条第一項の事実») («銀行» : Ref «民法».«人»)
-    (e : Ref «第五十三条の届出事由») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
-  if «第五十三条第一項各号のいずれかに該当する» «事由の前» w «銀行» e then
+def «第五十三条第一項の届出義務» («事由の前» w : «第五十三条第一項の事実») (h : List Date)
+    («銀行» : Ref «民法».«人») (e : Ref «第五十三条の届出事由») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
+  if «第五十三条第一項各号のいずれかに該当する» «事由の前» w h «銀行» e then
     some («第五十三条_届出の義務» w.«to第五十三条の届出事由の事実» «第五十三条第一項の届出の受理の権限» «銀行»
       (if «第五十三条第一項第二号該当» w «銀行» e ∨ w.«第五十三条_事由の種類» e = .«第一項» .«資本金の額の増加» ∨
           w.«第五十三条_事由の種類» e = .«第一項» .«外国における駐在員事務所の設置» then
@@ -544,14 +549,14 @@ def «第五十三条第一項の届出義務» («事由の前» w : «第五�
 /-- 第一項の届出義務を満たす。届出を要する事由について、期限までに（期限の定めのないものは内閣府令で定めるところ
 により）、内閣府令で定めるところにより届け出た。 -/
 @[provision "53/1"]
-def «第五十三条第一項の届出義務を満たす» («事由の前» w : «第五十三条第一項の事実») («銀行» : Ref «民法».«人»)
-    (e : Ref «第五十三条の届出事由») : Prop :=
-  ∀ d ∈ («第五十三条第一項の届出義務» «事由の前» w «銀行» e).toList, ∃ f ∈ (w.«第五十三条_届出の日» e).toList,
+def «第五十三条第一項の届出義務を満たす» («事由の前» w : «第五十三条第一項の事実») (h : List Date)
+    («銀行» : Ref «民法».«人») (e : Ref «第五十三条の届出事由») : Prop :=
+  ∀ d ∈ («第五十三条第一項の届出義務» «事由の前» w h «銀行» e).toList, ∃ f ∈ (w.«第五十三条_届出の日» e).toList,
     d.deadline.metBy f (w.«第五十三条_内閣府令で定めるところにより届け出た» e) = true ∧
       w.«第五十三条_内閣府令で定めるところにより届け出た» e = true
 
-instance (w0 w : «第五十三条第一項の事実») (b : Ref «民法».«人») (e : Ref «第五十三条の届出事由») :
-    Decidable («第五十三条第一項の届出義務を満たす» w0 w b e) := by
+instance (w0 w : «第五十三条第一項の事実») (h : List Date) (b : Ref «民法».«人»)
+    (e : Ref «第五十三条の届出事由») : Decidable («第五十三条第一項の届出義務を満たす» w0 w h b e) := by
   unfold «第五十三条第一項の届出義務を満たす»; infer_instance
 
 /-! ## 第二項 銀行主要株主 -/
@@ -648,7 +653,7 @@ instance (w0 w : «第五十三条第二項の事実») (h : Ref «民法».«�
   unfold «第五十三条第二項第六号該当»; infer_instance
 
 /-- 第二項第七号: その他内閣府令で定める場合に該当するとき（委任事項）。 -/
-@[provision "53/2/7", term "その他内閣府令で定める場合に該当するとき" en "when it falls under any other case specified by Cabinet Office Order" status "delegated"]
+@[provision "53/2/7", term "その他内閣府令で定める場合に該当するとき" en "when it falls under any other case specified by Cabinet Office Order"]
 def «第五十三条第二項第七号該当» (w : «第五十三条の届出事由の事実») (e : Ref «第五十三条の届出事由») : Prop :=
   w.«第五十三条_事由の種類» e = .«第二項» .«その他» ∧ w.«第五十三条_第二項第七号の内閣府令で定める場合に該当する» e = true
 
@@ -747,16 +752,16 @@ instance (w0 w : «第五十三条第三項の事実») (p : Ref «民法».«�
 子会社とすることについて認可を受けなければならないとされるもの、すなわち同項の子会社対象銀行等を除く。）である。 -/
 @[provision "53/3/3", term "第五十二条の二十三第一項第十号から第十三号までに掲げる会社（同条第三項の規定により子会社とすることについて認可を受けなければならないとされるものを除く。）" en "a company listed in Article 52-23(1)(x) to (xiii) (excluding one that requires authorisation under paragraph (3) of that Article to be made a subsidiary)"]
 def «第五十三条第三項第三号の会社» (w : «第五十二条の二十三_子会社の範囲に関する事実»)
-    («当該銀行持株会社» «当該会社» : Ref «民法».«人») : Prop :=
+    («当該銀行持株会社» «当該会社» : Ref «民法».«人») («判断の日» : Date) : Prop :=
   «会社» w.«to人及び法人の事実» «当該会社» ∧
   («第五十二条の二十三第一項第十号に掲げる会社» w.«to第十六条の二の事実» «当該銀行持株会社» «当該会社» ∨
-    «第五十二条の二十三第一項第十一号に掲げる会社» w.«to第十六条の二の事実» «当該銀行持株会社» «当該会社» ∨
-    «第五十二条の二十三第一項第十二号に掲げる会社» w.«to第十六条の二の事実» «当該銀行持株会社» «当該会社» ∨
-    «第五十二条の二十三第一項第十三号に掲げる会社» w.«to第十六条の二の事実» «当該銀行持株会社» «当該会社») ∧
-  ¬ «第五十二条の二十三_子会社対象銀行等» w.«to第十六条の二の事実» «当該銀行持株会社» «当該会社»
+    «第五十二条の二十三第一項第十一号に掲げる会社» «判断の日» w.«to第十六条の二の事実» «当該銀行持株会社» «当該会社» ∨
+    «第五十二条の二十三第一項第十二号に掲げる会社» «判断の日» w.«to第十六条の二の事実» «当該銀行持株会社» «当該会社» ∨
+    «第五十二条の二十三第一項第十三号に掲げる会社» «判断の日» w.«to第十六条の二の事実» «当該銀行持株会社» «当該会社») ∧
+  ¬ «第五十二条の二十三_子会社対象銀行等» «判断の日» w.«to第十六条の二の事実» «当該銀行持株会社» «当該会社»
 
-instance (w : «第五十二条の二十三_子会社の範囲に関する事実») (p c : Ref «民法».«人») :
-    Decidable («第五十三条第三項第三号の会社» w p c) := by
+instance (w : «第五十二条の二十三_子会社の範囲に関する事実») (p c : Ref «民法».«人») (d : Date) :
+    Decidable («第五十三条第三項第三号の会社» w p c d) := by
   unfold «第五十三条第三項第三号の会社»; infer_instance
 
 /-- 第三項第三号: 第五十二条の二十三第一項第十号から第十三号までに掲げる会社（同条第三項の規定により子会社と
@@ -768,7 +773,7 @@ def «第五十三条第三項第三号該当» («事由の前» w : «第五�
     (e : Ref «第五十三条の届出事由») : Prop :=
   w.«第五十三条_事由の種類» e = .«第三項» .«会社を子会社としようとする» ∧
   «第五十三条第三項第三号の会社» w.«to第五十二条の二十三_子会社の範囲に関する事実» «銀行持株会社»
-    (w.«第五十三条_事由に係る会社» e) ∧
+    (w.«第五十三条_事由に係る会社» e) (w.«第五十三条_事由の日» e) ∧
   ¬ «第五十二条の二十三_第五十二条の三十五の認可を受ける場合» «事由の前».«to持株会社の事実»
     w.«to第五十二条の二十三_子会社の範囲に関する事実» «銀行持株会社» (w.«第五十三条_事由に係る会社» e)
 
@@ -806,28 +811,29 @@ instance (w0 : «第五十二条の二十三の二の事実») (p c : Ref «民�
 /-- 第三項第四号後段: 子会社対象銀行等に該当する子会社が当該子会社対象銀行等に該当しない子会社になつた。 -/
 @[provision "53/3/4", term "子会社対象銀行等に該当する子会社が当該子会社対象銀行等に該当しない子会社になつた" en "a subsidiary that is a bank etc. eligible as a subsidiary has become a subsidiary that is not"]
 def «第五十三条第三項第四号_子会社対象銀行等に該当しない子会社になつた» («事由の前» w : «第十六条の二の事実»)
-    («当該銀行持株会社» «当該会社» : Ref «民法».«人») : Prop :=
+    («当該銀行持株会社» «当該会社» : Ref «民法».«人») («判断の日» : Date) : Prop :=
   «子会社» «事由の前».«to子会社の事実» «当該銀行持株会社» «当該会社» ∧
-    «第五十二条の二十三_子会社対象銀行等» «事由の前» «当該銀行持株会社» «当該会社» ∧
+    «第五十二条の二十三_子会社対象銀行等» «判断の日» «事由の前» «当該銀行持株会社» «当該会社» ∧
   «子会社» w.«to子会社の事実» «当該銀行持株会社» «当該会社» ∧
-    ¬ «第五十二条の二十三_子会社対象銀行等» w «当該銀行持株会社» «当該会社»
+    ¬ «第五十二条の二十三_子会社対象銀行等» «判断の日» w «当該銀行持株会社» «当該会社»
 
-instance (w0 w : «第十六条の二の事実») (p c : Ref «民法».«人») :
-    Decidable («第五十三条第三項第四号_子会社対象銀行等に該当しない子会社になつた» w0 w p c) := by
+instance (w0 w : «第十六条の二の事実») (p c : Ref «民法».«人») (d : Date) :
+    Decidable («第五十三条第三項第四号_子会社対象銀行等に該当しない子会社になつた» w0 w p c d) := by
   unfold «第五十三条第三項第四号_子会社対象銀行等に該当しない子会社になつた»; infer_instance
 
 /-- 第三項第四号後段: 特例子会社対象会社に該当する持株特定子会社が当該特例子会社対象会社に該当しない持株特定
 子会社になつた。 -/
 @[provision "53/3/4", term "特例子会社対象会社に該当する持株特定子会社が当該特例子会社対象会社に該当しない持株特定子会社になつた" en "a specified holding-company subsidiary that is a special subsidiary-eligible company has become one that is not"]
 def «第五十三条第三項第四号_特例子会社対象会社に該当しない持株特定子会社になつた»
-    («事由の前» w : «第五十二条の二十三の二の事実») («当該銀行持株会社» «当該会社» : Ref «民法».«人») : Prop :=
-  «持株特定子会社» «事由の前» «当該銀行持株会社» «当該会社» ∧
-    «特例子会社対象会社» «事由の前» «当該銀行持株会社» «当該会社» ∧
+    («事由の前» w : «第五十二条の二十三の二の事実») («当該銀行持株会社» «当該会社» : Ref «民法».«人»)
+    («判断の日» : Date) : Prop :=
+  «持株特定子会社» «判断の日» «事由の前» «当該銀行持株会社» «当該会社» ∧
+    «特例子会社対象会社» «判断の日» «事由の前» «当該銀行持株会社» «当該会社» ∧
   «子会社» w.«to子会社の事実» «当該銀行持株会社» «当該会社» ∧
-    ¬ «特例子会社対象会社» w «当該銀行持株会社» «当該会社»
+    ¬ «特例子会社対象会社» «判断の日» w «当該銀行持株会社» «当該会社»
 
-instance (w0 w : «第五十二条の二十三の二の事実») (p c : Ref «民法».«人») :
-    Decidable («第五十三条第三項第四号_特例子会社対象会社に該当しない持株特定子会社になつた» w0 w p c) := by
+instance (w0 w : «第五十二条の二十三の二の事実») (p c : Ref «民法».«人») (d : Date) :
+    Decidable («第五十三条第三項第四号_特例子会社対象会社に該当しない持株特定子会社になつた» w0 w p c d) := by
   unfold «第五十三条第三項第四号_特例子会社対象会社に該当しない持株特定子会社になつた»; infer_instance
 
 /-- 第三項第四号: その子会社が子会社でなくなつたとき（第五十二条の三十五第二項又は第三項の規定による認可を受けて
@@ -850,10 +856,11 @@ def «第五十三条第三項第四号該当» («事由の前» w : «第五�
       ¬ «第五十三条第三項第四号の第五十二条の二十三の二第八項の届出をした場合»
         «事由の前».«to第五十二条の二十三の二の事実» «銀行持株会社» (w.«第五十三条_事由に係る会社» e) ∧
       («第五十三条第三項第四号_子会社対象銀行等に該当しない子会社になつた» «事由の前».«to第十六条の二の事実»
-          w.«to第十六条の二の事実» «銀行持株会社» (w.«第五十三条_事由に係る会社» e) ∨
+          w.«to第十六条の二の事実» «銀行持株会社» (w.«第五十三条_事由に係る会社» e)
+          (w.«第五十三条_事由の日» e) ∨
         «第五十三条第三項第四号_特例子会社対象会社に該当しない持株特定子会社になつた»
           «事由の前».«to第五十二条の二十三の二の事実» w.«to第五十二条の二十三の二の事実» «銀行持株会社»
-          (w.«第五十三条_事由に係る会社» e))
+          (w.«第五十三条_事由に係る会社» e) (w.«第五十三条_事由の日» e))
   | _ => False
 
 instance (w0 w : «第五十三条第三項の事実») (p : Ref «民法».«人») (e : Ref «第五十三条の届出事由») :
@@ -902,7 +909,7 @@ instance (w0 w : «第五十三条第三項の事実») (p : Ref «民法».«�
   unfold «第五十三条第三項第八号該当»; infer_instance
 
 /-- 第三項第九号: その他内閣府令で定める場合に該当するとき（委任事項）。 -/
-@[provision "53/3/9", term "その他内閣府令で定める場合に該当するとき" en "when it falls under any other case specified by Cabinet Office Order" status "delegated"]
+@[provision "53/3/9", term "その他内閣府令で定める場合に該当するとき" en "when it falls under any other case specified by Cabinet Office Order"]
 def «第五十三条第三項第九号該当» (w : «第五十三条の届出事由の事実») (e : Ref «第五十三条の届出事由») : Prop :=
   w.«第五十三条_事由の種類» e = .«第三項» .«その他» ∧ w.«第五十三条_第三項第九号の内閣府令で定める場合に該当する» e = true
 
@@ -977,7 +984,7 @@ instance (w0 w : «第五十三条第三項の事実») (p : Ref «民法».«�
 structure «第五十三条第四項の事実» extends «第五十三条の届出事由の事実», «銀行代理業の事実» where
 
 /-- 第四項: その他内閣府令で定める場合に該当するとき（委任事項）。 -/
-@[provision "53/4", term "その他内閣府令で定める場合に該当するとき" en "when it falls under any other case specified by Cabinet Office Order" status "delegated"]
+@[provision "53/4", term "その他内閣府令で定める場合に該当するとき" en "when it falls under any other case specified by Cabinet Office Order"]
 def «第五十三条第四項の内閣府令で定める場合» (w : «第五十三条の届出事由の事実») (e : Ref «第五十三条の届出事由») : Prop :=
   w.«第五十三条_事由の種類» e = .«第四項» .«その他» ∧ w.«第五十三条_第四項の内閣府令で定める場合に該当する» e = true
 
@@ -1040,7 +1047,7 @@ instance (w : «第五十三条第五項の事実») (p : Ref «民法».«人»
   unfold «第五十三条第五項_委託銀行との間で契約を締結した»; infer_instance
 
 /-- 第五項: その他内閣府令で定める場合に該当するとき（委任事項）。 -/
-@[provision "53/5", term "その他内閣府令で定める場合に該当するとき" en "when it falls under any other case specified by Cabinet Office Order" status "delegated"]
+@[provision "53/5", term "その他内閣府令で定める場合に該当するとき" en "when it falls under any other case specified by Cabinet Office Order"]
 def «第五十三条第五項の内閣府令で定める場合» (w : «第五十三条の届出事由の事実») (e : Ref «第五十三条の届出事由») : Prop :=
   w.«第五十三条_事由の種類» e = .«第五項» .«その他» ∧ w.«第五十三条_第五項の内閣府令で定める場合に該当する» e = true
 
@@ -1096,7 +1103,7 @@ instance (w : «第五十三条第六項の事実») (p : Ref «民法».«人»
   unfold «第五十三条第六項_銀行との間で契約を締結した»; infer_instance
 
 /-- 第六項: その他内閣府令で定める場合に該当するとき（委任事項）。 -/
-@[provision "53/6", term "その他内閣府令で定める場合に該当するとき" en "when it falls under any other case specified by Cabinet Office Order" status "delegated"]
+@[provision "53/6", term "その他内閣府令で定める場合に該当するとき" en "when it falls under any other case specified by Cabinet Office Order"]
 def «第五十三条第六項の内閣府令で定める場合» (w : «第五十三条の届出事由の事実») (e : Ref «第五十三条の届出事由») : Prop :=
   w.«第五十三条_事由の種類» e = .«第六項» .«その他» ∧ w.«第五十三条_第六項の内閣府令で定める場合に該当する» e = true
 

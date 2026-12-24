@@ -1,4 +1,5 @@
 import Horei
+import Law.L129AC0000000089.Art141
 import Law.L129AC0000000089.Persons
 import Law.L132AC0000000048.Offices
 import Law.L140AC0000000045.Sentences
@@ -74,7 +75,6 @@ import Law.L336AC0000000159.Art48
 
 
 open Horei
--- lint: allow reference 33_2/1/11 「第三十五条の十六第一項及び第三項に規定する措置」は整備すべき体制の対象（その措置の円滑な実施）を示すだけで、経済産業省令で定める体制が整備されていると認められるかは同条の定義（«第三項の義務» を満たすか）では決まらない委任事項（status "delegated"）。
 
 namespace «割賦販売法»
 
@@ -123,7 +123,7 @@ inductive «第三十三条の二の処分の別» where
   /-- 登録を拒否した。 -/
   | «登録の拒否»
   deriving Repr, DecidableEq
-attribute [provision "33_2/1", term "その登録" en "the registration"] «割賦販売法».«第三十三条の二».«第三十三条の二の処分の別».«登録»
+attribute [provision "33_2/1", term "その登録" en "the registration" context "その登録を拒否"] «割賦販売法».«第三十三条の二».«第三十三条の二の処分の別».«登録»
 attribute [provision "33_2/2", applies "15/3" reading "第十一条の許可の申請" "第三十二条第一項の規定による登録の申請" reading "許可" "登録", term "不登録" en "non-registration (refusal of registration)"] «割賦販売法».«第三十三条の二».«第三十三条の二の処分の別».«登録の拒否»
 
 /-- 第一項・第二項の判断に必要な、登録の申請をした者又は登録包括信用購入あつせん業者とその役員等に関する事実
@@ -131,7 +131,7 @@ attribute [provision "33_2/2", applies "15/3" reading "第十一条の許可の�
 銀行法第五十二条の六十九、営業所は商法のプレースホルダーの事実による。 -/
 @[provision "33_2", situation]
 structure «第三十三条の二の事実» extends «第十五条».«第十五条の事実», «第三十一条の登録の申請の事実»,
-    «包括信用購入あつせんの登録に関する事実», «銀行法».«第五十二条の六十九の事実», «商法».«営業所の事実» where
+    «包括信用購入あつせんの登録に関する事実», «銀行法».«第五十二条の六十九の事実», «破産法».«破産法第五条第一項の営業所の事実» where
   /-- 第五号・第七号ニ: その者が第三十四条の二第一項又は第二項の規定により受けた登録の取消し（すべて）。 -/
   «第三十三条の二_受けた登録の取消し» : Ref «民法».«人» → List (Ref «第三十四条の二の規定による登録の取消し»)
   /-- 第五号・第七号ニ: その取消しの根拠。 -/
@@ -281,7 +281,7 @@ instance (w : «第三十三条の二の事実») (p : Ref «民法».«人») :
 def «刑の執行終了等から五年を経過しない» («基準日» : Date) (w : «刑法».«刑の事実») (k : Ref «刑法».«刑») : Prop :=
   match w.«刑の執行を終わり又は執行を受けることがなくなつた日» k with
   | none => True
-  | some e => notYetElapsedYears e 5 «基準日»
+  | some e => ¬ «民法».«期間が満了した» { «期間» := .years 5, «期間の初日» := e, «午前零時から始まる» := false } «基準日»
 
 instance («基準日» : Date) (w : «刑法».«刑の事実») (k : Ref «刑法».«刑») :
     Decidable («刑の執行終了等から五年を経過しない» «基準日» w k) := by
@@ -291,7 +291,7 @@ instance («基準日» : Date) (w : «刑法».«刑の事実») (k : Ref «刑
 @[provision "33_2/1/6", term "この法律又は貸金業法（昭和五十八年法律第三十二号）の規定により罰金の刑に処せられ"
   en "sentenced to a fine under this Act or the Money Lending Business Act"]
 def «この法律又は貸金業法の規定による罰金の刑» (w : «刑法».«刑の事実») (k : Ref «刑法».«刑») : Prop :=
-  «刑法».«罰金の刑である» w k ∧
+  w.«刑の種類» k = «刑法».«刑の種類».«罰金» ∧
   «刑法».«法令の規定に違反した刑である» w k [«この法律», «第三十三条の二_貸金業法»]
 
 instance (w : «刑法».«刑の事実») (k : Ref «刑法».«刑») :
@@ -304,7 +304,7 @@ instance (w : «刑法».«刑の事実») (k : Ref «刑法».«刑») :
 @[provision "33_2/1/7/3", term "この法律、貸金業法若しくは暴力団員による不当な行為の防止等に関する法律（平成三年法律第七十七号）の規定（同法第三十二条の三第七項及び第三十二条の十一第一項の規定を除く。）に違反し、又は刑法（明治四十年法律第四十五号）若しくは暴力行為等処罰に関する法律（大正十五年法律第六十号）の罪を犯し、罰金の刑に処せられ"
   en "sentenced to a fine for violating this Act, the Money Lending Business Act or the Act on Prevention of Unjust Acts by Organized Crime Group Members (except Articles 32-3(7) and 32-11(1)), or for a crime under the Penal Code or the Act on Punishment of Physical Violence and Others"]
 def «第七号ハの罰金の刑» (w : «刑法».«刑の事実») (k : Ref «刑法».«刑») : Prop :=
-  «刑法».«罰金の刑である» w k ∧
+  w.«刑の種類» k = «刑法».«刑の種類».«罰金» ∧
   ∃ r ∈ w.«違反した規定» k,
     w.«規定の属する法令» r ∈
       [«この法律», «第三十三条の二_貸金業法», «第三十三条の二_暴力団員による不当な行為の防止等に関する法律»,
@@ -382,7 +382,7 @@ instance (w : «第三十三条の二の事実») (p : Ref «民法».«人») :
 def «第五号» («基準日» : Date) (w : «第三十三条の二の事実») («申請者» : Ref «民法».«人») : Prop :=
   «民法».«法人» (w.«人としての事実» «申請者») ∧
   ∃ c ∈ w.«第三十三条の二_受けた登録の取消し» «申請者»,
-    notYetElapsedYears (w.«第三十三条の二_取消しの日» c) 5 «基準日»
+    ¬ «民法».«期間が満了した» { «期間» := .years 5, «期間の初日» := w.«第三十三条の二_取消しの日» c, «午前零時から始まる» := false } «基準日»
 
 instance («基準日» : Date) (w : «第三十三条の二の事実») (p : Ref «民法».«人») :
     Decidable («第五号» «基準日» w p) := by
@@ -447,7 +447,7 @@ instance («基準日» : Date) (w : «第三十三条の二の事実») (p : Re
 def «第七号ニ» («基準日» : Date) (w : «第三十三条の二の事実») («役員» : Ref «民法».«人») : Prop :=
   ∃ q ∈ w.«この状況の人», ∃ c ∈ w.«第三十三条の二_受けた登録の取消し» q,
     «処分のあつた日前三十日以内に役員であつた» w (w.«第三十三条の二_取消しの日» c) q «役員» ∧
-    notYetElapsedYears (w.«第三十三条の二_取消しの日» c) 5 «基準日»
+    ¬ «民法».«期間が満了した» { «期間» := .years 5, «期間の初日» := w.«第三十三条の二_取消しの日» c, «午前零時から始まる» := false } «基準日»
 
 instance («基準日» : Date) (w : «第三十三条の二の事実») (p : Ref «民法».«人») :
     Decidable («第七号ニ» «基準日» w p) := by

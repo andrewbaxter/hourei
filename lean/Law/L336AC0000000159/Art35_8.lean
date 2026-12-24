@@ -1,5 +1,6 @@
 import Horei
 import Law.L129AC0000000089.Persons
+import Law.L129AC0000000089.Art141
 import Law.L323AC0000000120.Organs
 import Law.L336AC0000000159.Art35_4
 import Law.L336AC0000000159.Art35_5
@@ -174,8 +175,8 @@ def «受託機関の事業報告書提出義務» («行政機関の休日» : 
     some { obligor := .person «指定受託機関»
            owedTo := .organ («第四十八条_行使者» w.«to第四十八条の権限の事実»
              «第三十五条の八第三項の事業報告書の受理の権限» «指定受託機関»)
-           deadline := Deadline.withinRolled (w.«第三十五条の八_事業年度の末日» «事業年度»)
-             «事業報告書の提出期間» «行政機関の休日» }
+           deadline := .between (w.«第三十五条の八_事業年度の末日» «事業年度»)
+             (Date.rollForward («民法».«期間の末日» { «期間» := «事業報告書の提出期間», «期間の初日» := w.«第三十五条の八_事業年度の末日» «事業年度», «午前零時から始まる» := false }) «行政機関の休日» true) }
   else none
 
 /-- 第三項の義務を満たす。 -/

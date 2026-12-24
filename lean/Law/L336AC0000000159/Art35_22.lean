@@ -27,8 +27,6 @@ import Law.L336AC0000000159.Art35_18
 * 職務に関して知り得た秘密であるかは、行為者・協会・秘密の間の事実とする（判断を要する。）。
 -/
 
--- lint: allow subject 35_22/1 本項の「職員」は認定割賦販売協会の職員（現にその職にある者。元職員は「これらの職にあつた者」）で、共有の事実 `«法人の職員である»` で判断する。第三十五条の三の五十九の «その日に職員である» は同条の状況（指定信用情報機関の加入業者）について基準日ごとに判断する定義で、本条の状況は同条の状況を含まず、本条に基準日もない。
--- lint: allow subject 35_22/2 第一項と同じ（「職員」は共有の事実 `«法人の職員である»` で判断し、第三十五条の三の五十九の基準日付きの定義は本条の状況に合わない。）。
 
 open Horei
 
@@ -61,7 +59,7 @@ structure «第三十五条の二十二の事実» extends «認定割賦販売�
     («秘密» : Ref «第三十五条の二十二の秘密») → Bool
 attribute [provision "35_22/1", term "漏らし" en "divulge"] «割賦販売法».«第三十五条の二十二».«第三十五条の二十二の事実».«第三十五条の二十二_漏らした»
 attribute [provision "35_22/1", term "盗用し" en "misappropriate"] «割賦販売法».«第三十五条の二十二».«第三十五条の二十二の事実».«第三十五条の二十二_盗用した»
-attribute [provision "35_22/2", term "利用し" en "use (the association business each use serves, if any)"] «割賦販売法».«第三十五条の二十二».«第三十五条の二十二の事実».«第三十五条の二十二_利用した目的»
+attribute [provision "35_22/2", term "認定業務の用に供する目的以外に利用し" en "use for a purpose other than serving the certified business (the association business each use serves, if any)"] «割賦販売法».«第三十五条の二十二».«第三十五条の二十二の事実».«第三十五条の二十二_利用した目的»
 attribute [provision "35_22/1", term "職務に関して知り得た" en "learned in the course of duties (at that association)" status "open"] «割賦販売法».«第三十五条の二十二».«第三十五条の二十二の事実».«第三十五条の二十二_職務に関して知り得た»
 
 /-! ## 役員若しくは職員又はこれらの職にあつた者 -/

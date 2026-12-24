@@ -41,7 +41,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 
 /-- 検察官（金融商品取引法第二百九条の五・第二百九条の六により、没収された債権等の処分、債務者への通知、登記等の
 抹消の嘱託をする。）。検察庁法が未符号化のため本条で宣言する。 -/
-@[provision "69/1", term "検察官" en "public prosecutor" status "external"]
+@[provision "69/1", applies "323AC0000000025:209_5/1", term "検察官" en "public prosecutor" status "external"]
 def «検察官» : Ref «国家行政組織法».«行政機関» := named% "検察官"
 
 /-- 没収の対象となる財産の別（金融商品取引法第二百九条の四第一項の「債権等」の定義に
@@ -58,8 +58,8 @@ inductive «財産の種別» where
   | «その他の財産»
   deriving Repr, DecidableEq
 attribute [provision "68/1", term "不動産" en "real property"] «銀行法».«財産の種別».«不動産»
-attribute [provision "68/1", term "動産" en "movables"] «銀行法».«財産の種別».«動産»
-attribute [provision "69/1", term "債権" en "claim"] «銀行法».«財産の種別».«債権»
+attribute [provision "68/1", term "動産" context "及び動産以外" en "movables"] «銀行法».«財産の種別».«動産»
+attribute [provision "69/1", term "債権" context "没収すべき債権の" en "claim"] «銀行法».«財産の種別».«債権»
 attribute [provision "68/1", term "以外の財産" en "other property (other than real property, movables and claims)"] «銀行法».«財産の種別».«その他の財産»
 
 /-- 第六十九条: 金融商品取引法第二百九条の五第一項・第二項及び第二百九条の六の、第六十三条の二の二の罪に関する
@@ -112,7 +112,7 @@ attribute [provision "69/1", applies "323AC0000000025:209_6/1", term "その抹�
 
 /-- 第六十三条の二の二の罪に関し没収された（没収すべき）財産である（第六十三条の二の三第一項により
 没収する財産上の利益である。）。 -/
-@[provision "69/1", term "第六十三条の二の二の罪に関し没収" en
+@[provision "69/1", term "第六十三条の二の二の罪に関し没収" context "第六十三条の二の二の罪に関し没収された" en
     "forfeited in relation to the crime under Article 63-2-2"]
 def «第六十三条の二の二の罪に関する没収» (w : «第六十九条の事実»)
     («財産上の利益» : Ref «第六十三条の二の三の財産上の利益») : Prop :=
@@ -123,7 +123,7 @@ instance (w : «第六十九条の事実») (x : Ref «第六十三条の二の�
   unfold «第六十三条の二の二の罪に関する没収»; infer_instance
 
 /-- 金融商品取引法第二百九条の四第一項: 債権等（不動産及び動産以外の財産をいう。）。 -/
-@[provision "69/1", term "債権等" en "claims, etc. (property other than real and movable property)"]
+@[provision "69/1", term "債権等" context "没収された債権等について" en "claims, etc. (property other than real and movable property)"]
 def «債権等» (w : «第六十九条の事実») («財産上の利益» : Ref «第六十三条の二の三の財産上の利益») : Prop :=
   w.«第六十九条_財産の種別» «財産上の利益» ≠ .«不動産» ∧ w.«第六十九条_財産の種別» «財産上の利益» ≠ .«動産»
 

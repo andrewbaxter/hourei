@@ -1,5 +1,5 @@
 import Law.L357CO0000000040.Art16_5
-import Law.L410AC0000000130.Organs
+import Law.L410AC1000000130.Organs
 import Tests.Law.L356AC0000000059_Art2
 import Tests.Law.L356AC0000000059_Art52_17
 

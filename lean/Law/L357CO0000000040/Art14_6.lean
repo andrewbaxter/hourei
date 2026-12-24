@@ -40,7 +40,8 @@ instrument "357CO0000000040" "357CO0000000040_20260525_507CO0000000244" "政令"
 /-- 第一項: 法第五十二条の二の五の規定による技術的読替えは、次の表のとおりとする（表の読替えを適用する定義は
 この文の中にある。）。 -/
 @[provision "14_6/1", term "法第五十二条の二の五の規定による技術的読替えは、次の表のとおりとする"
-    en "The technical replacement of terms under Article 52-2-5 of the Act is as shown in the following table", entity]
+    en "The technical replacement of terms under Article 52-2-5 of the Act is as shown in the following table", entity,
+    defines «銀行法».«第五十二条の二の五_政令で定める技術的読替え»]
 structure «第十四条の六の技術的読替え» where
   deriving Repr, DecidableEq
 
@@ -53,7 +54,7 @@ structure «第十四条の六の技術的読替え» where
 規定による申出ができる旨を告知しなければならない。 -/
 @[provision "14_6/1", applies "323AC0000000025:34" reading "同条第三十一項第四号" "第二条第三十一項第四号",
   term "当該特定投資家に対し、当該特定投資家が次条第一項の規定による申出ができる旨を告知しなければならない"
-    en "must notify the professional investor that it may make a request under paragraph (1) of the following Article", defines part «銀行法».«第五十二条の二の五_政令で定める技術的読替え»]
+    en "must notify the professional investor that it may make a request under paragraph (1) of the following Article"]
 def «第十四条の六_読替え後の第三十四条の告知義務» (w : «第五十二条の二の五の顧客の事実»)
     («契約» : Ref «第十三条の四の契約») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   «第五十二条の二の五_第三十四条の告知義務» w «契約»
@@ -77,7 +78,7 @@ instance (w : «第五十二条の二の五の顧客の事実») (c : Ref «第�
 （事実は読み替えた文言で問う。）。 -/
 @[provision "14_6/1", applies "323AC0000000025:37/1/1" reading "商号、名称又は氏名" "名称又は商号",
   term "当該金融商品取引業者等の名称又は商号"
-    en "the name or trade name of the financial instruments business operator, etc.", defines part «銀行法».«第五十二条の二の五_政令で定める技術的読替え»]
+    en "the name or trade name of the financial instruments business operator, etc."]
 def «第十四条の六_読替え後の第三十七条第一項第一号の名称又は商号を表示した»
     (w : «第五十二条の二の五_第三十七条の広告の事実») («広告» : Ref «第十三条の四_第三十七条の広告») : Prop :=
   ∀ _d ∈ («第五十二条の二の五_第三十七条第一項の表示義務» w «広告»).toList,
@@ -93,7 +94,7 @@ instance (w : «第五十二条の二の五_第三十七条の広告の事実»)
 住所を提供した（事実は読み替えた文言で問う。）。 -/
 @[provision "14_6/1", applies "323AC0000000025:37_3/1/1" reading "商号、名称又は氏名" "名称又は商号",
   term "当該金融商品取引業者等の名称又は商号及び住所"
-    en "the name or trade name and address of the financial instruments business operator, etc.", defines part «銀行法».«第五十二条の二の五_政令で定める技術的読替え»]
+    en "the name or trade name and address of the financial instruments business operator, etc."]
 def «第十四条の六_読替え後の第三十七条の三第一項第一号の名称又は商号及び住所を提供した»
     (w : «第五十二条の二の五_第三十七条の三の事実») («契約» : Ref «第十三条の四の契約») : Prop :=
   ∀ _d ∈ («第五十二条の二の五_第三十七条の三第一項の情報提供義務» w «契約»).toList,

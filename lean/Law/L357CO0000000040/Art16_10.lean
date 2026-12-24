@@ -1,6 +1,6 @@
 import Horei
 import Law.L323AC0000000120.Organs
-import Law.L410AC0000000130.Organs
+import Law.L410AC1000000130.Organs
 import Law.L356AC0000000059.Art2
 import Law.L356AC0000000059.Art52_61_19
 

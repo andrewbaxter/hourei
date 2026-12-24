@@ -63,6 +63,7 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 /-- 第一項: 第五十条から前条（第五十三条の三）までのうち、いずれの条のいかなる違反行為であるか（各本条の違反行為の値、又は
 その罪の規定が受け取る名宛人・命令等。各本条の罰金刑を定めるための索引でもある。範囲は一の文言「第五十条から前条まで」であり、
 その span は `«第五十四条の違反行為の規定».«第五十条から前条まで»` が持つ。） -/
+@[plumbing "索引: 第五十条から前条までの各本条の違反行為を集める。その文言の span は «第五十四条の違反行為の規定».«第五十条から前条まで» が持つ"]
 inductive «第五十条から前条までの条» where
   | «第五十条» («違反行為» : «第五十条の違反行為»)
   | «第五十一条» («違反行為» : «第五十一条の違反行為»)
@@ -71,11 +72,10 @@ inductive «第五十条から前条までの条» where
   | «第五十一条の四» («秘密» : Ref «第三十五条の二十二».«第三十五条の二十二の秘密»)
   | «第五十一条の五» («違反行為» : «第五十一条の五の違反行為»)
   | «第五十一条の六» («違反行為» : «第五十一条の六の違反行為»)
-  | «第五十二条» («違反行為» : «第五十二条の違反行為»)
+  | «第五十二条» («違反行為» : «第五十二条の違反の事実»)
   | «第五十三条» («違反行為» : «第五十三条の違反行為»)
   | «第五十三条の二» («違反行為» : «第五十三条の二の違反行為»)
   | «第五十三条の三» («名称又は商号を用いる者» : Ref «民法».«人»)
-  deriving Repr, DecidableEq
 
 /-- 第一項: 第四十九条又は第五十条から前条（第五十三条の三）までの違反行為（いずれの条の違反行為であるか）。第四十九条の二その他の規定の違反行為には本条の適用がない。 -/
 @[provision "54/1", term "第四十九条又は第五十条から前条までの違反行為" en "violation of Article 49 or of Articles 50 through the preceding Article"]
@@ -84,17 +84,16 @@ inductive «第五十四条の違反行為の規定» where
   | «第四十九条»
   /-- 第五十条から前条まで（そのいずれの条であるか）。 -/
   | «第五十条から前条まで» («条» : «第五十条から前条までの条»)
-  deriving Repr, DecidableEq
 attribute [provision "54/1", term "第四十九条" en "Article 49"] «割賦販売法».«第五十四条の違反行為の規定».«第四十九条»
 attribute [provision "54/1", term "第五十条から前条まで" en "Articles 50 through the preceding Article"] «割賦販売法».«第五十四条の違反行為の規定».«第五十条から前条まで»
 
-/-- 第一項の状況の第一の部分: 第五十三条及び第五十二条の罪が読む事実（構成子の欄の数の上限を避けるための分割）。 -/
+/-- 第一項の状況の第一の部分: 第五十一条、第五十二条及び第五十三条の罪が読む事実（構成子の欄の数の上限を避けるための分割。第五十三条の事実は同条が新たに問う事実だけである。）。 -/
 @[provision "54/1", situation]
-structure «第五十四条の事実_第一» extends «第五十三条の事実», «第五十二条の事実»
+structure «第五十四条の事実_第一» extends «第五十一条の事実», «第五十二条の事実», «第五十三条の事実»
 
-/-- 第一項の状況の第二の部分: 第一の部分に第五十一条及び第五十一条の五の罪が読む事実を加えたもの。 -/
+/-- 第一項の状況の第二の部分: 第一の部分に第五十一条の五の罪が読む事実を加えたもの。 -/
 @[provision "54/1", situation]
-structure «第五十四条の事実_第二» extends «第五十四条の事実_第一», «第五十一条の事実», «第五十一条の五の事実»
+structure «第五十四条の事実_第二» extends «第五十四条の事実_第一», «第五十一条の五の事実»
 
 /-- 第一項の状況の第三の部分: 第二の部分に第五十一条の六及び第五十三条の二の罪が読む事実を加えたもの。 -/
 @[provision "54/1", situation]
@@ -112,11 +111,10 @@ structure «第五十四条の事実_第四» extends «第五十四条の事実
 structure «第五十四条の事実» extends «第五十四条の事実_第四», «民法».«人の事実» where
   /-- その者（行為者）の、その法人又は人（業務主）に対する地位（代表者、管理人、代理人、使用人、その他の従業者）。 -/
   «第五十四条_行為者の地位» : («業務主» : Ref «民法».«人») → («行為者» : Ref «民法».«人») →
-    Option «第五十二条の行為者の地位» := fun _ _ => none
+    Option «第五十二条の行為者の地位»
   /-- その者（行為者）がした当該条の違反行為が、その法人又は人の業務に関するものであるか。 -/
   «第五十四条_違反行為が業務に関する» :
-    («業務主» : Ref «民法».«人») → («行為者» : Ref «民法».«人») → «第五十四条の違反行為の規定» → Bool :=
-    fun _ _ _ => false
+    («業務主» : Ref «民法».«人») → («行為者» : Ref «民法».«人») → «第五十四条の違反行為の規定» → Bool
 attribute [provision "54/1", term "代表者若しくは管理人又は法人若しくは人の代理人、使用人その他の従業者" en "representative or administrator, or agent, employee or other worker of the juridical person or individual"] «割賦販売法».«第五十四条の事実».«第五十四条_行為者の地位»
 attribute [provision "54/1", term "その法人又は人の業務に関し" en "in connection with the business of the juridical person or individual"] «割賦販売法».«第五十四条の事実».«第五十四条_違反行為が業務に関する»
 
@@ -135,7 +133,7 @@ instance (w : «民法».«人の事実») (p : Ref «民法».«人») : Decida
   unfold «法人等»; infer_instance
 
 /-- 第一項: 人（法人に対する個人）。 -/
-@[provision "54/1", term "人" en "individual"]
+@[provision "54/1", term "人" context "若しくは人の" en "individual"]
 def «人である業務主» (w : «民法».«人の事実») («業務主» : Ref «民法».«人») : Prop :=
   «民法».«個人» (w.«人としての事実» «業務主»)
 
@@ -143,7 +141,7 @@ instance (w : «民法».«人の事実») (p : Ref «民法».«人») : Decida
   unfold «人である業務主»; infer_instance
 
 /-- 第一項: その法人又は人（法人（人格のない社団又は財団を含む。）又は人である業務主）。 -/
-@[provision "54/1", term "その法人又は人" en "juridical person or individual concerned"]
+@[provision "54/1", term "その法人又は人" context "その法人又は人に対して" en "juridical person or individual concerned"]
 def «その法人又は人» (w : «民法».«人の事実») («業務主» : Ref «民法».«人») : Prop :=
   «法人等» w «業務主» ∨ «人である業務主» w «業務主»
 
@@ -219,7 +217,7 @@ def «第四十九条又は第五十条から前条までの違反行為をし�
       | .«第五十一条の四» a => decide («第五十一条の四».«第一項の罪» w.«to第三十五条の二十二の事実» «行為者» a)
       | .«第五十一条の五» a => decide («第五十一条の五».«第一項の罪» w.«to第五十一条の五の事実» «行為者» a)
       | .«第五十一条の六» a => decide («第五十一条の六».«第一項の罪» w.«to第五十一条の六の事実» «行為者» a)
-      | .«第五十二条» a => decide («第五十二条».«第一項の罪» «基準日» «基準日における状況» «日» «行政機関の休日» w.«to第五十二条の事実» «行為者» a)
+      | .«第五十二条» a => decide («第五十二条».«第一項の罪» «基準日» «日» «行政機関の休日» w.«to第五十二条の事実» «行為者» a)
       | .«第五十三条» a => decide («第五十三条».«第一項の罪» «大臣が定める割合» «極度額の上限として政令で定める金額» w.«to第五十三条の事実» «行為者» a)
       | .«第五十三条の二» a => decide («第五十三条の二».«第一項の罪» w.«to第五十三条の二の事実» «行為者» a)
       | .«第五十三条の三» b => decide («第五十三条の三».«第一項の罪» w.«to第五十三条の三の事実» «行為者» b)) = true
@@ -263,7 +261,7 @@ def «法人又は人に科する罰金刑»
 /-! ## 第二項 -/
 
 /-- 第二項: 業務主が人格のない社団又は財団（民法の人の種別の法人でない社団又は財団）である。 -/
-@[provision "54/2", term "人格のない社団又は財団" en "association or foundation without legal personality"]
+@[provision "54/2", term "人格のない社団又は財団" context "人格のない社団又は財団について" en "association or foundation without legal personality"]
 def «人格のない社団又は財団である» (w : «民法».«人の事実») («業務主» : Ref «民法».«人») : Prop :=
   «民法».«法人でない社団又は財団» (w.«人としての事実» «業務主»)
 
@@ -306,8 +304,8 @@ instance («日» : Date) (a b : Nat) («基準日» : Date) (s t : «第十七�
 
 /-- 第二項: 法人を被告人又は被疑者とする場合の刑事訴訟に関する法律の規定（刑事訴訟法第二十七条等。未符号化）を
 準用する。 -/
-@[provision "54/2", term "人格のない社団又は財団について前項の規定の適用がある場合には" "法人を被告人又は被疑者とする場合の刑事訴訟に関する法律の規定を準用する"
-    en "where the preceding paragraph applies to an association or foundation without legal personality, the provisions of laws on criminal procedure for cases where a juridical person is the defendant or suspect apply mutatis mutandis"]
+@[provision "54/2", term "法人を被告人又は被疑者とする場合の刑事訴訟に関する法律の規定を準用する"
+    en "the provisions of laws on criminal procedure for cases where a juridical person is the defendant or suspect apply mutatis mutandis"]
 def «刑事訴訟に関する法律の規定を準用する»
     («日» : Date) («年間の販売額について政令で定める金額» : Nat) («前払式特定取引の年間の取引額について政令で定める金額» : Nat) («基準日» : Date)
     («基準日における状況» : «第十七条».«第十七条の事実») («直前の基準日における状況» : «第十七条».«第十七条の事実») («資産の合計額から負債の合計額を控除した額の下限» : Int)

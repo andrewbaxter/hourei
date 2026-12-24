@@ -1,4 +1,5 @@
 import Horei
+import Law.L129AC0000000089.Art141
 import Law.L322AC0000000005.Organs
 import Law.L323AC0000000120.Organs
 import Law.L336AC0000000159.Art30_5_3
@@ -348,7 +349,7 @@ instance («基準日» : Date) (w : «第三十四条の二の事実») (p : Re
 終期がある。）。 -/
 @[provision "34_2/2", term "一年以内の期間" en "period not exceeding one year"]
 def «一年以内の期間» («期間» : Date × Date) : Prop :=
-  «期間».1 ≤ «期間».2 ∧ «期間».2 ≤ Period.endFrom «期間».1 (.years 1)
+  «期間».1 ≤ «期間».2 ∧ «期間».2 ≤ «民法».«期間の末日» { «期間» := .years 1, «期間の初日» := «期間».1, «午前零時から始まる» := true }
 
 instance («期間» : Date × Date) : Decidable («一年以内の期間» «期間») := by
   unfold «一年以内の期間»; infer_instance

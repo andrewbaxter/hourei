@@ -32,14 +32,15 @@ namespace «銀行法施行規則»
 instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省令" "銀行法施行規則"
 
 /-- 各号に掲げる額の別（第一号のその他資本剰余金、第二号のその他利益剰余金）。 -/
+@[provision "17_7_5/1", term "次の各号に掲げる額" en "the amounts listed in the following items"]
 inductive «第十七条の七の五の剰余金の別» where
   /-- 第一号: その他資本剰余金。 -/
   | «その他資本剰余金»
   /-- 第二号: その他利益剰余金。 -/
   | «その他利益剰余金»
   deriving Repr, DecidableEq
-attribute [provision "17_7_5/1/1", term "その他資本剰余金" en "other capital surplus"] «銀行法施行規則».«第十七条の七の五の剰余金の別».«その他資本剰余金»
-attribute [provision "17_7_5/1/2", term "その他利益剰余金" en "other retained earnings"] «銀行法施行規則».«第十七条の七の五の剰余金の別».«その他利益剰余金»
+attribute [provision "17_7_5/1/1", term "その他資本剰余金" en "other capital surplus" context "その他資本剰余金の額"] «銀行法施行規則».«第十七条の七の五の剰余金の別».«その他資本剰余金»
+attribute [provision "17_7_5/1/2", term "その他利益剰余金" en "other retained earnings" context "その他利益剰余金の額"] «銀行法施行規則».«第十七条の七の五の剰余金の別».«その他利益剰余金»
 
 /-- 第十七条の七の五の判断に必要な、銀行がする剰余金の配当に関する事実（前条の事実に、配当の直前の剰余金の額を
 加える。）。 -/

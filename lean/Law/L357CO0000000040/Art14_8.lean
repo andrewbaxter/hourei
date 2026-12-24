@@ -19,8 +19,11 @@ import Law.L356AC0000000059.Art52_2_10
   の規定による届出をして外国銀行代理業務を営む者である旨」のいずれを閲覧に供するかは、法第五十二条の二第三項の
   場合（`«第五十二条の二第三項の場合»`）であるかによる。「主たる営業所が所在する国」は所属外国銀行の主たる営業所
   の所在する国と読み、本条の状況 `«第十四条の八_公衆の閲覧の事実»` の事実で問う。
-* 各行の定義は、法第五十二条の二の十の委任事項 `«銀行法».«第五十二条の二の十_政令で定める技術的読替え»` の一部に
-  答える（defines part）。
+* 法第五十二条の二の十の委任事項 `«銀行法».«第五十二条の二の十_政令で定める技術的読替え»`（標識及び閲覧の状況、
+  外国銀行代理銀行、外国銀行代理業務を受け取り、読み替えた第五十二条の四十第二項の義務を満たすかを返す。）には、
+  規定の内容を変える唯一の行である第五十二条の四十第二項の行の `«第十四条の八_読み替えた第五十二条の四十第二項の
+  義務を満たす»`（同じ型）が答える（defines）。その他の行は問う入力の文言を変えるだけで、法第五十二条の二の十の
+  定義をそのまま呼ぶ（新たな判断を定めないので、委任事項に答えるものではない。）。
 
 読み方（関係による符号化。`Horei.Relation`）:
 
@@ -35,6 +38,7 @@ import Law.L356AC0000000059.Art52_2_10
 * 義務は法第五十二条の二の十の義務（`Option (Duty …)`、外国銀行代理銀行が負う。）による（参照符号化は
   `Option Deadline` を返していた。）。
 -/
+
 
 open Horei «銀行法»
 
@@ -58,7 +62,7 @@ structure «第十四条の八の技術的読替え» where
 @[provision "14_8/1", applies "356AC0000000059:52_43/1"
     reading "第二条第十四項各号に掲げる行為（以下この章において「銀行代理行為」という。）"
       "外国銀行代理業務に係る行為（以下「外国銀行代理行為」という。）",
-  term "外国銀行代理業務に係る行為（以下「外国銀行代理行為」という" en "acts pertaining to foreign bank agency services (hereinafter referred to as \"acts of foreign bank agency\")"]
+  term "外国銀行代理業務に係る行為（以下「外国銀行代理行為」という" context "外国銀行代理業務に係る行為（以下「外国銀行代理行為」という。）に関して" en "acts pertaining to foreign bank agency services (hereinafter referred to as \"acts of foreign bank agency\")"]
 def «第十四条の八_外国銀行代理行為» (w : «第五十二条の二の十の事実») («外国銀行代理銀行» : Ref «民法».«人»)
     (a : Ref «銀行代理行為») («外国銀行代理業務» : Ref «業務») : Prop :=
   «第五十二条の二の十_外国銀行代理業務に係る行為» w «外国銀行代理銀行» a «外国銀行代理業務»
@@ -74,7 +78,7 @@ instance (w : «第五十二条の二の十の事実») (b : Ref «民法».«�
 入力はこの文言で問う。期限の定めのない継続的な義務）。 -/
 @[provision "14_8/1", applies "356AC0000000059:52_40/1" reading "営業所又は事務所" "営業所",
   term "銀行代理業者は、銀行代理業を営む営業所ごとに、公衆の見やすい場所に、内閣府令で定める様式の標識を掲示しなければならない"
-    en "the bank agent must post a sign in the form specified by Cabinet Office Order at a place easily visible to the public at each business office where it conducts bank agency services", defines part «銀行法».«第五十二条の二の十_政令で定める技術的読替え»]
+    en "the bank agent must post a sign in the form specified by Cabinet Office Order at a place easily visible to the public at each business office where it conducts bank agency services"]
 def «第十四条の八_読み替えた第五十二条の四十第一項の標識の掲示義務» (w : «第五十二条の二の十_標識及び閲覧の事実»)
     («外国銀行代理銀行» : Ref «民法».«人») («外国銀行代理業務» : Ref «業務») (o : Ref «商法».«営業所») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -127,6 +131,7 @@ def «第十四条の八_読み替えた第五十二条の四十第二項の公�
 @[provision "14_8/1", applies "356AC0000000059:52_40/2"
     reading "許可番号" "認可番号又は第五十二条の二第三項の規定による届出をして外国銀行代理業務を営む者である旨",
   term "認可番号又は第五十二条の二第三項の規定による届出をして外国銀行代理業務を営む者である旨"
+    context "氏名、認可番号又は第五十二条の二第三項の規定による届出をして外国銀行代理業務を営む者である旨"
     en "the authorization number or the fact that it conducts foreign bank agency services upon notification under Art. 52-2(3)"]
 def «第十四条の八_認可番号又は届出をして営む者である旨を閲覧に供している» (w : «第十四条の八_公衆の閲覧の事実»)
     («外国銀行代理銀行» : Ref «民法».«人») («外国銀行代理業務» : Ref «業務») : Prop :=
@@ -145,7 +150,7 @@ instance (w : «第十四条の八_公衆の閲覧の事実») (b : Ref «民法
 供している。 -/
 @[provision "14_8/1", applies "356AC0000000059:52_40/2"
     reading "所属銀行の商号" "所属外国銀行の名称又は商号、主たる営業所が所在する国",
-  term "主たる営業所が所在する国"
+  term "主たる営業所が所在する国" context "主たる営業所が所在する国その他内閣府令で定める事項"
     en "the country where the principal business office is located"]
 def «第十四条の八_主たる営業所が所在する国を閲覧に供している» (w : «第十四条の八_公衆の閲覧の事実»)
     («外国銀行代理銀行» : Ref «民法».«人») («外国銀行代理業務» : Ref «業務») : Prop :=
@@ -164,7 +169,7 @@ instance (w : «第十四条の八_公衆の閲覧の事実») (b : Ref «民法
 が生じているとき）。 -/
 @[provision "14_8/1", applies "356AC0000000059:52_40/2"
     reading "商号若しくは名称又は氏名、許可番号、所属銀行の商号"
-      "商号、認可番号又は第五十二条の二第三項の規定による届出をして外国銀行代理業務を営む者である旨、所属外国銀行の名称又は商号、主たる営業所が所在する国", defines part «銀行法».«第五十二条の二の十_政令で定める技術的読替え»]
+      "商号、認可番号又は第五十二条の二第三項の規定による届出をして外国銀行代理業務を営む者である旨、所属外国銀行の名称又は商号、主たる営業所が所在する国", defines «銀行法».«第五十二条の二の十_政令で定める技術的読替え»]
 def «第十四条の八_読み替えた第五十二条の四十第二項の義務を満たす» (w : «第十四条の八_公衆の閲覧の事実»)
     («外国銀行代理銀行» : Ref «民法».«人») («外国銀行代理業務» : Ref «業務») : Prop :=
   ∀ _d ∈ («第十四条の八_読み替えた第五十二条の四十第二項の公衆の閲覧に供する義務» w «外国銀行代理銀行»
@@ -192,7 +197,7 @@ instance (w : «第十四条の八_公衆の閲覧の事実») (b : Ref «民法
     reading "第二条第十四項各号に掲げる行為（以下この章において「銀行代理行為」という。）"
       "外国銀行代理業務に係る行為（以下「外国銀行代理行為」という。）",
   term "銀行代理業者は、外国銀行代理業務に係る行為（以下「外国銀行代理行為」という。）に関して顧客から金銭その他の財産の交付を受けた場合には、内閣府令で定めるところにより、自己の固有財産と分別して管理しなければならない"
-    en "where the bank agent receives money or other property from a customer in connection with acts of foreign bank agency, it must manage it separately from its own property as specified by Cabinet Office Order", defines part «銀行法».«第五十二条の二の十_政令で定める技術的読替え»]
+    en "where the bank agent receives money or other property from a customer in connection with acts of foreign bank agency, it must manage it separately from its own property as specified by Cabinet Office Order"]
 def «第十四条の八_読み替えた第五十二条の四十三の分別管理義務» (w : «第五十二条の二の十_財産の管理の事実»)
     («外国銀行代理銀行» «顧客» : Ref «民法».«人») (x : Ref «顧客からの財産の交付») («外国銀行代理業務» : Ref «業務») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -207,7 +212,7 @@ def «第十四条の八_読み替えた第五十二条の四十三の分別管�
 対し、同項各号に掲げる事項を明らかにしなければならない（顧客に対して負う。）。 -/
 @[provision "14_8/1", applies "356AC0000000059:52_44/1" reading "銀行代理行為" "外国銀行代理行為",
   term "銀行代理業者は、外国銀行代理行為を行うときは、あらかじめ、顧客に対し、次に掲げる事項を明らかにしなければならない"
-    en "when performing an act of foreign bank agency, the bank agent must clarify the following matters to the customer in advance", defines part «銀行法».«第五十二条の二の十_政令で定める技術的読替え»]
+    en "when performing an act of foreign bank agency, the bank agent must clarify the following matters to the customer in advance"]
 def «第十四条の八_読み替えた第五十二条の四十四第一項の明示義務» (w : «第五十二条の二の十_顧客に対する説明等の事実»)
     (x : Ref «第五十二条の四十四の銀行代理行為») («外国銀行代理業務» : Ref «業務») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -219,7 +224,7 @@ def «第十四条の八_読み替えた第五十二条の四十四第一項の�
 /-- 表（第五十二条の四十四第一項第一号の行）: 所属外国銀行の名称又は商号を明らかにした（入力はこの文言で問う。）。 -/
 @[provision "14_8/1", applies "356AC0000000059:52_44/1/1" reading "商号" "名称又は商号",
   term "所属銀行の名称又は商号"
-    en "the name or trade name of the principal bank", defines part «銀行法».«第五十二条の二の十_政令で定める技術的読替え»]
+    en "the name or trade name of the principal bank"]
 def «第十四条の八_読み替えた第五十二条の四十四第一項第一号の事項を明らかにした»
     (w : «第五十二条の二の十_顧客に対する説明等の事実») (x : Ref «第五十二条の四十四の銀行代理行為»)
     («外国銀行代理業務» : Ref «業務») : Prop :=
@@ -235,7 +240,7 @@ instance (w : «第五十二条の二の十_顧客に対する説明等の事実
 @[provision "14_8/1", applies "356AC0000000059:52_44/1/2"
     reading "第二条第十四項各号に規定する" "外国銀行代理業務に係る",
   term "外国銀行代理業務に係る契約の締結を代理するか、又は媒介するかの別"
-    en "whether it acts as agent or intermediary for the conclusion of a contract pertaining to foreign bank agency services", defines part «銀行法».«第五十二条の二の十_政令で定める技術的読替え»]
+    en "whether it acts as agent or intermediary for the conclusion of a contract pertaining to foreign bank agency services"]
 def «第十四条の八_読み替えた第五十二条の四十四第一項第二号の事項を明らかにした»
     (w : «第五十二条の二の十_顧客に対する説明等の事実») (x : Ref «第五十二条の四十四の銀行代理行為»)
     («外国銀行代理業務» : Ref «業務») : Prop :=
@@ -274,7 +279,7 @@ instance (w : «第五十二条の二の十_顧客に対する説明等の事実
     reading "前二項及び第五十二条の四十五の二" "第五十二条の二の五及び前二項"
     reading "銀行代理行為" "外国銀行代理行為",
   term "第五十二条の二の五及び前二項並びに他の法律に定めるもののほか、銀行代理業者は、内閣府令で定めるところにより、その外国銀行代理行為に係る重要な事項の顧客への説明、その外国銀行代理行為に関して取得した顧客に関する情報の適正な取扱いその他の健全かつ適切な運営を確保するための措置を講じなければならない"
-    en "beyond Art. 52-2-5, the preceding two paragraphs and other laws, the bank agent must take measures to ensure sound and appropriate operation, such as explaining important matters of its acts of foreign bank agency to customers and properly handling customer information", defines part «銀行法».«第五十二条の二の十_政令で定める技術的読替え»]
+    en "beyond Art. 52-2-5, the preceding two paragraphs and other laws, the bank agent must take measures to ensure sound and appropriate operation, such as explaining important matters of its acts of foreign bank agency to customers and properly handling customer information"]
 def «第十四条の八_読み替えた第五十二条の四十四第三項の措置義務» (w : «第五十二条の二の十_顧客に対する説明等の事実»)
     («外国銀行代理銀行» : Ref «民法».«人») («外国銀行代理業務» : Ref «業務») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -290,7 +295,7 @@ def «第十四条の八_読み替えた第五十二条の四十四第三項の�
 @[provision "14_8/1", applies "356AC0000000059:52_45/1/3"
     reading "有する者（次号において「密接関係者」という。）" "有する者",
   term "顧客に対し、当該銀行代理業者又は当該銀行代理業者の子会社その他当該銀行代理業者と内閣府令で定める密接な関係を有する者の営む業務に係る取引を行うことを条件として、資金の貸付け又は手形の割引を内容とする契約の締結の代理又は媒介をする行為（顧客の保護に欠けるおそれがないものとして内閣府令で定めるものを除く。）"
-    en "the act of acting as agent or intermediary for a loan or bill discount contract on condition that the customer transacts with the bank agent, its subsidiary or another closely related person (excluding acts specified by Cabinet Office Order as posing no risk to customer protection)", defines part «銀行法».«第五十二条の二の十_政令で定める技術的読替え»]
+    en "the act of acting as agent or intermediary for a loan or bill discount contract on condition that the customer transacts with the bank agent, its subsidiary or another closely related person (excluding acts specified by Cabinet Office Order as posing no risk to customer protection)"]
 def «第十四条の八_読み替えた第五十二条の四十五第三号の行為» (w : «第五十二条の二の十_禁止行為の事実»)
     (x : Ref «第五十二条の四十五の行為») («外国銀行代理業務» : Ref «業務») : Prop :=
   «第五十二条の二の十_外国銀行代理銀行である» w.«to第五十二条の二の十の事実» (w.«第五十二条の四十五_行為をした者» x)

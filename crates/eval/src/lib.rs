@@ -249,9 +249,14 @@ mod tests {
     fn every_function_has_a_form() {
         for export in [load(), load_fixture()] {
             let interp = Interpreter::new(&export);
-            for d in export.decls.iter().filter(|d| has_form(d)) {
-                any_form(&interp, &d.name).unwrap_or_else(|e| panic!("{}: {e}", d.name));
-            }
+            let bad: Vec<String> =
+                export
+                    .decls
+                    .iter()
+                    .filter(|d| has_form(d))
+                    .filter_map(|d| any_form(&interp, &d.name).err().map(|e| format!("{}: {e}", d.name)))
+                    .collect();
+            assert!(bad.is_empty(), "{bad:#?}");
         }
     }
 
@@ -324,34 +329,10 @@ mod tests {
         let dir = std::env::var("HOREI_FIXTURE_SNAPSHOTS").unwrap_or_else(|_| {
             return concat!(env!("CARGO_MANIFEST_DIR"), "/../../lean/Fixture/snapshots").into();
         });
-        const CITABLE: [&str; 6] = ["Article", "Paragraph", "Item", "Subitem1", "Subitem2", "Subitem3"];
-
-        fn walk(n: roxmltree::Node, prefix: Option<&str>, out: &mut BTreeSet<String>) {
-            let tag = n.tag_name().name();
-            let path = match (CITABLE.contains(&tag), n.attribute("Num")) {
-                (true, Some(num)) => Some(match prefix {
-                    Some(p) if tag != "Article" => format!("{p}/{num}"),
-                    _ => num.to_string(),
-                }),
-                _ => None,
-            };
-            if let Some(p) = &path {
-                out.insert(p.clone());
-            }
-            for c in n.children().filter(|c| c.is_element()) {
-                walk(c, path.as_deref().or(prefix), out);
-            }
-        }
-
         let elements = |law_id: &str, revision: &str| -> BTreeSet<String> {
             let file = format!("{dir}/{law_id}_{revision}.xml");
             let xml = std::fs::read_to_string(&file).unwrap_or_else(|e| panic!("{file}: {e}"));
-            let doc = roxmltree::Document::parse(&xml).unwrap();
-            let mut out = BTreeSet::new();
-            if let Some(main) = doc.descendants().find(|d| d.has_tag_name("MainProvision")) {
-                walk(main, None, &mut out);
-            }
-            return out;
+            return provision_elements(&xml).into_iter().map(|(path, _)| path).collect();
         };
         let fixture = load_fixture();
         let mut states = vec![("base".to_string(), fixture.clone())];
@@ -381,9 +362,6 @@ mod tests {
 
     #[test]
     fn form_fields_carry_facts_and_terms() {
-        let export = load();
-        let interp = Interpreter::new(&export);
-
         fn find<'f>(f: &'f FormField, path: &[&str]) -> &'f FormField {
             let Some((head, rest)) = path.split_first() else {
                 return f;
@@ -397,29 +375,145 @@ mod tests {
             );
         }
 
+        fn check(
+            export: &Export,
+            interp: &Interpreter,
+            f: &FormField,
+            in_record: bool,
+            bad: &mut Vec<String>,
+            seen: &mut usize,
+        ) {
+            match (&f.fact, in_record) {
+                (None, true) => bad.push(format!("{} has no fact", f.name)),
+                (None, false) if !f.terms.is_empty() => bad.push(format!("{} has terms but no fact", f.name)),
+                (Some(fact), _) => {
+                    if f.terms != interp.terms_of(fact) {
+                        bad.push(format!("{fact} does not carry its terms"));
+                    }
+                    for t in &f.terms {
+                        *seen += 1;
+                        if export.decl(&t.decl).and_then(|d| d.term.as_ref()) != Some(&t.term) {
+                            bad.push(format!("{fact} carries a term {} does not state", t.decl));
+                        }
+                    }
+                    let own = format!("{}.«{}»", fact.owner, fact.field);
+                    if export.decl(&own).is_some_and(|d| d.term.is_some()) &&
+                        !f.terms.iter().any(|t| t.decl == own && t.direct) {
+                        bad.push(format!("{fact} does not carry the term of {own}"));
+                    }
+                },
+                _ => { },
+            }
+            match &f.kind {
+                FieldKind::Record { fields, .. } => {
+                    for g in fields {
+                        check(export, interp, g, true, bad, seen);
+                    }
+                },
+                FieldKind::List { elem: inner } | FieldKind::Option { inner } => {
+                    check(export, interp, inner, false, bad, seen);
+                },
+                FieldKind::Sum { left, right } => {
+                    check(export, interp, left, false, bad, seen);
+                    check(export, interp, right, false, bad, seen);
+                },
+                FieldKind::Table { args, value } => {
+                    for g in args.iter().chain(std::iter::once(&**value)) {
+                        check(export, interp, g, false, bad, seen);
+                    }
+                },
+                _ => { },
+            }
+        }
+
+        for export in [load(), load_fixture()] {
+            let interp = Interpreter::new(&export);
+            let (mut bad, mut seen) = (Vec::new(), 0);
+            for d in export.decls.iter().filter(|d| has_form(d)) {
+                let fields: Vec<(FormField, bool)> = match interp.relational(&d.name) {
+                    Ok(Some(params)) => params.into_iter().flat_map(|p| match p {
+                        RelParam::Value { field } => vec![(*field, false)],
+                        RelParam::Situation { name, ty } => interp.situation_facts(&ty).iter().filter_map(|sf| {
+                            let Some(Decl::Structure { fields, .. }) = &export.decl(&sf.fact.owner)?.ir else {
+                                return None;
+                            };
+                            let Ty::Fn { params, .. } = &fields.iter().find(|f| f.name == sf.fact.field)?.ty else {
+                                return None;
+                            };
+                            if !params.iter().all(|p| matches!(p, Ty::Named { name, .. } if name == REF)) {
+                                return None;
+                            }
+                            let mut path = InputPath::root(&name);
+                            for (f, _) in &sf.path {
+                                path = path.child(PathSeg::Field(f.clone()));
+                            }
+                            path = path.child(PathSeg::App(vec![
+                                AppArg::Ref(0);
+                                params.len()
+                            ]));
+                            return interp.question(&d.name, &path).ok().map(|q| (q.field, true));
+                        }).collect(),
+                        _ => vec![],
+                    }).collect(),
+                    Ok(None) => match interp.form(&d.name) {
+                        Ok(fields) => fields.into_iter().map(|f| (f, false)).collect(),
+                        Err(_) => continue,
+                    },
+                    Err(_) => continue,
+                };
+                for (f, in_record) in &fields {
+                    check(&export, &interp, f, *in_record, &mut bad, &mut seen);
+                }
+            }
+            assert!(bad.is_empty(), "{bad:#?}");
+            assert!(seen > 0, "no form field carries a term");
+        }
+        let fixture = load_fixture();
+        let interp = Interpreter::new(&fixture);
+        let income = interp.question("«試験法».«審査済み»", &"w.年収(0)".parse().unwrap()).unwrap().field;
+        assert_eq!(income.fact.as_ref().unwrap().to_string(), "«試験法».«与信の事実».年収");
+        let [own, derived] = income.terms.as_slice() else {
+            panic!("{:?}", income.terms)
+        };
+        assert!(own.direct && own.decl == "«試験法».«与信の事実».«年収»" && own.term.source == "年収");
+        assert_eq!(own.term.status, horei_api::TermStatus::Defined);
+        assert_eq!(own.provision.as_ref().unwrap().path(), "11");
+        assert!(!derived.direct && derived.decl == "«試験法».«貸付可能額»" && derived.term.source == "貸付可能額");
+        let export = load();
+        let interp = Interpreter::new(&export);
         let ask = |path: &str| interp.question(REFUSAL, &path.parse().unwrap()).unwrap().field;
         let person_facts = ask("w.to人の事実.人としての事実(0)");
         let kind = find(&person_facts, &["種別"]);
         let fact = kind.fact.as_ref().unwrap();
         assert_eq!(fact.to_string(), "«民法».«人».種別");
-        let mut terms: Vec<&str> = kind.terms.iter().map(|t| t.term.source.as_str()).collect();
-        terms.sort();
-        assert_eq!(terms, ["個人", "外国法人", "法人", "法人でない社団又は財団"]);
-        assert!(kind.terms.iter().all(|t| t.term.status == horei_api::TermStatus::External));
-        let other = interp.form("«銀行法».«登録申請書が要件を満たす»").unwrap();
-        let p = other.iter().find(|f| f.name == "p").unwrap();
-        assert_eq!(find(p, &["種別"]).fact, kind.fact);
+        let Some(Decl::Enum { ctors, .. }) = &export.decl("«民法».«人の種別»").unwrap().ir else {
+            panic!("«人の種別» is not an enum")
+        };
+        assert!(kind.terms.len() >= ctors.len(), "{:?}", kind.terms);
+        let decls: BTreeSet<&str> = kind.terms.iter().map(|t| t.decl.as_str()).collect();
+        assert_eq!(decls.len(), kind.terms.len(), "{:?}", kind.terms);
+        for t in &kind.terms {
+            assert!(t.decl.starts_with("«民法»."), "{}", t.decl);
+            assert!(!t.direct, "{}", t.decl);
+            assert!(!t.term.source.is_empty(), "{}", t.decl);
+        }
+        let term_of = |f: &FormField, decl: &str| {
+            return f
+                .terms
+                .iter()
+                .find(|t| t.decl == decl)
+                .cloned()
+                .unwrap_or_else(|| panic!("{decl}: {:?}", f.terms));
+        };
         let basis = ask("w.内閣府令で定める基準に適合する財産的基礎を有する(0)");
-        assert_eq!(basis.terms.len(), 1);
-        assert_eq!(basis.terms[0].decl, "«銀行法».«イ_財産的基礎を有する»");
-        assert!(basis.terms[0].direct);
-        assert_eq!(basis.terms[0].term.status, horei_api::TermStatus::Delegated);
+        let t = term_of(&basis, "«銀行法».«イ_財産的基礎を有する»");
+        assert!(t.direct);
+        assert_eq!(t.term.status, horei_api::TermStatus::Delegated);
         let false_statement = ask("w.申請書等に重要事項の虚偽記載又は重要事実の記載欠落がある(0)");
-        assert_eq!(false_statement.terms.len(), 1);
-        assert_eq!(false_statement.terms[0].decl, "«銀行法».«第五十二条の六十一の五_登録申請書等の重要な虚偽記載等»");
-        assert_eq!(false_statement.terms[0].term.status, horei_api::TermStatus::OpenTextured);
+        let t = term_of(&false_statement, "«銀行法».«第五十二条の六十一の五_登録申請書等の重要な虚偽記載等»");
+        assert_eq!(t.term.status, horei_api::TermStatus::OpenTextured);
         let revocations = ask("w.受けた登録取消し処分(0)");
-        assert!(revocations.fact.is_some() && revocations.terms.is_empty());
+        assert!(revocations.fact.is_some() && matches!(revocations.kind, FieldKind::List { .. }));
         let officers = ask("w.役員(0)");
         let FieldKind::List { elem } = &officers.kind else {
             panic!("{:?}", officers.kind)
@@ -561,37 +655,68 @@ mod tests {
     #[test]
     fn next_walks_a_conjunction_in_order() {
         let export = load();
-        let interp = Interpreter::new(&export);
+        let root = concat!(env!("CARGO_MANIFEST_DIR"), "/../../snapshots");
+        let texts = provision_texts(&export, |i| format!("{root}/{}/{}.xml", i.law_id, i.revision_id));
         let fn_ = "«銀行法».«第一号行為»";
-        let act = |fields: &[(&str, Value)]| {
+        let situation = "«銀行法».«電子決済等代行業の事実»";
+        let act = |interp: &Interpreter, fields: &[(&str, Value)]| {
             let mut inputs = BTreeMap::new();
             inputs.insert("x".to_string(), rec(REF, &[("id", Value::Nat(0u64.into()))]));
             inputs.insert(
                 "w".to_string(),
-                rec(
-                    "«銀行法».«電子決済等代行業の事実»",
-                    &fields.iter().map(|(f, v)| (*f, about(0, v.clone()))).collect::<Vec<_>>(),
-                ),
+                rec(situation, &fields.iter().map(|(f, v)| (*f, about(0, v.clone()))).collect::<Vec<_>>()),
             );
             return interp.evaluate(fn_, &inputs).unwrap();
         };
-        let r = act(&[]);
-        assert_eq!(names(&r.next), ["w.委託をした者の別(0)"]);
-        let given = [("委託をした者の別", Value::Ctor {
+        let item = &texts[&("356AC0000000059".to_string(), "2/21/1".to_string())].1;
+        let clause = |decl: &str| {
+            let term = &export.decl(decl).unwrap().term.as_ref().unwrap().source;
+            return item.find(term.as_str()).unwrap_or_else(|| panic!("{term} is not in {item}"));
+        };
+        let field = |name: &str| format!("{situation}.«{name}»");
+        let entrusted = clause("«銀行法».«預金者の委託を受けている»");
+        let electronic = clause(&field("電子情報処理組織を使用する"));
+        let content_only = clause(&field("指図の内容のみの伝達である"));
+        let relays = clause(&field("為替取引の指図の伝達を受け銀行に伝達する"));
+        assert!(entrusted < electronic && electronic < content_only && content_only < relays);
+        let plain = Interpreter::new(&export);
+        let ordered = Interpreter::new(&export).with_order(span_order(&export.decls, &texts));
+        let entrustment = {
+            let mut inputs = BTreeMap::new();
+            inputs.insert("x".to_string(), rec(REF, &[("id", Value::Nat(0u64.into()))]));
+            inputs.insert("w".to_string(), rec(situation, &[]));
+            names(&plain.evaluate("«銀行法».«預金者の委託を受けている»", &inputs).unwrap().next)
+        };
+        assert_eq!(entrustment.len(), 1, "{entrustment:?}");
+        let conjuncts =
+            [entrustment[0].as_str(), "w.電子情報処理組織を使用する(0)", "w.指図の内容のみの伝達である(0)", "w.為替取引の指図の伝達を受け銀行に伝達する(0)"];
+        assert_eq!(names(&act(&ordered, &[]).next), [entrustment[0].as_str()]);
+        let first = names(&act(&plain, &[]).next);
+        assert!(first.len() == 1 && conjuncts.contains(&first[0].as_str()), "{first:?}");
+        let given = [("委託をした者の別", Value::Some(Box::new(Value::Ctor {
             ty: "«銀行法».«委託者»".into(),
             name: "預金者".into(),
             args: vec![],
-        }), ("電子情報処理組織を使用する", Value::Bool(true)), ("為替取引の指図の伝達を受け銀行に伝達する", Value::Bool(true))];
-        let with = |extra: &[(&str, Value)]| {
-            return act(&given.iter().chain(extra).cloned().collect::<Vec<_>>());
+        }))), ("電子情報処理組織を使用する", Value::Bool(true))];
+        let with = |interp: &Interpreter, extra: &[(&str, Value)]| {
+            return act(interp, &given.iter().chain(extra).cloned().collect::<Vec<_>>());
         };
-        let r = with(&[]);
-        assert_eq!(names(&r.next), ["w.指図の内容のみの伝達である(0)"]);
-        let r = with(&[("指図の内容のみの伝達である", Value::Bool(false))]);
+        let first = names(&with(&plain, &[]).next);
+        assert!(first.len() == 1 && conjuncts[2..].contains(&first[0].as_str()), "{first:?}");
+        assert_eq!(names(&with(&ordered, &[]).next), ["w.指図の内容のみの伝達である(0)"]);
+        let r = with(&ordered, &[("指図の内容のみの伝達である", Value::Bool(false))]);
+        assert_eq!(names(&r.next), ["w.為替取引の指図の伝達を受け銀行に伝達する(0)"]);
+        let r =
+            with(
+                &ordered,
+                &[("指図の内容のみの伝達である", Value::Bool(false)), ("為替取引の指図の伝達を受け銀行に伝達する", Value::Bool(true))],
+            );
         assert_eq!(r.value, Value::Bool(true));
         assert!(r.needed.is_empty());
-        let r = with(&[("指図の内容のみの伝達である", Value::Bool(true))]);
+        let r = with(&ordered, &[("指図の内容のみの伝達である", Value::Bool(true))]);
         assert_eq!(names(&r.next), ["w.内容のみの伝達が内閣府令で定める方法による(0)"]);
+        let r = with(&ordered, &[("為替取引の指図の伝達を受け銀行に伝達する", Value::Bool(false))]);
+        assert_eq!(r.value, Value::Bool(false));
     }
 
     #[test]
@@ -738,6 +863,48 @@ mod tests {
             name: kind.into(),
             args: vec![],
         })]);
+    }
+
+    fn provision_elements(xml: &str) -> Vec<(String, String)> {
+        const CITABLE: [&str; 6] = ["Article", "Paragraph", "Item", "Subitem1", "Subitem2", "Subitem3"];
+
+        fn walk(n: roxmltree::Node, prefix: Option<&str>, out: &mut Vec<(String, String)>) {
+            let tag = n.tag_name().name();
+            let path = match (CITABLE.contains(&tag), n.attribute("Num")) {
+                (true, Some(num)) => Some(match prefix {
+                    Some(p) if tag != "Article" => format!("{p}/{num}"),
+                    _ => num.to_string(),
+                }),
+                _ => None,
+            };
+            if let Some(p) = &path {
+                out.push((p.clone(), n.descendants().filter_map(|d| d.text()).collect()));
+            }
+            for c in n.children().filter(|c| c.is_element()) {
+                walk(c, path.as_deref().or(prefix), out);
+            }
+        }
+
+        let doc = roxmltree::Document::parse(xml).unwrap();
+        let mut out = Vec::new();
+        if let Some(main) = doc.descendants().find(|d| d.has_tag_name("MainProvision")) {
+            walk(main, None, &mut out);
+        }
+        return out;
+    }
+
+    fn provision_texts(export: &Export, file: impl Fn(&horei_api::Instrument) -> String) -> ProvisionTexts {
+        let mut out = ProvisionTexts::new();
+        for i in export.instruments.iter().filter(|i| !i.revision_id.is_empty()) {
+            let Ok(xml) = std::fs::read_to_string(file(i)) else {
+                continue;
+            };
+            for (path, text) in provision_elements(&xml) {
+                let index = out.len();
+                out.insert((i.law_id.clone(), path), (index, text));
+            }
+        }
+        return out;
     }
 
     fn rec(ty: &str, fields: &[(&str, Value)]) -> Value {
@@ -902,24 +1069,6 @@ mod tests {
     }
 
     #[test]
-    fn undecided_terms_read_one_input() {
-        use horei_api::TermStatus::*;
-
-        let export = load();
-        let index = export.index();
-        let mut wrong = Vec::new();
-        for d in &export.decls {
-            let (Some(term), Some(Decl::Function { body, .. })) = (&d.term, &d.ir) else {
-                continue
-            };
-            if matches!(term.status, Delegated | External) && undecided_read(&index, body).is_none() {
-                wrong.push(format!("{} ({:?})", d.name, term.status));
-            }
-        }
-        assert!(wrong.is_empty(), "undecided terms reading more than one input:\n{}", wrong.join("\n"));
-    }
-
-    #[test]
     fn vectors_agree_with_lean() {
         for export in [load(), load_fixture()] {
             assert!(!export.vectors.is_empty(), "no vectors exported");
@@ -955,6 +1104,7 @@ use {
         RelParam,
         Ty,
         Value,
+        undecided_read,
     },
     num_traits::{
         Euclid,
@@ -971,9 +1121,12 @@ use {
     },
 };
 
+const INL: &str = "inl";
+const INR: &str = "inr";
 const MAX_DEPTH: usize = 20_000;
 pub static NO_FACTS: Facts = BTreeMap::new();
 pub const REF: &str = "Horei.Ref";
+pub const SUM: &str = "Sum";
 const UNLESS: &str = "Horei.unless'";
 
 fn app_args(argv: &[Val]) -> Option<Vec<AppArg>> {
@@ -995,7 +1148,7 @@ struct Cases<'e> {
     env: Rc<Env<'e>>,
     first_unknown: Option<InputPath>,
     needed_before: BTreeSet<InputPath>,
-    next_before: BTreeSet<InputPath>,
+    next_before: Vec<(InputPath, Vec<String>)>,
     pattern: usize,
     possible: Vec<Val<'e>>,
     target_values: Vec<Option<Val<'e>>>,
@@ -1048,20 +1201,28 @@ fn conditional(e: &Expr) -> bool {
     return matches!(e, Expr::And { .. } | Expr::Implies { .. } | Expr::Call { .. });
 }
 
+struct Conj<'e> {
+    blocked: bool,
+    env: Rc<Env<'e>>,
+    rest: std::vec::IntoIter<&'e Expr>,
+    started: bool,
+    unknown: bool,
+}
+
 struct Ctx<'e> {
     active: Vec<(String, Vec<Val<'e>>)>,
     blocked: usize,
     consulted: BTreeSet<String>,
     depth: usize,
     needed: BTreeSet<InputPath>,
-    next: BTreeSet<InputPath>,
+    next: Vec<(InputPath, Vec<String>)>,
 }
 
 impl<'e> Ctx<'e> {
     fn new() -> Self {
         return Ctx {
             needed: BTreeSet::new(),
-            next: BTreeSet::new(),
+            next: Vec::new(),
             blocked: 0,
             consulted: BTreeSet::new(),
             active: Vec::new(),
@@ -1072,8 +1233,9 @@ impl<'e> Ctx<'e> {
     fn unknown(&mut self, path: &Option<InputPath>) -> Val<'e> {
         if let Some(p) = path {
             self.needed.insert(p.clone());
-            if self.blocked == 0 {
-                self.next.insert(p.clone());
+            if self.blocked == 0 && !self.next.iter().any(|(q, _)| q == p) {
+                let chain = self.active.iter().map(|(f, _)| f.clone()).collect();
+                self.next.push((p.clone(), chain));
             }
         }
         return Val::Unknown(path.clone());
@@ -1214,6 +1376,7 @@ pub fn facts(decls: &[DeclExport]) -> Facts {
 
 pub struct Interpreter<'a> {
     index: BTreeMap<&'a str, &'a DeclExport>,
+    order: Option<Order>,
     terms: std::borrow::Cow<'a, Facts>,
 }
 
@@ -1274,7 +1437,77 @@ impl<'a> Interpreter<'a> {
         let (needed, next) = if v.is_known() {
             (vec![], vec![])
         } else {
-            (most_specific(ctx.needed), most_specific(ctx.next))
+            let paths: Vec<InputPath> = ctx.next.iter().map(|(p, _)| p.clone()).collect();
+            let mut next: Vec<(InputPath, Vec<String>)> =
+                ctx
+                    .next
+                    .into_iter()
+                    .filter(|(p, _)| !paths.iter().any(|q| q != p && q.starts_with(p)))
+                    .collect();
+            if let Some(order) = &self.order {
+                next.sort_by_cached_key(|(p, chain)| {
+                    let position =
+                        |k: Option<&(usize, usize)>| k.map(|k| (false, *k)).unwrap_or((true, (0, 0)));
+                    let mut key: Vec<_> = chain.iter().map(|d| position(order.get(d))).collect();
+                    let fact = 'fact: {
+                        let Ok((params, _)) = self.function(fn_) else {
+                            break 'fact None;
+                        };
+                        let Some(PathSeg::Field(root)) = p.0.first() else {
+                            break 'fact None;
+                        };
+                        let Some(param) = params.iter().find(|q| &q.name == root) else {
+                            break 'fact None;
+                        };
+                        let mut ty = param.ty.clone();
+                        let mut fact = None;
+                        for seg in &p.0[1..] {
+                            ty = match (seg, &ty) {
+                                (PathSeg::Field(f), Ty::Named { name, args }) if name == SUM => match (
+                                    f.as_str(),
+                                    args.as_slice(),
+                                ) {
+                                    (INL, [left, _]) => left.clone(),
+                                    (INR, [_, right]) => right.clone(),
+                                    _ => break 'fact None,
+                                },
+                                (PathSeg::Field(f), Ty::Named { name, args }) => {
+                                    let Some(Decl::Structure { fields, params }) =
+                                        self.index.get(name.as_str()).and_then(|d| d.ir.as_ref()) else {
+                                            break 'fact None;
+                                        };
+                                    let Some(sf) = fields.iter().find(|sf| &sf.name == f) else {
+                                        break 'fact None;
+                                    };
+                                    fact = Some(Fact {
+                                        owner: name.clone(),
+                                        field: f.clone(),
+                                    });
+                                    sf.ty.subst(params, args)
+                                },
+                                (PathSeg::App(_), Ty::Fn { ret, .. }) => (**ret).clone(),
+                                (PathSeg::Some, Ty::Option { elem }) | (PathSeg::Index(_), Ty::List { elem }) => {
+                                    (**elem).clone()
+                                },
+                                _ => break 'fact None,
+                            };
+                        }
+                        fact
+                    };
+                    key.push(position(fact.and_then(|f| {
+                        return self.terms_of(&f).iter().filter_map(|t| order.get(&t.decl)).min();
+                    })));
+                    return key;
+                });
+            }
+            ({
+                let all: Vec<InputPath> = ctx.needed.into_iter().collect();
+                all
+                    .iter()
+                    .filter(|p| !all.iter().any(|q| q != *p && q.starts_with(p)))
+                    .cloned()
+                    .collect::<Vec<_>>()
+            }, next.into_iter().map(|(p, _)| p).collect())
         };
         return Ok(Evaluation {
             value: v.to_value(),
@@ -1290,7 +1523,7 @@ impl<'a> Interpreter<'a> {
         doc: Option<&str>,
         fact: Option<Fact>,
         ty: &Ty,
-        stack: &mut Vec<String>,
+        stack: &mut Vec<Ty>,
     ) -> Result<FormField> {
         let kind = match ty {
             Ty::Bool | Ty::Prop => FieldKind::Bool,
@@ -1302,8 +1535,14 @@ impl<'a> Interpreter<'a> {
                 inner: Box::new(self.field(name, None, None, elem, stack)?),
             },
             Ty::List { elem } => FieldKind::List { elem: Box::new(self.field(name, None, None, elem, stack)?) },
-            Ty::Var { .. } | Ty::Fn { .. } => {
-                return Err(Error::Type(format!("a form cannot ask for {name}, of type {ty:?}")))
+            Ty::Var { .. } => return Err(Error::Type(format!("a form cannot ask for {name}, of type {ty:?}"))),
+            Ty::Fn { params, ret } => FieldKind::Table {
+                args: params
+                    .iter()
+                    .enumerate()
+                    .map(|(i, p)| self.field(&i.to_string(), None, None, p, stack))
+                    .collect::<Result<_>>()?,
+                value: Box::new(self.field(name, None, None, ret, stack)?),
             },
             Ty::Named { name: ty_name, args } if ty_name == REF => {
                 let Some(Ty::Named { name: k, .. }) = args.first() else {
@@ -1312,6 +1551,15 @@ impl<'a> Interpreter<'a> {
                 FieldKind::Ref {
                     kind: k.clone(),
                     party: self.index.get(k.as_str()).is_some_and(|d| d.party),
+                }
+            },
+            Ty::Named { name: ty_name, args } if ty_name == SUM => {
+                let [left, right] = args.as_slice() else {
+                    return Err(Error::Type(format!("a sum without two sides: {ty:?}")));
+                };
+                FieldKind::Sum {
+                    left: Box::new(self.field(INL, None, None, left, stack)?),
+                    right: Box::new(self.field(INR, None, None, right, stack)?),
                 }
             },
             Ty::Named { name: ty_name, args } => {
@@ -1329,10 +1577,10 @@ impl<'a> Interpreter<'a> {
                         }).collect(),
                     },
                     Some(Decl::Structure { fields, params }) => {
-                        if stack.contains(ty_name) {
+                        if stack.contains(ty) {
                             return Err(Error::Type(format!("recursive structure {ty_name}")));
                         }
-                        stack.push(ty_name.clone());
+                        stack.push(ty.clone());
                         let fs = fields.iter().map(|f| {
                             let fact = Fact {
                                 owner: ty_name.clone(),
@@ -1472,6 +1720,31 @@ impl<'a> Interpreter<'a> {
                     .map(|(i, x)| self.load_value(x, elem, &path.child(PathSeg::Index(i))))
                     .collect::<Result<_>>()?,
             ),
+            (Value::Ctor { ty: cty, name, args }, Ty::Named { name: tn, args: sides }) if
+                cty == SUM && tn == SUM => {
+                let side = match (name.as_str(), sides.as_slice()) {
+                    (INL, [left, _]) => left,
+                    (INR, [_, right]) => right,
+                    _ => return Err(mismatch(v)),
+                };
+                if args.len() > 1 {
+                    return Err(Error::Arity {
+                        fn_: format!("{SUM}.{name}"),
+                        expected: 1,
+                        got: args.len(),
+                    });
+                }
+                let path = path.child(PathSeg::Field(name.clone()));
+                let inner = match args.first() {
+                    Some(value) => self.load_value(value, side, &path)?,
+                    None => Val::Unknown(Some(path)),
+                };
+                Val::Ctor {
+                    ty: cty.clone(),
+                    name: name.clone(),
+                    args: vec![inner],
+                }
+            },
             (Value::Ctor { ty: cty, name, args }, Ty::Named { name: tn, args: targs }) if cty == tn => {
                 let d = self.index.get(tn.as_str()).ok_or_else(|| Error::UnknownFunction(tn.clone()))?;
                 let Some(Decl::Enum { ctors, params }) = &d.ir else {
@@ -1718,6 +1991,13 @@ impl<'a> Interpreter<'a> {
         let mut records = Vec::new();
         for seg in &path.0[1..] {
             ty = match (seg, &ty) {
+                (PathSeg::Field(f), Ty::Named { name: tn, args: sides }) if tn == SUM => {
+                    match (f.as_str(), sides.as_slice()) {
+                        (INL, [left, _]) => left.clone(),
+                        (INR, [_, right]) => right.clone(),
+                        _ => return Err(bad()),
+                    }
+                },
                 (PathSeg::Field(f), Ty::Named { name: tn, args: targs }) => {
                     let Some(Decl::Structure { fields, params }) =
                         self.index.get(tn.as_str()).and_then(|d| d.ir.as_ref()) else {
@@ -1854,7 +2134,7 @@ impl<'a> Interpreter<'a> {
                         env: env,
                         first_unknown: None,
                         needed_before: BTreeSet::new(),
-                        next_before: BTreeSet::new(),
+                        next_before: Vec::new(),
                         pattern: 0,
                         possible: Vec::new(),
                         target_values: vec![
@@ -1864,6 +2144,59 @@ impl<'a> Interpreter<'a> {
                         targets: targets,
                         unknown: false,
                         waiting: Waiting::Arm,
+                    }))),
+                    Expr::And { .. } if self.order.is_some() => work.push(Work::Conj(Box::new(Conj {
+                        blocked: false,
+                        env: env,
+                        rest: {
+                            let mut conjuncts = Vec::new();
+                            let mut c = e;
+                            while let Expr::And { left, right } = c.unshared() {
+                                conjuncts.push(&**left);
+                                c = right;
+                            }
+                            conjuncts.push(c);
+                            if let Some(order) = &self.order {
+                                let expr_key = |e: &Expr| -> Option<(usize, usize)> {
+                                    let mut best: Option<(usize, usize)> = None;
+                                    let mut pending = vec![e];
+                                    while let Some(e) = pending.pop() {
+                                        let e = e.unshared();
+                                        let here = match e {
+                                            Expr::Call { fn_, .. } => order.get(fn_).copied(),
+                                            Expr::Proj { field, .. } => self
+                                                .terms
+                                                .iter()
+                                                .filter(|(f, _)| &f.field == field)
+                                                .flat_map(|(_, ts)| ts)
+                                                .filter_map(|t| order.get(&t.decl))
+                                                .min()
+                                                .copied(),
+                                            _ => None,
+                                        };
+                                        best = match (best, here) {
+                                            (Some(a), Some(b)) => Some(a.min(b)),
+                                            (a, None) => a,
+                                            (None, b) => b,
+                                        };
+                                        pending.extend(e.children());
+                                    }
+                                    return best;
+                                };
+                                if let Some(keys) =
+                                    conjuncts
+                                        .iter()
+                                        .map(|c| expr_key(c))
+                                        .collect::<Option<Vec<(usize, usize)>>>() {
+                                    let mut indices: Vec<usize> = (0 .. conjuncts.len()).collect();
+                                    indices.sort_by_key(|&i| keys[i]);
+                                    conjuncts = indices.into_iter().map(|i| conjuncts[i]).collect();
+                                }
+                            }
+                            conjuncts.into_iter()
+                        },
+                        started: false,
+                        unknown: false,
                     }))),
                     Expr::Ite { condition: first, .. } |
                     Expr::And { left: first, .. } |
@@ -2006,6 +2339,45 @@ impl<'a> Interpreter<'a> {
                         },
                     },
                     _ => unreachable!("no continuation after the first operand"),
+                },
+                Work::Conj(mut c) => {
+                    if c.started {
+                        match truth(&operand(&mut values))? {
+                            Some(true) => { },
+                            Some(false) => {
+                                if c.blocked {
+                                    ctx.blocked -= 1;
+                                }
+                                values.push(Val::Bool(false));
+                                continue;
+                            },
+                            None => {
+                                c.unknown = true;
+                                if !c.blocked {
+                                    c.blocked = true;
+                                    ctx.blocked += 1;
+                                }
+                            },
+                        }
+                    }
+                    c.started = true;
+                    match c.rest.next() {
+                        Some(conjunct) => {
+                            let env = c.env.clone();
+                            work.push(Work::Conj(c));
+                            work.push(Work::Eval(conjunct, env));
+                        },
+                        None => {
+                            if c.blocked {
+                                ctx.blocked -= 1;
+                            }
+                            values.push(if c.unknown {
+                                Val::Unknown(None)
+                            } else {
+                                Val::Bool(true)
+                            });
+                        },
+                    }
                 },
                 Work::Loop(mut l) => {
                     if l.started {
@@ -2209,7 +2581,7 @@ impl<'a> Interpreter<'a> {
                         Expr::Call { fn_, args } if fn_ != UNLESS => {
                             let argv = values.split_off(values.len() - args.len());
                             if !self.index.contains_key(fn_.as_str()) {
-                                let fn_ = fn_.as_str();
+                                let fn_ = fn_.split_once('[').map_or(fn_.as_str(), |(base, _)| base);
                                 let arity = |n: usize| -> Result<()> {
                                     return if argv.len() == n {
                                         Ok(())
@@ -2562,6 +2934,45 @@ impl<'a> Interpreter<'a> {
                                                 },
                                                 a if is_unknown(a) => Val::Unknown(None),
                                                 a => return Err(Error::Type(format!("List.range {a:?}"))),
+                                            })
+                                        },
+                                        "List.replicate" => {
+                                            arity(2)?;
+                                            Ok(match (&argv[0], &argv[1]) {
+                                                (Val::Nat(n), x) if x.is_known() => {
+                                                    let n =
+                                                        n
+                                                            .to_usize()
+                                                            .filter(|n| *n <= 10_000_000)
+                                                            .ok_or_else(
+                                                                || Error::Type(
+                                                                    format!("List.replicate {n} is too long"),
+                                                                ),
+                                                            )?;
+                                                    Val::List(vec![
+                                                        x.clone();
+                                                        n
+                                                    ])
+                                                },
+                                                (a, b) if is_unknown(a) || !b.is_known() => Val::Unknown(None),
+                                                (a, b) => return Err(
+                                                    Error::Type(format!("List.replicate {a:?} {b:?}")),
+                                                ),
+                                            })
+                                        },
+                                        "List.take" | "List.drop" => {
+                                            arity(2)?;
+                                            Ok(match (&argv[0], &argv[1]) {
+                                                (Val::Nat(n), Val::List(xs)) => {
+                                                    let n = n.to_usize().unwrap_or(usize::MAX).min(xs.len());
+                                                    Val::List(if fn_ == "List.take" {
+                                                        xs[..n].to_vec()
+                                                    } else {
+                                                        xs[n..].to_vec()
+                                                    })
+                                                },
+                                                (a, b) if is_unknown(a) || is_unknown(b) => Val::Unknown(None),
+                                                (a, b) => return Err(Error::Type(format!("{fn_} {a:?} {b:?}"))),
                                             })
                                         },
                                         "List.getElem" => {
@@ -2992,7 +3403,13 @@ impl<'a> Interpreter<'a> {
         return Interpreter {
             terms: std::borrow::Cow::Borrowed(facts),
             index: index,
+            order: None,
         };
+    }
+
+    pub fn with_order(mut self, order: Order) -> Self {
+        self.order = Some(order);
+        return self;
     }
 }
 
@@ -3020,11 +3437,6 @@ pub struct Mismatch {
     pub source: String,
 }
 
-fn most_specific(paths: BTreeSet<InputPath>) -> Vec<InputPath> {
-    let all: Vec<InputPath> = paths.into_iter().collect();
-    return all.iter().filter(|p| !all.iter().any(|q| q != *p && q.starts_with(p))).cloned().collect();
-}
-
 fn nat_arg<T: TryFrom<u128>>(fn_: &str, v: &Val) -> Result<T> {
     return match v {
         Val::Nat(n) => n
@@ -3038,6 +3450,8 @@ fn nat_arg<T: TryFrom<u128>>(fn_: &str, v: &Val) -> Result<T> {
 fn operand<'e>(values: &mut Vec<Val<'e>>) -> Val<'e> {
     return values.pop().expect("an operand on the value stack");
 }
+
+pub type Order = BTreeMap<String, (usize, usize)>;
 
 fn period_arg(fn_: &str, v: &Val) -> Result<Period> {
     return match v {
@@ -3054,6 +3468,7 @@ fn period_arg(fn_: &str, v: &Val) -> Result<Period> {
     };
 }
 
+pub type ProvisionTexts = BTreeMap<(String, String), (usize, String)>;
 pub type Result<T> = std::result::Result<T, Error>;
 
 pub struct SituationFact {
@@ -3062,168 +3477,29 @@ pub struct SituationFact {
     pub path: Vec<(String, String)>,
 }
 
+pub fn span_order(decls: &[DeclExport], texts: &ProvisionTexts) -> Order {
+    let mut out = Order::new();
+    for d in decls {
+        let (Some(term), Some(p)) = (&d.term, &d.provision) else {
+            continue;
+        };
+        let Some((index, text)) = texts.get(&(p.instrument.law_id.clone(), p.path())) else {
+            continue;
+        };
+        let span = term.spans.first().unwrap_or(&term.source);
+        if let Some(offset) = text.find(span.as_str()) {
+            out.insert(d.name.clone(), (*index, offset));
+        }
+    }
+    return out;
+}
+
 fn truth(v: &Val) -> Result<Option<bool>> {
     return match v {
         Val::Bool(b) => Ok(Some(*b)),
         Val::Unknown(_) => Ok(None),
         other => Err(Error::Type(format!("expected a proposition, got {other:?}"))),
     };
-}
-
-fn undecided_read<
-    'b,
->(index: &BTreeMap<&str, &DeclExport>, body: &'b Expr) -> Option<Option<(String, Vec<String>)>> {
-    let mut bound: BTreeSet<&str> = BTreeSet::new();
-    let mut reads: BTreeSet<(String, Vec<String>)> = BTreeSet::new();
-    let mut pending = vec![body];
-    let mut patterns: Vec<&Pattern> = Vec::new();
-    let mut applied: Vec<((String, Vec<String>), Vec<&str>)> = Vec::new();
-    let parent = |field: &str| {
-        return field.strip_prefix("to").is_some_and(|rest| {
-            let tail = format!("«{rest}»");
-            return index.values().any(|d| d.parents.iter().any(|p| p.ends_with(&tail)));
-        });
-    };
-    let path = |e: &'b Expr| -> std::result::Result<Option<(String, Vec<String>)>, &'b Expr> {
-        let mut fields = Vec::new();
-        let mut target = e.unshared();
-        while let Expr::Proj { target: inner, field } = target {
-            fields.push(field.clone());
-            target = inner.unshared();
-        }
-        let Expr::Var { name } = target else {
-            return Err(target);
-        };
-        fields.reverse();
-        while fields.last().is_some_and(|f| parent(f)) {
-            fields.pop();
-        }
-        if fields.is_empty() {
-            return Ok(None);
-        }
-        return Ok(Some((name.clone(), fields)));
-    };
-    while let Some(e) = pending.pop() {
-        match e {
-            Expr::Var { .. } | Expr::Ref(_) => { },
-            Expr::Shared(inner) => pending.push(inner),
-            Expr::Proj { .. } => match path(e) {
-                Ok(read) => reads.extend(read),
-                Err(other) => pending.push(other),
-            },
-            Expr::BoolLit { .. } |
-            Expr::NatLit { .. } |
-            Expr::IntLit { .. } |
-            Expr::RatLit { .. } |
-            Expr::Date { .. } |
-            Expr::None => {
-            },
-            Expr::Call { fn_, args } => {
-                let undecided =
-                    index
-                        .get(fn_.as_str())
-                        .and_then(|g| g.term.as_ref())
-                        .is_some_and(|t| t.status != horei_api::TermStatus::Defined);
-                if !undecided {
-                    pending.extend(args);
-                }
-            },
-            Expr::Ctor { args, .. } | Expr::List { elems: args } => pending.extend(args),
-            Expr::Record { fields, .. } => pending.extend(fields.iter().map(|(_, v)| v)),
-            Expr::Not { operand } | Expr::Neg { operand } | Expr::Some { value: operand } => pending.push(operand),
-            Expr::And { left, right } |
-            Expr::Or { left, right } |
-            Expr::Iff { left, right } |
-            Expr::Eq { left, right } |
-            Expr::Lt { left, right } |
-            Expr::Le { left, right } |
-            Expr::Add { left, right } |
-            Expr::Sub { left, right } |
-            Expr::Mul { left, right } |
-            Expr::Div { left, right } |
-            Expr::Mod { left, right } |
-            Expr::Min { left, right } |
-            Expr::Max { left, right } |
-            Expr::Cons { head: left, tail: right } |
-            Expr::Pow { base: left, exponent: right } |
-            Expr::Implies { premise: left, conclusion: right } => {
-                pending.push(left);
-                pending.push(right);
-            },
-            Expr::Ite { condition, then_branch, else_branch } => {
-                pending.push(condition);
-                pending.push(then_branch);
-                pending.push(else_branch);
-            },
-            Expr::Exists { var, over, body } |
-            Expr::Forall { var, over, body } |
-            Expr::Map { var, over, body } |
-            Expr::Filter { var, over, body } => {
-                bound.insert(var);
-                pending.push(over);
-                pending.push(body);
-            },
-            Expr::Fold { acc, var, init, over, body } => {
-                bound.insert(acc);
-                bound.insert(var);
-                pending.push(init);
-                pending.push(over);
-                pending.push(body);
-            },
-            Expr::OptionBind { var, value, body } => {
-                bound.insert(var);
-                pending.push(value);
-                pending.push(body);
-            },
-            Expr::Cases { targets, arms } => {
-                pending.extend(targets);
-                for (ps, arm) in arms {
-                    patterns.extend(ps);
-                    pending.push(arm);
-                }
-            },
-            Expr::Lam { params, body } => {
-                bound.extend(params.iter().map(String::as_str));
-                pending.push(body);
-            },
-            Expr::App { fn_, args } => {
-                match (fn_.unshared(), path(fn_)) {
-                    (Expr::Proj { .. }, Ok(Some(read))) => {
-                        let vars = args.iter().filter_map(|a| match a.unshared() {
-                            Expr::Var { name } => Some(name.as_str()),
-                            _ => None,
-                        }).collect();
-                        applied.push((read, vars));
-                    },
-                    _ => pending.push(fn_),
-                }
-                pending.extend(args);
-            },
-        }
-    }
-    while let Some(p) = patterns.pop() {
-        match p {
-            Pattern::Bind { name } => {
-                bound.insert(name);
-            },
-            Pattern::Alias { name, pattern } => {
-                bound.insert(name);
-                patterns.push(pattern);
-            },
-            Pattern::Ctor { fields, .. } => patterns.extend(fields),
-            Pattern::Any | Pattern::Int { .. } | Pattern::Nat { .. } | Pattern::Rat { .. } => { },
-        }
-    }
-    reads.extend(
-        applied.into_iter().filter(|(_, vars)| !vars.iter().any(|v| bound.contains(v))).map(|(read, _)| read),
-    );
-    reads.retain(
-        |(var, fields)| !bound.contains(var.as_str()) && fields.last().map(String::as_str) != Some("番号"),
-    );
-    if reads.len() > 1 {
-        return None;
-    }
-    return Some(reads.into_iter().next());
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -3316,6 +3592,7 @@ enum Waiting {
 enum Work<'e> {
     Apply(Vec<Val<'e>>),
     Cases(Box<Cases<'e>>),
+    Conj(Box<Conj<'e>>),
     Eval(&'e Expr, Rc<Env<'e>>),
     Finish(&'e Expr),
     Loop(Box<Loop<'e>>),

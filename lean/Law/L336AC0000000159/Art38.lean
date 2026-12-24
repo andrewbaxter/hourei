@@ -79,7 +79,7 @@ attribute [provision "38/1", term "行わないよう努め" en "endeavour not t
 
 /-- 第一項: 利用者（第二条第一項第二号に規定する利用者。取引に利用したカード等の交付又は付与について）
 又は購入者若しくは役務の提供を受ける者（取引の購入者等）である。 -/
-@[provision "38/1", term "利用者又は購入者若しくは役務の提供を受ける者" en "counterparty (user, purchaser or service recipient)"]
+@[provision "38/1", term "利用者又は購入者若しくは役務の提供を受ける者" context "それにより利用者又は購入者若しくは役務の提供を受ける者が支払う" en "counterparty (user, purchaser or service recipient)"]
 def «利用者又は購入者等» (w : «第三十八条の事実») (t : Ref «取引»)
     («利用者又は購入者若しくは役務の提供を受ける者» : Ref «民法».«人») : Prop :=
   (∃ k ∈ (w.«利用したカード等の交付又は付与» t).toList,

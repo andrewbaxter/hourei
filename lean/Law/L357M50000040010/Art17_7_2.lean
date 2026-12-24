@@ -39,11 +39,6 @@ import Law.L356AC0000000059.Art30
   （`«第十七条の七の二の信用金庫又は信用金庫連合会»` ほか二つ）と本条の別の列挙は、同項の同じ語のプレースホルダーに
   置き換えた。 -/
 
--- lint: allow party 17_7_2/3/1 「これらの法人」は信用金庫、信用協同組合及び労働金庫を指し、連合会を含めた各種類は信用金庫法等の外部の定義（法第三十条第四項の «信用金庫等»）で判断する。法人であることはその種類に含まれる。
--- lint: allow party 17_7_2/1 「他の銀行、長期信用銀行、証券専門会社、証券仲介専門会社、保険会社又は少額短期保険業者」は当該銀行以外の銀行を含む語であり、«第十七条の七の二の他の銀行等»（法第二条・法第十六条の二の各定義による）で判断している。第三十四条の二十二の «第三十四条の二十二の銀行等» は「他の」を含まない同条の語で、同条が本条を import するため本条からは呼べない。
--- lint: allow party 17_7_2/2/2 第一項と同じ理由による。
--- lint: allow party 17_7_2/3/2 第一項と同じ理由による。
-
 open Horei «銀行法»
 
 namespace «銀行法施行規則»
@@ -53,13 +48,16 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 事実 -/
 
 /-- 第十七条の七の二の判断に必要な事実（法第十六条の四の事実と法第三十条第四項の事実を拡張する。）。 -/
-@[provision "17_7_2/2/2", situation]
+@[provision "17_7_2", situation]
 structure «第十七条の七の二の事実» extends «第十六条の四の事実», «第三十条第四項の事実» where
-  /-- 第二項第二号・第三項第二号: 当該銀行が、その吸収分割により事業を承継したこと、又はその事業の譲受けをした
-  ことにより、その会社を子会社としたか。 -/
-  «第十七条の七の二_会社分割等により子会社とした» :
-    («会社分割等» : Ref «銀行法施行令».«会社分割等») → («会社» : Ref «民法».«人») → Bool
-attribute [provision "17_7_2/2/2", term "吸収分割により事業を承継したことにより他の銀行、長期信用銀行、証券専門会社、証券仲介専門会社、保険会社又は少額短期保険業者を子会社とした" en "made a subsidiary by succeeding to business through absorption-type split"] «銀行法施行規則».«第十七条の七の二の事実».«第十七条の七の二_会社分割等により子会社とした»
+  /-- 第二項第二号: 当該銀行が、その吸収分割により事業を承継したことにより、その会社を子会社としたか。 -/
+  «第十七条の七の二_吸収分割により事業を承継したことにより子会社とした» :
+    («会社分割» : Ref «銀行法施行令».«会社分割等») → («会社» : Ref «民法».«人») → Bool
+  /-- 第三項第二号: 当該銀行が、その事業の譲受けをしたことにより、その会社を子会社としたか。 -/
+  «第十七条の七の二_事業の譲受けをしたことにより子会社とした» :
+    («事業の譲受け» : Ref «銀行法施行令».«会社分割等») → («会社» : Ref «民法».«人») → Bool
+attribute [provision "17_7_2/2/2", term "吸収分割により事業を承継したことにより他の銀行、長期信用銀行、証券専門会社、証券仲介専門会社、保険会社又は少額短期保険業者を子会社とした" en "made another bank, long-term credit bank, specialized securities company, specialized securities intermediary company, insurance company or small-amount short-term insurer a subsidiary by succeeding to business through absorption-type split"] «銀行法施行規則».«第十七条の七の二の事実».«第十七条の七の二_吸収分割により事業を承継したことにより子会社とした»
+attribute [provision "17_7_2/3/2", term "事業の譲受けをしたことにより他の銀行、長期信用銀行、証券専門会社、証券仲介専門会社、保険会社又は少額短期保険業者を子会社とした" en "made another bank, long-term credit bank, specialized securities company, specialized securities intermediary company, insurance company or small-amount short-term insurer a subsidiary by acquiring business"] «銀行法施行規則».«第十七条の七の二の事実».«第十七条の七の二_事業の譲受けをしたことにより子会社とした»
 
 /-! ## 共通: 他の銀行等 -/
 
@@ -77,8 +75,8 @@ instance (w : «第十七条の七の二の事実») (b c : Ref «民法».«人
 def «第十七条の七の二の他の銀行等» (w : «第十七条の七の二の事実») («当該銀行» c : Ref «民法».«人») : Prop :=
   «第十七条の七の二の他の銀行» w «当該銀行» c ∨
   «長期信用銀行» w.«to第十六条の二の事実» c ∨
-  «証券専門会社» w.«to第十六条の二の事実» c ∨
-  «証券仲介専門会社» w.«to第十六条の二の事実» c ∨
+  «証券専門会社» w.«to第十六条の二の事実» «当該銀行» c ∨
+  «証券仲介専門会社» w.«to第十六条の二の事実» «当該銀行» c ∨
   «保険会社» w.«to第十六条の二の事実» c ∨
   «少額短期保険業者» w.«to第十六条の二の事実» c
 
@@ -151,7 +149,7 @@ instance (w : «第十七条の七の二の事実») (x : Ref «銀行法施行�
     en "made another bank, long-term credit bank, specialized securities company, specialized securities intermediary company, insurance company or small-amount short-term insurer a subsidiary by succeeding to business through absorption-type split"]
 def «第十七条の七の二_吸収分割により子会社とした» (w : «第十七条の七の二の事実»)
     («会社分割» : Ref «銀行法施行令».«会社分割等») (c : Ref «民法».«人») : Prop :=
-  w.«第十七条の七の二_会社分割等により子会社とした» «会社分割» c = true
+  w.«第十七条の七の二_吸収分割により事業を承継したことにより子会社とした» «会社分割» c = true
 
 instance (w : «第十七条の七の二の事実») (x : Ref «銀行法施行令».«会社分割等») (c : Ref «民法».«人») :
     Decidable («第十七条の七の二_吸収分割により子会社とした» w x c) := by
@@ -236,7 +234,7 @@ instance (w : «第十七条の七の二の事実») (x : Ref «銀行法施行�
     en "made another bank, long-term credit bank, specialized securities company, specialized securities intermediary company, insurance company or small-amount short-term insurer a subsidiary by acquiring business"]
 def «第十七条の七の二_事業の譲受けにより子会社とした» (w : «第十七条の七の二の事実»)
     («事業の譲受け» : Ref «銀行法施行令».«会社分割等») (c : Ref «民法».«人») : Prop :=
-  w.«第十七条の七の二_会社分割等により子会社とした» «事業の譲受け» c = true
+  w.«第十七条の七の二_事業の譲受けをしたことにより子会社とした» «事業の譲受け» c = true
 
 instance (w : «第十七条の七の二の事実») (x : Ref «銀行法施行令».«会社分割等») (c : Ref «民法».«人») :
     Decidable («第十七条の七の二_事業の譲受けにより子会社とした» w x c) := by

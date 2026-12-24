@@ -1,6 +1,7 @@
 import Horei
+import Law.L129AC0000000089.Art141
 import Law.L323AC0000000120.Organs
-import Law.L410AC0000000130.Organs
+import Law.L410AC1000000130.Organs
 import Law.L356AC0000000059.Art2
 import Law.L356AC0000000059.Art52_80
 
@@ -138,7 +139,8 @@ instance (w : «第三十四条の七十八の事実») (p : Ref «民法».«�
 @[provision "34_78/3", term "第一項に規定する期間" en "the period prescribed in paragraph 1"]
 def «第三十四条の七十八第一項の期間の末日» (w : «第三十四条の七十八の事実»)
     («報告書» : Ref «紛争解決等業務に関する報告書») : Date :=
-  Period.lastDay (w.«第三十四条の七十八_事業年度の末日» «報告書») (.months 3)
+  «民法».«期間の末日»
+    { «期間» := .months 3, «期間の初日» := w.«第三十四条の七十八_事業年度の末日» «報告書», «午前零時から始まる» := false }
 
 /-! ## 第三項 延期 -/
 

@@ -29,7 +29,6 @@ import Law.L356AC0000000059.Art14_2
   より行う行政機関に対して負う。
 -/
 
--- lint: allow party 19/2 「当該銀行」は本項の主体である銀行自身（第二条第一項の «銀行» で判断する。）を指す。提示された «第三十七条_事項に係る銀行» は第三十七条の届出事項に係る銀行を定める定義であり、本項の「当該銀行」の意味ではない。
 
 open Horei
 
@@ -57,9 +56,9 @@ inductive «第十九条の報告書の種類» where
   | «連結した業務報告書»
   deriving Repr, DecidableEq
 attribute [provision "19/1", term "中間業務報告書" en "interim business report"] «銀行法».«第十九条の報告書の種類».«中間業務報告書»
-attribute [provision "19/1", term "業務報告書" en "business report"] «銀行法».«第十九条の報告書の種類».«業務報告書»
+attribute [provision "19/1", term "業務報告書" context "当該事業年度に係る業務報告書" en "business report"] «銀行法».«第十九条の報告書の種類».«業務報告書»
 attribute [provision "19/2", term "中間業務報告書" en "(consolidated) interim business report"] «銀行法».«第十九条の報告書の種類».«連結した中間業務報告書»
-attribute [provision "19/2", term "業務報告書" en "(consolidated) business report"] «銀行法».«第十九条の報告書の種類».«連結した業務報告書»
+attribute [provision "19/2", term "業務報告書" context "当該事業年度に係る業務報告書" en "(consolidated) business report"] «銀行法».«第十九条の報告書の種類».«連結した業務報告書»
 
 /-- 第十九条: 銀行の業務報告書等の作成及び提出に関する事実（報告書ごと）。子会社等は第十四条の二の事実で、
 提出を受ける行政機関は第五十九条の事実で判断する。 -/
@@ -89,7 +88,7 @@ attribute [provision "19/1", term "業務及び財産の状況を記載した" e
 /-- 第二項（第十四条の二第二号の定義による）: 会社が銀行の子会社等である。すなわち、銀行の子会社
 （法第二条第八項）その他の銀行と内閣府令で定める特殊の関係のある会社である（第十四条の二の
 `«第十四条の二の子会社等»` による。）。 -/
-@[provision "19/2", term "子会社等" en "subsidiaries, etc."]
+@[provision "19/2", term "子会社等" context "銀行が子会社等を有する" en "subsidiaries, etc."]
 def «第十四条の二第二号の子会社等» (w : «第十九条の業務報告書等の事実») («銀行» «会社» : Ref «民法».«人») : Prop :=
   «第十四条の二の子会社等» w.«to第十四条の二の銀行の事実» «銀行» «会社»
 

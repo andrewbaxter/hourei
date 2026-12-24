@@ -1,4 +1,5 @@
 import Horei
+import Law.L129AC0000000089.Art141
 import Law.L356AC0000000059.Art2
 import Law.L356AC0000000059.Art52_24
 import Law.L357CO0000000040.Art4_2
@@ -51,11 +52,11 @@ import Law.L357M50000040010.Art34_20
   数える。第二項・第三項の議決権の取得・処分基準日における議決権の数は、同項により算入した数を取得の事実の入力とする。
 -/
 
--- lint: allow party 34_23_2/3 «銀行持株会社又はその子会社による» は第三十四条の十七（第十七条の四の事実と一の子会社化の事由を読む。）の、取得し又は株式等を所有する者が銀行持株会社又はその子会社であるかの定義である。第三項ただし書の「当該銀行持株会社又はその子会社が保有する」議決権は第十七条の二第十二項の «第十七条の二第十二項_処分基準日までに処分しない» が同条の保有の事実で数えており、本項の事由は特定子会社による取得として «第三十四条の十六_特定子会社による取得» で判断している。
 
 open Horei «銀行法»
 
 namespace «銀行法施行規則»
+
 
 instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省令" "銀行法施行規則"
 
@@ -69,8 +70,7 @@ structure «第三十四条の二十三の二の事実» extends «第三十四�
 /-- 第一項・第二項括弧書: 会社 p が当該銀行持株会社の子法人等に該当しない。 -/
 @[provision "34_23_2/1", term "銀行持株会社の子法人等に該当しない"
   en "not falling under a subsidiary corporation, etc. of the bank holding company"]
-def «第三十四条の二十三の二_銀行持株会社の子法人等に該当しない» (w : «第三十四条の二十三の二の事実») («当該銀行持株会社» p : Ref «民法».«人») :
-    Prop :=
+def «第三十四条の二十三の二_銀行持株会社の子法人等に該当しない» (w : «第三十四条の二十三の二の事実») («当該銀行持株会社» p : Ref «民法».«人») : Prop :=
   ¬ «銀行法施行令».«子法人等» w.«to法人等の支配の事実» «当該銀行持株会社» p
 
 instance (w : «第三十四条の二十三の二の事実») (b p : Ref «民法».«人») :
@@ -106,15 +106,14 @@ instance (w : «第三十四条の二十三の二の事実») (b : Ref «民法�
 組合員となる投資事業有限責任組合であつて、イ又はロに該当するものから出資を受けている会社（その日について）。 -/
 @[provision "34_23_2/1/1", term "株式会社地域経済活性化支援機構法第二十二条第一項第六号に掲げる業務の実施により設立される株式会社が無限責任組合員となる投資事業有限責任組合であつて、次のいずれかに該当するものから出資を受けている会社"
   en "company receiving investment from an investment limited partnership whose general partner is a stock company established through the business under Article 22(1)(vi) of the REVIC Act and that falls under either of the following"]
-def «第三十四条の二十三の二第一項第一号の会社» (w : «第三十四条の二十三の二の事実») («当該銀行持株会社» p : Ref «民法».«人») («日» : Date) :
-    Prop :=
+def «第三十四条の二十三の二第一項第一号の会社» («日» : Date) (w : «第三十四条の二十三の二の事実») («当該銀行持株会社» p : Ref «民法».«人») : Prop :=
   ∃ g ∈ w.«第十七条の二_出資を受けている組合» p «日»,
     «第一条の三_投資事業有限責任組合» w.«to第一条の三_投資事業有限責任組合等の事実» g ∧
     «第十七条の二第八項第一号_機構の株式会社が無限責任組合員である» w.«to第十七条の二の事実» g ∧
     («第三十四条の二十三の二第一項第一号イの組合» w «当該銀行持株会社» g ∨ «第三十四条の二十三の二第一項第一号ロの組合» w «当該銀行持株会社» g)
 
-instance (w : «第三十四条の二十三の二の事実») (b p : Ref «民法».«人») (d : Date) :
-    Decidable («第三十四条の二十三の二第一項第一号の会社» w b p d) := by
+instance (d : Date) (w : «第三十四条の二十三の二の事実») (b p : Ref «民法».«人») :
+    Decidable («第三十四条の二十三の二第一項第一号の会社» d w b p) := by
   unfold «第三十四条の二十三の二第一項第一号の会社»; infer_instance
 
 /-- 第一項第二号: 事業の再生又は地域の特性を生かした新たな事業の創出その他の地域経済の活性化に資する事業活動を行うことを
@@ -122,38 +121,36 @@ instance (w : «第三十四条の二十三の二の事実») (b p : Ref «民�
 会社（第三十四条の十六第六項第二号と同文であり、同号の定義による。）。 -/
 @[provision "34_23_2/1/2", term "事業の再生又は地域の特性を生かした新たな事業の創出その他の地域経済の活性化に資する事業活動を行うことを目的とした会社であつて、第三十四条の十六第四項第二号イからトまでのいずれかに該当するものが関与して策定した事業計画を実施している会社"
   en "company aimed at business activities contributing to regional economic revitalization, such as business revitalization or creation of new businesses making use of regional characteristics, that implements a business plan formulated with the involvement of a person falling under Article 34-16(4)(ii)(a) to (g)"]
-def «第三十四条の二十三の二第一項第二号の会社» (w : «第三十四条の二十三の二の事実») («当該銀行持株会社» p : Ref «民法».«人») («日» : Date) :
-    Prop :=
-  «第三十四条の十六第六項第二号の会社» w.«to第三十四条の十六の事実» «当該銀行持株会社» p «日»
+def «第三十四条の二十三の二第一項第二号の会社» («日» : Date) (w : «第三十四条の二十三の二の事実») («当該銀行持株会社» p : Ref «民法».«人») : Prop :=
+  «第三十四条の十六第六項第二号の会社» «日» w.«to第三十四条の十六の事実» «当該銀行持株会社» p
 
-instance (w : «第三十四条の二十三の二の事実») (b p : Ref «民法».«人») (d : Date) :
-    Decidable («第三十四条の二十三の二第一項第二号の会社» w b p d) := by
+instance (d : Date) (w : «第三十四条の二十三の二の事実») (b p : Ref «民法».«人») :
+    Decidable («第三十四条の二十三の二第一項第二号の会社» d w b p) := by
   unfold «第三十四条の二十三の二第一項第二号の会社»; infer_instance
 
 /-- 第一項: 次の各号のいずれかに該当する会社又は事業の再生の計画の作成に株式会社地域経済活性化支援機構が関与している会社
 （その日について。子法人等の限定を除く。）。 -/
 @[provision "34_23_2/1", term "次の各号のいずれかに該当する会社又は事業の再生の計画の作成に株式会社地域経済活性化支援機構が関与している会社"
   en "company falling under any of the following items or whose business revitalization plan REVIC was involved in preparing"]
-def «第三十四条の二十三の二第一項_各号又は機構の関与» (w : «第三十四条の二十三の二の事実») («当該銀行持株会社» p : Ref «民法».«人»)
-    («日» : Date) : Prop :=
-  «第三十四条の二十三の二第一項第一号の会社» w «当該銀行持株会社» p «日» ∨ «第三十四条の二十三の二第一項第二号の会社» w «当該銀行持株会社» p «日» ∨
-    «第十七条の二第八項_機構が関与している» w.«to第十七条の二の事実» p «日»
+def «第三十四条の二十三の二第一項_各号又は機構の関与» («日» : Date) (w : «第三十四条の二十三の二の事実») («当該銀行持株会社» p : Ref «民法».«人») : Prop :=
+  «第三十四条の二十三の二第一項第一号の会社» «日» w «当該銀行持株会社» p ∨ «第三十四条の二十三の二第一項第二号の会社» «日» w «当該銀行持株会社» p ∨
+    «第十七条の二第八項_機構が関与している» «日» w.«to第十七条の二の事実» p
 
-instance (w : «第三十四条の二十三の二の事実») (b p : Ref «民法».«人») (d : Date) :
-    Decidable («第三十四条の二十三の二第一項_各号又は機構の関与» w b p d) := by
+instance (d : Date) (w : «第三十四条の二十三の二の事実») (b p : Ref «民法».«人») :
+    Decidable («第三十四条の二十三の二第一項_各号又は機構の関与» d w b p) := by
   unfold «第三十四条の二十三の二第一項_各号又は機構の関与»; infer_instance
 
 /-- 第一項: 「特例事業再生会社」とは、次の各号のいずれかに該当する会社又は事業の再生の計画の作成に株式会社地域経済活性化支援
 機構が関与している会社（銀行持株会社の子法人等に該当しないものに限る。）をいう（判断の日の状況による。）。 -/
 @[provision "34_23_2/1", term "次の各号のいずれかに該当する会社又は事業の再生の計画の作成に株式会社地域経済活性化支援機構が関与している会社（銀行持株会社の子法人等に該当しないものに限る。第三項及び第三十五条第三項第十四号において「特例事業再生会社」と総称する"
   en "companies falling under any of the following items or whose business revitalization plan REVIC was involved in (limited to those not a subsidiary corporation, etc. of the bank holding company), collectively called \"special business revitalization companies\" in paragraph (3) and Article 35(3)(xiv)"]
-def «第三十四条の二十三の二_特例事業再生会社» (w : «第三十四条の二十三の二の事実») («当該銀行持株会社» p : Ref «民法».«人») («判断の日» : Date) : Prop :=
+def «第三十四条の二十三の二_特例事業再生会社» («判断の日» : Date) (w : «第三十四条の二十三の二の事実») («当該銀行持株会社» p : Ref «民法».«人») : Prop :=
   «銀行持株会社» w.«to持株会社の事実» «当該銀行持株会社» ∧ «会社» w.«to人及び法人の事実» p ∧
     «第三十四条の二十三の二_銀行持株会社の子法人等に該当しない» w «当該銀行持株会社» p ∧
-    «第三十四条の二十三の二第一項_各号又は機構の関与» w «当該銀行持株会社» p «判断の日»
+    «第三十四条の二十三の二第一項_各号又は機構の関与» «判断の日» w «当該銀行持株会社» p
 
-instance (w : «第三十四条の二十三の二の事実») (b p : Ref «民法».«人») (d : Date) :
-    Decidable («第三十四条の二十三の二_特例事業再生会社» w b p d) := by
+instance (d : Date) (w : «第三十四条の二十三の二の事実») (b p : Ref «民法».«人») :
+    Decidable («第三十四条の二十三の二_特例事業再生会社» d w b p) := by
   unfold «第三十四条の二十三の二_特例事業再生会社»; infer_instance
 
 /-! ## 第二項 -/
@@ -190,7 +187,7 @@ def «第三十四条の二十三の二第二項の会社» (w : «第三十四�
   «銀行持株会社» w.«to持株会社の事実» «当該銀行持株会社» ∧ «会社» w.«to人及び法人の事実» p ∧
     «第三十四条の二十三の二_銀行持株会社の子法人等に該当しない» w «当該銀行持株会社» p ∧
     ∃ a ∈ («第三十四条の二十三の二第二項_算入する取得» w «当該銀行持株会社» p).getLast?.toList,
-      «第三十四条の二十三の二第一項_各号又は機構の関与» w «当該銀行持株会社» p (w.«第十七条の二_取得の日» a) ∧
+      «第三十四条の二十三の二第一項_各号又は機構の関与» (w.«第十七条の二_取得の日» a) w «当該銀行持株会社» p ∧
       ∀ a' ∈ «第三十四条の二十三の二第二項_算入する取得» w «当該銀行持株会社» p,
         w.«第十七条の二_取得の日» a' ≤ w.«第十七条の二_取得の日» a
 
@@ -204,7 +201,8 @@ instance (w : «第三十四条の二十三の二の事実») (b p : Ref «民�
 @[provision "34_23_2/3", term "処分基準日（その取得の日から十年を経過する日をいう。以下この項において同じ。）"
   en "disposal reference date (the day on which ten years elapse from the acquisition)"]
 def «第三十四条の二十三の二第三項_処分基準日» (w : «第三十四条の二十三の二の事実») (a : Ref «第十七条の二の議決権の取得») : Date :=
-  Period.lastDay (w.«第十七条の二_取得の日» a) (.years 10)
+  «民法».«期間の末日»
+    { «期間» := .years 10, «期間の初日» := w.«第十七条の二_取得の日» a, «午前零時から始まる» := false }
 
 /-- 第三項ただし書: 基礎議決権数（その総株主等の議決権に百分の十五を乗じて得た議決権の数）の百分率。 -/
 @[provision "34_23_2/3", term "基礎議決権数（その総株主等の議決権に百分の十五を乗じて得た議決権の数をいう。以下この項において同じ。）"
@@ -216,16 +214,15 @@ def «第三十四条の二十三の二第三項_基礎議決権数の百分率�
 特定子会社による取得であつて、取得の日に第一項各号又は機構の関与に当たり、判断の日が処分基準日の翌日以後であるものがある。 -/
 @[provision "34_23_2/3", term "第一項の規定にかかわらず、特定子会社がその取得した特例事業再生会社の議決権を処分基準日（その取得の日から十年を経過する日をいう。以下この項において同じ。）までに処分しないときは、当該特例事業再生会社は、処分基準日の翌日からは当該銀行持株会社に係る法第五十二条の二十四第八項に規定する内閣府令で定める会社に該当しないものとする。ただし、当該処分を行えば当該銀行持株会社又はその子会社が保有する当該特例事業再生会社の議決権の数が当該処分基準日における基礎議決権数（その総株主等の議決権に百分の十五を乗じて得た議決権の数をいう。以下この項において同じ。）を下回ることとなる場合において、当該特定子会社が当該取得の日から処分基準日までの間に当該銀行持株会社又はその子会社の保有する当該特例事業再生会社の議決権のうち当該処分基準日における基礎議決権数を超える部分の議決権を処分したときは、この限りでない"
   en "notwithstanding paragraph (1), if a specified subsidiary does not dispose of the acquired voting rights of a special business revitalization company by the disposal reference date, that company ceases from the following day to be a company specified under Article 52-24(8) of the Act for the bank holding company; except where disposal would bring the holding below the base number and the specified subsidiary has disposed of the portion exceeding the base number by the disposal reference date"]
-def «第三十四条の二十三の二第三項_該当しないものとされる» (w : «第三十四条の二十三の二の事実») («当該銀行持株会社» p : Ref «民法».«人»)
-    («判断の日» : Date) : Prop :=
+def «第三十四条の二十三の二第三項_該当しないものとされる» («判断の日» : Date) (w : «第三十四条の二十三の二の事実») («当該銀行持株会社» p : Ref «民法».«人») : Prop :=
   ∃ a ∈ w.«第十七条の二_議決権の取得» p,
     «第三十四条の十六_特定子会社による取得» w.«to第三十四条の十六の事実» «当該銀行持株会社» (w.«第十七条の二_取得の事由» a) ∧
-    «第三十四条の二十三の二第一項_各号又は機構の関与» w «当該銀行持株会社» p (w.«第十七条の二_取得の日» a) ∧
-    «第十七条の二第十二項_処分基準日までに処分しない» w.«to第十七条の二の事実» a («第三十四条の二十三の二第三項_処分基準日» w a)
-      «第三十四条の二十三の二第三項_基礎議決権数の百分率» «判断の日»
+    «第三十四条の二十三の二第一項_各号又は機構の関与» (w.«第十七条の二_取得の日» a) w «当該銀行持株会社» p ∧
+    «第十七条の二第十二項_処分基準日までに処分しない» «判断の日» w.«to第十七条の二の事実» a
+      («第三十四条の二十三の二第三項_処分基準日» w a) «第三十四条の二十三の二第三項_基礎議決権数の百分率»
 
-instance (w : «第三十四条の二十三の二の事実») (b p : Ref «民法».«人») (d : Date) :
-    Decidable («第三十四条の二十三の二第三項_該当しないものとされる» w b p d) := by
+instance (d : Date) (w : «第三十四条の二十三の二の事実») (b p : Ref «民法».«人») :
+    Decidable («第三十四条の二十三の二第三項_該当しないものとされる» d w b p) := by
   unfold «第三十四条の二十三の二第三項_該当しないものとされる»; infer_instance
 
 /-! ## 法第五十二条の二十四第八項の内閣府令で定める会社 -/
@@ -233,14 +230,14 @@ instance (w : «第三十四条の二十三の二の事実») (b p : Ref «民�
 /-- 第一項から第三項まで: 当該銀行持株会社に係る法第五十二条の二十四第八項に規定する内閣府令で定める会社（特例事業再生会社又は第二項の会社
 であつて、第三項により該当しないものとされないもの）。 -/
 @[provision "34_23_2/1", term "法第五十二条の二十四第八項に規定する内閣府令で定める会社は、次の各号のいずれかに該当する会社又は事業の再生の計画の作成に株式会社地域経済活性化支援機構が関与している会社（銀行持株会社の子法人等に該当しないものに限る。第三項及び第三十五条第三項第十四号において「特例事業再生会社」と総称する。）とする"
-    en "the companies specified by Cabinet Office Order under Article 52-24(8) of the Act are companies falling under any of the following items or whose revitalization plan REVIC was involved in (limited to those not a subsidiary corporation, etc. of the bank holding company)", defines «銀行法».«特例対象会社として内閣府令で定める会社»]
-def «第三十四条の二十三の二_法第五十二条の二十四第八項の内閣府令で定める会社» (w : «第三十四条の二十三の二の事実»)
-    («当該銀行持株会社» p : Ref «民法».«人») («判断の日» : Date) : Prop :=
-  («第三十四条の二十三の二_特例事業再生会社» w «当該銀行持株会社» p «判断の日» ∨ «第三十四条の二十三の二第二項の会社» w «当該銀行持株会社» p) ∧
-    ¬ «第三十四条の二十三の二第三項_該当しないものとされる» w «当該銀行持株会社» p «判断の日»
+    en "the companies specified by Cabinet Office Order under Article 52-24(8) of the Act are companies falling under any of the following items or whose revitalization plan REVIC was involved in (limited to those not a subsidiary corporation, etc. of the bank holding company)", defines «銀行法».«第五十二条の二十四_特例対象会社として内閣府令で定める会社»]
+def «第三十四条の二十三の二_法第五十二条の二十四第八項の内閣府令で定める会社» («判断の日» : Date) (w : «第三十四条の二十三の二の事実»)
+    («当該銀行持株会社» p : Ref «民法».«人») : Prop :=
+  («第三十四条の二十三の二_特例事業再生会社» «判断の日» w «当該銀行持株会社» p ∨ «第三十四条の二十三の二第二項の会社» w «当該銀行持株会社» p) ∧
+    ¬ «第三十四条の二十三の二第三項_該当しないものとされる» «判断の日» w «当該銀行持株会社» p
 
-instance (w : «第三十四条の二十三の二の事実») (b p : Ref «民法».«人») (d : Date) :
-    Decidable («第三十四条の二十三の二_法第五十二条の二十四第八項の内閣府令で定める会社» w b p d) := by
+instance (d : Date) (w : «第三十四条の二十三の二の事実») (b p : Ref «民法».«人») :
+    Decidable («第三十四条の二十三の二_法第五十二条の二十四第八項の内閣府令で定める会社» d w b p) := by
   unfold «第三十四条の二十三の二_法第五十二条の二十四第八項の内閣府令で定める会社»; infer_instance
 
 /-! ## 第五項 -/
@@ -265,15 +262,15 @@ def «第三十四条の二十三の二第五項_議決権の数» (w : «子会
 又は事業再生会社（同項ただし書: 同条第五項に定める要件に該当するもの）である。 -/
 @[provision "34_23_2/4", term "新規事業分野開拓会社等又は事業再生会社"
   en "new business field pioneering company, etc. or business revitalization company"]
-def «第三十四条の二十三の二第四項_新規事業分野開拓会社等又は事業再生会社» (w : «第三十四条の二十三の二の事実»)
-    («当該銀行持株会社» d : Ref «民法».«人») («判断の日» : Date) : Prop :=
-  «第三十四条の十六_新規事業分野開拓会社» w.«to第三十四条の十六の事実» «当該銀行持株会社» d «判断の日» ∨
-    «第三十四条の十六_事業再生会社» w.«to第三十四条の十六の事実» «当該銀行持株会社» d «判断の日» ∨
-    «第三十四条の十六_地域活性化事業会社» w.«to第三十四条の十六の事実» «当該銀行持株会社» d «判断の日» ∨
-    «第三十四条の十六_第五項の要件に該当する事業再生会社» w.«to第三十四条の十六の事実» «当該銀行持株会社» d «判断の日»
+def «第三十四条の二十三の二第四項_新規事業分野開拓会社等又は事業再生会社» («判断の日» : Date) (w : «第三十四条の二十三の二の事実»)
+    («当該銀行持株会社» d : Ref «民法».«人») : Prop :=
+  «第三十四条の十六_新規事業分野開拓会社» «判断の日» w.«to第三十四条の十六の事実» «当該銀行持株会社» d ∨
+    «第三十四条の十六_事業再生会社» «判断の日» w.«to第三十四条の十六の事実» «当該銀行持株会社» d ∨
+    «第三十四条の十六_地域活性化事業会社» «判断の日» w.«to第三十四条の十六の事実» «当該銀行持株会社» d ∨
+    «第三十四条の十六_第五項の要件に該当する事業再生会社» «判断の日» w.«to第三十四条の十六の事実» «当該銀行持株会社» d
 
-instance (w : «第三十四条の二十三の二の事実») (b d : Ref «民法».«人») (t : Date) :
-    Decidable («第三十四条の二十三の二第四項_新規事業分野開拓会社等又は事業再生会社» w b d t) := by
+instance (t : Date) (w : «第三十四条の二十三の二の事実») (b d : Ref «民法».«人») :
+    Decidable («第三十四条の二十三の二第四項_新規事業分野開拓会社等又は事業再生会社» t w b d) := by
   unfold «第三十四条の二十三の二第四項_新規事業分野開拓会社等又は事業再生会社»; infer_instance
 
 /-- 第四項: 「保有者たち」が、合算して会社 c の総株主等の議決権に百分の十五を乗じて得た議決権の数を超える議決権を保有する
@@ -291,39 +288,37 @@ instance (w : «子会社の事実») (hs : List (Ref «民法».«人»)) (c : 
 /-- 第四項括弧書: 当該銀行持株会社又はその子会社である新規事業分野開拓会社等若しくは事業再生会社以外の子会社。 -/
 @[provision "34_23_2/4", term "当該銀行持株会社又はその子会社である新規事業分野開拓会社等若しくは事業再生会社以外の子会社"
   en "the bank holding company or its subsidiaries other than subsidiaries that are new business field pioneering companies, etc. or business revitalization companies"]
-def «第三十四条の二十三の二第四項_当該銀行持株会社又は新規事業分野開拓会社等以外の子会社» (w : «第三十四条の二十三の二の事実»)
-    («当該銀行持株会社» : Ref «民法».«人») («判断の日» : Date) : List (Ref «民法».«人») :=
+def «第三十四条の二十三の二第四項_当該銀行持株会社又は新規事業分野開拓会社等以外の子会社» («判断の日» : Date) (w : «第三十四条の二十三の二の事実»)
+    («当該銀行持株会社» : Ref «民法».«人») : List (Ref «民法».«人») :=
   «当該銀行持株会社» :: («子会社の一覧» w.«to子会社の事実» «当該銀行持株会社»).filter
-    (fun d => !decide («第三十四条の二十三の二第四項_新規事業分野開拓会社等又は事業再生会社» w «当該銀行持株会社» d «判断の日»))
+    (fun d => !decide («第三十四条の二十三の二第四項_新規事業分野開拓会社等又は事業再生会社» «判断の日» w «当該銀行持株会社» d))
 
 /-- 第四項: 会社 c が、新規事業分野開拓会社等又は事業再生会社 d が当該会社の総株主等の議決権に百分の十五を乗じて得た議決権の数を
 超える議決権を保有する会社（当該銀行持株会社又はその子会社である新規事業分野開拓会社等若しくは事業再生会社以外の子会社が、合算して
 当該会社の総株主等の議決権に百分の十五を乗じて得た議決権の数を超える議決権を保有していないものに限る。）である。 -/
 @[provision "34_23_2/4", term "新規事業分野開拓会社等又は事業再生会社が当該会社の総株主等の議決権に百分の十五を乗じて得た議決権の数を超える議決権を保有する会社（当該銀行持株会社又はその子会社である新規事業分野開拓会社等若しくは事業再生会社以外の子会社が、合算して当該会社の総株主等の議決権に百分の十五を乗じて得た議決権の数を超える議決権を保有していないものに限る。）"
   en "company in which a new business field pioneering company, etc. or business revitalization company holds voting rights exceeding fifteen percent (limited to companies in which the bank holding company and its other subsidiaries together do not hold more than fifteen percent)"]
-def «第三十四条の二十三の二第四項の会社» (w : «第三十四条の二十三の二の事実») («当該銀行持株会社» d c : Ref «民法».«人»)
-    («判断の日» : Date) : Prop :=
+def «第三十四条の二十三の二第四項の会社» («判断の日» : Date) (w : «第三十四条の二十三の二の事実») («当該銀行持株会社» d c : Ref «民法».«人») : Prop :=
   «銀行持株会社» w.«to持株会社の事実» «当該銀行持株会社» ∧ «会社» w.«to人及び法人の事実» c ∧
-    «第三十四条の二十三の二第四項_新規事業分野開拓会社等又は事業再生会社» w «当該銀行持株会社» d «判断の日» ∧
+    «第三十四条の二十三の二第四項_新規事業分野開拓会社等又は事業再生会社» «判断の日» w «当該銀行持株会社» d ∧
     «第三十四条の二十三の二第四項_百分の十五を超えて保有する» w.«to子会社の事実» [d] c ∧
     ¬ «第三十四条の二十三の二第四項_百分の十五を超えて保有する» w.«to子会社の事実»
-      («第三十四条の二十三の二第四項_当該銀行持株会社又は新規事業分野開拓会社等以外の子会社» w «当該銀行持株会社» «判断の日») c
+      («第三十四条の二十三の二第四項_当該銀行持株会社又は新規事業分野開拓会社等以外の子会社» «判断の日» w «当該銀行持株会社») c
 
-instance (w : «第三十四条の二十三の二の事実») (b d c : Ref «民法».«人») (t : Date) :
-    Decidable («第三十四条の二十三の二第四項の会社» w b d c t) := by
+instance (t : Date) (w : «第三十四条の二十三の二の事実») (b d c : Ref «民法».«人») :
+    Decidable («第三十四条の二十三の二第四項の会社» t w b d c) := by
   unfold «第三十四条の二十三の二第四項の会社»; infer_instance
 
 /-- 第四項: 法第五十二条の二十四第八項に規定する内閣府令で定める特殊の関係のある会社は、新規事業分野開拓会社等又は事業再生会社が
 当該会社の総株主等の議決権に百分の十五を乗じて得た議決権の数を超える議決権を保有する会社（括弧書の限定がある。）とする。会社 c
 が会社 d（新規事業分野開拓会社等又は事業再生会社）と特殊の関係にある。 -/
 @[provision "34_23_2/4", term "法第五十二条の二十四第八項に規定する内閣府令で定める特殊の関係のある会社は、新規事業分野開拓会社等又は事業再生会社が当該会社の総株主等の議決権に百分の十五を乗じて得た議決権の数を超える議決権を保有する会社（当該銀行持株会社又はその子会社である新規事業分野開拓会社等若しくは事業再生会社以外の子会社が、合算して当該会社の総株主等の議決権に百分の十五を乗じて得た議決権の数を超える議決権を保有していないものに限る。）とする"
-    en "the companies in a special relationship specified under Article 52-24(8) of the Act are companies in which a new business field pioneering company, etc. or business revitalization company holds voting rights exceeding fifteen percent (with the limitation in parentheses)", defines «銀行法».«内閣府令で定める特殊の関係のある»]
-def «第三十四条の二十三の二第四項_特殊の関係のある» (w : «第三十四条の二十三の二の事実») («当該銀行持株会社» c d : Ref «民法».«人»)
-    («判断の日» : Date) : Prop :=
-  «第三十四条の二十三の二第四項の会社» w «当該銀行持株会社» d c «判断の日»
+    en "the companies in a special relationship specified under Article 52-24(8) of the Act are companies in which a new business field pioneering company, etc. or business revitalization company holds voting rights exceeding fifteen percent (with the limitation in parentheses)", defines «銀行法».«第五十二条の二十四_内閣府令で定める特殊の関係のある»]
+def «第三十四条の二十三の二第四項_特殊の関係のある» («判断の日» : Date) (w : «第三十四条の二十三の二の事実») («当該銀行持株会社» c d : Ref «民法».«人») : Prop :=
+  «第三十四条の二十三の二第四項の会社» «判断の日» w «当該銀行持株会社» d c
 
-instance (w : «第三十四条の二十三の二の事実») (b c d : Ref «民法».«人») (t : Date) :
-    Decidable («第三十四条の二十三の二第四項_特殊の関係のある» w b c d t) := by
+instance (t : Date) (w : «第三十四条の二十三の二の事実») (b c d : Ref «民法».«人») :
+    Decidable («第三十四条の二十三の二第四項_特殊の関係のある» t w b c d) := by
   unfold «第三十四条の二十三の二第四項_特殊の関係のある»; infer_instance
 
 end «銀行法施行規則»

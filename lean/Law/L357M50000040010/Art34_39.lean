@@ -52,7 +52,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 事実 -/
 
 /-- 法第五十二条の三十九第一項又は第二項の規定による届出の対象となる一の変更。 -/
-@[provision "34_39/1", term "法第五十二条の三十九第一項及び第二項の規定により届出" en "notification under Article 52-39(1) and (2) of the Act (the change notified)"]
+@[provision "34_39/1", term "法第五十二条の三十九第一項及び第二項" en "Article 52-39(1) and (2) of the Act (the change notified under either)"]
 inductive «第三十四条の三十九の変更» where
   /-- 法第五十二条の三十九第一項の変更（法第五十二条の三十七第一項各号に掲げる事項の変更）。 -/
   | «第一項の変更» («変更» : Ref «第五十二条の三十九第一項の変更»)
@@ -103,7 +103,7 @@ instance (w : «第三十四条の三十九の事実») (x : «第三十四条�
 /-! ## 第一項 -/
 
 /-- 第一項: 届出をする者が銀行代理業者である。 -/
-@[provision "34_39/1", term "法第五十二条の三十九第一項及び第二項の規定により届出を行う銀行代理業者" en "a bank agent who gives notification under Article 52-39(1) and (2) of the Act"]
+@[provision "34_39/1", term "届出を行う銀行代理業者" en "a bank agent who gives the notification"]
 def «第三十四条の三十九_銀行代理業者である» (w : «第三十四条の三十九の事実») («銀行代理業者» : Ref «民法».«人») :
     Prop :=
   «銀行法».«銀行代理業者» w.«to銀行代理業の事実» «銀行代理業者»
@@ -124,20 +124,38 @@ instance (w : «第三十四条の三十九の事実») (p : Ref «民法».«�
     Decidable («第三十四条の三十九_別表第二による届出書を提出した» w p n) := by
   unfold «第三十四条の三十九_別表第二による届出書を提出した»; infer_instance
 
-/-- 第一項: 法第五十二条の三十九第一項及び第二項の「内閣府令で定めるところにより」: 別表第二上欄に掲げる区分により
-（その区分が変更に対応し）、同表中欄に定める事項を記載した届出書及び同表下欄に定める添付書類を金融庁長官等に提出した。 -/
-@[provision "34_39/1", term "別表第二上欄に掲げる区分により、同表中欄に定める事項を記載した届出書及び同表下欄に定める添付書類を、金融庁長官等に提出"
-    en "submits to the Commissioner of the Financial Services Agency, etc., by the categories in the upper column of Appended Table 2, the notification stating the matters in its middle column and the documents in its lower column",
-    defines «銀行法».«第五十二条の三十九第一項の内閣府令で定めるところによる», «銀行法».«第五十二条の三十九第二項の内閣府令で定めるところによる»]
-def «第三十四条の三十九_法第五十二条の三十九の届出書を提出した» (w : «第三十四条の三十九の事実»)
-    («銀行代理業者» : Ref «民法».«人») («変更» : «第三十四条の三十九の変更») : Prop :=
-  ∃ n ∈ (w.«第三十四条の三十九_変更の届出» «変更»).toList,
-    «第三十四条の三十九_区分が変更に対応する» w «変更» n ∧
-    «第三十四条の三十九_別表第二による届出書を提出した» w «銀行代理業者» n
+/-- 第一項: 法第五十二条の三十九第一項の変更について、別表第二上欄に掲げる区分により（その区分が変更に対応し）、
+同表中欄に定める事項を記載した届出書及び同表下欄に定める添付書類を金融庁長官等に提出した。届出をした者は、その変更を
+した銀行代理業者（法第五十二条の三十九の事実の変更の一覧による。）。 -/
+@[provision "34_39/1", term "法第五十二条の三十九第一項" "の規定により届出を行う銀行代理業者は、別表第二上欄に掲げる区分により、同表中欄に定める事項を記載した届出書及び同表下欄に定める添付書類を、金融庁長官等に提出"
+    en "a bank agent giving notification under Article 52-39(1) of the Act submits to the Commissioner of the Financial Services Agency, etc., by the categories in the upper column of Appended Table 2, the notification stating the matters in its middle column and the documents in its lower column",
+    defines «銀行法».«第五十二条の三十九第一項の内閣府令で定めるところによる»]
+def «第三十四条の三十九_法第五十二条の三十九第一項の届出書を提出した» (w : «第三十四条の三十九の事実»)
+    («変更» : Ref «第五十二条の三十九第一項の変更») : Prop :=
+  ∃ n ∈ (w.«第三十四条の三十九_変更の届出» (.«第一項の変更» «変更»)).toList,
+    «第三十四条の三十九_区分が変更に対応する» w (.«第一項の変更» «変更») n ∧
+    ∀ «銀行代理業者» ∈ w.«この状況の人», «変更» ∈ w.«第五十二条の三十九第一項の変更の一覧» «銀行代理業者» →
+      «第三十四条の三十九_別表第二による届出書を提出した» w «銀行代理業者» n
 
-instance (w : «第三十四条の三十九の事実») (p : Ref «民法».«人») (x : «第三十四条の三十九の変更») :
-    Decidable («第三十四条の三十九_法第五十二条の三十九の届出書を提出した» w p x) := by
-  unfold «第三十四条の三十九_法第五十二条の三十九の届出書を提出した»; infer_instance
+instance (w : «第三十四条の三十九の事実») (c : Ref «第五十二条の三十九第一項の変更») :
+    Decidable («第三十四条の三十九_法第五十二条の三十九第一項の届出書を提出した» w c) := by
+  unfold «第三十四条の三十九_法第五十二条の三十九第一項の届出書を提出した»; infer_instance
+
+/-- 第一項: 法第五十二条の三十九第二項の変更について、別表第二上欄に掲げる区分（第十行）により、同表中欄に定める
+事項を記載した届出書及び同表下欄に定める添付書類を金融庁長官等に提出した。届出をした者は、その変更をした銀行代理業者。 -/
+@[provision "34_39/1", term "第二項" "の規定により届出を行う銀行代理業者は、別表第二上欄に掲げる区分により、同表中欄に定める事項を記載した届出書及び同表下欄に定める添付書類を、金融庁長官等に提出"
+    en "a bank agent giving notification under Article 52-39(2) of the Act submits to the Commissioner of the Financial Services Agency, etc., by the categories in the upper column of Appended Table 2, the notification stating the matters in its middle column and the documents in its lower column",
+    defines «銀行法».«第五十二条の三十九第二項の内閣府令で定めるところによる»]
+def «第三十四条の三十九_法第五十二条の三十九第二項の届出書を提出した» (w : «第三十四条の三十九の事実»)
+    («変更» : Ref «第五十二条の三十九第二項の変更») : Prop :=
+  ∃ n ∈ (w.«第三十四条の三十九_変更の届出» (.«第二項の変更» «変更»)).toList,
+    «第三十四条の三十九_区分が変更に対応する» w (.«第二項の変更» «変更») n ∧
+    ∀ «銀行代理業者» ∈ w.«この状況の人», «変更» ∈ w.«第五十二条の三十九第二項の変更の一覧» «銀行代理業者» →
+      «第三十四条の三十九_別表第二による届出書を提出した» w «銀行代理業者» n
+
+instance (w : «第三十四条の三十九の事実») (c : Ref «第五十二条の三十九第二項の変更») :
+    Decidable («第三十四条の三十九_法第五十二条の三十九第二項の届出書を提出した» w c) := by
+  unfold «第三十四条の三十九_法第五十二条の三十九第二項の届出書を提出した»; infer_instance
 
 /-- 第一項: 法第五十二条の三十九第一項及び第二項の規定により届出を行う銀行代理業者は、別表第二上欄に掲げる区分に
 より、同表中欄に定める事項を記載した届出書及び同表下欄に定める添付書類を、金融庁長官等に提出しなければならない。
@@ -145,7 +163,7 @@ instance (w : «第三十四条の三十九の事実») (p : Ref «民法».«�
 銀行代理業者が、届出を受ける権限を行う行政機関に対して負う。）。 -/
 @[provision "34_39/1", term "法第五十二条の三十九第一項及び第二項の規定により届出を行う銀行代理業者は、別表第二上欄に掲げる区分により、同表中欄に定める事項を記載した届出書及び同表下欄に定める添付書類を、金融庁長官等に提出しなければならない"
     en "a bank agent who gives notification under Article 52-39(1) and (2) of the Act must submit to the Commissioner of the Financial Services Agency, etc., by the categories in the upper column of Appended Table 2, the notification stating the matters in its middle column and the documents in its lower column"]
-def «第三十四条の三十九の提出義務» (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧»)
+def «第三十四条の三十九の提出義務» (h : «民法».«国民の祝日に関する法律の休日の一覧»)
     (w : «第三十四条の三十九の事実») («銀行代理業者» : Ref «民法».«人») («変更» : «第三十四条の三十九の変更») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   -- 法第五十二条の三十九の事実のうち、同条第一項の「内閣府令で定める場合」を第三十四条の三十八の二の定義で答えたもの
@@ -168,19 +186,19 @@ def «第三十四条の三十九の提出義務» (h : «銀行法施行令».�
 /-- 第一項の義務を満たす: 期限内に、区分が変更に対応し別表第二に適合する届出書及び添付書類を金融庁長官等に提出した
 （義務が生じない場合を含む。）。 -/
 @[provision "34_39/1"]
-def «第三十四条の三十九の提出義務を満たす» (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧»)
+def «第三十四条の三十九の提出義務を満たす» (h : «民法».«国民の祝日に関する法律の休日の一覧»)
     (w : «第三十四条の三十九の事実») («銀行代理業者» : Ref «民法».«人») («変更» : «第三十四条の三十九の変更») : Prop :=
   match «変更» with
   | .«第一項の変更» c =>
     ∀ d ∈ («第三十四条の三十九の提出義務» h w «銀行代理業者» (.«第一項の変更» c)).toList,
       (∃ f ∈ (w.«第五十二条の三十九第一項_届け出た日» c).toList, d.deadline.metBy f false = true) ∧
-      «第三十四条の三十九_法第五十二条の三十九の届出書を提出した» w «銀行代理業者» (.«第一項の変更» c)
+      «第三十四条の三十九_法第五十二条の三十九第一項の届出書を提出した» w c
   | .«第二項の変更» c =>
     ∀ d ∈ («第三十四条の三十九の提出義務» h w «銀行代理業者» (.«第二項の変更» c)).toList,
       (∃ f ∈ (w.«第五十二条の三十九第二項_届け出た日» c).toList, d.deadline.metBy f false = true) ∧
-      «第三十四条の三十九_法第五十二条の三十九の届出書を提出した» w «銀行代理業者» (.«第二項の変更» c)
+      «第三十四条の三十九_法第五十二条の三十九第二項の届出書を提出した» w c
 
-instance (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧») (w : «第三十四条の三十九の事実»)
+instance (h : «民法».«国民の祝日に関する法律の休日の一覧») (w : «第三十四条の三十九の事実»)
     (p : Ref «民法».«人») (x : «第三十四条の三十九の変更») :
     Decidable («第三十四条の三十九の提出義務を満たす» h w p x) := by
   unfold «第三十四条の三十九の提出義務を満たす»; split <;> infer_instance

@@ -1,6 +1,6 @@
 import Horei
 import Law.L323AC0000000120.Organs
-import Law.L410AC0000000130.Organs
+import Law.L410AC1000000130.Organs
 import Law.L356AC0000000059.Art2
 import Law.L356AC0000000059.Art52
 
@@ -36,7 +36,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 事実 -/
 
 /-- 第一項各号: 法第五十二条第一項の届出書に記載する事項。 -/
-@[provision "34/1", term "次に掲げる事項" en "the following matters"]
+@[provision "34/1", term "次に掲げる事項" context "内閣府令で定める事項は、次に掲げる事項とする" en "the following matters"]
 inductive «第三十四条の届出事項» where
   /-- 第一号イ: 外国銀行の名称。 -/
   | «外国銀行の名称»
@@ -84,7 +84,7 @@ structure «第三十四条の届出書の事実» extends «第五十二条の�
   «届出書に添付した第三十四条の書面» : Ref «第五十二条第一項の届出» → List «第三十四条の添付書面»
   /-- 第二項: 届出書を金融庁長官に提出したか（他の者に宛てたものでないか）。 -/
   «届出書を金融庁長官に提出した» : Ref «第五十二条第一項の届出» → Bool
-attribute [provision "34/1", term "次に掲げる事項" en "the following matters (as stated in the notification)"] «銀行法施行規則».«第三十四条の届出書の事実».«届出書に記載した第三十四条の事項»
+attribute [provision "34/1", term "次に掲げる事項" context "内閣府令で定める事項は、次に掲げる事項とする" en "the following matters (as stated in the notification)"] «銀行法施行規則».«第三十四条の届出書の事実».«届出書に記載した第三十四条の事項»
 attribute [provision "34/2", term "届出書に次に掲げる書面を添付" en "attach the following documents to the written notification"] «銀行法施行規則».«第三十四条の届出書の事実».«届出書に添付した第三十四条の書面»
 attribute [provision "34/2", term "金融庁長官に提出" en "submit to the Commissioner of the Financial Services Agency"] «銀行法施行規則».«第三十四条の届出書の事実».«届出書を金融庁長官に提出した»
 

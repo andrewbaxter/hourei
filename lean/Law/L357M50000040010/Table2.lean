@@ -37,7 +37,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 表の列 -/
 
 /-- 第八行: 所属銀行の変更の場合。 -/
-@[provision "別表第二/8", term "場合" en "case"]
+@[provision "別表第二/8", term "場合" context "新たに所属銀行から委託を受けることとなつた場合　イ" en "case"]
 inductive «別表第二の所属銀行の変更の場合» where
   /-- 一: 新たに所属銀行から委託を受けることとなつた場合。 -/
   | «新たに所属銀行から委託を受けることとなつた»
@@ -48,10 +48,10 @@ inductive «別表第二の所属銀行の変更の場合» where
   /-- 四: 銀行代理業再委託者からの再委託を受けなくなつた場合。 -/
   | «銀行代理業再委託者からの再委託を受けなくなつた»
   deriving Repr, DecidableEq
-attribute [provision "別表第二/8", term "新たに所属銀行から委託を受けることとなつた" en "newly comes to be entrusted by a principal bank"] «銀行法施行規則».«別表第二の所属銀行の変更の場合».«新たに所属銀行から委託を受けることとなつた»
-attribute [provision "別表第二/8", term "新たに銀行代理業再委託者から再委託を受けることとなつた" en "newly comes to be re-entrusted by a bank agency re-entrustor"] «銀行法施行規則».«別表第二の所属銀行の変更の場合».«新たに銀行代理業再委託者から再委託を受けることとなつた»
-attribute [provision "別表第二/8", term "所属銀行から委託を受けなくなつた" en "ceases to be entrusted by a principal bank"] «銀行法施行規則».«別表第二の所属銀行の変更の場合».«所属銀行から委託を受けなくなつた»
-attribute [provision "別表第二/8", term "銀行代理業再委託者からの再委託を受けなくなつた" en "ceases to be re-entrusted by a bank agency re-entrustor"] «銀行法施行規則».«別表第二の所属銀行の変更の場合».«銀行代理業再委託者からの再委託を受けなくなつた»
+attribute [provision "別表第二/8", term "新たに所属銀行から委託を受けることとなつた" context "新たに所属銀行から委託を受けることとなつた場合　イ" en "newly comes to be entrusted by a principal bank"] «銀行法施行規則».«別表第二の所属銀行の変更の場合».«新たに所属銀行から委託を受けることとなつた»
+attribute [provision "別表第二/8", term "新たに銀行代理業再委託者から再委託を受けることとなつた" context "新たに銀行代理業再委託者から再委託を受けることとなつた場合　イ" en "newly comes to be re-entrusted by a bank agency re-entrustor"] «銀行法施行規則».«別表第二の所属銀行の変更の場合».«新たに銀行代理業再委託者から再委託を受けることとなつた»
+attribute [provision "別表第二/8", term "所属銀行から委託を受けなくなつた" context "所属銀行から委託を受けなくなつた場合　イ　当該" en "ceases to be entrusted by a principal bank"] «銀行法施行規則».«別表第二の所属銀行の変更の場合».«所属銀行から委託を受けなくなつた»
+attribute [provision "別表第二/8", term "銀行代理業再委託者からの再委託を受けなくなつた" context "銀行代理業再委託者からの再委託を受けなくなつた場合　イ　所属銀行の商号" en "ceases to be re-entrusted by a bank agency re-entrustor"] «銀行法施行規則».«別表第二の所属銀行の変更の場合».«銀行代理業再委託者からの再委託を受けなくなつた»
 
 /-- 届出事項（第一列）。 -/
 @[provision "別表第二/1", term "届出事項" en "matters notified"]
@@ -162,15 +162,15 @@ attribute [provision "別表第二/6", term "変更前の名称及び所在地" 
 attribute [provision "別表第二/6", term "変更後の名称" en "name after the change"] «銀行法施行規則».«別表第二の記載事項».«変更後の営業所等の名称»
 attribute [provision "別表第二/7", term "廃止した営業所等の名称及び所在地" en "name and location of the business office, etc. abolished"] «銀行法施行規則».«別表第二の記載事項».«廃止した営業所等の名称及び所在地»
 attribute [provision "別表第二/7", term "廃止年月日" en "date of abolition"] «銀行法施行規則».«別表第二の記載事項».«廃止年月日»
-attribute [provision "別表第二/8", term "所属銀行の商号" en "trade name of the principal bank"] «銀行法施行規則».«別表第二の記載事項».«所属銀行の商号»
+attribute [provision "別表第二/8", term "所属銀行の商号" context "当該所属銀行の商号　ロ　当該委託を受けて" en "trade name of the principal bank"] «銀行法施行規則».«別表第二の記載事項».«所属銀行の商号»
 attribute [provision "別表第二/8", term "当該委託を受けて銀行代理業を営む営業所等の名称、所在地" en "name and location of the business office, etc. conducting bank agency business under that entrustment"] «銀行法施行規則».«別表第二の記載事項».«委託を受けて銀行代理業を営む営業所等の名称及び所在地»
-attribute [provision "別表第二/8", term "当該営業所等で営む銀行代理業の業務の内容" en "content of the bank agency business conducted at that business office, etc."] «銀行法施行規則».«別表第二の記載事項».«当該営業所等で営む銀行代理業の業務の内容»
+attribute [provision "別表第二/8", term "当該営業所等で営む銀行代理業の業務の内容" context "当該営業所等で営む銀行代理業の業務の内容　ニ" en "content of the bank agency business conducted at that business office, etc."] «銀行法施行規則».«別表第二の記載事項».«当該営業所等で営む銀行代理業の業務の内容»
 attribute [provision "別表第二/8", term "当該委託を受けた業務を開始する年月日" en "date of commencing the business entrusted"] «銀行法施行規則».«別表第二の記載事項».«委託を受けた業務を開始する年月日»
-attribute [provision "別表第二/8", term "当該銀行代理業再委託者の商号等" en "trade name, etc. of that bank agency re-entrustor"] «銀行法施行規則».«別表第二の記載事項».«銀行代理業再委託者の商号等»
+attribute [provision "別表第二/8", term "当該銀行代理業再委託者の商号等" context "当該銀行代理業再委託者の商号等　ハ" en "trade name, etc. of that bank agency re-entrustor"] «銀行法施行規則».«別表第二の記載事項».«銀行代理業再委託者の商号等»
 attribute [provision "別表第二/8", term "当該再委託を受けて銀行代理業を営む営業所等の名称、所在地" en "name and location of the business office, etc. conducting bank agency business under that re-entrustment"] «銀行法施行規則».«別表第二の記載事項».«再委託を受けて銀行代理業を営む営業所等の名称及び所在地»
 attribute [provision "別表第二/8", term "当該再委託を受けた業務を開始する年月日" en "date of commencing the business re-entrusted"] «銀行法施行規則».«別表第二の記載事項».«再委託を受けた業務を開始する年月日»
-attribute [provision "別表第二/8", term "当該所属銀行のために銀行代理業の業務を行つていた営業所等の名称及び所在地" en "name and location of the business office, etc. that conducted bank agency business for that principal bank"] «銀行法施行規則».«別表第二の記載事項».«所属銀行のために業務を行つていた営業所等の名称及び所在地»
-attribute [provision "別表第二/8", term "業務を廃止した年月日" en "date of discontinuing the business"] «銀行法施行規則».«別表第二の記載事項».«業務を廃止した年月日»
+attribute [provision "別表第二/8", term "当該所属銀行のために銀行代理業の業務を行つていた営業所等の名称及び所在地" context "当該所属銀行のために銀行代理業の業務を行つていた営業所等の名称及び所在地　ハ　業務を廃止した年月日" en "name and location of the business office, etc. that conducted bank agency business for that principal bank"] «銀行法施行規則».«別表第二の記載事項».«所属銀行のために業務を行つていた営業所等の名称及び所在地»
+attribute [provision "別表第二/8", term "業務を廃止した年月日" context "業務を廃止した年月日　四" en "date of discontinuing the business"] «銀行法施行規則».«別表第二の記載事項».«業務を廃止した年月日»
 attribute [provision "別表第二/9", term "開始又は廃止した業務の種類" en "kind of business commenced or discontinued"] «銀行法施行規則».«別表第二の記載事項».«開始又は廃止した業務の種類»
 attribute [provision "別表第二/9", term "開始又は廃止年月日" en "date of commencement or discontinuance"] «銀行法施行規則».«別表第二の記載事項».«開始又は廃止年月日»
 attribute [provision "別表第二/10", term "変更の内容" en "content of the change"] «銀行法施行規則».«別表第二の記載事項».«変更の内容»
@@ -232,8 +232,8 @@ attribute [provision "別表第二/7", term "廃止までの日程を記載し�
 attribute [provision "別表第二/7", term "廃止後の措置を記載した書面（顧客情報管理の取扱い等を含む。）" en "document stating the measures after abolition (including the handling of customer information management, etc.)"] «銀行法施行規則».«別表第二の添付書類».«廃止後の措置を記載した書面»
 attribute [provision "別表第二/8", term "当該委託契約書の写し" en "copy of that entrustment contract"] «銀行法施行規則».«別表第二の添付書類».«委託契約書の写し»
 attribute [provision "別表第二/8", term "当該再委託に係る委託契約書の写し" en "copy of the entrustment contract for that re-entrustment"] «銀行法施行規則».«別表第二の添付書類».«再委託に係る委託契約書の写し»
-attribute [provision "別表第二/8", term "業務廃止までの日程を記載した書面（顧客情報管理の取扱い等を含む。）" en "document stating the schedule until discontinuance of the business (including the handling of customer information management, etc.)"] «銀行法施行規則».«別表第二の添付書類».«業務廃止までの日程を記載した書面»
-attribute [provision "別表第二/8", term "業務廃止後の措置を記載した書面（顧客情報管理の取扱い等を含む。）" en "document stating the measures after discontinuance of the business (including the handling of customer information management, etc.)"] «銀行法施行規則».«別表第二の添付書類».«業務廃止後の措置を記載した書面»
+attribute [provision "別表第二/8", term "業務廃止までの日程を記載した書面（顧客情報管理の取扱い等を含む。）" context "から委託を受けなくなつた場合　イ　業務廃止までの日程を記載した書面（顧客情報管理の取扱い等を含む。）" en "document stating the schedule until discontinuance of the business (including the handling of customer information management, etc.)"] «銀行法施行規則».«別表第二の添付書類».«業務廃止までの日程を記載した書面»
+attribute [provision "別表第二/8", term "業務廃止後の措置を記載した書面（顧客情報管理の取扱い等を含む。）" context "から委託を受けなくなつた場合　イ　業務廃止までの日程を記載した書面（顧客情報管理の取扱い等を含む。）　ロ　業務廃止後の措置を記載した書面（顧客情報管理の取扱い等を含む。）" en "document stating the measures after discontinuance of the business (including the handling of customer information management, etc.)"] «銀行法施行規則».«別表第二の添付書類».«業務廃止後の措置を記載した書面»
 attribute [provision "別表第二/9", term "当該業務の内容及び方法を記載した書面" en "document stating the content and method of that business"] «銀行法施行規則».«別表第二の添付書類».«開始する業務の内容及び方法を記載した書面»
 attribute [provision "別表第二/10", term "変更後の銀行代理業の業務の内容及び方法を記載した書面" en "document stating the content and method of bank agency business after the change"] «銀行法施行規則».«別表第二の添付書類».«変更後の銀行代理業の業務の内容及び方法を記載した書面»
 attribute [provision "別表第二/10", term "銀行代理業の業務の内容及び方法を記載した書面の変更箇所の新旧対照表" en "comparison table of the changed parts of the document stating the content and method of bank agency business"] «銀行法施行規則».«別表第二の添付書類».«業務の内容及び方法を記載した書面の変更箇所の新旧対照表»
@@ -307,7 +307,7 @@ attribute [provision "別表第二/1", term "添付書類" en "attached document
 attribute [provision "別表第二/2", term "会社法第三百十九条第一項の規定により株主総会の決議があつたものとみなされる" en "a resolution of the shareholders' meeting is deemed to have been made under Article 319(1) of the Companies Act"] «銀行法施行規則».«別表第二の届出の事実».«別表第二_株主総会の決議があつたものとみなされる»
 attribute [provision "別表第二/4", term "近隣に所属銀行がある" en "there is a principal bank in the vicinity"] «銀行法施行規則».«別表第二の届出の事実».«別表第二_近隣に所属銀行がある»
 attribute [provision "別表第二/9", term "業務を開始する" en "commences the business"] «銀行法施行規則».«別表第二の届出の事実».«別表第二_業務を開始する»
-attribute [provision "別表第二/3", term "就任する役員" en "officers assuming office"] «銀行法施行規則».«別表第二の届出の事実».«別表第二_就任する役員»
+attribute [provision "別表第二/3", term "就任する役員" context "就任する役員（役員が法人であるときは、その職務を行うべき者を含む。）に係る" en "officers assuming office"] «銀行法施行規則».«別表第二の届出の事実».«別表第二_就任する役員»
 attribute [provision "別表第二/3", term "就任する役員（役員が法人であるときは、その職務を行うべき者を含む。）に係る次に掲げる書面" en "the following documents concerning the officer assuming office (attached)"] «銀行法施行規則».«別表第二の届出の事実».«別表第二_添付した役員に係る書面»
 attribute [provision "別表第二/3", term "旧氏及び名を、氏名に併せて第三十四条の三十九の届出書に記載した" en "has stated the former surname and given name together with the full name in the notification"] «銀行法施行規則».«別表第二の届出の事実».«別表第二_旧氏及び名を届出書に記載した»
 attribute [provision "別表第二/3", term "ロに掲げる書面が当該旧氏及び名を証するもの" en "the document listed in (b) is one certifying that former surname and given name"] «銀行法施行規則».«別表第二の届出の事実».«別表第二_ロに掲げる書面が旧氏及び名を証するものである»

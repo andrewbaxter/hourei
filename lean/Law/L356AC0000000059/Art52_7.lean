@@ -81,7 +81,7 @@ structure «第五十二条の七の事実» extends «第五十二条の六の�
   «第五十二条の七_記載すべき事項等に関し参考となるべきものである» :
     Ref «第五十二条の七の報告又は資料の提出の求め» → Bool
 attribute [provision "52_7/1", term "当該提出書類に記載すべき事項又は誤解を生じさせないために必要な事実に関し参考となるべき報告又は資料" en "reports or materials useful as reference on matters to be stated in the document or facts necessary to avoid misunderstanding" status "open"] «銀行法».«第五十二条の七の事実».«第五十二条の七_記載すべき事項等に関し参考となるべきものである»
-attribute [provision "52_7/1", term "当該提出書類" en "submitted document concerned"] «銀行法».«第五十二条の七の事実».«第五十二条の七_求めに係る提出書類»
+attribute [provision "52_7/1", term "当該提出書類" context "当該提出書類を提出した銀行議決権大量保有者" en "submitted document concerned"] «銀行法».«第五十二条の七の事実».«第五十二条の七_求めに係る提出書類»
 attribute [provision "52_7/1", term "報告又は資料" en "report or materials (which is requested)"] «銀行法».«第五十二条の七の事実».«第五十二条の七_求めるもの»
 attribute [provision "52_7/1", term "提出書類のうちに重要な事項について虚偽の記載があり、又は記載すべき事項のうち重要なもの若しくは誤解を生じさせないために必要な重要な事実の記載が欠けている疑いがあると認める" actor "内閣総理大臣" en "suspects a false statement on a material matter or an omission of a material matter or of a material fact necessary to avoid misunderstanding in a submitted document" status "open"] «銀行法».«第五十二条の七の事実».«第五十二条の七_虚偽記載又は記載の欠落の疑いがあると認めた»
 

@@ -2,29 +2,36 @@ import Horei
 import Law.L129AC0000000089.Persons
 
 /-!
-# 商法 — 営業所: placeholder
+# 商法 — 営業所（第二十条）
 
-商法 is not encoded yet and has no pinned snapshot. Other instruments refer to a person's 営業所 (or 事務所) —
-the places from which a business is carried on — as individuals: the bank's 営業所, the agent's 事務所. This module
-declares the kind `«営業所»` and the shared fact of which 営業所 a person has, so every instrument refers to the
-same entities. Facts about an office (its kind, its hours, what is displayed there) are declared by the provisions
-that need them, as facts of `Ref «営業所»`. The article (第五百二条 / 第二十条, 営業所) has not been checked
-against a snapshot.
+商法第二十条は、商人が支配人を選任し、その営業所においてその営業を行わせることができると定める。他の法令は、ある者の
+営業所（事務所）を個体として指す（銀行の営業所、銀行代理業者の営業所又は事務所）ので、本モジュールは実体 `«営業所»`
+（同条の「営業所」）と、その者が置く営業所（同条の「その営業所」）を共通の事実として宣言し、各法令が同じ実体を指すように
+する。営業所に関する事実（種類、営業時間、掲示）は、それを必要とする規定が `Ref «営業所»` についての事実として宣言する。
+
+商法が定めない営業所の事実（主たる営業所、営業所の所在地、無人の営業所）は、その語を述べる法令の状況が宣言する
+（主たる営業所と営業所の所在地は破産法第五条第一項の `«破産法».«破産法第五条第一項の営業所の事実»`、無人の営業所は
+銀行法第二十一条第一項の `«銀行法».«第二十一条第一項の営業所の事実»`）。いずれも本モジュールの `«営業所の事実»` を
+拡張する。所在地の値域（都道府県の名称又は外国）は場所を識別する値であり、法令の定めではないので、ここに置く
+（`«所在地»` は条文を引かない。管轄区域などの定めは、所在地を読む規定が符号化する。）。
+
+商人であるか（商法第四条）は符号化していない。第二十条の権限は、商人を引数に受け取り、その営業所であることだけを読む。
 -/
 
 open Horei
 
 namespace «商法»
 
-instrument "132AC0000000048" "" "法律" "商法"
+instrument "132AC0000000048" "132AC0000000048_20261202_508AC0000000090" "法律" "商法"
 
-/-- 営業所又は事務所（ある者が業を営む場所）。 -/
-@[provision "20", entity, term "営業所" en "business office" status "external"]
+/-- 第二十条の「営業所」（事務所を含む。ある者が業を営む場所）。 -/
+@[provision "20/1", entity, term "営業所" en "business office"]
 structure «営業所» where
   deriving Repr, DecidableEq
 
-/-- 営業所の所在地（都道府県又は外国）。財務局等の管轄その他の所在地による定めは、これから定める。 -/
-@[provision "20"]
+/-- 営業所の所在地を識別する値（都道府県の名称又は外国）。場所を識別する値であつて法令の定めではないので条文を引かない。
+財務局等の管轄その他の所在地による定めは、所在地を読む規定が定める。 -/
+@[plumbing "値域: 営業所の所在地の値であつて、法令の定めを述べない"]
 inductive «所在地» where
   | «北海道»
   | «青森県»
@@ -77,25 +84,23 @@ inductive «所在地» where
   | «外国»
   deriving Repr, DecidableEq
 
-/-- 営業所に関する事実。 -/
+/-- 営業所に関する事実（第二十条の「その営業所」）。 -/
 @[provision "20", situation]
 structure «営業所の事実» where
   /-- その者の営業所又は事務所（挙げたものがすべてである。）。 -/
-  «置く営業所» : Ref «民法».«人» → List (Ref «営業所») := fun _ => []
-  /-- その者の主たる営業所又は事務所（ないときは none）。外国法人等の「国内における主たる営業所」は各法令が定める。 -/
-  «主たる営業所» : Ref «民法».«人» → Option (Ref «営業所») := fun _ => none
-  /-- その営業所の所在地。 -/
-  «営業所の所在地» : Ref «営業所» → «所在地» := fun _ => .«東京都»
-  /-- その営業所が無人の営業所（その業務に従事する者を置かない営業所）であるか。 -/
-  «無人である» : Ref «営業所» → Bool := fun _ => false
+  «置く営業所» : Ref «民法».«人» → List (Ref «営業所»)
 
+attribute [provision "20/1", term "その営業所" en "its business offices"] «商法».«営業所の事実».«置く営業所»
 
-/-- その者の主たる営業所が外国にある（主たる営業所がないときは該当しない。）。 -/
-@[provision "20", term "外国に主たる営業所を有する" en "has its principal place of business in a foreign country" status "external"]
-def «外国に主たる営業所を有する» (w : «営業所の事実») (p : Ref «民法».«人») : Prop :=
-  ∃ o ∈ (w.«主たる営業所» p).toList, w.«営業所の所在地» o = .«外国»
+/-- 第二十条: 商人は、支配人を選任し、その営業所において、その営業を行わせることができる。その営業所（その者が置く
+営業所）であることを読む。商人であるか（第四条）は符号化していないので、商人は引数である。 -/
+@[provision "20/1", term "商人は、支配人を選任し、その営業所において、その営業を行わせることができる" en "a merchant may appoint a manager and have the manager carry on its business at its business office"]
+def «第二十条_支配人を選任し、その営業所において、その営業を行わせることができる» (w : «営業所の事実») («商人» : Ref «民法».«人»)
+    («営業所» : Ref «営業所») : Prop :=
+  «営業所» ∈ w.«置く営業所» «商人»
 
-instance (w : «営業所の事実») (p : Ref «民法».«人») : Decidable («外国に主たる営業所を有する» w p) := by
-  unfold «外国に主たる営業所を有する»; infer_instance
+instance (w : «営業所の事実») (p : Ref «民法».«人») (o : Ref «営業所») :
+    Decidable («第二十条_支配人を選任し、その営業所において、その営業を行わせることができる» w p o) := by
+  unfold «第二十条_支配人を選任し、その営業所において、その営業を行わせることができる»; infer_instance
 
 end «商法»

@@ -1,7 +1,7 @@
 import Horei
 import Law.L129AC0000000089.Persons
 import Law.L323AC0000000120.Organs
-import Law.L410AC0000000130.Organs
+import Law.L410AC1000000130.Organs
 import Law.L417AC0000000086.Company
 import Law.L356AC0000000059.Art2
 import Law.L356AC0000000059.Art14_2
@@ -55,9 +55,6 @@ import Law.L357M50000040010.Art17_5_2
   期限を定めない（旧符号化は本文にない「合併がその効力を生ずる日」を期限としていたが、除いた。）。
 -/
 
--- lint: allow reference 22/1/10 第五号の定義（`«第二十二条第一項第五号の書面»`）は銀行である当事者のすべてについての添付を述べるもので、銀行でない一の当事者には呼べないため、第十号は第五号に掲げる書面の添付をその当事者について同じ事実（`«第二十二条_最終の貸借対照表等及び最近の日計表»`）で問う。
--- lint: allow reference 22/1/11 第十七条の五第一項第四号の既存の定義は同条の申請（`«第十七条の五の申請»`）についての添付の有無を問うもので、本条の申請には呼べないため、同号に掲げる書面を添付したかを本条の申請と会社について問う。
--- lint: allow reference 22/1/11_2 第十七条の五の二第一項第四号の既存の定義は同条の申請についての添付の有無を問うもので、本条の申請には呼べないため、同号に掲げる書面を添付したかを本条の申請と会社について問う。
 
 open Horei «銀行法»
 
@@ -195,13 +192,13 @@ attribute [provision "22/1/4", term "合併費用を記載した書面" en "a do
 attribute [provision "22/1/5", term "最終の貸借対照表、損益計算書及び株主資本等変動計算書並びに最近の日計表" en "the latest balance sheet, profit and loss statement and statement of changes in shareholders' equity, and the latest daily statement"] «銀行法施行規則».«第二十二条の事実».«第二十二条_最終の貸借対照表等及び最近の日計表»
 attribute [provision "22/1/6", term "当該請求に係る手続の経過を記載した書面" en "a document stating the progress of the procedures for the demand"] «銀行法施行規則».«第二十二条の事実».«第二十二条_請求に係る手続の経過を記載した書面»
 attribute [provision "22/1/6_2", term "会社法第七百八十九条第二項（第三号を除き、同法第七百九十三条第二項において準用する場合を含む。以下同じ。）若しくは第七百九十九条第二項又は第八百十条第二項（第三号を除き、同法第八百十三条第二項において準用する場合を含む。以下同じ。）の規定による公告及び催告" "をしたこと" "を証する書面" en "a document proving that public notice and demand under Article 789(2), 799(2) or 810(2) of the Companies Act were given"] «銀行法施行規則».«第二十二条の事実».«第二十二条_公告及び催告をしたことを証する書面»
-attribute [provision "22/1/6_2", term "これらの方法による公告" "を証する書面" en "a document proving public notice by those methods"] «銀行法施行規則».«第二十二条の事実».«第二十二条_官報のほか日刊新聞紙又は電子公告による公告をしたことを証する書面»
+attribute [provision "22/1/6_2", term "これらの方法による公告）をしたこと" "を証する書面" en "a document proving that public notice was given by those methods"] «銀行法施行規則».«第二十二条の事実».«第二十二条_官報のほか日刊新聞紙又は電子公告による公告をしたことを証する書面»
 attribute [provision "22/1/6_2", term "当該債権者に対し弁済し若しくは相当の担保を提供し若しくは当該債権者に弁済を受けさせることを目的として相当の財産を信託したこと又は当該合併をしても当該債権者を害するおそれがないことを証する書面" en "a document proving that the company paid, provided reasonable security to, or entrusted reasonable property for payment to the creditor, or that the merger is not likely to harm the creditor"] «銀行法施行規則».«第二十二条の事実».«第二十二条_異議を述べた債権者に対する弁済等を証する書面»
 attribute [provision "22/1/7", term "会社法第二百十九条第一項本文の規定による公告をしたことを証する書面又は当該株式の全部について株券を発行していないことを証する書面" en "a document proving public notice under the main clause of Article 219(1) of the Companies Act, or a document proving that no share certificates have been issued for any of the shares"] «銀行法施行規則».«第二十二条の事実».«第二十二条_株券に係る公告をしたこと又は株券を発行していないことを証する書面»
 attribute [provision "22/1/7_2", term "会社法第二百九十三条第一項の規定による公告をしたことを証する書面又は同項に規定する新株予約権証券を発行していないことを証する書面" en "a document proving public notice under Article 293(1) of the Companies Act, or a document proving that no share option certificates prescribed in that paragraph have been issued"] «銀行法施行規則».«第二十二条の事実».«第二十二条_新株予約権証券に係る公告をしたこと又は発行していないことを証する書面»
 attribute [provision "22/1/8", term "私的独占の禁止及び公正取引の確保に関する法律（昭和二十二年法律第五十四号）第十五条第二項の規定による届出をしたことを証明する書面" en "a document certifying the notification under Article 15(2) of the Act on Prohibition of Private Monopolization and Maintenance of Fair Trade"] «銀行法施行規則».«第二十二条の事実».«第二十二条_独占禁止法第十五条第二項の届出をしたことを証明する書面»
 attribute [provision "22/1/9", term "合併後存続する銀行又は合併により設立される銀行の定款" en "the articles of incorporation of the bank surviving or incorporated by the merger"] «銀行法施行規則».«第二十二条の事実».«第二十二条_合併後の銀行の定款»
-attribute [provision "22/1/9", term "取締役" "の履歴書" en "résumés of the directors"] «銀行法施行規則».«第二十二条の事実».«第二十二条_取締役の履歴書»
+attribute [provision "22/1/9", term "取締役" "の履歴書" context "定款、取締役及び" en "résumés of the directors"] «銀行法施行規則».«第二十二条の事実».«第二十二条_取締役の履歴書»
 attribute [provision "22/1/9", term "監査役" "の履歴書" en "résumés of the company auditors"] «銀行法施行規則».«第二十二条の事実».«第二十二条_監査役の履歴書»
 attribute [provision "22/1/9", term "執行役" en "executive officers (their résumés)"] «銀行法施行規則».«第二十二条の事実».«第二十二条_執行役の履歴書»
 attribute [provision "22/1/9", term "営業所の位置及び当該銀行を所属銀行とする銀行代理業者の当該銀行のために銀行代理業を営む営業所又は事務所の設置の状況を記載した書面" en "a document stating the locations of the business offices and the establishment of business offices or offices of bank agents conducting bank agency business for the bank as their principal bank"] «銀行法施行規則».«第二十二条の事実».«第二十二条_営業所の位置及び銀行代理業者の営業所等の設置の状況を記載した書面»
@@ -304,23 +301,23 @@ instance (w : «第二十二条の事実») (p : Ref «民法».«人») : Decid
 /-- 第十一号の二: 他業銀行業高度化等会社（第十七条の五第三項: 法第十六条の二第一項第十五号に掲げる会社（第十七条の
 四の三に規定する会社及び外国の会社を除く。））である（合併後の状況で判断する。）。 -/
 @[provision "22/1/11_2", term "他業銀行業高度化等会社" en "other-business banking advancement company"]
-def «第二十二条_他業銀行業高度化等会社» («合併後» : «第二十二条の合併後の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
+def «第二十二条_他業銀行業高度化等会社» («合併後» : «第二十二条の合併後の事実») («当該銀行» «当該会社» : Ref «民法».«人») («判断の日» : Date) :
     Prop :=
-  «第十七条の五第三項の他業銀行業高度化等会社» «合併後».«to第十七条の五の二の会社の事実» «当該銀行» «当該会社»
+  «第十七条の五第三項の他業銀行業高度化等会社» «合併後».«to第十七条の五の二の会社の事実» «当該銀行» «当該会社» «判断の日»
 
-instance (v : «第二十二条の合併後の事実») (b c : Ref «民法».«人») :
-    Decidable («第二十二条_他業銀行業高度化等会社» v b c) := by
+instance (v : «第二十二条の合併後の事実») (b c : Ref «民法».«人») (d : Date) :
+    Decidable («第二十二条_他業銀行業高度化等会社» v b c d) := by
   unfold «第二十二条_他業銀行業高度化等会社»; infer_instance
 
 /-- 第十一号の二: 外国の銀行業高度化等会社（第十七条の五の二第一項: 法第十六条の二第一項第十五号に掲げる会社であつて
 外国の会社であるもの）である（合併後の状況で判断する。）。 -/
 @[provision "22/1/11_2", term "外国の銀行業高度化等会社" en "foreign banking advancement company"]
-def «第二十二条_外国の銀行業高度化等会社» («合併後» : «第二十二条の合併後の事実») («当該銀行» «当該会社» : Ref «民法».«人») :
+def «第二十二条_外国の銀行業高度化等会社» («合併後» : «第二十二条の合併後の事実») («当該銀行» «当該会社» : Ref «民法».«人») («判断の日» : Date) :
     Prop :=
-  «外国の銀行業高度化等会社» «合併後».«to第十七条の五の二の会社の事実» «当該銀行» «当該会社»
+  «外国の銀行業高度化等会社» «合併後».«to第十七条の五の二の会社の事実» «当該銀行» «当該会社» «判断の日»
 
-instance (v : «第二十二条の合併後の事実») (b c : Ref «民法».«人») :
-    Decidable («第二十二条_外国の銀行業高度化等会社» v b c) := by
+instance (v : «第二十二条の合併後の事実») (b c : Ref «民法».«人») (d : Date) :
+    Decidable («第二十二条_外国の銀行業高度化等会社» v b c d) := by
   unfold «第二十二条_外国の銀行業高度化等会社»; infer_instance
 
 /-! ## 第二項 議決権 -/
@@ -582,15 +579,15 @@ instance (w : «第二十二条の事実») (a : Ref «第二十二条の合併�
 @[provision "22/1/11", term "合併後存続する銀行又は合併により設立される銀行が当該合併により子会社対象会社（法第十六条の二第一項に規定する子会社対象会社をいい、銀行業高度化等会社（第十七条の四の三に規定する会社を除く。）を除く。次条第一項第十一号及び第二十三条第一項第九号において同じ。）を子会社とする"
     en "the bank surviving or incorporated by the merger makes a company eligible to be a subsidiary (as defined in Article 16-2(1) of the Act, excluding banking advancement companies other than those prescribed in Article 17-4-3) its subsidiary by the merger"]
 def «第二十二条第一項第十一号の子会社対象会社» (w : «第二十二条の事実») («合併後» : «第二十二条の合併後の事実»)
-    («合併後の銀行» «当該会社» : Ref «民法».«人») : Prop :=
+    («合併後の銀行» «当該会社» : Ref «民法».«人») («判断の日» : Date) : Prop :=
   «銀行法».«子会社» «合併後».«to子会社の事実» «合併後の銀行» «当該会社» ∧
   ¬ «銀行法».«子会社» w.«to子会社の事実» «合併後の銀行» «当該会社» ∧
-  «銀行法».«子会社対象会社» «合併後».«to第十六条の二の事実» «合併後の銀行» «当該会社» ∧
-  ¬ («法第十六条の二第一項第十五号に掲げる会社» «合併後».«to第十七条の五の二の会社の事実» «合併後の銀行» «当該会社» ∧
+  «銀行法».«子会社対象会社» «判断の日» «合併後».«to第十六条の二の事実» «合併後の銀行» «当該会社» ∧
+  ¬ («法第十六条の二第一項第十五号に掲げる会社» «合併後».«to第十七条の五の二の会社の事実» «合併後の銀行» «当該会社» «判断の日» ∧
     ¬ «第十七条の五_第十七条の四の三に規定する会社» «合併後».«to第十七条の五の二の会社の事実» «合併後の銀行» «当該会社»)
 
-instance (w : «第二十二条の事実») (v : «第二十二条の合併後の事実») (b c : Ref «民法».«人») :
-    Decidable («第二十二条第一項第十一号の子会社対象会社» w v b c) := by
+instance (w : «第二十二条の事実») (v : «第二十二条の合併後の事実») (b c : Ref «民法».«人») (d : Date) :
+    Decidable («第二十二条第一項第十一号の子会社対象会社» w v b c d) := by
   unfold «第二十二条第一項第十一号の子会社対象会社»; infer_instance
 
 /-- 第十一号: 合併後の銀行が当該合併により子会社対象会社を子会社とする場合には、当該子会社対象会社に関する
@@ -598,14 +595,14 @@ instance (w : «第二十二条の事実») (v : «第二十二条の合併後�
 @[provision "22/1/11", term "合併後存続する銀行又は合併により設立される銀行が当該合併により子会社対象会社（法第十六条の二第一項に規定する子会社対象会社をいい、銀行業高度化等会社（第十七条の四の三に規定する会社を除く。）を除く。次条第一項第十一号及び第二十三条第一項第九号において同じ。）を子会社とする場合には、当該子会社対象会社に関する第十七条の五第一項第四号に掲げる書面"
     en "where the bank surviving or incorporated by the merger makes a company eligible to be a subsidiary its subsidiary by the merger, the documents listed in Article 17-5(1)(iv) concerning that company"]
 def «第二十二条第一項第十一号の書面» (w : «第二十二条の事実») («合併後» : «第二十二条の合併後の事実»)
-    («申請» : Ref «第二十二条の合併の認可の申請») : Prop :=
+    («申請» : Ref «第二十二条の合併の認可の申請») («判断の日» : Date) : Prop :=
   ∀ c ∈ «合併後».«この状況の人»,
     «第二十二条第一項第十一号の子会社対象会社» w «合併後»
-        («第二十二条_合併後の銀行» w.«to第三十条第一項の合併の事実» (w.«第二十二条_申請に係る合併» «申請») ) c →
+        («第二十二条_合併後の銀行» w.«to第三十条第一項の合併の事実» (w.«第二十二条_申請に係る合併» «申請») ) c «判断の日» →
       w.«第二十二条_第十七条の五第一項第四号に掲げる書面» «申請» c = true
 
-instance (w : «第二十二条の事実») (v : «第二十二条の合併後の事実») (a : Ref «第二十二条の合併の認可の申請») :
-    Decidable («第二十二条第一項第十一号の書面» w v a) := by
+instance (w : «第二十二条の事実») (v : «第二十二条の合併後の事実») (a : Ref «第二十二条の合併の認可の申請») (d : Date) :
+    Decidable («第二十二条第一項第十一号の書面» w v a d) := by
   unfold «第二十二条第一項第十一号の書面»; infer_instance
 
 /-- 第十一号の二: 合併後の銀行又はその子会社が、当該合併により他業銀行業高度化等会社の議決権を合算してその基準議決権
@@ -614,31 +611,31 @@ instance (w : «第二十二条の事実») (v : «第二十二条の合併後�
 @[provision "22/1/11_2", term "合併後存続する銀行若しくは合併により設立される銀行又はその子会社が、当該合併により他業銀行業高度化等会社の議決権を合算してその基準議決権数を超えて保有すること又は外国の銀行業高度化等会社を子会社とすることとなる"
     en "the bank surviving or incorporated by the merger or its subsidiaries come by the merger to hold together voting rights of an other-business banking advancement company in excess of the base number, or to make a foreign banking advancement company a subsidiary"]
 def «第二十二条第一項第十一号の二の会社» (w : «第二十二条の事実») («合併後» : «第二十二条の合併後の事実»)
-    («合併後の銀行» «当該会社» : Ref «民法».«人») : Prop :=
-  («第二十二条_他業銀行業高度化等会社» «合併後» «合併後の銀行» «当該会社» ∧
+    («合併後の銀行» «当該会社» : Ref «民法».«人») («判断の日» : Date) : Prop :=
+  («第二十二条_他業銀行業高度化等会社» «合併後» «合併後の銀行» «当該会社» «判断の日» ∧
     «第二十二条第二項_銀行等が合算して基準議決権数を超えて保有する» «合併後».«to子会社の事実»
       «合併後の銀行» «当該会社» ∧
     ¬ «第二十二条第二項_銀行等が合算して基準議決権数を超えて保有する» w.«to子会社の事実» «合併後の銀行» «当該会社») ∨
-  («第二十二条_外国の銀行業高度化等会社» «合併後» «合併後の銀行» «当該会社» ∧
+  («第二十二条_外国の銀行業高度化等会社» «合併後» «合併後の銀行» «当該会社» «判断の日» ∧
     «銀行法».«子会社» «合併後».«to子会社の事実» «合併後の銀行» «当該会社» ∧
     ¬ «銀行法».«子会社» w.«to子会社の事実» «合併後の銀行» «当該会社»)
 
-instance (w : «第二十二条の事実») (v : «第二十二条の合併後の事実») (b c : Ref «民法».«人») :
-    Decidable («第二十二条第一項第十一号の二の会社» w v b c) := by
+instance (w : «第二十二条の事実») (v : «第二十二条の合併後の事実») (b c : Ref «民法».«人») (d : Date) :
+    Decidable («第二十二条第一項第十一号の二の会社» w v b c d) := by
   unfold «第二十二条第一項第十一号の二の会社»; infer_instance
 
 /-- 第十一号の二: 当該会社に関する第十七条の五の二第一項第四号に掲げる書面（会社は合併後の状況の人のうちに求める。）。 -/
 @[provision "22/1/11_2", term "合併後存続する銀行若しくは合併により設立される銀行又はその子会社が、当該合併により他業銀行業高度化等会社の議決権を合算してその基準議決権数を超えて保有すること又は外国の銀行業高度化等会社を子会社とすることとなる場合には、当該会社に関する第十七条の五の二第一項第四号に掲げる書面"
     en "where the bank or its subsidiaries come by the merger to hold such voting rights or to make such a subsidiary, the documents listed in Article 17-5-2(1)(iv) concerning that company"]
 def «第二十二条第一項第十一号の二の書面» (w : «第二十二条の事実») («合併後» : «第二十二条の合併後の事実»)
-    («申請» : Ref «第二十二条の合併の認可の申請») : Prop :=
+    («申請» : Ref «第二十二条の合併の認可の申請») («判断の日» : Date) : Prop :=
   ∀ c ∈ «合併後».«この状況の人»,
     «第二十二条第一項第十一号の二の会社» w «合併後»
-        («第二十二条_合併後の銀行» w.«to第三十条第一項の合併の事実» (w.«第二十二条_申請に係る合併» «申請»)) c →
+        («第二十二条_合併後の銀行» w.«to第三十条第一項の合併の事実» (w.«第二十二条_申請に係る合併» «申請»)) c «判断の日» →
       w.«第二十二条_第十七条の五の二第一項第四号に掲げる書面» «申請» c = true
 
-instance (w : «第二十二条の事実») (v : «第二十二条の合併後の事実») (a : Ref «第二十二条の合併の認可の申請») :
-    Decidable («第二十二条第一項第十一号の二の書面» w v a) := by
+instance (w : «第二十二条の事実») (v : «第二十二条の合併後の事実») (a : Ref «第二十二条の合併の認可の申請») (d : Date) :
+    Decidable («第二十二条第一項第十一号の二の書面» w v a d) := by
   unfold «第二十二条第一項第十一号の二の書面»; infer_instance
 
 /-- 第十二号: 合併後の銀行が子会社等（法第十四条の二第二号）を有する（合併後の状況で判断する。）。 -/
@@ -666,31 +663,32 @@ instance (w : «第二十二条の事実») (v : «第二十二条の合併後�
 
 /-- 第十三号: 合併後の銀行又はその子会社が、当該合併により国内の会社（法第十六条の四第一項）の議決権を合算してその
 基準議決権数を超えて保有することとなる（合併後は超えて保有し、申請時 `w` は超えていない。議決権は第二項により
-数える。）。 -/
+数える。国内の会社であるかは合併をした日について判断する。）。 -/
 @[provision "22/1/13", term "合併後存続する銀行若しくは合併により設立される銀行又はその子会社が、当該合併により国内の会社の議決権を合算してその基準議決権数を超えて保有することとなる"
     en "the bank surviving or incorporated by the merger or its subsidiaries come by the merger to hold together voting rights of a domestic company in excess of the base number"]
 def «第二十二条第一項第十三号の国内の会社» (w : «第二十二条の事実») («合併後» : «第二十二条の合併後の事実»)
-    («合併後の銀行» «国内の会社» : Ref «民法».«人») : Prop :=
-  «法第十六条の四第一項の国内の会社» «合併後».«to第十七条の五の二の会社の事実» «合併後の銀行» «国内の会社» ∧
+    («合併後の銀行» «国内の会社» : Ref «民法».«人») («合併をした日» : Date) : Prop :=
+  «法第十六条の四第一項の国内の会社» «合併後».«to第十七条の五の二の会社の事実» «合併後の銀行» «国内の会社» «合併をした日» ∧
   «第二十二条第二項_銀行等が合算して基準議決権数を超えて保有する» «合併後».«to子会社の事実» «合併後の銀行» «国内の会社» ∧
   ¬ «第二十二条第二項_銀行等が合算して基準議決権数を超えて保有する» w.«to子会社の事実» «合併後の銀行» «国内の会社»
 
-instance (w : «第二十二条の事実») (v : «第二十二条の合併後の事実») (b c : Ref «民法».«人») :
-    Decidable («第二十二条第一項第十三号の国内の会社» w v b c) := by
+instance (w : «第二十二条の事実») (v : «第二十二条の合併後の事実») (b c : Ref «民法».«人») (d : Date) :
+    Decidable («第二十二条第一項第十三号の国内の会社» w v b c d) := by
   unfold «第二十二条第一項第十三号の国内の会社»; infer_instance
 
 /-- 第十三号: 当該国内の会社の名称及び業務の内容を記載した書面（国内の会社は合併後の状況の人のうちに求める。）。 -/
 @[provision "22/1/13", term "合併後存続する銀行若しくは合併により設立される銀行又はその子会社が、当該合併により国内の会社の議決権を合算してその基準議決権数を超えて保有することとなる場合には、当該国内の会社の名称及び業務の内容を記載した書面"
     en "where the bank or its subsidiaries come by the merger to hold voting rights of a domestic company in excess of the base number, a document stating the name and business of that domestic company"]
 def «第二十二条第一項第十三号の書面» (w : «第二十二条の事実») («合併後» : «第二十二条の合併後の事実»)
-    («申請» : Ref «第二十二条の合併の認可の申請») : Prop :=
+    («申請» : Ref «第二十二条の合併の認可の申請») («判断の日» : Date) : Prop :=
   ∀ c ∈ «合併後».«この状況の人»,
     «第二十二条第一項第十三号の国内の会社» w «合併後»
-        («第二十二条_合併後の銀行» w.«to第三十条第一項の合併の事実» (w.«第二十二条_申請に係る合併» «申請»)) c →
+        («第二十二条_合併後の銀行» w.«to第三十条第一項の合併の事実» (w.«第二十二条_申請に係る合併» «申請»)) c
+        («合併後».«第十六条の四_合併をした日» (w.«第二十二条_申請に係る合併» «申請»)) →
       w.«第二十二条_国内の会社の名称及び業務の内容を記載した書面» «申請» c = true
 
-instance (w : «第二十二条の事実») (v : «第二十二条の合併後の事実») (a : Ref «第二十二条の合併の認可の申請») :
-    Decidable («第二十二条第一項第十三号の書面» w v a) := by
+instance (w : «第二十二条の事実») (v : «第二十二条の合併後の事実») (a : Ref «第二十二条の合併の認可の申請») (d : Date) :
+    Decidable («第二十二条第一項第十三号の書面» w v a d) := by
   unfold «第二十二条第一項第十三号の書面»; infer_instance
 
 /-- 第十四号: その他法第三十一条の規定による審査をするため参考となるべき事項を記載した書面。 -/
@@ -707,7 +705,7 @@ instance (w : «第二十二条の事実») (a : Ref «第二十二条の合併�
 @[provision "22/1", term "認可申請書に次に掲げる書面を添付"
     en "attaches the following documents to the application for authorization"]
 def «第二十二条第一項の書面が添付されている» (w : «第二十二条の事実») («合併後» : «第二十二条の合併後の事実»)
-    («申請» : Ref «第二十二条の合併の認可の申請») : Prop :=
+    («申請» : Ref «第二十二条の合併の認可の申請») («判断の日» : Date) : Prop :=
   «第二十二条第一項第一号の書面» w «申請» ∧ «第二十二条第一項第二号の書面» w «申請» ∧
   «第二十二条第一項第三号の書面» w «申請» ∧ «第二十二条第一項第四号の書面» w «申請» ∧
   «第二十二条第一項第五号の書面» w «申請» ∧ «第二十二条第一項第六号の書面» w «申請» ∧
@@ -715,12 +713,12 @@ def «第二十二条第一項の書面が添付されている» (w : «第二�
   «第二十二条第一項第七号の二の書面» w «申請» ∧ «第二十二条第一項第八号の書面» w «申請» ∧
   «第二十二条第一項第九号の書面» w «合併後» «申請» ∧ «第二十二条第一項第九号の二の書面» w «合併後» «申請» ∧
   «第二十二条第一項第九号の三の書面» w «申請» ∧ «第二十二条第一項第十号の書面» w «申請» ∧
-  «第二十二条第一項第十一号の書面» w «合併後» «申請» ∧ «第二十二条第一項第十一号の二の書面» w «合併後» «申請» ∧
-  «第二十二条第一項第十二号の書面» w «合併後» «申請» ∧ «第二十二条第一項第十三号の書面» w «合併後» «申請» ∧
+  «第二十二条第一項第十一号の書面» w «合併後» «申請» «判断の日» ∧ «第二十二条第一項第十一号の二の書面» w «合併後» «申請» «判断の日» ∧
+  «第二十二条第一項第十二号の書面» w «合併後» «申請» ∧ «第二十二条第一項第十三号の書面» w «合併後» «申請» «判断の日» ∧
   «第二十二条第一項第十四号の書面» w «申請»
 
-instance (w : «第二十二条の事実») (v : «第二十二条の合併後の事実») (a : Ref «第二十二条の合併の認可の申請») :
-    Decidable («第二十二条第一項の書面が添付されている» w v a) := by
+instance (w : «第二十二条の事実») (v : «第二十二条の合併後の事実») (a : Ref «第二十二条の合併の認可の申請») (d : Date) :
+    Decidable («第二十二条第一項の書面が添付されている» w v a d) := by
   unfold «第二十二条第一項の書面が添付されている»; infer_instance
 
 /-- 第一項: 銀行は、法第三十条第一項の規定による合併の認可を受けようとするときは、認可申請書に各号の書面を添付して
@@ -739,13 +737,13 @@ def «第二十二条第一項の認可申請書の提出義務» (w : «第二�
 /-- 第一項の義務を満たす: 義務が生じていれば、各号の書面を添付した認可申請書を金融庁長官に提出している。 -/
 @[provision "22/1"]
 def «第二十二条第一項の提出義務を満たす» (w : «第二十二条の事実») («合併後» : «第二十二条の合併後の事実»)
-    («銀行» : Ref «民法».«人») («申請» : Ref «第二十二条の合併の認可の申請») : Prop :=
+    («銀行» : Ref «民法».«人») («申請» : Ref «第二十二条の合併の認可の申請») («判断の日» : Date) : Prop :=
   («第二十二条第一項の認可申請書の提出義務» w «銀行» «申請»).isSome →
     w.«第二十二条_認可申請書を金融庁長官に提出した» «申請» = true ∧
-    «第二十二条第一項の書面が添付されている» w «合併後» «申請»
+    «第二十二条第一項の書面が添付されている» w «合併後» «申請» «判断の日»
 
 instance (w : «第二十二条の事実») (v : «第二十二条の合併後の事実») (b : Ref «民法».«人»)
-    (a : Ref «第二十二条の合併の認可の申請») : Decidable («第二十二条第一項の提出義務を満たす» w v b a) := by
+    (a : Ref «第二十二条の合併の認可の申請») (d : Date) : Decidable («第二十二条第一項の提出義務を満たす» w v b a d) := by
   unfold «第二十二条第一項の提出義務を満たす»; infer_instance
 
 end «銀行法施行規則»

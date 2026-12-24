@@ -1,4 +1,5 @@
 import Horei
+import Law.L129AC0000000089.Art141
 import Law.L323AC0000000120.Organs
 import Law.L336AC0000000159.Art27
 import Law.L336AC0000000159.Art16
@@ -14,7 +15,7 @@ import Law.L336AC0000000159.Art21
 * 申出をした者が第二十一条第一項の権利を有する者であるかは、申出に係る契約・債権・保証金について同条の
   `«第二十一条».«第一項_権利を有する»` で判断する（第十八条の二と同じ。）。
 * 第一項の「六十日以上の一定の期間」は、公示の日の翌日から起算して六十日の期間の末日以後に債権の申出をすべき
-  期間の末日があることと読む。「遅滞なく」は判断を要する事項（公示・指示ごとの入力）。第三項の「必要がある
+  期間の末日があることと読む（末日は民法第百四十一条による。）。「遅滞なく」は判断を要する事項（公示・指示ごとの入力）。第三項の「必要がある
   と認めたとき」は判断を要する事項。
 * 第四項の「当該供託委託契約に基づく前受業務保証金」は委託額に相当する額（第十八条の三第三項）とする。供託物により
   充てた額は第十八条の三第五項で準用する第十七条第二項（前受業務保証金を有価証券で充てる額）による（読み方の判断:
@@ -54,33 +55,28 @@ namespace «割賦販売法»
 
 instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律" "割賦販売法"
 
--- lint: allow reference 20_3/1 第一項後段の要件は第二十七条第一項第五号・第六号に該当する旨の「申出があつたとき」であり、該当する事実そのものではない（申出の有無で判断する。）
--- lint: allow party 20_3/2 「供託委託契約の受託者」は本条第二項の «業者に係る受託者»（第十八条の三の «有効な供託委託契約» の受託者）で判断し、第二項・第三項・第四項・第五項の義務はすべてそれを経る（第五項は «第四項の義務» を経る。）。«当該業者に係る受託者である» は本条を import する第二十条の四の、«受託者が供託した» は第二十二条の二の、別の事実（受託者が供託したこと）の定義である。
--- lint: allow party 20_3/3 第二項と同じ理由による（«第三項の指示をすることができる» は «業者に係る受託者» を経る。）。
--- lint: allow subject 20_3/4 第二項と同じ理由による（«第四項の義務» は «業者に係る受託者» を経る。）。
--- lint: allow subject 20_3/5 第二項と同じ理由による（«第五項の義務» は «前項の規定により供託した» を通じて «第四項の義務» を経る。）。
 
 namespace «第二十条の三»
 
 /-! ## 実体・権限・事実 -/
 
 /-- 第一項: 当該許可割賦販売業者が第二十七条第一項第五号又は第六号に該当する旨の一の申出。 -/
-@[provision "20_3/1", term "申出" en "request", entity]
+@[provision "20_3/1", term "申出" context "旨の申出があつた" en "request", entity]
 structure «第二十条の三の申出» where
   deriving Repr, DecidableEq
 
 /-- 第一項: 第一項の規定による一の公示。 -/
-@[provision "20_3/1", term "公示" en "public notice", entity]
+@[provision "20_3/1", term "公示" context "公示しなければならない" en "public notice", entity]
 structure «第二十条の三の公示» where
   deriving Repr, DecidableEq
 
 /-- 第二項・第三項: 供託委託契約の受託者に対する一の指示。 -/
-@[provision "20_3/2", term "指示" en "instruction", entity]
+@[provision "20_3/2", term "指示" context "指示しなければならない" en "instruction", entity]
 structure «第二十条の三の指示» where
   deriving Repr, DecidableEq
 
 /-- 受託者が受けた指示の別。 -/
-@[provision "20_3/4", term "規定による指示" en "instruction under a provision (which provision)"]
+@[provision "20_3/4", term "規定による指示" context "第二項本文の規定による指示" en "instruction under a provision (which provision)"]
 inductive «指示の別» where
   /-- 第二項本文の規定による指示（公示に係る債権の申出をすべき期間の末日までに供託すべきこと）。 -/
   | «第二項本文の指示»
@@ -158,12 +154,12 @@ attribute [provision "20_3/1", term "申出" context "第二十七条第一項�
  en "requests that the operator falls under Article 27(1)(v) or (vi)"] «割賦販売法».«第二十条の三».«第二十条の三の事実».«第二十条の三_業者についての申出»
 attribute [provision "20_3/1", term "申出があつた" en "the request was made (date)"] «割賦販売法».«第二十条の三».«第二十条の三の事実».«第二十条の三_申出の日»
 attribute [provision "20_3/1", term "第二十一条第一項の権利を有する者若しくは当該許可割賦販売業者から" en "from a person holding the right under Article 21(1) or from the operator (the person who made the request)"] «割賦販売法».«第二十条の三».«第二十条の三の事実».«第二十条の三_申出をした者»
-attribute [provision "20_3/1", term "公示" actor "経済産業大臣" en "(date of) the public notice"] «割賦販売法».«第二十条の三».«第二十条の三の事実».«第二十条の三_公示の日»
+attribute [provision "20_3/1", term "公示" context "公示しなければならない" actor "経済産業大臣" en "(date of) the public notice"] «割賦販売法».«第二十条の三».«第二十条の三の事実».«第二十条の三_公示の日»
 attribute [provision "20_3/2", term "債権の申出をすべき期間の末日" en "last day of the period for filing claims"] «割賦販売法».«第二十条の三».«第二十条の三の事実».«第二十条の三_債権の申出をすべき期間の末日»
 attribute [provision "20_3/1", term "その期間内に債権の申出をしないときは当該公示に係る前受金保全措置についての権利の実行の手続から除斥されるべきこと" actor "経済産業大臣" en "that persons not filing claims within the period are excluded from the procedure for exercising rights under the measure to secure advance payments (stated in the notice)"] «割賦販売法».«第二十条の三».«第二十条の三の事実».«第二十条の三_除斥されるべきことを公示した»
 attribute [provision "20_3/1", term "遅滞なく" actor "経済産業大臣" en "without delay (the public notice)"] «割賦販売法».«第二十条の三».«第二十条の三の事実».«第二十条の三_遅滞なく公示した»
-attribute [provision "20_3/2", term "指示" actor "経済産業大臣" en "(date of) the instruction"] «割賦販売法».«第二十条の三».«第二十条の三の事実».«第二十条の三_指示の日»
-attribute [provision "20_3/4", term "規定による指示" en "instruction under a provision (which one)"] «割賦販売法».«第二十条の三».«第二十条の三の事実».«第二十条の三_指示の別»
+attribute [provision "20_3/2", term "指示" context "指示しなければならない" actor "経済産業大臣" en "(date of) the instruction"] «割賦販売法».«第二十条の三».«第二十条の三の事実».«第二十条の三_指示の日»
+attribute [provision "20_3/4", term "規定による指示" context "第二項本文の規定による指示" en "instruction under a provision (which one)"] «割賦販売法».«第二十条の三».«第二十条の三の事実».«第二十条の三_指示の別»
 attribute [provision "20_3/2", term "遅滞なく" actor "経済産業大臣" en "without delay (the instruction)"] «割賦販売法».«第二十条の三».«第二十条の三の事実».«第二十条の三_遅滞なく指示した»
 attribute [provision "20_3/4", term "当該供託委託契約に基づく前受業務保証金を供託" en "deposit the advance-payment business security deposit under the deposit entrustment contract (deposits made)"] «割賦販売法».«第二十条の三».«第二十条の三の事実».«第二十条の三_供託委託契約に基づく供託»
 attribute [provision "20_3/5", term "供託書の写しを提出し" en "submitted a copy of the deposit certificate"] «割賦販売法».«第二十条の三».«第二十条の三の事実».«第二十条の三_供託書の写しを提出した»
@@ -262,7 +258,9 @@ def «第一項の義務» («日» : Date) («基準日» : Date) («基準日�
 /-- 第一項: 公示が所定の内容（六十日以上の期間、除斥されるべきこと）のものである。 -/
 @[provision "20_3/1", term "六十日以上の一定の期間内に経済産業大臣に債権の申出をすべきこと及びその期間内に債権の申出をしないときは当該公示に係る前受金保全措置についての権利の実行の手続から除斥されるべきこと" en "that claims are to be filed with the Minister within a fixed period of not less than sixty days, and that those not filing within it are excluded"]
 def «第一項の公示の内容» (w : «第二十条の三の事実») («公示» : Ref «第二十条の三の公示») : Prop :=
-  Period.lastDay (w.«第二十条の三_公示の日» «公示») (.days 60) ≤ w.«第二十条の三_債権の申出をすべき期間の末日» «公示» ∧
+  «民法».«期間の末日»
+    { «期間» := .days 60, «期間の初日» := w.«第二十条の三_公示の日» «公示», «午前零時から始まる» := false } ≤
+    w.«第二十条の三_債権の申出をすべき期間の末日» «公示» ∧
   w.«第二十条の三_除斥されるべきことを公示した» «公示» = true
 
 instance (w : «第二十条の三の事実») (n : Ref «第二十条の三の公示») : Decidable («第一項の公示の内容» w n) := by

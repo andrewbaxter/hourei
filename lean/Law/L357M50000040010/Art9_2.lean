@@ -148,7 +148,7 @@ structure «第九条の二の事実» extends «第九条の二第三項第一�
 attribute [provision "9_2/1", term "認可申請書" en "application for authorization submitted"] «銀行法施行規則».«第九条の二の事実».«第九条の二_外国営業所の認可申請書»
 attribute [provision "9_2/1", term "金融庁長官等に提出" en "submits to the Commissioner of the Financial Services Agency, etc. (recipient)"] «銀行法施行規則».«第九条の二の事実».«第九条の二_外国営業所の認可申請書を提出した先»
 attribute [provision "9_2/1", term "認可申請書に次に掲げる書面を添付" en "attaches the following documents to the application for authorization"] «銀行法施行規則».«第九条の二の事実».«第九条の二_外国営業所の認可申請書に添付した書面»
-attribute [provision "9_2/1/2", term "株主総会" "の決議を要する" en "requires a resolution of the shareholders' meeting"] «銀行法施行規則».«第九条の二の事実».«第九条の二_認可を受ける事項が株主総会の決議を要する»
+attribute [provision "9_2/1/2", term "株主総会" "の決議を要する" context "認可を受ける事項が株主総会又は取締役会の決議を要する" en "requires a resolution of the shareholders' meeting"] «銀行法施行規則».«第九条の二の事実».«第九条の二_認可を受ける事項が株主総会の決議を要する»
 attribute [provision "9_2/1/2", term "取締役会の決議を要する" en "requires a resolution of the board of directors"] «銀行法施行規則».«第九条の二の事実».«第九条の二_認可を受ける事項の取締役会の決議»
 attribute [provision "9_2/1/4", term "金融庁長官が必要と認める事項" en "matters the Commissioner of the Financial Services Agency finds necessary" status "open"] «銀行法施行規則».«第九条の二の事実».«第九条の二_金融庁長官が必要と認める事項がある»
 attribute [provision "9_2/2/1", term "営業所の設置又は種類の変更が当該申請をした銀行の経営の健全性確保に資すると認められる" en "the establishment or change of type of the office is found to contribute to ensuring the soundness of management of the applicant bank" status "open"] «銀行法施行規則».«第九条の二の事実».«第九条の二_営業所の設置等が経営の健全性確保に資すると認められる»

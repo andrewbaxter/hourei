@@ -31,13 +31,7 @@ import Law.L356AC0000000059.Art2
   前各号の除外前の要件のいずれかに当たる者と同じ範囲である。）。特殊の関係のある者は、各号に掲げる者の
   いずれかである。-/
 
--- lint: allow reference 4_2/3 「第一項に規定する「関連法人等」」は語が用いられる項を示すにとどまり、第三項の定義は第一項の定義に依存しない。
 
--- lint: allow party 4_2/1/7 「前各号に掲げる者」は本条第一号から第六号までの者であり、«第七号に掲げる者» がそれらの号の要件で除外している（第四条の二の二第二項の各号ではない。）。
--- lint: allow party 4_2/1/11 第七号と同じ理由による（本条第一号から第十号まで）。
--- lint: allow party 4_2/1/12 第七号と同じ理由による（本条第一号から第十一号まで）。
--- lint: allow party 4_2/1/13 第七号と同じ理由による（本条第一号から第十二号まで）。
--- lint: allow party 4_2/3 「役員若しくは使用人である者」は関連法人等の内閣府令で定める定義の中で法人等の使用人を述べる語であり、電子決済等取扱業者の使用人（«第十六条の八の二_使用人»）ではない。
 
 open Horei
 
@@ -52,7 +46,7 @@ open «銀行法»
 /-- 第二項・第三項: 一又は二以上の法人等が合わせて、他の法人等の意思決定機関を支配し、又はその
 財務及び営業若しくは事業の方針の決定に対して重要な影響を与えることができる一の関係（いずれも
 内閣府令で定めるものに当たるもの）。 -/
-@[provision "4_2/2", term "意思決定機関を支配" en "control of a decision-making body (one relationship of control or influence)", entity]
+@[provision "4_2/2", term "意思決定機関を支配" context "意思決定機関を支配している法人等として内閣府令で定めるもの" en "control of a decision-making body (one relationship of control or influence)", entity]
 structure «法人等の間の関係» where
   deriving Repr, DecidableEq
 
@@ -73,7 +67,7 @@ structure «法人等の支配の事実» where
 attribute [provision "4_2/2", term "他の法人等の意思決定機関を支配している法人等として内閣府令で定めるもの" en "relationships specified by Cabinet Office Ordinance in which an entity controls the decision-making body of another entity"] «銀行法施行令».«法人等の支配の事実».«意思決定機関の支配の関係»
 attribute [provision "4_2/3", term "重要な影響を与えることができる他の法人等（子法人等を除く。）として内閣府令で定めるもの" en "relationships specified by Cabinet Office Ordinance in which an entity can materially influence another entity"] «銀行法施行令».«法人等の支配の事実».«重要な影響の関係»
 attribute [provision "4_2/2", term "支配している法人等" en "controlling entity"] «銀行法施行令».«法人等の支配の事実».«支配等をする法人等»
-attribute [provision "4_2/2", term "他の法人等" en "other entity that is controlled or influenced"] «銀行法施行令».«法人等の支配の事実».«相手方の法人等»
+attribute [provision "4_2/2", term "他の法人等" context "意思決定機関を支配されている他の法人等をいう" en "other entity that is controlled or influenced"] «銀行法施行令».«法人等の支配の事実».«相手方の法人等»
 
 /-- 第二項: 「法人等たち」が（合わせて）他の法人等の意思決定機関を支配している法人等として内閣府令で
 定めるものに当たる（委任事項）。関係 r は、「法人等たち」に含まれる者だけで（合わせて）他の法人等を

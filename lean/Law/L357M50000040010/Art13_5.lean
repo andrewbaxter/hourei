@@ -8,6 +8,8 @@ import Law.L356AC0000000059.Art12
 import Law.L356AC0000000059.Art16_2
 import Law.L357M50000040010.Art12
 import Law.L357M50000040010.Art13_3
+import Law.L416AC0000000075.Bankruptcy
+import Law.L356AC0000000059.Art21
 
 /-! # 銀行法施行規則 第十三条の五（金銭債権等と預金等との誤認防止）
 
@@ -71,12 +73,12 @@ structure «第十三条の五_商品の取扱い» where
   deriving Repr, DecidableEq
 
 /-- 第四項: 銀行が営業所において行う一の信託契約の締結又はその代理若しくは媒介。 -/
-@[provision "13_5/4", term "信託契約の締結又はその代理若しくは媒介" en "conclusion of a trust contract or agency or intermediation therefor", entity]
+@[provision "13_5/4", term "信託契約の締結又はその代理若しくは媒介" context "元本の補塡の契約をしていない信託契約の締結又はその代理若しくは媒介を行う場合には" en "conclusion of a trust contract or agency or intermediation therefor", entity]
 structure «第十三条の五_信託契約の締結等» where
   deriving Repr, DecidableEq
 
 /-- 第一項: 銀行が取り扱う一の商品（有価証券若しくは金銭債権又は保険契約）。 -/
-@[provision "13_5/1", term "商品" en "product"]
+@[provision "13_5/1", term "商品" context "次に掲げる商品を取り扱う" en "product"]
 inductive «第十三条の五_商品» where
   /-- 有価証券又は金銭債権（法第十条の実体）。 -/
   | «有価証券又は金銭債権» («第十三条の五_取り扱う有価証券又は金銭債権» : Ref «有価証券又は金銭債権»)
@@ -87,7 +89,7 @@ attribute [provision "13_5/1/1", term "金銭債権" en "monetary claim (or secu
 attribute [provision "13_5/1/3", term "保険契約" en "insurance contract"] «銀行法施行規則».«第十三条の五_商品».«保険契約»
 
 /-- 第二項各号: 説明する事項（第一号〜第五号）。 -/
-@[provision "13_5/2", term "事項" en "matters"]
+@[provision "13_5/2", term "事項" context "次に掲げる事項（当該銀行" en "matters"]
 inductive «第十三条の五_説明事項» where
   /-- 第一号: 預金等ではないこと。 -/
   | «預金等ではないこと»
@@ -111,7 +113,7 @@ attribute [provision "13_5/2/5", term "その他預金等との誤認防止に�
 事実、業務の根拠は法第十二条の事実、保険業を営むかは法第十六条の二の事実、営業所は商法の事実による。 -/
 @[provision "13_5", situation]
 structure «第十三条の五の事実» extends «第十二条の事実», «第十二条の他業禁止の事実», «第十六条の二の事実»,
-    «商法».«営業所の事実» where
+    «破産法».«破産法第五条第一項の営業所の事実», «銀行法».«第二十一条第一項の営業所の事実» where
   /-- 第一項第一号括弧書: その証書が国内で発行されたものであるか。 -/
   «第十三条の五_国内で発行された» : Ref «有価証券又は金銭債権» → Bool
   /-- 第一項: その銀行が行う商品の取扱い（すべて）。 -/
@@ -155,15 +157,15 @@ structure «第十三条の五の事実» extends «第十二条の事実», «�
 attribute [provision "13_5/1/1", term "国内で発行された" en "issued in Japan"] «銀行法施行規則».«第十三条の五の事実».«第十三条の五_国内で発行された»
 attribute [provision "13_5/1", term "銀行は、次に掲げる商品を取り扱う" en "handlings of products by the bank"] «銀行法施行規則».«第十三条の五の事実».«第十三条の五_銀行が行う商品の取扱い»
 attribute [provision "13_5/1", term "次に掲げる商品を取り扱う" en "product handled"] «銀行法施行規則».«第十三条の五の事実».«第十三条の五_取り扱う商品»
-attribute [provision "13_5/1", term "顧客" en "customer"] «銀行法施行規則».«第十三条の五の事実».«第十三条の五_取扱いの顧客»
+attribute [provision "13_5/1", term "顧客" context "顧客に対し、書面の交付" en "customer"] «銀行法施行規則».«第十三条の五の事実».«第十三条の五_取扱いの顧客»
 attribute [provision "13_5/1", term "書面の交付その他の適切な方法により、預金等との誤認を防止するための説明を行" en "gives an explanation to prevent confusion with deposits by delivering a document or other appropriate means"] «銀行法施行規則».«第十三条の五の事実».«第十三条の五_適切な方法により預金等との誤認を防止するための説明を行つた»
 attribute [provision "13_5/2", term "説明する" en "matters explained"] «銀行法施行規則».«第十三条の五の事実».«第十三条の五_商品について説明した事項»
 attribute [provision "13_5/3", term "その営業所において、第一項に掲げる商品を取り扱う" en "products handled at the business office"] «銀行法施行規則».«第十三条の五の事実».«第十三条の五_営業所において取り扱う商品»
 attribute [provision "13_5/3", term "前項第一号から第三号までに掲げる事項を当該営業所内において顧客の目につきやすい場所に適切に掲示" en "matters posted at a place in the business office easily visible to customers"] «銀行法施行規則».«第十三条の五の事実».«第十三条の五_営業所内に掲示している事項»
 attribute [provision "13_5/3", term "当該営業所内において顧客の目につきやすい場所に適切に掲示" en "posts appropriately at a place in the business office easily visible to customers"] «銀行法施行規則».«第十三条の五の事実».«第十三条の五_説明事項を顧客の目につきやすい場所に適切に掲示している»
-attribute [provision "13_5/4", term "信託契約の締結又はその代理若しくは媒介" en "conclusion of trust contracts or agency or intermediation therefor"] «銀行法施行規則».«第十三条の五の事実».«第十三条の五_営業所において行う信託契約の締結等»
+attribute [provision "13_5/4", term "信託契約の締結又はその代理若しくは媒介" context "元本の補塡の契約をしていない信託契約の締結又はその代理若しくは媒介を行う場合には" en "conclusion of trust contracts or agency or intermediation therefor"] «銀行法施行規則».«第十三条の五の事実».«第十三条の五_営業所において行う信託契約の締結等»
 attribute [provision "13_5/4", term "法第十条第二項第八号又は法第十二条の規定に基づき" en "business under Article 10(2)(viii) or Article 12 of the Act on which it is based"] «銀行法施行規則».«第十三条の五の事実».«第十三条の五_信託契約の締結等に係る業務»
-attribute [provision "13_5/4", term "元本の補塡の契約をしていない" en "has no contract for compensation of principal"] «銀行法施行規則».«第十三条の五の事実».«第十三条の五_元本の補塡の契約をしていない»
+attribute [provision "13_5/4", term "元本の補塡の契約をしていない" context "規定に基づき元本の補塡の契約をしていない信託契約" en "has no contract for compensation of principal"] «銀行法施行規則».«第十三条の五の事実».«第十三条の五_元本の補塡の契約をしていない»
 attribute [provision "13_5/4", term "金銭信託に係る" en "relates to a money trust"] «銀行法施行規則».«第十三条の五の事実».«第十三条の五_金銭信託に係る»
 attribute [provision "13_5/4", term "信託業法施行規則（平成十六年内閣府令第百七号）第七十八条各号に掲げる場合" en "falls under a case listed in Article 78 of the Ordinance for Enforcement of the Trust Business Act"] «銀行法施行規則».«第十三条の五の事実».«第十三条の五_信託業法施行規則第七十八条各号に掲げる場合に当たる»
 attribute [provision "13_5/4", term "第二項各号に掲げる事項を説明" en "matters explained"] «銀行法施行規則».«第十三条の五の事実».«第十三条の五_信託契約について説明した事項»
@@ -446,7 +448,7 @@ instance (w : «第十三条の五の事実») (c : Ref «第十三条の五_信
 /-- 第四項前段: 銀行は、元本の補塡の契約をしていない信託契約の締結又はその代理若しくは媒介を行う場合には、
 元本の補塡の契約をしていないことを当該営業所内において顧客の目につきやすい場所に適切に掲示しなければならない
 （営業所ごと。特定の者に対して負うものではなく、期限の定めがないので継続的な義務）。 -/
-@[provision "13_5/4", term "銀行は、法第十条第二項第八号又は法第十二条の規定に基づき元本の補塡の契約をしていない信託契約の締結又はその代理若しくは媒介を行う場合には、元本の補塡の契約をしていないことを当該営業所内において顧客の目につきやすい場所に適切に掲示し" "なければならない" en "a bank concluding, or acting as agent or intermediary for, trust contracts without a contract for compensation of principal under Article 10(2)(viii) or Article 12 of the Act shall appropriately post that fact at a place in the business office easily visible to customers"]
+@[provision "13_5/4", term "銀行は、法第十条第二項第八号又は法第十二条の規定に基づき元本の補塡の契約をしていない信託契約の締結又はその代理若しくは媒介を行う場合には、元本の補塡の契約をしていないことを当該営業所内において顧客の目につきやすい場所に適切に掲示し" en "a bank concluding, or acting as agent or intermediary for, trust contracts without a contract for compensation of principal under Article 10(2)(viii) or Article 12 of the Act shall appropriately post that fact at a place in the business office easily visible to customers"]
 def «第十三条の五第四項の掲示義務» (w : «第十三条の五の事実») («銀行» : Ref «民法».«人»)
     («営業所» : Ref «商法».«営業所») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧ «営業所» ∈ w.«置く営業所» «銀行» ∧
@@ -470,7 +472,7 @@ instance (w : «第十三条の五の事実») (o : Ref «商法».«営業所»
 （信託業法施行規則第七十八条各号に掲げる場合を除く。）には、第二項各号に掲げる事項を説明しなければならない
 （その営業所において行う一の信託契約の締結等についての義務。説明の相手方は本文に名がないので特定の者に対して負う
 ものとせず、期限の定めがないので継続的な義務）。 -/
-@[provision "13_5/4", term "銀行は" "元本の補塡の契約をしていない金銭信託に係る信託契約の締結又はその代理若しくは媒介を行う場合（信託業法施行規則（平成十六年内閣府令第百七号）第七十八条各号に掲げる場合を除く。）には、第二項各号に掲げる事項を説明しなければならない" en "a bank concluding, or acting as agent or intermediary for, money trust contracts without a contract for compensation of principal (except in the cases of Article 78 of the Ordinance for Enforcement of the Trust Business Act) shall explain the matters listed in the items of paragraph (2)"]
+@[provision "13_5/4", term "元本の補塡の契約をしていない金銭信託に係る信託契約の締結又はその代理若しくは媒介を行う場合（信託業法施行規則（平成十六年内閣府令第百七号）第七十八条各号に掲げる場合を除く。）には、第二項各号に掲げる事項を説明しなければならない" en "a bank concluding, or acting as agent or intermediary for, money trust contracts without a contract for compensation of principal (except in the cases of Article 78 of the Ordinance for Enforcement of the Trust Business Act) shall explain the matters listed in the items of paragraph (2)"]
 def «第十三条の五第四項の説明義務» (w : «第十三条の五の事実») («銀行» : Ref «民法».«人»)
     («営業所» : Ref «商法».«営業所») (c : Ref «第十三条の五_信託契約の締結等») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
@@ -484,8 +486,8 @@ def «第十三条の五第四項の説明義務» (w : «第十三条の五の�
 
 /-- 第四項: 銀行が置くすべての営業所について、掲示義務と、そこで行うすべての信託契約の締結等について説明義務
 （第二項各号に掲げる事項）を履行している。 -/
-@[provision "13_5/4", term "元本の補塡の契約をしていないことを当該営業所内において顧客の目につきやすい場所に適切に掲示し" "第二項各号に掲げる事項を説明し" en "posting that no contract for compensation of principal is made and explaining the matters listed in the items of paragraph (2)"]
-def «第十三条の五第四項の義務を履行している» (w : «第十三条の五の事実») («銀行» : Ref «民法».«人») : Prop :=
+@[provision "13_5/4"]
+def «第十三条の五第四項の義務を満たす» (w : «第十三条の五の事実») («銀行» : Ref «民法».«人») : Prop :=
   ∀ o ∈ w.«置く営業所» «銀行»,
     (∀ _d ∈ («第十三条の五第四項の掲示義務» w «銀行» o).toList,
       «第十三条の五_元本の補塡の契約をしていないことの適切な掲示» w o) ∧
@@ -494,8 +496,8 @@ def «第十三条の五第四項の義務を履行している» (w : «第十�
         ∀ e ∈ «第十三条の五第二項各号の事項», e ∈ w.«第十三条の五_信託契約について説明した事項» c
 
 instance (w : «第十三条の五の事実») (b : Ref «民法».«人») :
-    Decidable («第十三条の五第四項の義務を履行している» w b) := by
-  unfold «第十三条の五第四項の義務を履行している»; infer_instance
+    Decidable («第十三条の五第四項の義務を満たす» w b) := by
+  unfold «第十三条の五第四項の義務を満たす»; infer_instance
 
 /-! ## 第五項 ウェブサイトへの掲載 -/
 

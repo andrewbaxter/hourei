@@ -1,5 +1,6 @@
 import Horei
 import Law.L129AC0000000089.Persons
+import Law.L129AC0000000089.Art141
 import Law.L323AC0000000120.Organs
 import Law.L336AC0000000159.Art35_3_2
 import Law.L336AC0000000159.Art35_3_3
@@ -63,7 +64,6 @@ import Law.L336AC0000000159.Art35_3_10
   取消しは同条の効果であつて本条によらないので、適用除外の場合にもそのまま残る（第六項の定義の第二の選言）。
 -/
 
--- lint: allow reference 35_3_13/1/5 第五号は第三十五条の三の十の各項の規定に「関する事項」（不実告知等の対象となる事項の種類）をいうにとどまり、各項の効果は判断しない。
 
 open Horei
 
@@ -76,7 +76,7 @@ namespace «第三十五条の三の十三»
 /-! ## 第一項各号の事項 -/
 
 /-- 不実のことを告げ、又は故意に告げなかつた事項。 -/
-@[provision "35_3_13/1", term "事項" en "matter"]
+@[provision "35_3_13/1"]
 inductive «第一項各号の事項» where
   /-- 第一号: 購入者又は役務の提供を受ける者の支払総額。 -/
   | «支払総額»
@@ -109,8 +109,7 @@ attribute [provision "35_3_13/1/6", term "前各号に掲げるもののほか�
 /-! ## 事実 -/
 
 /-- 勧誘に際しての行為の態様。 -/
-@[provision "35_3_13/1", term "不実のことを告げる行為" "故意に事実を告げない行為"
-    en "misrepresentation or intentional non-disclosure"]
+@[provision "35_3_13/1"]
 inductive «行為の態様» where
   /-- 不実のことを告げる行為（告げられた内容が事実であるとの誤認）。 -/
   | «不実のことを告げる行為»
@@ -181,10 +180,8 @@ structure «第三十五条の三の十三の事実» extends «申込みの撤�
   /-- 第五項: その第三者が知らないことに過失がないか。 -/
   «取消しについて第三者に過失がない» :
     («受領契約» : Ref «個別信用購入あつせん関係受領契約») → («第三者» : Ref «民法».«人») → Bool
-attribute [provision "35_3_13/1", term "事項" en "matter concerned (of the act)"] «割賦販売法».«第三十五条の三の十三».«第三十五条の三の十三の事実».«勧誘に際しての行為の事項»
 attribute [provision "35_3_13/1", term "締結について勧誘をするに際し" en "conduct when soliciting the conclusion of the receipt contract"] «割賦販売法».«第三十五条の三の十三».«第三十五条の三の十三の事実».«受領契約の締結について勧誘をするに際してした行為»
 attribute [provision "35_3_13/1", term "個別信用購入あつせん関係販売業者又は個別信用購入あつせん関係役務提供事業者が" en "the seller or service provider who did the conduct"] «割賦販売法».«第三十五条の三の十三».«第三十五条の三の十三の事実».«勧誘に際しての行為をした者»
-attribute [provision "35_3_13/1", term "不実のことを告げる行為" "故意に事実を告げない行為" en "type of conduct: misrepresentation or intentional non-disclosure"] «割賦販売法».«第三十五条の三の十三».«第三十五条の三の十三の事実».«勧誘に際しての行為の態様»
 attribute [provision "35_3_13/1", term "当該告げられた内容が事実であるとの誤認をし" "当該事実が存在しないとの誤認をし" en "misunderstood that what was told was true, or that the fact did not exist"] «割賦販売法».«第三十五条の三の十三».«第三十五条の三の十三の事実».«勧誘に際しての行為により誤認をした»
 attribute [provision "35_3_13/1", term "これらによつて当該契約の申込み又はその承諾の意思表示をした" en "has made the offer or acceptance of the contract because of such a misunderstanding"] «割賦販売法».«第三十五条の三の十三».«第三十五条の三の十三の事実».«誤認によつて受領契約の申込み又は承諾の意思表示をした»
 attribute [provision "35_3_13/2", term "申込み又はその承諾の意思表示を取り消し" en "rescinded the offer or acceptance (date)"] «割賦販売法».«第三十五条の三の十三».«第三十五条の三の十三の事実».«受領契約の申込み又は承諾の意思表示を取り消した日»
@@ -283,7 +280,7 @@ instance (w : «第三十五条の三の十三の事実») (a : Ref «第三十�
 /-! ## 当事者と適用除外 -/
 
 /-- 第一項: 購入者又は役務の提供を受ける者（受領契約に係る販売契約等の購入者等）。 受領契約の事実（第三十五条の三の三）だけを読むので、第三十五条の三の九・第三十五条の三の十八も呼ぶ。 -/
-@[provision "35_3_13/1", term "購入者又は役務の提供を受ける者" en "purchaser or service recipient"]
+@[provision "35_3_13/1", term "購入者又は役務の提供を受ける者" context "購入者又は役務の提供を受ける者は、" en "purchaser or service recipient"]
 def «受領契約の購入者等» (w : «個別信用購入あつせん関係受領契約の事実») (c : Ref «個別信用購入あつせん関係受領契約»)
     («購入者等» : Ref «民法».«人») : Prop :=
   w.«購入者等» (w.«個別信用購入あつせん関係受領契約に係る取引» c) = «購入者等»
@@ -356,8 +353,8 @@ instance (w : «第三十五条の三の十三の事実») (p : Ref «民法».�
 def «第七項_取消権が時効によつて消滅した» (asOf : Date) (w : «第三十五条の三の十三の事実»)
     («購入者等» : Ref «民法».«人») (c : Ref «個別信用購入あつせん関係受領契約») : Prop :=
   (∃ t, w.«受領契約の意思表示の追認をすることができる時» c «購入者等» = some t ∧
-    Period.lastDay t (.years 1) < asOf) ∨
-  Period.lastDay (w.«個別信用購入あつせん関係受領契約の締結の日» c) (.years 5) < asOf
+    «民法».«期間の末日» { «期間» := .years 1, «期間の初日» := t, «午前零時から始まる» := false } < asOf) ∨
+  «民法».«期間の末日» { «期間» := .years 5, «期間の初日» := w.«個別信用購入あつせん関係受領契約の締結の日» c, «午前零時から始まる» := false } < asOf
 
 instance (asOf : Date) (w : «第三十五条の三の十三の事実») (p : Ref «民法».«人»)
     (c : Ref «個別信用購入あつせん関係受領契約») :
@@ -511,7 +508,7 @@ instance (w : «第三十五条の三の十三の事実») (p : Ref «民法».�
 取り消すことができる（`asOf` の日において）。 -/
 @[provision "35_3_13/6", term "第一項の規定は、同項に規定する個別信用購入あつせん関係受領契約の申込み又はその承諾の意思表示に対する民法（明治二十九年法律第八十九号）第九十六条の規定の適用を妨げるものと解してはならない"
     en "paragraph (1) does not preclude application of Article 96 of the Civil Code"]
-def «第六項_取り消すことができる» (asOf : Date) (w : «第三十五条の三の十三の事実»)
+def «第六項_民法第九十六条の規定の適用を妨げるものと解してはならない» (asOf : Date) (w : «第三十五条の三の十三の事実»)
     («購入者等» : Ref «民法».«人») (c : Ref «個別信用購入あつせん関係受領契約») : Prop :=
   «第一項_取り消すことができる» asOf w «購入者等» c ∨
   («個別信用購入あつせん関係受領契約である» w.«to個別信用購入あつせん関係受領契約の事実» c ∧
@@ -519,8 +516,8 @@ def «第六項_取り消すことができる» (asOf : Date) (w : «第三十�
     «民法第九十六条の規定により取り消すことができる» w «購入者等» c)
 
 instance (asOf : Date) (w : «第三十五条の三の十三の事実») (p : Ref «民法».«人»)
-    (c : Ref «個別信用購入あつせん関係受領契約») : Decidable («第六項_取り消すことができる» asOf w p c) := by
-  unfold «第六項_取り消すことができる»; infer_instance
+    (c : Ref «個別信用購入あつせん関係受領契約») : Decidable («第六項_民法第九十六条の規定の適用を妨げるものと解してはならない» asOf w p c) := by
+  unfold «第六項_民法第九十六条の規定の適用を妨げるものと解してはならない»; infer_instance
 
 end «第三十五条の三の十三»
 

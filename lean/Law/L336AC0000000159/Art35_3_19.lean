@@ -97,7 +97,7 @@ structure «第三十五条の三の十九の事実» extends «第三十五条�
     Ref «第三十五条の三の十九の支払分の支払の請求» → Bool
   /-- 第三項: その書面を提出するよう努めたか（努力義務の履行。判断を要する。）。 -/
   «第三十五条の三の十九_書面を提出するよう努めた» : Ref «第三十五条の三の十九の支払分の支払の請求» → Bool
-attribute [provision "35_3_19/1", term "当該契約" en "the contract concerned (to which the claim relates)"] «割賦販売法».«第三十五条の三の十九».«第三十五条の三の十九の事実».«第三十五条の三の十九_請求に係る受領契約»
+attribute [provision "35_3_19/1", term "個別信用購入あつせん関係販売契約又は個別信用購入あつせん関係役務提供契約に係る第三十五条の三の八第三号の支払分の支払の請求" en "the claim for payment of the installment under Article 35-3-8(iii) relates to the receipt contract for the sales or service contract"] «割賦販売法».«第三十五条の三の十九».«第三十五条の三の十九の事実».«第三十五条の三の十九_請求に係る受領契約»
 attribute [provision "35_3_19/1", term "購入者又は役務の提供を受ける者" en "purchaser or service recipient (who received the claim)"] «割賦販売法».«第三十五条の三の十九».«第三十五条の三の十九の事実».«第三十五条の三の十九_支払の請求を受けた者»
 attribute [provision "35_3_19/1", term "支払の請求をする" en "who makes the claim for payment"] «割賦販売法».«第三十五条の三の十九».«第三十五条の三の十九の事実».«第三十五条の三の十九_支払の請求をした者»
 attribute [provision "35_3_19/1", term "支払分" en "installment claimed"] «割賦販売法».«第三十五条の三の十九».«第三十五条の三の十九の事実».«第三十五条の三の十九_請求された支払分»

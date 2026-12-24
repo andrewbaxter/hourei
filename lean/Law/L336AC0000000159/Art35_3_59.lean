@@ -51,7 +51,6 @@ import Law.L336AC0000000159.Art35_3_56
 
 open Horei
 
--- lint: allow party 35_3_59/1 「当該利用者又は購入者若しくは役務の提供を受ける者」は依頼に係る特定信用情報の本人（その情報が係る者）の同定であつて、その者が利用者等であるかの判断ではない。第三十八条・第三十九条の «利用者又は購入者等» は販売業者等の取引の相手方・支払能力の調査の対象を判断する定義で、それらの条の事実（取引、調査の行為）を読むが、本条の状況にはその取引・調査がない。本項は依頼・使用・提供の目的を問い、相手方は依頼した情報の本人で同定する。
 namespace «割賦販売法»
 
 instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律" "割賦販売法"
@@ -98,10 +97,10 @@ structure «第三十五条の三の五十九の事実» extends «第三十五�
 
 attribute [provision "35_3_59/1", term "加入包括信用購入あつせん業者若しくは加入個別信用購入あつせん業者又はこれらの役員若しくは職員" en "the member intermediaries or their officers or employees (who committed the act)"] «割賦販売法».«第三十五条の三の五十九».«第三十五条の三の五十九の事実».«第三十五条の三の五十九_行為をした者»
 attribute [provision "35_3_59/1", term "加入包括信用購入あつせん業者若しくは加入個別信用購入あつせん業者" en "the member comprehensive or individual credit purchase intermediary (concerned by the act)"] «割賦販売法».«第三十五条の三の五十九».«第三十五条の三の五十九の事実».«第三十五条の三の五十九_行為に係る業者»
-attribute [provision "35_3_59/1", term "加入指定信用情報機関" en "the member designated credit information agency (concerned by the act)"] «割賦販売法».«第三十五条の三の五十九».«第三十五条の三の五十九の事実».«第三十五条の三の五十九_行為に係る指定信用情報機関»
+attribute [provision "35_3_59/1", term "加入指定信用情報機関" context "加入指定信用情報機関に特定信用情報" en "the member designated credit information agency (concerned by the act)"] «割賦販売法».«第三十五条の三の五十九».«第三十五条の三の五十九の事実».«第三十五条の三の五十九_行為に係る指定信用情報機関»
 attribute [provision "35_3_59/1", term "加入包括信用購入あつせん業者若しくは加入個別信用購入あつせん業者又はこれらの役員若しくは職員は、支払能力調査以外の目的のために加入指定信用情報機関に特定信用情報の提供の依頼（当該利用者又は購入者若しくは役務の提供を受ける者に係る他の指定信用情報機関が保有する基礎特定信用情報の提供の依頼を含む。）をし、又は加入指定信用情報機関から提供を受けた特定信用情報を支払能力調査以外の目的に使用し、若しくは第三者に提供し" en "when the member intermediary or its officer or employee made the request, use or provision"] «割賦販売法».«第三十五条の三の五十九».«第三十五条の三の五十九の事実».«第三十五条の三の五十九_行為をした日»
 attribute [provision "35_3_59/1", term "支払能力調査以外の目的のために加入指定信用情報機関に特定信用情報の提供の依頼（当該利用者又は購入者若しくは役務の提供を受ける者に係る他の指定信用情報機関が保有する基礎特定信用情報の提供の依頼を含む。）をし、又は加入指定信用情報機関から提供を受けた特定信用情報を支払能力調査以外の目的に使用し、若しくは第三者に提供し" en "what the act is: a request, a use or a provision to a third party"] «割賦販売法».«第三十五条の三の五十九».«第三十五条の三の五十九の事実».«第三十五条の三の五十九_行為の内容»
-attribute [provision "35_3_59/1", term "特定信用情報の提供の依頼" en "request for provision of specified credit information"] «割賦販売法».«第三十五条の三の五十九».«第三十五条の三の五十九_行為の内容».«提供の依頼»
+attribute [provision "35_3_59/1", term "特定信用情報の提供の依頼" context "加入指定信用情報機関に特定信用情報の提供の依頼" en "request for provision of specified credit information"] «割賦販売法».«第三十五条の三の五十九».«第三十五条の三の五十九_行為の内容».«提供の依頼»
 attribute [provision "35_3_59/1", term "当該利用者又は購入者若しくは役務の提供を受ける者に係る他の指定信用情報機関が保有する基礎特定信用情報の提供の依頼" en "request for provision of basic specified credit information on that user, purchaser or service recipient held by another designated credit information agency"] «割賦販売法».«第三十五条の三の五十九».«第三十五条の三の五十九_行為の内容».«他の機関が保有する情報の提供の依頼»
 attribute [provision "35_3_59/1", term "使用し" en "use"] «割賦販売法».«第三十五条の三の五十九».«第三十五条の三の五十九_行為の内容».«使用»
 attribute [provision "35_3_59/1", term "第三者に提供し" en "provide to a third party"] «割賦販売法».«第三十五条の三の五十九».«第三十五条の三の五十九_行為の内容».«第三者への提供»

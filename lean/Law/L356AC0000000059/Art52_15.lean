@@ -76,7 +76,7 @@ structure «第五十二条の十五の事実» extends «銀行主要株主の�
   /-- 第二項: 所要の措置を講じた日。講じていなければ none。 -/
   «第五十二条の十五第二項の措置を講じた日» :
     («銀行主要株主» : Ref «民法».«人») → («当該銀行» : Ref «民法».«人») → Option Date
-attribute [provision "52_15/1", term "法令" en "laws and regulations (has violated them)"] «銀行法».«第五十二条の十五の事実».«第五十二条の十五_法令に違反した»
+attribute [provision "52_15/1", term "法令" context "法令若しくは" en "laws and regulations (has violated them)"] «銀行法».«第五十二条の十五の事実».«第五十二条の十五_法令に違反した»
 attribute [provision "52_15/1", term "法令に基づく内閣総理大臣の処分に違反した" en "has violated a disposition of the Prime Minister under laws and regulations"] «銀行法».«第五十二条の十五の事実».«第五十二条の十五_法令に基づく内閣総理大臣の処分に違反した»
 attribute [provision "52_15/2", term "第五十二条の九第一項又は第二項ただし書の認可を取り消され" actor "内閣総理大臣" en "has had the authorization under Article 52-9(1) or the proviso to Article 52-9(2) revoked (its date)"] «銀行法».«第五十二条の十五の事実».«第五十二条の十五第一項により認可を取り消された日»
 attribute [provision "52_15/1", term "公益を害する行為をした" en "has committed an act harmful to the public interest"] «銀行法».«第五十二条の十五の事実».«第五十二条の十五_公益を害する行為をした»
@@ -162,7 +162,7 @@ instance (w : «第五十二条の十五の事実») (p b : Ref «民法».«人
 
 /-- 第一項: 処分をする行政機関（第五十九条により、その権限を行う行政機関）。処分の相手方は当該銀行主要株主で
 ある。 -/
-@[provision "52_15/1", term "内閣総理大臣" en "the Prime Minister (the organ exercising the power under Article 59)"]
+@[provision "52_15/1", term "内閣総理大臣" context "内閣総理大臣は" en "the Prime Minister (the organ exercising the power under Article 59)"]
 def «第五十二条の十五第一項の処分をする行政機関» (w : «第五十二条の十五の事実») («銀行主要株主» : Ref «民法».«人»)
     (d : «第五十二条の十五第一項の処分») : Ref «国家行政組織法».«行政機関» :=
   «権限を行う行政機関» w.«to権限の委任の事実»

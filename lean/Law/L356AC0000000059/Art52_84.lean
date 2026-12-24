@@ -1,4 +1,5 @@
 import Horei
+import Law.L129AC0000000089.Art141
 import Law.L129AC0000000089.Persons
 import Law.L323AC0000000120.Organs
 import Law.L411AC0000000093.Organs
@@ -125,8 +126,8 @@ structure «第五十二条の八十四の事実» extends «第五十二条の�
   «法令又は法令に基づく処分に違反した» : Ref «民法».«人» → Bool
 attribute [provision "52_84/3", term "第一項の規定により第五十二条の六十二第一項の規定による指定の取消しの処分を受け、又はその業務の全部若しくは一部の停止の命令を受けた者" en "person who received a disposition revoking the designation or an order suspending its business under paragraph 1"] «銀行法».«第五十二条の八十四の事実».«第五十二条の八十四_処分又は命令を受けた者»
 attribute [provision "52_84/1", term "第五十二条の六十二第一項の規定による指定を取り消し、又は六月以内の期間を定めて、その業務の全部若しくは一部の停止を命ずる" en "(what is ordered:) revocation of the designation, or suspension of the whole or part of the business for up to six months"] «銀行法».«第五十二条の八十四の事実».«第五十二条の八十四_処分又は命令の内容»
-attribute [provision "52_84/1", term "第五十二条の六十二第一項の規定による指定" en "the designation under Article 52-62(1)"] «銀行法».«第五十二条の八十四の事実».«第五十二条の八十四_処分又は命令に係る指定»
-attribute [provision "52_84/3", term "当該処分又は命令の日" en "date of the disposition or order"] «銀行法».«第五十二条の八十四の事実».«第五十二条の八十四_処分又は命令の日»
+attribute [provision "52_84/1", term "第五十二条の六十二第一項の規定による指定" context "第五十二条の六十二第一項の規定による指定を取り消し" en "the designation under Article 52-62(1)"] «銀行法».«第五十二条の八十四の事実».«第五十二条の八十四_処分又は命令に係る指定»
+attribute [provision "52_84/3", term "当該処分又は命令の日" context "当該処分又は命令の日から" en "date of the disposition or order"] «銀行法».«第五十二条の八十四の事実».«第五十二条の八十四_処分又は命令の日»
 attribute [provision "52_84/2", term "法務大臣に協議" actor "内閣総理大臣" en "(date of) consulting the Minister of Justice"] «銀行法».«第五十二条の八十四の事実».«第五十二条の八十四_法務大臣に協議した日»
 attribute [provision "52_84/3", term "当該処分又は命令を受けた旨を通知" en "(date of) notifying that it received the disposition or order"] «銀行法».«第五十二条の八十四の事実».«第五十二条の八十四_受けた旨を通知した日»
 attribute [provision "52_84/1/1", term "指定を受けた時点において同項各号のいずれかに該当していなかつたことが判明した" en "has been found not to have met any of the requirements at the time of designation"] «銀行法».«第五十二条の八十四の事実».«指定時に要件に該当していなかつたことが判明した»
@@ -234,7 +235,7 @@ instance (w : «第五十二条の八十四の事実») (p : Ref «民法».«�
 /-- 第一項: 停止の期間が六月以内である（始期から起算して六月の末日までに終期がある。）。 -/
 @[provision "52_84/1", term "六月以内の期間" en "period of up to six months"]
 def «六月以内の期間» («始期» «終期» : Date) : Prop :=
-  «始期» ≤ «終期» ∧ «終期» ≤ Period.endFrom «始期» (.months 6)
+  «始期» ≤ «終期» ∧ «終期» ≤ «民法».«期間の末日» { «期間» := .months 6, «期間の初日» := «始期», «午前零時から始まる» := true }
 
 instance («始期» «終期» : Date) : Decidable («六月以内の期間» «始期» «終期») := by
   unfold «六月以内の期間»; infer_instance
@@ -414,7 +415,7 @@ def «受けた旨の通知義務» (w : «第五十二条の八十四の事実�
     (w.«第五十二条の八十四_処分又は命令の日» «処分又は命令»).map fun d =>
       { obligor := .person «指定紛争解決機関»
         owedTo := .person «通知の相手方»
-        deadline := Deadline.within d «通知の期間» }
+        deadline := .between d («民法».«期間の末日» { «期間» := «通知の期間», «期間の初日» := d, «午前零時から始まる» := false }) }
   else none
 
 /-- 第三項: 通知義務が果たされている（状況の人のうち通知の相手方であるすべての者に期間内に通知した。）。 -/

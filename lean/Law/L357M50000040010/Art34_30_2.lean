@@ -74,7 +74,7 @@ structure «第三十四条の三十の二の事実» extends «第十六条の�
   «第三十四条の三十の二_社債である» : Ref «第十六条の二の四の交付する金銭等» → Bool
   /-- 交付する金銭等が吸収分割の直前に当該銀行持株会社が有していた社債であるか。 -/
   «第三十四条の三十の二_直前に有していた社債である» : Ref «第十六条の二の四の交付する金銭等» → Bool
-attribute [provision "34_30_2/1/1", term "社債" en "bonds"] «銀行法施行規則».«第三十四条の三十の二の事実».«第三十四条の三十の二_社債である»
+attribute [provision "34_30_2/1/1", term "社債" context "株式等（社債（吸収分割" en "bonds"] «銀行法施行規則».«第三十四条の三十の二の事実».«第三十四条の三十の二_社債である»
 attribute [provision "34_30_2/1/1", term "吸収分割の直前に当該銀行持株会社が有していた社債" en "bonds held by the bank holding company immediately before the absorption-type split"] «銀行法施行規則».«第三十四条の三十の二の事実».«第三十四条の三十の二_直前に有していた社債である»
 attribute [provision "34_30_2/3", term "吸収分割会社（会社法第七百五十八条第一号に規定する吸収分割会社をいう。）" en "splitting company in an absorption-type split (meaning the splitting company in an absorption-type split prescribed in Article 758, item (i) of the Companies Act)"] «銀行法施行規則».«第三十四条の三十の二の事実».«第三十四条の三十の二_吸収分割会社»
 attribute [provision "34_30_2/3", term "連結配当規制適用会社" en "company subject to consolidated dividend regulation"] «銀行法施行規則».«第三十四条の三十の二の事実».«第三十四条の三十の二_連結配当規制適用会社である»

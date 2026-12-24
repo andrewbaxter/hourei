@@ -73,7 +73,7 @@ namespace «第三十五条の三の四十一»
 /-! ## 事実 -/
 
 /-- 指定信用情報機関（又は指定の申請者）が行い、又は行おうとする一の業務。 -/
-@[provision "35_3_41/1", term "業務" en "business (one business the agency conducts)", entity]
+@[provision "35_3_41/1", term "業務" context "他の業務を行う" en "business (one business the agency conducts)", entity]
 structure «第三十五条の三の四十一の業務» where
   deriving Repr, DecidableEq
 
@@ -134,7 +134,7 @@ structure «第三十五条の三の四十一の事実» extends «第三十五�
   «第三十五条の三の四十一_廃止を届け出た日» : Ref «第三十五条の三の四十一の業務» → Option Date
   /-- 第二項: その届出を経済産業省令で定めるところによりしたか（委任事項。届け出た場合に限つて問う。）。 -/
   «第三十五条の三の四十一_届出を経済産業省令で定めるところによりした» : Ref «第三十五条の三の四十一の業務» → Bool
-attribute [provision "35_3_41/1", term "行う" en "conducts (the businesses of the agency)"] «割賦販売法».«第三十五条の三の四十一».«第三十五条の三の四十一の事実».«第三十五条の三の四十一_行う業務»
+attribute [provision "35_3_41/1", term "行う" context "他の業務を行うことができない" en "conducts (the businesses of the agency)"] «割賦販売法».«第三十五条の三の四十一».«第三十五条の三の四十一の事実».«第三十五条の三の四十一_行う業務»
 attribute [provision "35_3_41/1", term "信用情報（利用者（第二条第一項第二号に規定する利用者及び同条第三項第一号に規定する利用者をいう。）又は購入者若しくは役務の提供を受ける者の支払能力に関する情報をいう。第三十八条及び第三十九条において同じ。）の提供に係る業務" en "credit information business the business is, if any"] «割賦販売法».«第三十五条の三の四十一».«第三十五条の三の四十一の事実».«第三十五条の三の四十一_業務の内容»
 attribute [provision "35_3_41/1", term "利用者（第二条第一項第二号に規定する利用者及び同条第三項第一号に規定する利用者をいう。）" "購入者若しくは役務の提供を受ける者" en "basis on which the subject is a user, or a purchaser or service recipient"] «割賦販売法».«第三十五条の三の四十一».«第三十五条の三の四十一の事実».«第三十五条の三の四十一_情報の本人の別»
 attribute [provision "35_3_41/1", term "支払能力に関する情報" en "is information on the ability to pay"] «割賦販売法».«第三十五条の三の四十一».«第三十五条の三の四十一の事実».«第三十五条の三の四十一_支払能力に関する情報である»
@@ -213,7 +213,7 @@ instance (w : «第三十五条の三の四十一の事実») (b : Ref «第三�
 /-! ## 第一項 本文 -/
 
 /-- 第一項本文: 業務が特定信用情報提供等業務（第三十五条の三の三十六第一項）である。 -/
-@[provision "35_3_41/1", term "特定信用情報提供等業務" en "specified credit information provision business"]
+@[provision "35_3_41/1", term "特定信用情報提供等業務" context "特定信用情報提供等業務及び" en "specified credit information provision business"]
 def «特定信用情報提供等業務である業務» (w : «第三十五条の三の四十一の事実»)
     («業務» : Ref «第三十五条の三の四十一の業務») : Prop :=
   match w.«第三十五条の三の四十一_業務の内容» «業務» with

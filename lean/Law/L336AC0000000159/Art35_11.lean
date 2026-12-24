@@ -74,7 +74,7 @@ attribute [provision "35_11/1/3", term "現に前受業務保証金の額につ�
 attribute [provision "35_11/1", term "積み立て" en "accumulate (the amount accumulated)"] «割賦販売法».«第三十五条の十一の事実».«第三十五条の十一_積み立てた供託備金の額»
 
 /-- 第三十五条の十一: 決算期（規則の引数。指定受託機関の決算期。）。 -/
-@[provision "35_11/1", term "決算期" en "account closing period"]
+@[provision "35_11/1", term "決算期" context "決算期ごとに" en "account closing period"]
 def «第三十五条の十一_決算期» («決算期» : Date) : Date := «決算期»
 
 /-- 第一号: 決算期までに供託の指示（第二十条の三第二項本文又は第三項）を受け、その供託委託契約に

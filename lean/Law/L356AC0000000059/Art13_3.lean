@@ -38,7 +38,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 /-! ## 事実 -/
 
 /-- 銀行がその業務に関してした一の行為（顧客への告知、信用の供与など）。 -/
-@[provision "13_3/1", term "行為" en "act", entity]
+@[provision "13_3/1", term "行為" context "次に掲げる行為（第十三条の四" en "act", entity]
 structure «第十三条の三の行為» where
   deriving Repr, DecidableEq
 
@@ -233,12 +233,12 @@ instance (w : «第十三条の三の行為の事実») (x : Ref «第十三条�
 は、第四号に掲げる行為を除く。）をしてはならない。当該行為がこれに違反する。 -/
 @[provision "13_3/1", term "銀行は、その業務に関し、次に掲げる行為（第十三条の四に規定する特定預金等契約の締結の業務に関しては、第四号に掲げる行為を除く。）をしてはならない"
     en "a bank must not, in connection with its business, commit the acts listed below (excluding the act in item 4 as regards the business of concluding specified deposit contracts prescribed in Article 13-4)"]
-def «第十三条の三の禁止行為に該当する» (w : «第十三条の三の行為の事実») (x : Ref «第十三条の三の行為») : Prop :=
+def «第十三条の三第一項に違反する» (w : «第十三条の三の行為の事実») (x : Ref «第十三条の三の行為») : Prop :=
   «第十三条の三_行為をした者が銀行である» w x ∧ «第十三条の三_業務に関する行為» w x ∧
     «第十三条の三_各号に掲げる行為» w x
 
 instance (w : «第十三条の三の行為の事実») (x : Ref «第十三条の三の行為») :
-    Decidable («第十三条の三の禁止行為に該当する» w x) := by
-  unfold «第十三条の三の禁止行為に該当する»; infer_instance
+    Decidable («第十三条の三第一項に違反する» w x) := by
+  unfold «第十三条の三第一項に違反する»; infer_instance
 
 end «銀行法»

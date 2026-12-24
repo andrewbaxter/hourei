@@ -91,7 +91,7 @@ structure «第四十九条の二の事実» extends «第三十五条の十六�
   /-- 第四項: 同じ行為が刑法その他の罰則の罪にも当たるか（それらは未符号化）。 -/
   «第四十九条の二_刑法その他の罰則の罪にも当たる» : Ref «第四十九条の二の行為» → Bool
 attribute [provision "49_2/1", term "クレジットカード番号等取扱業者若しくはクレジットカード番号等取扱受託業者又はこれらの役員若しくは職員若しくはこれらの職にあつた者" en "the person who does the act (the operator or contractor, or its officer, employee or former officer or employee)"] «割賦販売法».«第四十九条の二の事実».«第四十九条の二_行為をした者»
-attribute [provision "49_2/1", term "クレジットカード番号等" en "the credit card number etc. the act concerns"] «割賦販売法».«第四十九条の二の事実».«第四十九条の二_対象の番号等»
+attribute [provision "49_2/1", term "クレジットカード番号等" context "知り得たクレジットカード番号等を" en "the credit card number etc. the act concerns"] «割賦販売法».«第四十九条の二の事実».«第四十九条の二_対象の番号等»
 attribute [provision "49_2/1", term "提供し" en "provided"] «割賦販売法».«第四十九条の二の事実».«第四十九条の二_提供した»
 attribute [provision "49_2/1", term "盗用した" en "misappropriated"] «割賦販売法».«第四十九条の二の事実».«第四十九条の二_盗用した»
 attribute [provision "49_2/1", term "その業務に関して知り得たクレジットカード番号等" en "credit card number etc. learned in the course of the business"] «割賦販売法».«第四十九条の二の事実».«第四十九条の二_業務に関して知り得た»
@@ -103,7 +103,7 @@ attribute [provision "49_2/2/1", term "その承諾を得" en "obtained the cons
 attribute [provision "49_2/2/2", term "不正アクセス行為（不正アクセス行為の禁止等に関する法律（平成十一年法律第百二十八号）第二条第四項に規定する不正アクセス行為をいう" en "unauthorized computer access (as defined in Article 2(4) of the Act on Prohibition of Unauthorized Computer Access)"] «割賦販売法».«第四十九条の二の事実».«不正アクセス行為の禁止等に関する法律第二条第四項の不正アクセス行為である»
 attribute [provision "49_2/3", term "その提供を受けた" en "received the provision of it"] «割賦販売法».«第四十九条の二の事実».«第四十九条の二_提供を受けた»
 attribute [provision "49_2/3", term "保管した" en "kept"] «割賦販売法».«第四十九条の二の事実».«第四十九条の二_保管した»
-attribute [provision "49_2/3", term "有償で" en "for consideration"] «割賦販売法».«第四十九条の二の事実».«第四十九条の二_有償で行つた»
+attribute [provision "49_2/3", term "有償で" context "有償で、" en "for consideration"] «割賦販売法».«第四十九条の二の事実».«第四十九条の二_有償で行つた»
 attribute [provision "49_2/3", term "有償で提供する目的" en "purpose of providing for consideration"] «割賦販売法».«第四十九条の二の事実».«第四十九条の二_有償で提供する目的があつた»
 attribute [provision "49_2/3", term "正当な理由" context "正当な理由がないのに、有償で、" en "justifiable grounds"] «割賦販売法».«第四十九条の二の事実».«第四十九条の二_正当な理由がある»
 attribute [provision "49_2/4", term "刑法その他の罰則の適用" en "application of the Penal Code and other penal provisions"] «割賦販売法».«第四十九条の二の事実».«第四十九条の二_刑法その他の罰則の罪にも当たる»

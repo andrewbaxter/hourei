@@ -20,8 +20,8 @@ import Law.L356AC0000000059.Art59
 * 第一号から第四号までの要件は、申請者（一般社団法人）についての事実とする。
 * 申請の手続（「政令で定めるところにより」）は銀行法施行令に委任されており、まだ
   符号化されていないので `status "delegated"` の入力とする。
-* 「次条に規定する業務」（第五十二条の六十の二十六）は同条第一項各号の業務の別として
-  列挙し、「認定業務」はそのいずれかである業務とする。同条の符号化は協会の義務として
+* 「次条に規定する業務（以下この節において「認定業務」という。）」は同条第一項各号の業務の別
+  （`«取扱事業者協会の認定業務»`）として列挙し、この列挙が「認定業務」の定義である。同条の符号化は協会の義務として
   書かれており、業務の分類を定める定義を持たないので、直接には呼ばない。
 * 第三号の「適正かつ確実に行うに必要な」、第四号の「足りる」は不確定概念であり、
   `status "open"` の入力とする。
@@ -40,10 +40,10 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 
 /-! ## 第五十二条の六十の二十五 -/
 
-/-- 第一項: 一般社団法人が行う業務の別。「次条に規定する業務」は第五十二条の六十の二十六
-第一項各号の業務である。 -/
-@[provision "52_60_25/1", term "次条に規定する業務" en "business prescribed in the following Article (kind of business of the association)"]
-inductive «取扱事業者協会の業務» where
+/-- 第一項: 「認定業務」とは、次条（第五十二条の六十の二十六）に規定する業務をいう（この節において）。同条
+第一項各号の業務の別として列挙する。この列挙がそのまま定義であり、「認定業務であるか」を別に問う定数は置かない。 -/
+@[provision "52_60_25/1", term "次条に規定する業務（以下この節において「認定業務」という。）" en "the business prescribed in the following Article (hereinafter in this Section \"certified business\"; kind of business of the association)"]
+inductive «取扱事業者協会の認定業務» where
   /-- 次条第一号: 会員に法令及び規則を遵守させるための指導、勧告その他の業務。 -/
   | «次条第一号の業務»
   /-- 次条第二号: 契約の内容の適正化その他顧客の利益の保護を図るために必要な指導、勧告
@@ -63,24 +63,14 @@ inductive «取扱事業者協会の業務» where
   /-- 次条第八号: 前各号のほか、電子決済等取扱業の健全な発展及び顧客の保護に資する業務。 -/
   | «次条第八号の業務»
   deriving Repr, DecidableEq
-attribute [provision "52_60_26/1/1", term "会員が電子決済等取扱業を営むに当たり、この法律その他の法令の規定及び第三号の規則を遵守させるための会員に対する指導、勧告その他の業務" en "guidance, recommendations and other business directed at members to have them comply with this Act, other laws and regulations and the rules under item 3 in conducting electronic payment handling services"] «銀行法».«取扱事業者協会の業務».«次条第一号の業務»
-attribute [provision "52_60_26/1/2", term "会員の営む電子決済等取扱業に関し、契約の内容の適正化その他電子決済等取扱業の顧客の利益の保護を図るために必要な指導、勧告その他の業務" en "guidance, recommendations and other business necessary to make contract terms appropriate and otherwise protect the interests of customers of the electronic payment handling services conducted by members"] «銀行法».«取扱事業者協会の業務».«次条第二号の業務»
-attribute [provision "52_60_26/1/3", term "会員の営む電子決済等取扱業の適正化並びにその取り扱う情報の適正な取扱い及び安全管理のために必要な規則の制定" en "establishment of rules necessary for the proper conduct of members' electronic payment handling services and the proper handling and security management of the information they handle"] «銀行法».«取扱事業者協会の業務».«次条第三号の業務»
-attribute [provision "52_60_26/1/4", term "会員のこの法律若しくはこの法律に基づく命令若しくはこれらに基づく処分又は前号の規則の遵守の状況の調査" en "investigation of members' compliance with this Act, orders under this Act, dispositions under them or the rules under the preceding item"] «銀行法».«取扱事業者協会の業務».«次条第四号の業務»
-attribute [provision "52_60_26/1/5", term "電子決済等取扱業の顧客の利益を保護するために必要な情報の収集、整理及び提供" en "collection, organization and provision of information necessary to protect the interests of customers of electronic payment handling services"] «銀行法».«取扱事業者協会の業務».«次条第五号の業務»
-attribute [provision "52_60_26/1/6", term "会員の営む電子決済等取扱業に関する顧客からの苦情の処理" en "handling of complaints from customers concerning the electronic payment handling services conducted by members"] «銀行法».«取扱事業者協会の業務».«次条第六号の業務»
-attribute [provision "52_60_26/1/7", term "電子決済等取扱業の顧客に対する広報" en "public relations for customers of electronic payment handling services"] «銀行法».«取扱事業者協会の業務».«次条第七号の業務»
-attribute [provision "52_60_26/1/8", term "前各号に掲げるもののほか、電子決済等取扱業の健全な発展及び電子決済等取扱業の顧客の保護に資する業務" en "beyond what is listed in the preceding items, business contributing to the sound development of electronic payment handling services and the protection of their customers"] «銀行法».«取扱事業者協会の業務».«次条第八号の業務»
-
-/-- 第一項: 「認定業務」とは、次条（第五十二条の六十の二十六）に規定する業務をいう
-（この節において）。「次条に規定する業務」はすべて `«取扱事業者協会の業務»` に列挙されているので、そのいずれも
-認定業務である（ある業務が認定業務であるかは、それを問う規定がその業務について Bool の事実として問う。）。 -/
--- lint: allow constant 52_60_25/1 「認定業務」は次条に規定する業務の総称であり、`«取扱事業者協会の業務»` の構成子は次条の各号の業務そのものであるから、その値はすべて認定業務である（本文がそう定義する定数）。
-@[provision "52_60_25/1", term "次条に規定する業務（以下この節において「認定業務」という。）" en "the business prescribed in the following Article (hereinafter in this Section \"certified business\")"]
-def «取扱事業者協会の認定業務» (_u : «取扱事業者協会の業務») : Prop := True
-
-instance (u : «取扱事業者協会の業務») : Decidable («取扱事業者協会の認定業務» u) := by
-  unfold «取扱事業者協会の認定業務»; infer_instance
+attribute [provision "52_60_26/1/1", term "会員が電子決済等取扱業を営むに当たり、この法律その他の法令の規定及び第三号の規則を遵守させるための会員に対する指導、勧告その他の業務" en "guidance, recommendations and other business directed at members to have them comply with this Act, other laws and regulations and the rules under item 3 in conducting electronic payment handling services"] «銀行法».«取扱事業者協会の認定業務».«次条第一号の業務»
+attribute [provision "52_60_26/1/2", term "会員の営む電子決済等取扱業に関し、契約の内容の適正化その他電子決済等取扱業の顧客の利益の保護を図るために必要な指導、勧告その他の業務" en "guidance, recommendations and other business necessary to make contract terms appropriate and otherwise protect the interests of customers of the electronic payment handling services conducted by members"] «銀行法».«取扱事業者協会の認定業務».«次条第二号の業務»
+attribute [provision "52_60_26/1/3", term "会員の営む電子決済等取扱業の適正化並びにその取り扱う情報の適正な取扱い及び安全管理のために必要な規則の制定" en "establishment of rules necessary for the proper conduct of members' electronic payment handling services and the proper handling and security management of the information they handle"] «銀行法».«取扱事業者協会の認定業務».«次条第三号の業務»
+attribute [provision "52_60_26/1/4", term "会員のこの法律若しくはこの法律に基づく命令若しくはこれらに基づく処分又は前号の規則の遵守の状況の調査" en "investigation of members' compliance with this Act, orders under this Act, dispositions under them or the rules under the preceding item"] «銀行法».«取扱事業者協会の認定業務».«次条第四号の業務»
+attribute [provision "52_60_26/1/5", term "電子決済等取扱業の顧客の利益を保護するために必要な情報の収集、整理及び提供" en "collection, organization and provision of information necessary to protect the interests of customers of electronic payment handling services"] «銀行法».«取扱事業者協会の認定業務».«次条第五号の業務»
+attribute [provision "52_60_26/1/6", term "会員の営む電子決済等取扱業に関する顧客からの苦情の処理" en "handling of complaints from customers concerning the electronic payment handling services conducted by members"] «銀行法».«取扱事業者協会の認定業務».«次条第六号の業務»
+attribute [provision "52_60_26/1/7", term "電子決済等取扱業の顧客に対する広報" en "public relations for customers of electronic payment handling services"] «銀行法».«取扱事業者協会の認定業務».«次条第七号の業務»
+attribute [provision "52_60_26/1/8", term "前各号に掲げるもののほか、電子決済等取扱業の健全な発展及び電子決済等取扱業の顧客の保護に資する業務" en "beyond what is listed in the preceding items, business contributing to the sound development of electronic payment handling services and the protection of their customers"] «銀行法».«取扱事業者協会の認定業務».«次条第八号の業務»
 
 /-- 第一項: 内閣総理大臣に対する一の認定の申請。 -/
 @[provision "52_60_25/1", term "申請" en "application (for certification)", entity]

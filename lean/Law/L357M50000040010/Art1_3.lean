@@ -1,7 +1,7 @@
 import Horei
 import Law.L323AC0000000120.Organs
-import Law.L410AC0000000130.Organs
-import Law.L326AC0000000198.Managers
+import Law.L410AC1000000130.Organs
+import Law.L326AC0100000198.Managers
 import Law.L356AC0000000059.Art2
 import Law.L356AC0000000059.Art16_2
 import Law.L357M50000040010.Art14_11_13
@@ -26,8 +26,8 @@ import Law.L357M50000040010.Art14_11_13
 業者と外国の会社の双方に係るものと読む。金融商品取引業者（金融商品取引法第二条第九項）と有価証券関連業
 （同法第二十八条第八項）は法第十六条の二の PLACEHOLDER（`«金融商品取引業者»`・`«有価証券関連業を営む»`）を、
 外国の会社は同条の `«外国の会社»` を用いる。民法第六百六十七条第一項の組合契約は第十四条の十一の十三の
-PLACEHOLDER を用いる。投資信託委託会社は `«投資信託及び投資法人に関する法律».«投資信託委託会社»` の
-PLACEHOLDER を用いる（旧符号化はこの条に独自の PLACEHOLDER を置いていた。）。
+PLACEHOLDER を用いる。投資信託委託会社は `«投資信託及び投資法人に関する法律».«投資信託委託会社»`（同法第二条第十一項の
+定義）を用いる（旧符号化はこの条に独自の PLACEHOLDER を置いていた。）。
 
 未符号化の他の法律の概念（PLACEHOLDER）: 金融機関の信託業務の兼営等に関する法律第六条の元本の補塡又は
 利益の補足の契約をしている金銭信託、投資事業有限責任組合契約に関する法律第二条第二項の投資事業有限責任
@@ -64,17 +64,17 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 実体 -/
 
 /-- 第一項第二号: 株式等をその信託財産とする一の信託。 -/
-@[provision "1_3/1/2", term "信託" en "a trust", entity]
+@[provision "1_3/1/2", term "信託" context "以外の信託に係る" en "a trust", entity]
 structure «第一条の三の信託» where
   deriving Repr, DecidableEq
 
 /-- 第一項第三号: 株式等をその組合財産とする一の投資事業有限責任組合又は外国の法令に基づいて設立された団体。 -/
-@[provision "1_3/1/3", term "投資事業有限責任組合" en "an investment limited partnership (or a similar foreign body)", entity]
+@[provision "1_3/1/3", term "投資事業有限責任組合" context "に規定する投資事業有限責任組合（以下" en "an investment limited partnership (or a similar foreign body)", entity]
 structure «第一条の三の投資事業有限責任組合等» where
   deriving Repr, DecidableEq
 
 /-- 第三項・第四項: 第一項第五号の承認についての一の申請。 -/
-@[provision "1_3/4", term "当該申請" en "the application", entity]
+@[provision "1_3/4", term "当該申請" context "当該申請に係る株式等" en "the application", entity]
 structure «第一条の三第五号の承認の申請» where
   deriving Repr, DecidableEq
 
@@ -99,7 +99,7 @@ structure «第一条の三_投資事業有限責任組合等の事実» where
 attribute [provision "1_3/1/3", term "外国の法令に基づいて設立された団体" en "an organization established under foreign laws and regulations"] «銀行法施行規則».«第一条の三_投資事業有限責任組合等の事実».«第一条の三第三号_外国の法令に基づいて設立された団体である»
 attribute [provision "1_3/1/3", term "投資事業有限責任組合契約に関する法律（平成十年法律第九十号）第二条第二項に規定する投資事業有限責任組合" en "an investment limited partnership as defined in Article 2(2) of the Limited Partnership Act for Investment"] «銀行法施行規則».«第一条の三_投資事業有限責任組合等の事実».«第一条の三第三号_投資事業有限責任組合契約に関する法律第二条第二項の投資事業有限責任組合である»
 attribute [provision "1_3/1/3", term "投資事業有限責任組合に類似する" en "is similar to an investment limited partnership"] «銀行法施行規則».«第一条の三_投資事業有限責任組合等の事実».«第一条の三第三号_投資事業有限責任組合に類似する»
-attribute [provision "1_3/1/3", term "有限責任組合員" en "limited partner (or an equivalent member)"] «銀行法施行規則».«第一条の三_投資事業有限責任組合等の事実».«第一条の三第三号_有限責任組合員又はこれに相当する構成員である»
+attribute [provision "1_3/1/3", term "有限責任組合員" context "以下この号において「有限責任組合員」という" en "limited partner (or an equivalent member)"] «銀行法施行規則».«第一条の三_投資事業有限責任組合等の事実».«第一条の三第三号_有限責任組合員又はこれに相当する構成員である»
 
 /-- 第一条の三の判断に必要な事実。保有者・発行者・保有の態様は法第二条の事実、金融商品取引業者・有価証券関連業・
 外国の会社は法第十六条の二の事実、組合契約の種類と業務の執行を委任された組合員は第十四条の十一の十三の事実、
@@ -107,6 +107,8 @@ attribute [provision "1_3/1/3", term "有限責任組合員" en "limited partner
 @[provision "1_3", situation]
 structure «第一条の三の事実» extends «第十六条の二の事実», «第十四条の十一の十三の事実»,
     «投資信託及び投資法人に関する法律».«投資信託委託会社等の事実», «第一条の三_投資事業有限責任組合等の事実» where
+  /-- 第一項・第二項: その一口を保有する者（会社又は議決権の保有者）。 -/
+  «第一条の三_議決権の保有者» : Ref «議決権の保有» → Ref «民法».«人»
   /-- 第一項第一号: その一口を業務として所有するか。 -/
   «第一条の三第一号_業務として所有する» : Ref «議決権の保有» → Bool
   /-- 第一項第二号: その一口が信託財産である信託（信託財産でなければ `none`）。 -/
@@ -177,6 +179,7 @@ structure «第一条の三の事実» extends «第十六条の二の事実», 
   /-- 第四項: 金融庁長官が、行使し又は指図を行うことができないものであるかどうかを審査したか。 -/
   «第一条の三第四項_行使又は指図を行うことができないものであるかどうかを審査した» :
     Ref «第一条の三第五号の承認の申請» → Bool
+attribute [provision "1_3/1", term "議決権の保有者" context "会社又は議決権の保有者が保有する" en "holder of the voting rights"] «銀行法施行規則».«第一条の三の事実».«第一条の三_議決権の保有者»
 attribute [provision "1_3/1/1", term "業務として所有する" en "owned as business"] «銀行法施行規則».«第一条の三の事実».«第一条の三第一号_業務として所有する»
 attribute [provision "1_3/1/2", term "信託財産である" en "being trust property"] «銀行法施行規則».«第一条の三の事実».«第一条の三第二号_信託財産である»
 attribute [provision "1_3/1/3", term "組合財産（投資事業有限責任組合類似団体の財産を含む。）として取得し、又は所有する" en "acquired or owned as partnership property (including property of a body similar to an investment limited partnership)"] «銀行法施行規則».«第一条の三の事実».«第一条の三第三号_組合財産として取得し又は所有する»
@@ -207,12 +210,12 @@ attribute [provision "1_3/4", term "当該申請に係る株式等について�
 
 /-- 第一項・第二項: その一口が、その者（会社又は議決権の保有者）が保有する議決権に挙げられている。 -/
 @[provision "1_3/1", term "会社又は議決権の保有者が保有する議決権" en "voting rights held by a company or a holder of voting rights"]
-def «第一条の三_保有者が当該議決権の保有者である» (w : «子会社の事実») («議決権の保有者» : Ref «民法».«人»)
+def «第一条の三_保有者が当該議決権の保有者である» (w : «第一条の三の事実»)
     (h : Ref «議決権の保有») : Prop :=
-  h ∈ w.«保有する議決権» «議決権の保有者»
+  h ∈ w.«保有する議決権» (w.«第一条の三_議決権の保有者» h)
 
-instance (w : «子会社の事実») (p : Ref «民法».«人») (h : Ref «議決権の保有») :
-    Decidable («第一条の三_保有者が当該議決権の保有者である» w p h) := by
+instance (w : «第一条の三の事実») (h : Ref «議決権の保有») :
+    Decidable («第一条の三_保有者が当該議決権の保有者である» w h) := by
   unfold «第一条の三_保有者が当該議決権の保有者である»; infer_instance
 
 /-! ## 第一項第一号 -/
@@ -451,15 +454,14 @@ instance (w : «第一条の三の事実») (h : Ref «議決権の保有») : D
 定める議決権は、次に掲げる株式等に係る議決権（法第二条第六項に規定する議決権）とする。 -/
 @[provision "1_3/1", term "法第二条第十一項（法第三条の二第二項、第十六条の四第九項、第五十二条の二の十一第二項、第五十二条の三第五項、第五十二条の四第四項、第五十二条の二十四第九項及び第五十三条第七項並びに銀行法施行令（昭和五十七年政令第四十号。以下「令」という。）第四条第四項並びに第十七条の二第十六項、第十七条の三第六項、第十七条の五第十一項、第十七条の五の二第五項、第十七条の七第三項、第十七条の七の三第五項、第二十二条第二項、第二十二条の二第二項、第二十三条第二項、第三十四条の十第六項、第三十四条の十六第十四項、第三十四条の十九第十一項、第三十四条の十九の二第五項、第三十四条の二十一第三項、第三十四条の二十三の二第五項、第三十四条の二十八の三第二項、第三十四条の二十九第三項、第三十四条の三十第三項、第三十四条の三十一第三項及び第三十五条第十三項において準用する場合を含む。次項において同じ。）の規定により、会社又は議決権の保有者が保有する議決権に含まないものとされる内閣府令で定める議決権は、次に掲げる株式等に係る議決権（法第二条第六項に規定する議決権をいう。第二号、次項、第一条の五から第一条の八まで、第三条、第三章、第五章、第八章（第三十四条の二十六を除く。）、第八章の三、第八章の五及び第九章において同じ。）とする"
     en "the voting rights specified by Cabinet Office Order that are not included in the voting rights held by a company or a holder of voting rights under Article 2(11) of the Act (including as applied mutatis mutandis) are the voting rights pertaining to the shares, etc. listed below", defines «銀行法».«内閣府令で定める含まない議決権»]
-def «第一条の三第一項の議決権» (w : «第一条の三の事実») («議決権の保有者» : Ref «民法».«人»)
-    (h : Ref «議決権の保有») : Prop :=
-  «第一条の三_保有者が当該議決権の保有者である» w.«to子会社の事実» «議決権の保有者» h ∧
-  («第一条の三第一項第一号の株式等» w «議決権の保有者» h ∨ «第一条の三第一項第二号の株式等» w h ∨
-    «第一条の三第一項第三号の株式等» w «議決権の保有者» h ∨ «第一条の三第一項第四号の株式等» w «議決権の保有者» h ∨
+def «第一条の三第一項の議決権» (w : «第一条の三の事実») (h : Ref «議決権の保有») : Prop :=
+  «第一条の三_保有者が当該議決権の保有者である» w h ∧
+  («第一条の三第一項第一号の株式等» w (w.«第一条の三_議決権の保有者» h) h ∨ «第一条の三第一項第二号の株式等» w h ∨
+    «第一条の三第一項第三号の株式等» w (w.«第一条の三_議決権の保有者» h) h ∨ «第一条の三第一項第四号の株式等» w (w.«第一条の三_議決権の保有者» h) h ∨
     «第一条の三第一項第五号の株式等» w h)
 
-instance (w : «第一条の三の事実») (p : Ref «民法».«人») (h : Ref «議決権の保有») :
-    Decidable («第一条の三第一項の議決権» w p h) := by
+instance (w : «第一条の三の事実») (h : Ref «議決権の保有») :
+    Decidable («第一条の三第一項の議決権» w h) := by
   unfold «第一条の三第一項の議決権»; infer_instance
 
 /-! ## 第二項 -/
@@ -494,15 +496,14 @@ instance (w : «第一条の三の事実») (p : Ref «民法».«人») (h : Re
 株式等に係る議決権及び同条に相当する外国の法令の規定により当該会社が投資信託委託会社に相当する者としてその
 行使について指図を行う株式等に係る議決権とする。 -/
 @[provision "1_3/2", term "法第二条第十一項の規定により、信託財産である株式等に係る議決権で、会社又は当該議決権の保有者が委託者若しくは受益者として行使し、又はその行使について指図を行うことができるものから除かれる内閣府令で定める議決権は、投資信託及び投資法人に関する法律（昭和二十六年法律第百九十八号）第十条の規定により当該会社が投資信託委託会社（同法第二条第十一項に規定する投資信託委託会社をいう。以下同じ。）としてその行使について指図を行う株式等に係る議決権及び同法第十条の規定に相当する外国の法令の規定により当該会社が同法に相当する外国の法令の規定により投資信託委託会社に相当する者としてその行使について指図を行う株式等に係る議決権とする" en "the voting rights specified by Cabinet Office Order that are excluded, under Article 2(11) of the Act, from voting rights on trust-property shares that a company or holder may exercise or instruct on as settlor or beneficiary are those on whose exercise the company gives instructions as an investment trust management company under Article 10 of the Act on Investment Trusts and Investment Corporations or as an equivalent person under equivalent foreign laws", defines «銀行法».«委託者等として行使できるもののうち内閣府令で定める議決権»]
-def «第一条の三第二項の議決権» (w : «第一条の三の事実») («議決権の保有者» : Ref «民法».«人»)
-    (h : Ref «議決権の保有») : Prop :=
+def «第一条の三第二項の議決権» (w : «第一条の三の事実») (h : Ref «議決権の保有») : Prop :=
   w.«議決権の保有の態様» h = .«委託者又は受益者として行使又は指図できる» ∧
-  «第一条の三_保有者が当該議決権の保有者である» w.«to子会社の事実» «議決権の保有者» h ∧
-  «会社» w.«to人及び法人の事実» «議決権の保有者» ∧
-  «第一条の三第二項_投資信託委託会社等として指図を行う» w «議決権の保有者» h
+  «第一条の三_保有者が当該議決権の保有者である» w h ∧
+  «会社» w.«to人及び法人の事実» (w.«第一条の三_議決権の保有者» h) ∧
+  «第一条の三第二項_投資信託委託会社等として指図を行う» w (w.«第一条の三_議決権の保有者» h) h
 
-instance (w : «第一条の三の事実») (p : Ref «民法».«人») (h : Ref «議決権の保有») :
-    Decidable («第一条の三第二項の議決権» w p h) := by
+instance (w : «第一条の三の事実») (h : Ref «議決権の保有») :
+    Decidable («第一条の三第二項の議決権» w h) := by
   unfold «第一条の三第二項の議決権»; infer_instance
 
 /-! ## 第三項 承認申請書の提出 -/

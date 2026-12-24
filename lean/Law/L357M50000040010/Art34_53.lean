@@ -246,7 +246,7 @@ instance (w : «第三十四条の五十三の事実») (x : Ref «第五十二�
     en "the acts specified by Cabinet Office Ordinance under Article 52-45(v) of the Act are the following acts"]
 def «第三十四条の五十三を適用した第五十二条の四十五の禁止行為に該当する» (w : «第三十四条の五十三の事実»)
     (x : Ref «第五十二条の四十五の行為») : Prop :=
-  «第五十二条の四十五の禁止行為に該当する»
+  «第五十二条の四十五_次に掲げる行為をしてはならない»
     { w.«to第五十二条の四十五の事実» with
       «第五十二条の四十五_銀行代理業に係る内閣府令で定める禁止行為に該当する» := fun y =>
         if «第三十四条の五十三の内閣府令で定める行為» w y then true else false } x

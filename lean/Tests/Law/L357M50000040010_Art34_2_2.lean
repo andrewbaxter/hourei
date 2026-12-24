@@ -37,9 +37,10 @@ def «状況» (k : «認可») (f : Option Date) (o : Ref «国家行政組織�
     (s : List «第三十四条の二の二の添付書面») : «第三十四条の二の二の事実» :=
   { «Tests_Art52_2».«子会社関係»,
     «Tests_L356AC0000000059_Art52_23».«拡張» «Tests_L356AC0000000059_Art52_23».«基礎» [] with
+    «財務局長である» := fun _ => false
     «人としての事実» := fun p =>
       if p = «外国銀行F» then «外国法人» else if p = «個人株主P» then «個人» else «内国法人»
-    «会社である» := fun _ => true
+    «会社である» := fun p => decide («民法».«法人» ((fun p => if p = «外国銀行F» then «外国法人» else if p = «個人株主P» then «個人» else «内国法人») p))  -- 法人のみが会社
     «株式会社である» := fun _ => true
     «一般社団法人である» := fun _ => false
     «為替取引を行う» := fun p => p == «外国銀行F»

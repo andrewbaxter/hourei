@@ -14,9 +14,9 @@ import Law.L357M50000040010.Art17_4_3
 要するもの）を定める。第一号〜第九号に掲げる業務を専ら営む会社（外国の会社を除く。）又は障害者雇用促進法第四十四条
 第一項、第四十五条第一項若しくは第四十五条の二第一項の認定に係る子会社、関係会社若しくは関係子会社である。
 
-* 本条は法第五十二条の二十三の `«第五十二条の二十三_基準議決権数で判断する第十四号に掲げる会社»`（第三項・第十五項の
-  「第一項第十四号に掲げる会社（内閣府令で定める会社を除く。）」）に答える（`defines`。第十七条の四の三が法第十六条の二の
-  第十五号について答えるのと同じ方法。）。参照符号化は法第十六条の二の `«会社の事実»` の入力に答えていたが、その入力は
+* 本条は法第五十二条の二十三の `«第五十二条の二十三第三項の内閣府令で定める会社»`（第三項・第十五項の
+  「第一項第十四号に掲げる会社（内閣府令で定める会社を除く。）」の委任事項。当該銀行持株会社と会社を受け取る。）に
+  答える（`defines`。第十七条の四の三が法第十六条の二第四項の `«第四項の内閣府令で定める会社»` に答えるのと同じ方法。）。参照符号化は法第十六条の二の `«会社の事実»` の入力に答えていたが、その入力は
   移行後の法第十六条の二にない。第十二項の内閣府令で定める会社は、法第五十二条の二十三が法第十六条の二第十三項の定義を
   読んでおり、それには第十七条の四の三が答えている。
 
@@ -74,7 +74,7 @@ inductive «第三十四条の十八の二_業務の記述» where
 attribute [provision "34_18_2/1/2", term "特定の地域において生産され、若しくは提供される商品又は提供される役務の提供を行う業務" en "business of providing goods produced or provided, or services provided, in a specific region"] «銀行法施行規則».«第三十四条の十八の二_業務の記述».«地域の商品又は役務の提供»
 attribute [provision "34_18_2/1/4", term "電子計算機を使用することにより機能するシステムの設計、開発若しくは保守（当該銀行持株会社若しくはその子会社が単独で若しくは他の事業者等と共同して設計し、若しくは開発したシステム又はこれに準ずるものに係るものに限る。）" en "design, development or maintenance of systems that function by use of computers (limited to systems designed or developed by the bank holding company or its subsidiary alone or jointly with other business operators, or equivalent)"] «銀行法施行規則».«第三十四条の十八の二_業務の記述».«システムの設計開発又は保守»
 attribute [provision "34_18_2/1/4", term "プログラムの設計、作成、販売（プログラムの販売に伴い必要となる附属機器の販売を含む。）若しくは保守（当該銀行持株会社若しくはその子会社が単独で若しくは他の事業者等と共同して設計し、若しくは作成したプログラム又はこれに準ずるものに係るものに限る。）" en "design, creation, sale (including necessary accessory equipment) or maintenance of programs (limited to programs designed or created by the bank holding company or its subsidiary alone or jointly with other business operators, or equivalent)"] «銀行法施行規則».«第三十四条の十八の二_業務の記述».«プログラムの設計作成販売又は保守»
-attribute [provision "34_18_2/1/7", term "を行う業務" en "business of performing (those affairs)"] «銀行法施行規則».«第三十四条の十八の二_業務の記述».«成年後見に係る業務»
+attribute [provision "34_18_2/1/7", term "成年後見制度に係る相談の実施、成年後見人等の事務の支援その他成年後見人等の事務" en "consultation on the adult guardianship system, support for the affairs of adult guardians, etc. and other affairs of adult guardians, etc."] «銀行法施行規則».«第三十四条の十八の二_業務の記述».«成年後見に係る業務»
 
 /-! ## 事実 -/
 
@@ -243,29 +243,17 @@ instance (w : «第三十四条の十八の二の事実») (u : Ref «銀行法�
     Decidable («第三十四条の十八の二第六号の業務» w u) := by
   unfold «第三十四条の十八の二第六号の業務»; infer_instance
 
-/-- 第七号: 記述 d が、業務 u として、成年後見制度に係る相談の実施、成年後見人等の事務の支援その他成年後見人等の事務を
-行う業務に当たる（事務の主体が成年後見人等であるかはその人の事実）。 -/
-@[provision "34_18_2/1/7", term "成年後見制度に係る相談の実施、成年後見人等の事務の支援その他成年後見人等の事務"
-    en "consultation on the adult guardianship system, support for the affairs of adult guardians, etc. and other affairs of adult guardians, etc."]
-def «第三十四条の十八の二第七号_成年後見に係る業務» (w : «第三十四条の十八の二の事実») (u : Ref «銀行法».«業務»)
-    (d : «第三十四条の十八の二_業務の記述») : Prop :=
-  match d with
-  | .«成年後見に係る業務» .«成年後見制度に係る相談の実施» => True
-  | .«成年後見に係る業務» .«事務の支援» =>
-    «成年後見人等» w.«to第十七条の四の三の事実» (w.«第十七条の四の三_事務の主体» u)
-  | .«成年後見に係る業務» .«事務を行う» =>
-    «成年後見人等» w.«to第十七条の四の三の事実» (w.«第十七条の四の三_事務の主体» u)
-  | _ => False
-
-instance (w : «第三十四条の十八の二の事実») (u : Ref «銀行法».«業務») (d : «第三十四条の十八の二_業務の記述») :
-    Decidable («第三十四条の十八の二第七号_成年後見に係る業務» w u d) := by
-  unfold «第三十四条の十八の二第七号_成年後見に係る業務»; split <;> infer_instance
-
-/-- 第七号: 成年後見制度に係る相談の実施、成年後見人等の事務の支援その他成年後見人等の事務を行う業務。 -/
+/-- 第七号: 業務 u の記述に成年後見に係る業務があり、成年後見制度に係る相談の実施であるか、事務の主体が成年後見人等である
+（成年後見人等の事務の支援その他成年後見人等の事務を行う業務）。 -/
 @[provision "34_18_2/1/7", term "成年後見制度に係る相談の実施、成年後見人等の事務の支援その他成年後見人等の事務を行う業務"
     en "business of consultation on the adult guardianship system, support for the affairs of adult guardians, etc. and other performance of the affairs of adult guardians, etc."]
 def «第三十四条の十八の二第七号の業務» (w : «第三十四条の十八の二の事実») (u : Ref «銀行法».«業務») : Prop :=
-  ∃ d ∈ w.«第三十四条の十八の二_業務が該当する記述» u, «第三十四条の十八の二第七号_成年後見に係る業務» w u d
+  (w.«第三十四条の十八の二_業務が該当する記述» u).any (fun d =>
+    match d with
+    | .«成年後見に係る業務» .«成年後見制度に係る相談の実施» => true
+    | .«成年後見に係る業務» _ =>
+      decide («成年後見人等» w.«to第十七条の四の三の事実» (w.«第十七条の四の三_事務の主体» u))
+    | _ => false) = true
 
 instance (w : «第三十四条の十八の二の事実») (u : Ref «銀行法».«業務») :
     Decidable («第三十四条の十八の二第七号の業務» w u) := by
@@ -381,7 +369,7 @@ instance (w : «第三十四条の十八の二の事実») (c : Ref «民法».�
 /-- 柱書: 法第五十二条の二十三第三項、第十二項及び第十五項に規定する内閣府令で定める会社は、次に掲げる業務を専ら営む
 会社（外国の会社を除く。）又は障害者雇用促進法第四十四条第一項、第四十五条第一項若しくは第四十五条の二第一項の認定に
 係る子会社、関係会社若しくは関係子会社とする。 -/
-@[provision "34_18_2/1", term "法第五十二条の二十三第三項、第十二項及び第十五項に規定する内閣府令で定める会社は、次に掲げる業務を専ら営む会社（外国の会社を除く。）又は障害者雇用促進法第四十四条第一項、第四十五条第一項若しくは第四十五条の二第一項の認定に係る子会社、関係会社若しくは関係子会社とする" en "the companies specified by Cabinet Office Order under Article 52-23(3), (12) and (15) of the Act are companies exclusively conducting the following business (excluding foreign companies) or subsidiaries, affiliated companies or affiliated subsidiaries covered by a certification under Article 44(1), 45(1) or 45-2(1) of the Act on Employment Promotion of Persons with Disabilities", defines «銀行法».«第五十二条の二十三_基準議決権数で判断する第十四号に掲げる会社»]
+@[provision "34_18_2/1", term "法第五十二条の二十三第三項、第十二項及び第十五項に規定する内閣府令で定める会社は、次に掲げる業務を専ら営む会社（外国の会社を除く。）又は障害者雇用促進法第四十四条第一項、第四十五条第一項若しくは第四十五条の二第一項の認定に係る子会社、関係会社若しくは関係子会社とする" en "the companies specified by Cabinet Office Order under Article 52-23(3), (12) and (15) of the Act are companies exclusively conducting the following business (excluding foreign companies) or subsidiaries, affiliated companies or affiliated subsidiaries covered by a certification under Article 44(1), 45(1) or 45-2(1) of the Act on Employment Promotion of Persons with Disabilities", defines «銀行法».«第五十二条の二十三第三項の内閣府令で定める会社»]
 def «第三十四条の十八の二の内閣府令で定める会社» (w : «第三十四条の十八の二の事実»)
     («当該銀行持株会社» «当該会社» : Ref «民法».«人») : Prop :=
   «第三十四条の十八の二_各号の業務を専ら営む会社» w «当該銀行持株会社» «当該会社» ∨

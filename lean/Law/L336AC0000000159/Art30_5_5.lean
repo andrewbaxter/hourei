@@ -14,8 +14,8 @@ import Law.L336AC0000000159.Art30_5_4
 関係による符号化（`Horei.Relation`）:
 * 認定包括信用購入あつせん業者と利用者は人（`Ref «民法».«人»`）、一のカード等の交付等又は極度額の増額は第三十条の
   実体（`«カード等の交付等又は極度額の増額»`）、一の利用者支払可能見込額の算定は前条の実体
-  （`«利用者支払可能見込額の算定»`。算定をした者、対象である利用者、算定をした日、認定に係る方法によるか、額は前条の
-  事実）である。規則は状況 `«第三十条の五の五の事実»`（前条の事実を拡張する。）、業者、利用者及び交付等又は増額を
+  （`«利用者支払可能見込額の算定»`。算定をした者、対象である利用者、認定に係る方法によるか、額は前条の事実。算定を
+  した日は第一項「利用者支払可能見込額を算定し」の事実として本条の事実とし、第三十五条の二の四も読む。）である。規則は状況 `«第三十条の五の五の事実»`（前条の事実を拡張する。）、業者、利用者及び交付等又は増額を
   受け取る。参照符号化は前条の認定の記録と交付等の記録を値として持ち、業者・利用者を同定していなかつた。
 * 交付等又は増額のためにした算定と、算定のための調査（実体 `«第三十条の五の五».«算定のための調査»`。調査をした者、
   対象、調査をした日、使用した信用情報）は、交付等又は増額の事実として挙げ（第三十条の二の
@@ -65,6 +65,8 @@ structure «第三十条の五の五の事実» extends «第三十条の五の�
   /-- 第一項・第三項: その交付等又は増額のためにした利用者支払可能見込額の算定（すべて）。 -/
   «第三十条の五の五_交付等又は増額のためにした算定» :
     Ref «カード等の交付等又は極度額の増額» → List (Ref «利用者支払可能見込額の算定»)
+  /-- 第一項: その算定をした日（算定していなければ none）。 -/
+  «第三十条の五の五_算定をした日» : Ref «利用者支払可能見込額の算定» → Option Date
   /-- 第一項ただし書: その交付等又は増額が、当該利用者の保護に支障を生ずることがない場合として経済産業省令・内閣府令
   で定める場合に該当するか（委任事項）。 -/
   «第三十条の五の五第一項ただし書の場合に該当する» : Ref «カード等の交付等又は極度額の増額» → Bool
@@ -87,6 +89,7 @@ structure «第三十条の五の五の事実» extends «第三十条の五の�
   産業省令で定める事項を経済産業大臣に報告しているか（時期・事項は委任事項）。 -/
   «第三十条の五の五_府令で定めるところにより定期的に報告している» : Ref «民法».«人» → Bool
 attribute [provision "30_5_5/1", term "算定" en "calculation (made for the issuance or increase)"] «割賦販売法».«第三十条の五の五».«第三十条の五の五の事実».«第三十条の五の五_交付等又は増額のためにした算定»
+attribute [provision "30_5_5/1", term "利用者支払可能見込額を算定し" en "calculated the user's estimated payable amount (date)"] «割賦販売法».«第三十条の五の五».«第三十条の五の五の事実».«第三十条の五の五_算定をした日»
 attribute [provision "30_5_5/2", term "利用者支払可能見込額を算定するために必要な事項の調査" en "investigation of matters necessary to calculate the user's estimated payable amount (made for the issuance or increase)"] «割賦販売法».«第三十条の五の五».«第三十条の五の五の事実».«第三十条の五の五_交付等又は増額のためにした算定のための調査»
 attribute [provision "30_5_5/2", term "認定包括信用購入あつせん業者" en "certified comprehensive credit purchase intermediary (who conducts the investigation)"] «割賦販売法».«第三十条の五の五».«第三十条の五の五の事実».«第三十条の五の五_調査をした者»
 attribute [provision "30_5_5/2", term "利用者" en "user (whom the investigation concerns)"] «割賦販売法».«第三十条の五の五».«第三十条の五の五の事実».«第三十条の五の五_調査の対象»
@@ -122,7 +125,7 @@ instance (w : «第三十条の五の五の事実») (p q : Ref «民法».«人
 
 /-- 第一項ただし書: 当該利用者の保護に支障を生ずることがない場合として経済産業省令・内閣府令で定める場合（委任
 事項）。 -/
-@[provision "30_5_5/1", term "ただし、当該利用者の保護に支障を生ずることがない場合として経済産業省令・内閣府令で定める場合は、この限りでない" en "provided that this does not apply in cases specified by ordinance as causing no hindrance to the protection of the user (Art. 30-5-5(1))" status "delegated"]
+@[provision "30_5_5/1", term "当該利用者の保護に支障を生ずることがない場合として経済産業省令・内閣府令で定める場合" en "a case specified by METI/Cabinet Office Ordinance as causing no hindrance to the protection of the user (the proviso of Art. 30-5-5(1))" status "delegated"]
 def «第一項ただし書» (w : «第三十条の五の五の事実») (a : Ref «カード等の交付等又は極度額の増額») : Prop :=
   w.«第三十条の五の五第一項ただし書の場合に該当する» a = true
 
@@ -146,8 +149,8 @@ instance (w : «第三十条の五の五の事実») (p q : Ref «民法».«人
 同項第一号の方法により利用者支払可能見込額を算定しなければならない。ただし、当該利用者の保護に支障を生ずることが
 ない場合として経済産業省令・内閣府令で定める場合は、この限りでない（業者が負い、特定の者に対して負うものでは
 ない。）。 -/
-@[provision "30_5_5/1", term "認定包括信用購入あつせん業者は、包括信用購入あつせんをするためカード等を利用者に交付し若しくは付与しようとする場合又は利用者に交付し若しくは付与したカード等についてそれに係る極度額を増額しようとする場合には、その交付若しくは付与又はその増額に先立つて、前条第一項の認定に係る同項第一号の方法により利用者支払可能見込額を算定しなければならない"
-    en "a certified comprehensive credit purchase intermediary that intends to issue or grant a card, etc. or to increase a credit limit must, before doing so, calculate the user's estimated payable amount by the method under the certification"]
+@[provision "30_5_5/1", term "認定包括信用購入あつせん業者は、包括信用購入あつせんをするためカード等を利用者に交付し若しくは付与しようとする場合又は利用者に交付し若しくは付与したカード等についてそれに係る極度額を増額しようとする場合には、その交付若しくは付与又はその増額に先立つて、前条第一項の認定に係る同項第一号の方法により利用者支払可能見込額を算定しなければならない。ただし、当該利用者の保護に支障を生ずることがない場合として経済産業省令・内閣府令で定める場合は、この限りでない"
+    en "a certified comprehensive credit purchase intermediary that intends to issue or grant a card, etc. or to increase a credit limit must, before doing so, calculate the user's estimated payable amount by the method under the certification; provided that this does not apply in cases specified by ordinance as causing no hindrance to the protection of the user"]
 def «第一項の算定義務» (w : «第三十条の五の五の事実») («認定包括信用購入あつせん業者» «利用者» : Ref «民法».«人»)
     (a : Ref «カード等の交付等又は極度額の増額») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «認定業者が交付等又は増額をしようとする» w «認定包括信用購入あつせん業者» «利用者» a ∧ ¬ «第一項ただし書» w a then
@@ -163,7 +166,7 @@ def «第一項の算定義務を満たす» (w : «第三十条の五の五の�
   ∀ d ∈ («第一項の算定義務» w «認定包括信用購入あつせん業者» «利用者» a).toList,
     ∃ s ∈ w.«第三十条の五の五_交付等又は増額のためにした算定» a,
       «業者が利用者についてした算定» w «認定包括信用購入あつせん業者» «利用者» a s ∧
-      (∃ f ∈ (w.«第三十条の五の四_算定をした日» s).toList, d.deadline.metBy f false = true) ∧
+      (∃ f ∈ (w.«第三十条の五の五_算定をした日» s).toList, d.deadline.metBy f false = true) ∧
       w.«第三十条の五の四_認定に係る方法により算定した» s = true
 
 instance (w : «第三十条の五の五の事実») (p q : Ref «民法».«人») (a : Ref «カード等の交付等又は極度額の増額») :

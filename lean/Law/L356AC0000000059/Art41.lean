@@ -1,6 +1,7 @@
 import Horei
 import Law.L356AC0000000059.Art2
 import Law.L356AC0000000059.Art59
+import Law.L129AC0000000089.Art141
 
 /-! # 銀行法 第四十一条（免許の失効）
 
@@ -47,7 +48,7 @@ inductive «第四十一条第三号の無効の判決の別» where
   /-- 新設分割を無効とする判決が確定した。 -/
   | «新設分割を無効とする判決»
   deriving Repr, DecidableEq
-attribute [provision "41/1/3", term "設立" en "incorporation"] «銀行法».«第四十一条第三号の無効の判決の別».«設立を無効とする判決»
+attribute [provision "41/1/3", term "設立" en "incorporation" context "設立、株式移転"] «銀行法».«第四十一条第三号の無効の判決の別».«設立を無効とする判決»
 attribute [provision "41/1/3", term "株式移転" en "share transfer"] «銀行法».«第四十一条第三号の無効の判決の別».«株式移転を無効とする判決»
 attribute [provision "41/1/3", term "合併（当該合併により銀行を設立するものに限る。）" en "merger (limited to one by which a bank is incorporated)"] «銀行法».«第四十一条第三号の無効の判決の別».«合併を無効とする判決»
 attribute [provision "41/1/3", term "新設分割" en "incorporation-type company split"] «銀行法».«第四十一条第三号の無効の判決の別».«新設分割を無効とする判決»
@@ -146,9 +147,14 @@ def «第四十一条第四号の業務開始期間» : Period := .months 6
     en "did not commence business within six months from the day of receiving the licence"]
 def «第四十一条第四号_六月以内に業務を開始しなかつた» («判断の日» : Date) (w : «第四十一条の事実»)
     («銀行» : Ref «民法».«人») : Prop :=
-  Period.lastDay (w.«第四条第一項の免許を受けた日» «銀行») «第四十一条第四号の業務開始期間» < «判断の日» ∧
+  «民法».«期間が満了した»
+    { «期間» := «第四十一条第四号の業務開始期間», «期間の初日» := w.«第四条第一項の免許を受けた日» «銀行»,
+      «午前零時から始まる» := false } «判断の日» ∧
   ¬ ∃ s ∈ (w.«免許を受けた銀行が業務を開始した日» «銀行»).toList,
-    withinPeriod (w.«第四条第一項の免許を受けた日» «銀行») «第四十一条第四号の業務開始期間» s
+    w.«第四条第一項の免許を受けた日» «銀行» ≤ s ∧
+    ¬ «民法».«期間が満了した»
+      { «期間» := «第四十一条第四号の業務開始期間», «期間の初日» := w.«第四条第一項の免許を受けた日» «銀行»,
+        «午前零時から始まる» := false } s
 
 instance («判断の日» : Date) (w : «第四十一条の事実») (p : Ref «民法».«人») :
     Decidable («第四十一条第四号_六月以内に業務を開始しなかつた» «判断の日» w p) := by
@@ -170,7 +176,9 @@ instance (w : «第四十一条の事実») (p : Ref «民法».«人») : Decid
 def «第四十一条第四号_あらかじめ承認を受けた» (w : «第四十一条の事実») («銀行» : Ref «民法».«人») : Prop :=
   «第四十一条第四号のやむを得ない理由» w «銀行» ∧
   ∃ a ∈ (w.«業務を開始しないことについて内閣総理大臣の承認を受けた日» «銀行»).toList,
-    a ≤ Period.lastDay (w.«第四条第一項の免許を受けた日» «銀行») «第四十一条第四号の業務開始期間»
+    a ≤ «民法».«期間の末日»
+      { «期間» := «第四十一条第四号の業務開始期間», «期間の初日» := w.«第四条第一項の免許を受けた日» «銀行»,
+        «午前零時から始まる» := false }
 
 instance (w : «第四十一条の事実») (p : Ref «民法».«人») :
     Decidable («第四十一条第四号_あらかじめ承認を受けた» w p) := by

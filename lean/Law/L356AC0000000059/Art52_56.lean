@@ -111,7 +111,7 @@ attribute [provision "52_56/2", term "当該役員" en "that officer (whose dism
 
 /-- 第一項・第二項: 処分又は命令をする行政機関（第五十九条により、その権限を当該銀行代理業者について行う
 行政機関）。 -/
-@[provision "52_56/1", term "内閣総理大臣" en "the Prime Minister (the organ exercising the power under Article 59)"]
+@[provision "52_56/1", term "内閣総理大臣" context "内閣総理大臣は、" en "the Prime Minister (the organ exercising the power under Article 59)"]
 def «第五十二条の五十六の処分又は命令をする行政機関» (w : «第五十二条の五十六の事実»)
     («銀行代理業者» : Ref «民法».«人») («処分又は命令» : Ref «第五十二条の五十六の処分又は命令») :
     Ref «国家行政組織法».«行政機関» :=

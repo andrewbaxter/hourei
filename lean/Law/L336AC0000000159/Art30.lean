@@ -93,7 +93,7 @@ structure «包括信用購入あつせん業者の事実» extends «第三十�
   者として）行い、又は行おうとする取引（すべて）。 -/
   «包括信用購入あつせんの主体として行う取引» : Ref «民法».«人» → List (Ref «取引»)
 attribute [provision "30/1", term "包括信用購入あつせんを業とする" en "conducts comprehensive credit purchase intermediation as a business"] «割賦販売法».«包括信用購入あつせん業者の事実».«包括信用購入あつせんを業として行う»
-attribute [provision "30/1", term "包括信用購入あつせん" en "comprehensive credit purchase intermediation (that the person conducts as principal)"] «割賦販売法».«包括信用購入あつせん業者の事実».«包括信用購入あつせんの主体として行う取引»
+attribute [provision "30/1", term "包括信用購入あつせん" context "包括信用購入あつせんを業とする者" en "comprehensive credit purchase intermediation (that the person conducts as principal)"] «割賦販売法».«包括信用購入あつせん業者の事実».«包括信用購入あつせんの主体として行う取引»
 
 /-- 第一項: 包括信用購入あつせんを業とする者（以下「包括信用購入あつせん業者」という。）。業として
 行い、主体として行う取引のうちに、その者が代金に相当する額の交付をする包括信用購入あつせんで、第三十五条の
@@ -211,7 +211,7 @@ attribute [provision "30/1", term "次の事項" en "the following matters (thos
 attribute [provision "30/3", term "書面の交付を求められた" en "has been asked to deliver a document"] «割賦販売法».«第三十条の事実».«書面の交付を求められた»
 attribute [provision "30/3", term "記載した" en "stated (the matters stated in the document)"] «割賦販売法».«第三十条の事実».«記載した取引条件の事項»
 attribute [provision "30/3", term "遅滞なく" en "without delay"] «割賦販売法».«第三十条の事実».«書面を遅滞なく交付した»
-attribute [provision "30/4", term "第一項" "に規定する包括信用購入あつせんをする場合の取引条件について広告をする" en "advertises the terms of transactions for the comprehensive credit purchase intermediation under paragraph (1)"] «割賦販売法».«第三十条の事実».«第二条第三項第一号に規定する包括信用購入あつせんの取引条件についての広告»
+attribute [provision "30/4", term "第一項" "に規定する包括信用購入あつせんをする場合の取引条件について広告をする" context "第一項又は第二項に規定する包括信用購入あつせんをする場合の取引条件について広告をする" en "advertises the terms of transactions for the comprehensive credit purchase intermediation under paragraph (1)"] «割賦販売法».«第三十条の事実».«第二条第三項第一号に規定する包括信用購入あつせんの取引条件についての広告»
 attribute [provision "30/4", term "第二項に規定する包括信用購入あつせんをする場合の取引条件について広告をする" en "advertises the terms of transactions for the comprehensive credit purchase intermediation under paragraph (2)"] «割賦販売法».«第三十条の事実».«第二条第三項第二号に規定する包括信用購入あつせんの取引条件についての広告»
 attribute [provision "30/4", term "表示し" en "displayed (the matters displayed in the advertisement)"] «割賦販売法».«第三十条の事実».«表示した取引条件の事項»
 

@@ -31,14 +31,14 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 表の列 -/
 
 /-- 第二行: 委託銀行の変更の場合の区分（記載事項一又は二）。 -/
-@[provision "別表第三の二/2", term "場合" en "case"]
+@[provision "別表第三の二/2", term "場合" context "新たに委託銀行から委託を受けることとなる場合　イ" en "case"]
 inductive «別表第三の二の委託銀行の変更の場合» where
   /-- 一: 新たに委託銀行から委託を受けることとなる場合。 -/
   | «新たに委託銀行から委託を受けることとなる場合»
   /-- 二: 委託銀行が商号を変更する場合。 -/
   | «委託銀行が商号を変更する場合»
   deriving Repr, DecidableEq
-attribute [provision "別表第三の二/2", term "新たに委託銀行から委託を受けることとなる" en "newly comes to be entrusted by an entrusting bank"] «銀行法施行規則».«別表第三の二の委託銀行の変更の場合».«新たに委託銀行から委託を受けることとなる場合»
+attribute [provision "別表第三の二/2", term "新たに委託銀行から委託を受けることとなる" context "新たに委託銀行から委託を受けることとなる場合　イ" en "newly comes to be entrusted by an entrusting bank"] «銀行法施行規則».«別表第三の二の委託銀行の変更の場合».«新たに委託銀行から委託を受けることとなる場合»
 attribute [provision "別表第三の二/2", term "委託銀行が商号を変更する" en "the entrusting bank changes its trade name"] «銀行法施行規則».«別表第三の二の委託銀行の変更の場合».«委託銀行が商号を変更する場合»
 
 /-- 届出事項（第一列）。 -/

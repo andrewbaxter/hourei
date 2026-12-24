@@ -55,7 +55,7 @@ inductive «第五十二条の六十の三十二の違反» where
   /-- 第五十二条の六十の二十六第三号の規則に違反した。 -/
   | «第五十二条の六十の二十六第三号の規則に違反»
   deriving Repr, DecidableEq
-attribute [provision "52_60_32/1", term "この法律" en "this Act"] «銀行法».«第五十二条の六十の三十二の違反».«この法律に違反»
+attribute [provision "52_60_32/1", term "この法律" context "この法律若しくは" en "this Act"] «銀行法».«第五十二条の六十の三十二の違反».«この法律に違反»
 attribute [provision "52_60_32/1", term "この法律に基づく命令" en "an order under this Act"] «銀行法».«第五十二条の六十の三十二の違反».«この法律に基づく命令に違反»
 attribute [provision "52_60_32/1", term "これらに基づく処分" en "a disposition under these"] «銀行法».«第五十二条の六十の三十二の違反».«これらに基づく処分に違反»
 attribute [provision "52_60_32/1", term "第五十二条の六十の二十六第三号の規則" en "the rules under Article 52-60-26(iii)"] «銀行法».«第五十二条の六十の三十二の違反».«第五十二条の六十の二十六第三号の規則に違反»

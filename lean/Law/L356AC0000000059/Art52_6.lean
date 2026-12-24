@@ -62,7 +62,7 @@ attribute [provision "52_6/1", term "聴聞を行" actor "内閣総理大臣" en
 def «第五十二条の六の訂正報告書の提出命令の権限» : Ref «権限» := named% "銀行法第五十二条の六の命令"
 
 /-- 第一項: 第五十二条の三第三項に規定する提出書類（銀行議決権保有届出書又は変更報告書）で、提出されたもの。 -/
-@[provision "52_6/1", term "提出書類" en "submitted document"]
+@[provision "52_6/1", term "提出書類" context "提出書類のうちに" en "submitted document"]
 def «提出書類» (w : «第五十二条の六の事実») («提出書類» : Ref «第五十二条の三の提出書類») : Prop :=
   (w.«訂正に係る提出書類を提出した日» «提出書類»).isSome
 

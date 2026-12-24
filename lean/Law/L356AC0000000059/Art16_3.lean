@@ -142,12 +142,12 @@ instance (w : «第十六条の三の事実») (p : Ref «民法».«人») : De
 @[provision "16_3/1", term "子会社対象会社又は外国特定金融関連業務会社を子会社としている"
     en "has a company eligible to be a subsidiary or a foreign specified finance-related business company as its subsidiary"]
 def «子会社対象会社又は外国特定金融関連業務会社を子会社としている» (w : «第十六条の二の事実»)
-    («当該銀行» : Ref «民法».«人») : Prop :=
+    («当該銀行» : Ref «民法».«人») («判断の日» : Date) : Prop :=
   ∃ c ∈ «子会社の一覧» w.«to子会社の事実» «当該銀行»,
-    «子会社対象会社» w «当該銀行» c ∨ «外国特定金融関連業務会社» w «当該銀行» c
+    «子会社対象会社» «判断の日» w «当該銀行» c ∨ «外国特定金融関連業務会社» w «当該銀行» c
 
-instance (w : «第十六条の二の事実») (p : Ref «民法».«人») :
-    Decidable («子会社対象会社又は外国特定金融関連業務会社を子会社としている» w p) := by
+instance (w : «第十六条の二の事実») (p : Ref «民法».«人») (d : Date) :
+    Decidable («子会社対象会社又は外国特定金融関連業務会社を子会社としている» w p d) := by
   unfold «子会社対象会社又は外国特定金融関連業務会社を子会社としている»; infer_instance
 
 /-- 第一項括弧書: 他の銀行又は銀行持株会社の子会社でない（この状況の人のうちに、当該銀行を子会社とする他の銀行
@@ -169,10 +169,10 @@ instance (w : «持株会社の事実») (p : Ref «民法».«人») :
 ならない（期限の定めはなく、特定の者に対して負う義務ではない。）。 -/
 @[provision "16_3/1", term "銀行（子会社対象会社又は外国特定金融関連業務会社を子会社としているものであつて、他の銀行又は銀行持株会社の子会社でないものに限る。）は、当該銀行の属する銀行グループ（銀行及びその子会社の集団をいう。次項において同じ。）の経営管理を行わなければならない"
     en "a bank (limited to one having a company eligible to be a subsidiary or a foreign specified finance-related business company as its subsidiary and not a subsidiary of another bank or a bank holding company) must carry out business management of the bank group to which it belongs"]
-def «第十六条の三第一項の経営管理の義務» (w : «第十六条の三の事実») («銀行» : Ref «民法».«人») :
+def «第十六条の三第一項の経営管理の義務» (w : «第十六条の三の事実») («銀行» : Ref «民法».«人») («判断の日» : Date) :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧
-      «子会社対象会社又は外国特定金融関連業務会社を子会社としている» w.«to第十六条の二の事実» «銀行» ∧
+      «子会社対象会社又は外国特定金融関連業務会社を子会社としている» w.«to第十六条の二の事実» «銀行» «判断の日» ∧
       «第十六条の三_他の銀行又は銀行持株会社の子会社でない» w.«to持株会社の事実» «銀行» then
     some { obligor := .person «銀行», owedTo := .none, deadline := .continuing }
   else none
@@ -180,12 +180,12 @@ def «第十六条の三第一項の経営管理の義務» (w : «第十六条�
 /-- 第一項: 経営管理の義務を履行している（義務が生じない場合を含む。）。 -/
 @[provision "16_3/1", term "当該銀行の属する銀行グループ（銀行及びその子会社の集団をいう。次項において同じ。）の経営管理を行わ"
     en "carries out business management of the bank group to which the bank belongs"]
-def «第十六条の三第一項の経営管理の義務を履行している» (w : «第十六条の三の事実») («銀行» : Ref «民法».«人») :
-    Prop :=
-  ∀ _d ∈ («第十六条の三第一項の経営管理の義務» w «銀行»).toList, «銀行グループの経営管理を行つている» w «銀行»
+def «第十六条の三第一項の経営管理の義務を履行している» (w : «第十六条の三の事実») («銀行» : Ref «民法».«人»)
+    («判断の日» : Date) : Prop :=
+  ∀ _d ∈ («第十六条の三第一項の経営管理の義務» w «銀行» «判断の日»).toList, «銀行グループの経営管理を行つている» w «銀行»
 
-instance (w : «第十六条の三の事実») (p : Ref «民法».«人») :
-    Decidable («第十六条の三第一項の経営管理の義務を履行している» w p) := by
+instance (w : «第十六条の三の事実») (p : Ref «民法».«人») (d : Date) :
+    Decidable («第十六条の三第一項の経営管理の義務を履行している» w p d) := by
   unfold «第十六条の三第一項の経営管理の義務を履行している»; infer_instance
 
 end «銀行法»

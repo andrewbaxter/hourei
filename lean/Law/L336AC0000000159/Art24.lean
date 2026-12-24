@@ -25,7 +25,6 @@ import Law.L336AC0000000159.Art20
 -/
 
 open Horei
--- lint: allow duplicate-definition 24/1 本条の経済産業省令の委任（公示の方法）は本条が定める委任事項である。第三十四条の四の «経済産業省令で定めるところによる公示» は同条の語を持つ別の委任事項として本条の事実を読むもので、同条は本条を import する（本条からは呼べない。同条側に同旨の allow がある。）。
 
 namespace «割賦販売法»
 
@@ -40,8 +39,8 @@ namespace «第二十四条»
 structure «第二十四条の公示» where
   deriving Repr, DecidableEq
 
-/-- その旨（公示すべき処分。処分の実体を持つ。）。 -/
-@[provision "24/1", term "その旨" en "the fact thereof (the disposition)"]
+/-- 公示すべき処分（第二十条第一項の命令、同条第二項によるその取消し、前条第一項又は第二項による許可の取消し。処分の実体を持つ。）。 -/
+@[provision "24/1", term "第二十条第一項の規定による命令をし、若しくは同条第二項の規定によりこれを取り消したとき、又は前条第一項若しくは第二項の規定により許可を取り消したとき" en "disposition to be publicly noticed: an order under Article 20(1), its withdrawal under paragraph (2) of that Article, or a revocation of permission under paragraph (1) or (2) of the preceding Article"]
 inductive «公示すべき処分» where
   /-- 第二十条第一項の規定による命令。 -/
   | «第二十条第一項の命令» («命令» : Ref «第二十三条».«第二十条第一項の命令»)
@@ -65,8 +64,8 @@ attribute [provision "24/1", term "第二項の規定により許可を取り消
   «割賦販売法».«第二十四条».«公示すべき処分».«第二十三条第二項の許可の取消し»
 
 /-- 第二十四条: 処分をしたときにその旨を公示する経済産業大臣の権限。 -/
-@[provision "24/1", term "経済産業大臣"
-    en "Minister of Economy, Trade and Industry (authority to give public notice of dispositions)"]
+@[provision "24/1", term "その旨を公示しなければならない"
+    en "must give public notice thereof (the authority to give public notice of dispositions)"]
 def «第二十四条の公示の権限» : Ref «第四十八条の権限» := named% "割賦販売法第二十四条の公示"
 
 /-- 第二十四条: 一の公示についての事実（準用する条も用いる。）。 -/
@@ -98,8 +97,8 @@ instance (w : «第二十四条の公示の事実») (k : Ref «第二十四条�
 /-- 第二十四条: 経済産業大臣が、その者に対し、第二十条第一項の規定による命令をし、若しくは同条第二項の規定により
 これを取り消したとき、又は前条第一項若しくは第二項の規定により許可を取り消したとき（公示すべき処分の一覧。命令と、
 同条第二項による取消しがあればその取消し、許可の取消しはいずれの項によるかで分ける。）。 -/
-@[provision "24/1", term "第二十条第一項の規定による命令をし、若しくは同条第二項の規定によりこれを取り消したとき、又は前条第一項若しくは第二項の規定により許可を取り消したときは"
-    en "when the Minister has issued an order under Article 20(1) or withdrawn it under paragraph (2) of that Article, or has revoked the permission under paragraph (1) or (2) of the preceding Article"]
+@[provision "24/1", term "経済産業大臣は、第二十条第一項の規定による命令をし、若しくは同条第二項の規定によりこれを取り消したとき、又は前条第一項若しくは第二項の規定により許可を取り消したときは"
+    en "when the Minister of Economy, Trade and Industry has issued an order under Article 20(1) or withdrawn it under paragraph (2) of that Article, or has revoked the permission under paragraph (1) or (2) of the preceding Article"]
 def «公示すべき処分の一覧» (w : «第二十四条の事実») («処分を受けた者» : Ref «民法».«人») :
     List «公示すべき処分» :=
   (w.«第二十三条_受けた第二十条第一項の命令» «処分を受けた者»).flatMap (fun «命令» =>
@@ -128,8 +127,8 @@ def «公示の義務» (w : «第二十四条の事実») («処分を受けた
   else none
 
 /-- その者に対する公示すべきそれぞれの処分について、経済産業省令で定めるところにより、その旨を公示した。 -/
-@[provision "24/1", term "経済産業省令で定めるところにより、その旨を公示し"
-    en "gave public notice thereof as prescribed by Order of the Ministry of Economy, Trade and Industry"]
+@[provision "24/1", term "経済産業省令で定めるところにより、その旨を公示しなければならない"
+    en "gave public notice thereof as prescribed by Order of the Ministry of Economy, Trade and Industry, as required"]
 def «公示の義務を履行した» (w : «第二十四条の事実») («処分を受けた者» : Ref «民法».«人») : Prop :=
   ∀ p ∈ «公示すべき処分の一覧» w «処分を受けた者», ∀ _d ∈ («公示の義務» w «処分を受けた者» p).toList,
     ∃ k ∈ w.«第二十四条_その旨の公示» p, «経済産業省令で定めるところによる» w.«to第二十四条の公示の事実» k

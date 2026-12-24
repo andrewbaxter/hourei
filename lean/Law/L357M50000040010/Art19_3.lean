@@ -17,7 +17,7 @@ import Law.L323AC0000000103.Auditors
   括弧書の「説明書類の内容に重要な影響を与えない子会社等」は判断を要する（`status "open"`）。第一号ロの事項は
   子会社等ごとに問う。
 * 中間説明書類（第十九条の二の `«第十九条の二_中間説明書類»`）には、第一号、第三号ヘ及び第四号を求めない。
-* 第三号トの監査証明をした者が公認会計士又は監査法人であるかは公認会計士法の `«監査人としての事実»` で判断する。
+* 第三号トの監査証明をした者が公認会計士又は監査法人であるかは公認会計士法の `«監査人の事実»` で判断する。
   第三号ハ・ニ、第四号の「金融庁長官が別に定める」事項は告示への委任（`status "delegated"`）。重要事象等（第十九条の
   二第一項第七号の語）が存在するかは判断（`status "open"`）。
 * 第六号の特例企業会計基準等適用法人等は第十四条の七の `«第十四条の七_特例企業会計基準等適用法人等»` を当該銀行に
@@ -41,7 +41,6 @@ import Law.L323AC0000000103.Auditors
   （同じ事実を二度問わない。）。
 -/
 
--- lint: allow reference 19_3/1/3/8 第三号チは連結自己資本比率等の算定に関する外部監査を受けている旨の記載を求めるだけで、法第十四条の二第二号の基準への適合を判断しない。
 
 open Horei «銀行法»
 
@@ -52,7 +51,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 事実 -/
 
 /-- 第一項: 連結の説明書類に記載すべき事項（第一号ロの子会社等ごとの事項を除く。）の別。 -/
-@[provision "19_3/1", term "次に掲げる事項" en "the following matters"]
+@[provision "19_3/1", term "次に掲げる事項" context "次に掲げる事項（中間説明書類にあつては" en "the following matters"]
 inductive «第十九条の三第一項_記載事項» where
   /-- 第一号イ: 銀行及びその子会社等の主要な事業の内容及び組織の構成。 -/
   | «主要な事業の内容及び組織の構成»
@@ -124,9 +123,9 @@ attribute [provision "19_3/1/3/2", term "（１）から（４）までに掲げ
 attribute [provision "19_3/1/3/3", term "自己資本の充実の状況について金融庁長官が別に定める事項" en "matters on capital adequacy set separately by the Commissioner of the Financial Services Agency" status "delegated"] «銀行法施行規則».«第十九条の三第一項_記載事項».«自己資本の充実の状況について金融庁長官が別に定める事項»
 attribute [provision "19_3/1/3/4", term "経営の健全性の状況について金融庁長官が別に定める事項（ハに掲げる事項を除く。）" en "matters on soundness of management set separately by the Commissioner of the Financial Services Agency (excluding the matters listed in (c))" status "delegated"] «銀行法施行規則».«第十九条の三第一項_記載事項».«経営の健全性の状況について金融庁長官が別に定める事項»
 attribute [provision "19_3/1/3/5", term "連結財務諸表規則第十五条の二第一項に規定するセグメント情報又はこれに相当するもの" en "segment information prescribed in Article 15-2, paragraph 1 of the Regulation on Consolidated Financial Statements, or its equivalent"] «銀行法施行規則».«第十九条の三第一項_記載事項».«セグメント情報»
-attribute [provision "19_3/1/3/6", term "その旨" en "that fact"] «銀行法施行規則».«第十九条の三第一項_記載事項».«会計監査人の監査を受けている旨»
-attribute [provision "19_3/1/3/7", term "その旨" en "that fact"] «銀行法施行規則».«第十九条の三第一項_記載事項».«監査証明を受けている旨»
-attribute [provision "19_3/1/3/8", term "その旨" en "that fact"] «銀行法施行規則».«第十九条の三第一項_記載事項».«外部監査を受けている旨»
+attribute [provision "19_3/1/3/6", term "会計監査人の監査を受けている" en "that the documents have been audited by the accounting auditor"] «銀行法施行規則».«第十九条の三第一項_記載事項».«会計監査人の監査を受けている旨»
+attribute [provision "19_3/1/3/7", term "金融商品取引法第百九十三条の二の規定に基づき公認会計士又は監査法人の監査証明を受けている" en "that the consolidated financial statements have received an audit certification"] «銀行法施行規則».«第十九条の三第一項_記載事項».«監査証明を受けている旨»
+attribute [provision "19_3/1/3/8", term "外部監査を受けている" en "that the calculation has received an external audit"] «銀行法施行規則».«第十九条の三第一項_記載事項».«外部監査を受けている旨»
 attribute [provision "19_3/1/4", term "報酬等（報酬、賞与その他の職務執行の対価として銀行若しくはその子会社等から受ける財産上の利益又は労働基準法第十一条に規定する賃金をいう。）に関する事項であつて、銀行及びその子会社等の業務の運営又は財産の状況に重要な影響を与えるものとして金融庁長官が別に定めるもの" en "matters on remuneration, etc. (remuneration, bonuses or other proprietary benefits received from the bank or its subsidiaries, etc. as consideration for the execution of duties, or wages prescribed in Article 11 of the Labor Standards Act) that the Commissioner of the Financial Services Agency separately specifies as having a material effect on the business operation or financial condition of the bank and its subsidiaries, etc." status "delegated"] «銀行法施行規則».«第十九条の三第一項_記載事項».«報酬等に関する事項»
 attribute [provision "19_3/1/5", term "その旨及びその内容、当該重要事象等についての分析及び検討内容並びに当該重要事象等を解消し、又は改善するための対応策の具体的内容" en "that fact and its content, the analysis and examination of the material events, etc., and the specific content of the measures to resolve or improve them"] «銀行法施行規則».«第十九条の三第一項_記載事項».«重要事象等の内容及び対応策»
 attribute [provision "19_3/1/6", term "その採用する企業会計の基準" en "the corporate accounting standards it adopts"] «銀行法施行規則».«第十九条の三第一項_記載事項».«採用する企業会計の基準»
@@ -179,7 +178,7 @@ structure «第十九条の三の事実» extends «第十九条の二の事実�
   «第十九条の三_金融商品取引法の連結財務諸表の監査証明をした者» : Ref «第二十一条の説明書類» → Option (Ref «民法».«人»)
   /-- 第三号チ: 連結自己資本比率及び連結レバレッジ比率の算定に関する外部監査を受けているか。 -/
   «第十九条の三_連結自己資本比率等の算定に関する外部監査を受けている» : Ref «第二十一条の説明書類» → Bool
-attribute [provision "19_3/1", term "次に掲げる事項" en "the following matters (stated in the document)"] «銀行法施行規則».«第十九条の三の事実».«第十九条の三_記載した事項»
+attribute [provision "19_3/1", term "次に掲げる事項" context "次に掲げる事項（中間説明書類にあつては" en "the following matters (stated in the document)"] «銀行法施行規則».«第十九条の三の事実».«第十九条の三_記載した事項»
 attribute [provision "19_3/1/1", term "説明書類の内容に重要な影響を与えない子会社等" en "subsidiary, etc. that has no material effect on the content of the explanatory documents"] «銀行法施行規則».«第十九条の三の事実».«第十九条の三_説明書類の内容に重要な影響を与えない»
 attribute [provision "19_3/1/1/2", term "銀行の子会社等に関する次に掲げる事項" en "the following matters concerning the subsidiaries, etc. of the bank"] «銀行法施行規則».«第十九条の三の事実».«第十九条の三_子会社等について記載した事項»
 attribute [provision "19_3/1/3/6", term "法第二十条第二項の規定により作成した書面（同条第三項の規定により作成された電磁的記録を含む。）について会社法第三百九十六条第一項による会計監査人の監査を受けている" en "has received an audit by an accounting auditor under Article 396, paragraph 1 of the Companies Act on the documents prepared under Article 20, paragraph 2 of the Act (including electronic or magnetic records prepared under paragraph 3 of that Article)"] «銀行法施行規則».«第十九条の三の事実».«第十九条の三_法第二十条第二項の書面について会計監査人の監査を受けている»
@@ -230,7 +229,8 @@ def «第十九条の三第一項第一号ロ_銀行の子会社等» (w : «第
 def «第十九条の三第一項第三号ト_監査証明を受けている» (w : «第十九条の三の事実»)
     («説明書類» : Ref «第二十一条の説明書類») : Prop :=
   ∃ a, w.«第十九条の三_金融商品取引法の連結財務諸表の監査証明をした者» «説明書類» = some a ∧
-    «公認会計士法».«公認会計士又は監査法人» (w.«監査人としての事実» a)
+    («公認会計士法».«公認会計士» w.«to監査人の事実» a ∨ «公認会計士法».«外国公認会計士» w.«to監査人の事実» a ∨
+      «公認会計士法».«監査法人» w.«to監査人の事実» a)
 
 instance (w : «第十九条の三の事実») (d : Ref «第二十一条の説明書類») :
     Decidable («第十九条の三第一項第三号ト_監査証明を受けている» w d) := by

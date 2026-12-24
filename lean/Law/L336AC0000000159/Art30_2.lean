@@ -73,8 +73,6 @@ import Law.L336AC0000000159.Art30
 
 
 open Horei
--- lint: allow party 30_2/3 本項の「利用者又は購入者若しくは役務の提供を受ける者」は特定信用情報の定義の中で、その情報が誰についての情報か（«信用情報の本人»）を述べる語である。提案の «利用者又は購入者等» は第三十八条が割賦販売業者・ローン提携販売業者の取引の事実（第三十八条の事実）について定める同条の相手方で、本条の包括信用購入あつせん業者の調査の事実にはその取引がない。
--- lint: allow reference 35_3_36/1/4/5 「第三十五条の三の五十四第一項の規定」は処分の根拠の別（«指定信用情報機関に対する処分の根拠» の構成子）で、過去に受けた処分の根拠として問う。同項の処分の定義は第三十五条の三の五十四にあり、同条は本条を import する（循環するので呼べない。）。
 
 namespace «割賦販売法»
 
@@ -227,7 +225,7 @@ attribute [provision "35_3_36/1/4/5", term "この法律に相当する外国の
 
 /-- 一の指定（第三十五条の三の三十六第一項の規定による指定、又は外国において受けているこれに類する
 行政処分）の取消し（第三十五条の三の三十六第一項第四号ニの文言）。 -/
-@[provision "35_3_36/1/4/4", term "指定を取り消された" "当該指定に類する行政処分を取り消された" en "revoked designation, or revoked administrative disposition similar to the designation received in a foreign state", entity]
+@[provision "35_3_36/1/4/4", term "指定を取り消された場合又はこの法律に相当する外国の法令の規定により当該外国において受けている当該指定に類する行政処分を取り消された場合" en "revocation of the designation, or of a similar administrative disposition received in a foreign state under foreign laws equivalent to this Act", entity]
 structure «指定信用情報機関の指定の取消し» where
   deriving Repr, DecidableEq
 
@@ -244,9 +242,9 @@ structure «指定信用情報機関の事実» where
   /-- 取消しの日。 -/
   «指定の取消しの日» : Ref «指定信用情報機関の指定の取消し» → Date
 attribute [provision "35_3_36/2", term "前項の規定による指定をした" en "(date on which) the designation under the preceding paragraph was made"] «割賦販売法».«指定信用情報機関の事実».«第三十五条の三の三十六第一項の指定を受けた日»
-attribute [provision "35_3_36/1/4/4", term "指定を取り消された" "当該指定に類する行政処分を取り消された" en "revocations of the designation (or of a similar administrative disposition in a foreign state) received"] «割賦販売法».«指定信用情報機関の事実».«受けた指定の取消し»
+attribute [provision "35_3_36/1/4/4", term "指定を取り消された場合又はこの法律に相当する外国の法令の規定により当該外国において受けている当該指定に類する行政処分を取り消された場合" en "revocations of the designation (or of a similar administrative disposition in a foreign state) received"] «割賦販売法».«指定信用情報機関の事実».«受けた指定の取消し»
 attribute [provision "35_3_36/1/4/4", term "第三十五条の三の五十四第一項の規定により" "この法律に相当する外国の法令の規定により" en "under Article 35-3-54(1), or under provisions of foreign laws equivalent to this Act (basis of the revocation)"] «割賦販売法».«指定信用情報機関の事実».«指定の取消しの根拠»
-attribute [provision "35_3_36/1/4/4", term "その取消しの日" en "date of the revocation"] «割賦販売法».«指定信用情報機関の事実».«指定の取消しの日»
+attribute [provision "35_3_36/1/4/4", term "その取消しの日" context "その取消しの日から" en "date of the revocation"] «割賦販売法».«指定信用情報機関の事実».«指定の取消しの日»
 
 /-- 第三十五条の三の三十六第一項の規定による指定の、第三十五条の三の五十四第一項の規定による取消し（同条第一項第二号の
 文言）。 -/
@@ -410,7 +408,7 @@ structure «第三十条の二の調査の事実» extends «包括支払可能�
   /-- 第四項: 記録の作成・保存が経済産業省令・内閣府令で定めるところによるものであるか（委任事項）。 -/
   «記録の作成及び保存が府令で定めるところによる» : Ref «包括支払可能見込額の調査» → Bool
 attribute [provision "30_2/1", term "包括信用購入あつせん業者" en "the comprehensive credit purchase intermediary (who investigates)"] «割賦販売法».«第三十条の二の調査の事実».«包括支払可能見込額の調査をした者»
-attribute [provision "30_2/1", term "当該利用者" en "the user (whose amount is investigated)"] «割賦販売法».«第三十条の二の調査の事実».«包括支払可能見込額の調査の対象»
+attribute [provision "30_2/1", term "当該利用者" context "当該利用者の包括支払可能見込額" en "the user (whose amount is investigated)"] «割賦販売法».«第三十条の二の調査の事実».«包括支払可能見込額の調査の対象»
 attribute [provision "30_2/3", term "第一項本文の規定による調査を行うとき" en "when conducting the investigation under the main clause of paragraph 1 (its date)"] «割賦販売法».«第三十条の二の調査の事実».«包括支払可能見込額の調査をした日»
 attribute [provision "30_2/2", term "主として自己の居住の用に供する住宅その他の経済産業省令・内閣府令で定める資産を譲渡し、又は担保に供することなく" "利用者が包括信用購入あつせんに係る購入又は受領の方法により購入しようとする商品若しくは指定権利の代金又は受領しようとする役務の対価に相当する額の支払に充てることができると見込まれる一年間当たりの額" en "annual amount expected to be available for payments without transferring or pledging specified assets (as obtained by the investigation)"] «割賦販売法».«第三十条の二の調査の事実».«調査により得られた支払に充てることができる金銭の見込額»
 attribute [provision "30_2/2", term "生活維持費（最低限度の生活を維持するために必要な一年分の費用として経済産業省令・内閣府令で定める額をいう。第三十五条の三の三において同じ。）に充てるべき金銭" en "money to be applied to living expenses (as obtained by the investigation)"] «割賦販売法».«第三十条の二の調査の事実».«調査により得られた生活維持費の額»

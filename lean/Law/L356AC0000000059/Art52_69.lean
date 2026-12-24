@@ -1,4 +1,5 @@
 import Horei
+import Law.L129AC0000000089.Art141
 import Law.L356AC0000000059.Art2
 
 /-! # 銀行法 第五十二条の六十九（暴力団員等の使用の禁止）
@@ -19,7 +20,7 @@ import Law.L356AC0000000059.Art2
   暴力団員であるか、暴力団員でなくなつたか（その日）、そのいずれでもないかは互いに排他的なので、その者に
   ついての一の列挙の事実で問う。
 * 「暴力団員でなくなつた日から五年を経過しない」は、でなくなつた日の翌日から起算する（民法第百四十条）
-  `notYetElapsedYears` により、判断の日（規定の引数）について判断する。
+  五年の期間が判断の日にまだ満了していないこと（民法第百四十一条 `«民法».«期間が満了した»` の否定）により、判断の日（規定の引数）について判断する。
 * 違反に対する処分（第五十二条の八十二、第五十二条の八十四）は各条で符号化される。 -/
 
 open Horei
@@ -81,7 +82,7 @@ def «第五十二条の六十九_暴力団員でなくなつた日» (w : «第
 @[provision "52_69/1", term "暴力団員等（暴力団員による不当な行為の防止等に関する法律（平成三年法律第七十七号）第二条第六号に規定する暴力団員（以下この条において「暴力団員」という。）又は暴力団員でなくなつた日から五年を経過しない者をいう" en "organized crime group member, etc. (a member as defined in Article 2(vi) of the Act on Prevention of Unjust Acts by Organized Crime Group Members, or a person for whom five years have not passed since ceasing to be one)"]
 def «暴力団員等» («判断の日» : Date) (w : «第五十二条の六十九の事実») (p : Ref «民法».«人») : Prop :=
   «第五十二条の六十九_暴力団員» w p ∨
-  ∃ e ∈ («第五十二条の六十九_暴力団員でなくなつた日» w p).toList, notYetElapsedYears e 5 «判断の日»
+  ∃ e ∈ («第五十二条の六十九_暴力団員でなくなつた日» w p).toList, ¬ «民法».«期間が満了した» { «期間» := .years 5, «期間の初日» := e, «午前零時から始まる» := false } «判断の日»
 
 instance (d : Date) (w : «第五十二条の六十九の事実») (p : Ref «民法».«人») :
     Decidable («暴力団員等» d w p) := by

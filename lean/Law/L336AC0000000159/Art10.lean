@@ -1,4 +1,5 @@
 import Horei
+import Law.L129AC0000000089.Art141
 import Law.L336AC0000000159.Art2
 import Law.L336AC0000000159.Art3
 import Law.L336AC0000000159.Art4
@@ -80,7 +81,7 @@ instance (w : «第十条の事実») (t : Ref «取引») : Decidable («著し
 def «著しく長い期間» (w : «第十条の事実») («取引» : Ref «取引») : Prop :=
   (∃ l ∈ («賦払金» w.«to割賦販売の契約の内容の事実» «取引»).getLast?.toList,
     ∃ n ∈ (w.«告示した支払の期間の月数» (w.«取引の指定商品» «取引»)).toList,
-      Period.lastDay (w.«契約を締結した日» «取引») (.months n) < l.1) ∧
+      «民法».«期間の末日» { «期間» := .months n, «期間の初日» := w.«契約を締結した日» «取引», «午前零時から始まる» := false } < l.1) ∧
   w.«第十条_期間が著しく長い» «取引» = true
 
 instance (w : «第十条の事実») (t : Ref «取引») : Decidable («著しく長い期間» w t) := by

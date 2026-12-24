@@ -28,7 +28,6 @@ import Law.L356AC0000000059.Art52_44
 * 「同種の契約」に当たるかは判断を要するが、手数料が異なるか、他の所属銀行のために同種の契約の締結の代理又は
   媒介を行つているかの事実として問う。 -/
 
--- lint: allow reference 34_43/2 第二項は前項第二号から第四号までの「所属銀行」の範囲を広げる規定で、各号の定義（«第三十四条の四十三_所属銀行が二以上ある» を通じて）が第二項の «第三十四条の四十三_第二項により所属銀行に含む» を呼ぶ。第二項の定義が各号の定義を呼ぶのは循環であり、依存の向きは逆である。
 
 open Horei «銀行法»
 
@@ -92,9 +91,9 @@ structure «第三十四条の四十三の事実» extends «第五十二条の�
 attribute [provision "34_43/1/1", term "銀行代理行為に関して顧客から金銭その他の財産の交付を受ける" en "receives money or other property from the customer in connection with the bank agency act"] «銀行法施行規則».«第三十四条の四十三の事実».«第三十四条の四十三_銀行代理行為に関して顧客から金銭その他の財産の交付を受ける»
 attribute [provision "34_43/1/1", term "当該交付を受けることについての所属銀行からの権限の付与がある旨" en "that authority to receive it has been granted by the principal bank (made clear)"] «銀行法施行規則».«第三十四条の四十三の事実».«第三十四条の四十三_財産の交付を受けることについての所属銀行からの権限の付与がある旨を明らかにした»
 attribute [provision "34_43/1/2", term "顧客が締結しようとする銀行代理行為に係る契約につき顧客が支払うべき手数料と、当該契約と同種の契約につき他の所属銀行に支払うべき手数料が異なる" en "the fee payable by the customer under the contract differs from the fee payable to another principal bank for a similar contract"] «銀行法施行規則».«第三十四条の四十三の事実».«第三十四条の四十三_顧客が支払うべき手数料と同種の契約につき他の所属銀行に支払うべき手数料が異なる»
-attribute [provision "34_43/1/2", term "その旨" en "that fact (that the fees differ) (made clear)"] «銀行法施行規則».«第三十四条の四十三の事実».«第三十四条の四十三_所属銀行間で手数料が異なる旨を明らかにした»
+attribute [provision "34_43/1/2", term "所属銀行が二以上ある場合において、顧客が締結しようとする銀行代理行為に係る契約につき顧客が支払うべき手数料と、当該契約と同種の契約につき他の所属銀行に支払うべき手数料が異なるときは、その旨" en "where there are two or more principal banks and the fee payable by the customer differs from that payable to another principal bank for the same type of contract, that fact (made clear)"] «銀行法施行規則».«第三十四条の四十三の事実».«第三十四条の四十三_所属銀行間で手数料が異なる旨を明らかにした»
 attribute [provision "34_43/1/3", term "顧客が締結しようとする銀行代理行為に係る契約と同種の契約の締結の代理又は媒介を他の所属銀行のために行つている" en "acts as agent or intermediary for similar contracts on behalf of another principal bank"] «銀行法施行規則».«第三十四条の四十三の事実».«第三十四条の四十三_同種の契約の締結の代理又は媒介を他の所属銀行のために行つている»
-attribute [provision "34_43/1/3", term "その旨" en "that fact (that it acts for another principal bank) (made clear)"] «銀行法施行規則».«第三十四条の四十三の事実».«第三十四条の四十三_他の所属銀行のために同種の契約の締結の代理又は媒介を行つている旨を明らかにした»
+attribute [provision "34_43/1/3", term "所属銀行が二以上ある場合において、顧客が締結しようとする銀行代理行為に係る契約と同種の契約の締結の代理又は媒介を他の所属銀行のために行つているときは、その旨" en "where there are two or more principal banks and it acts as agent or intermediary for another of them in the same type of contract, that fact (made clear)"] «銀行法施行規則».«第三十四条の四十三の事実».«第三十四条の四十三_他の所属銀行のために同種の契約の締結の代理又は媒介を行つている旨を明らかにした»
 attribute [provision "34_43/1/4", term "顧客の取引の相手方となる所属銀行の商号又は名称" en "the trade name or name of the principal bank that is the customer's counterparty (made clear)"] «銀行法施行規則».«第三十四条の四十三の事実».«第三十四条の四十三_取引の相手方となる所属銀行の商号又は名称を明らかにした»
 attribute [provision "34_43/2", term "長期信用銀行法第十六条の五第三項に規定する長期信用銀行代理業者である場合にあつては同項に規定する所属長期信用銀行" en "where the bank agent is a long-term credit bank agent under Art. 16-5(3) of the Long-Term Credit Bank Act, the principal long-term credit bank under that paragraph"] «銀行法施行規則».«第三十四条の四十三の事実».«第三十四条の四十三_所属長期信用銀行である»
 attribute [provision "34_43/2", term "信用金庫法第八十五条の二第三項に規定する信用金庫代理業者である場合にあつては同項に規定する所属信用金庫" en "where it is a shinkin bank agent under Art. 85-2(3) of the Shinkin Bank Act, the principal shinkin bank under that paragraph"] «銀行法施行規則».«第三十四条の四十三の事実».«第三十四条の四十三_所属信用金庫である»

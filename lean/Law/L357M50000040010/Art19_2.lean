@@ -45,7 +45,7 @@ import Law.L323AC0000000103.Auditors
 * 第一号ハの役員は人の事実 `«就いている地位»`（取締役・監査役・執行役）で定め、その地位に就いているこの状況の人の
   すべての氏名及び役職名を記載したかを問う（旧符号化は記載した役員の別の一覧で、本条独自の列挙型 `«第十九条の二_役員の別»`
   を持つていた。その列挙型は `«民法».«法人における地位»` に置き換えた。）。機関設計は会社法の `«会社としての事実»`、
-  監査証明をした者が公認会計士又は監査法人であるかは公認会計士法の `«監査人としての事実»` による。
+  監査証明をした者が公認会計士又は監査法人であるかは公認会計士法の `«監査人の事実»` による。
 * 信託業務を営むか（金融機関の信託業務の兼営等に関する法律第一条第一項）は法第十六条の二の
   `«兼営法第一条第一項の認可を受けて信託業務を営む»`（プレースホルダー）を当該銀行について用いる（旧符号化は本条独自の
   事実であつた。）。指定銀行業務紛争解決機関が存在するかは法第十二条の三の `«第十二条の三第一項第一号に掲げる場合»` 等による。
@@ -64,11 +64,6 @@ import Law.L323AC0000000103.Auditors
   みなされた外国銀行支店が負う。
 -/
 
--- lint: allow reference 19_2/1/5/11 第五号ルは単体自己資本比率等の算定に関する外部監査を受けている旨の記載を求めるだけで、法第十四条の二第一号の基準への適合を判断しない。
--- lint: allow reference 19_2/1/1/8/2 第一号チ（２）は記載する事項（営業所又は事務所の名称）を挙げるだけで、法第二条第十四項各号の行為に当たるかは第一号チの受託者（«第十九条の二第一項第一号チ_外国における受託者»）で判断する。
--- lint: allow reference 19_2/3 「前項に規定する事項を記載した説明書類に加え」は前項の説明書類との関係を述べるだけで、本項の書面の縦覧義務の要件ではない。
--- lint: allow party 19_2/1/6 第六号は記載する事項（報酬等）を挙げるだけで、「銀行」は説明書類を作成すべき銀行を指す。銀行であることは法第二十一条第一項の義務（«銀行法».«銀行»）で判断する。
--- lint: allow party 19_2/1/7 第七号は記載する事項（重要事象等）を挙げるだけで、「当該銀行」は説明書類を作成すべき銀行を指す。銀行であることは法第二十一条第一項の義務（«銀行法».«銀行»）で判断する。
 
 open Horei «銀行法»
 
@@ -79,7 +74,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 事実 -/
 
 /-- 第一項: 銀行の説明書類に記載すべき事項（第一号ロの株主の範囲、第一号ハに掲げる役員の氏名及び役職名、第三号ハの別表第一に掲げる事項を除く。）の別。 -/
-@[provision "19_2/1", term "次に掲げる事項" en "the following matters"]
+@[provision "19_2/1", term "次に掲げる事項" context "次に掲げる事項（中間事業年度" en "the following matters"]
 inductive «第十九条の二第一項_記載事項» where
   /-- 第一項第一号イ: 経営の組織。 -/
   | «経営の組織»
@@ -260,14 +255,14 @@ attribute [provision "19_2/1/5/6/4", term "電子決済手段" en "electronic pa
 attribute [provision "19_2/1/5/6/5", term "暗号資産" en "crypto-assets"] «銀行法施行規則».«第十九条の二第一項_記載事項».«取得価額又は契約価額時価及び評価損益_暗号資産»
 attribute [provision "19_2/1/5/7", term "貸倒引当金の期末残高及び期中の増減額" en "year-end balance of the allowance for loan losses and its change during the period"] «銀行法施行規則».«第十九条の二第一項_記載事項».«貸倒引当金の期末残高及び期中の増減額»
 attribute [provision "19_2/1/5/8", term "貸出金償却の額" en "amount of loan write-offs"] «銀行法施行規則».«第十九条の二第一項_記載事項».«貸出金償却の額»
-attribute [provision "19_2/1/5/9", term "その旨" en "that fact"] «銀行法施行規則».«第十九条の二第一項_記載事項».«会計監査人の監査を受けている旨»
-attribute [provision "19_2/1/5/10", term "その旨" en "that fact"] «銀行法施行規則».«第十九条の二第一項_記載事項».«監査証明を受けている旨»
-attribute [provision "19_2/1/5/11", term "その旨" en "that fact"] «銀行法施行規則».«第十九条の二第一項_記載事項».«外部監査を受けている旨»
+attribute [provision "19_2/1/5/9", term "会計監査人の監査を受けている" en "that the documents have been audited by the accounting auditor"] «銀行法施行規則».«第十九条の二第一項_記載事項».«会計監査人の監査を受けている旨»
+attribute [provision "19_2/1/5/10", term "金融商品取引法第百九十三条の二の規定に基づき公認会計士（公認会計士法（昭和二十三年法律第百三号）第十六条の二第五項に規定する外国公認会計士を含む。以下同じ。）又は監査法人の監査証明を受けている" en "that the financial statements have received an audit certification"] «銀行法施行規則».«第十九条の二第一項_記載事項».«監査証明を受けている旨»
+attribute [provision "19_2/1/5/11", term "外部監査を受けている" en "that the calculation has received an external audit"] «銀行法施行規則».«第十九条の二第一項_記載事項».«外部監査を受けている旨»
 attribute [provision "19_2/1/6", term "報酬等（報酬、賞与その他の職務執行の対価として銀行から受ける財産上の利益又は労働基準法（昭和二十二年法律第四十九号）第十一条に規定する賃金をいう。）に関する事項であつて、銀行の業務の運営又は財産の状況に重要な影響を与えるものとして金融庁長官が別に定めるもの" en "matters on remuneration, etc. that the Commissioner of the Financial Services Agency separately specifies as having a material effect on the bank's business operation or financial condition"] «銀行法施行規則».«第十九条の二第一項_記載事項».«報酬等に関する事項»
 attribute [provision "19_2/1/7", term "その旨及びその内容、当該重要事象等についての分析及び検討内容並びに当該重要事象等を解消し、又は改善するための対応策の具体的内容" en "that fact and its content, the analysis and examination of the material events, etc., and the specific content of the measures to resolve or improve them"] «銀行法施行規則».«第十九条の二第一項_記載事項».«重要事象等の内容及び対応策»
 
 /-- 第二項: 外国銀行支店の説明書類に記載すべき事項（第一号ロの保有者の範囲を除く。）の別。 -/
-@[provision "19_2/2", term "次に掲げる事項" en "the following matters"]
+@[provision "19_2/2", term "次に掲げる事項" context "次に掲げる事項（中間説明書類にあつては" en "the following matters"]
 inductive «第十九条の二第二項_記載事項» where
   /-- 第二項第一号イ: 外国銀行支店の日本における代表者の氏名及び役職名。 -/
   | «日本における代表者の氏名及び役職名»
@@ -307,8 +302,8 @@ structure «第十九条の二_外国銀行支店に備え置く書面» where
 /-- 第十九条の二の判断に必要な、銀行（外国銀行支店を含む。）、その説明書類（法第二十一条）、銀行の株主・役員・
 銀行代理業者・受託者、指定紛争解決機関（法第十二条の三）、外国銀行支店に備え置く書面に関する事実。 -/
 @[provision "19_2", situation]
-structure «第十九条の二の事実» extends «第二十一条の事実», «第十二条の三の事実», «第十六条の二の事実»,
-    «会社法».«会社の事実», «公認会計士法».«監査人の事実» where
+structure «第十九条の二の事実» extends «第二十一条の事実», «第四十七条の外国銀行の事実», «第十二条の三の事実»,
+    «第十六条の二の事実», «会社法».«会社の事実», «公認会計士法».«監査人の事実» where
   /-- 第一項: その説明書類に記載した事項（第一号ロの株主の範囲・第一号ハ・第三号ハを除く。挙げたものがすべてである。）。 -/
   «第十九条の二_第一項の記載した事項» : Ref «第二十一条の説明書類» → List «第十九条の二第一項_記載事項»
   /-- 第一項第一号ロ: その説明書類が、持株数の多い順に十以上の株主（株主が十に満たないときはその全員）について記載
@@ -349,7 +344,7 @@ structure «第十九条の二の事実» extends «第二十一条の事実», 
   /-- 第四項: その書面に事業の概況並びに中間貸借対照表又は貸借対照表及び中間損益計算書又は損益計算書を記載したか。 -/
   «第十九条の二_事業の概況並びに貸借対照表及び損益計算書を記載した» :
     Ref «第十九条の二_外国銀行支店に備え置く書面» → Bool
-attribute [provision "19_2/1", term "次に掲げる事項" en "matters stated"] «銀行法施行規則».«第十九条の二の事実».«第十九条の二_第一項の記載した事項»
+attribute [provision "19_2/1", term "次に掲げる事項" context "次に掲げる事項（中間事業年度" en "matters stated"] «銀行法施行規則».«第十九条の二の事実».«第十九条の二_第一項の記載した事項»
 attribute [provision "19_2/1/1/2", term "持株数の多い順に十以上の株主" en "covers ten or more shareholders in descending order of shareholding"] «銀行法施行規則».«第十九条の二の事実».«第十九条の二_持株数の多い順に十以上の株主について記載した»
 attribute [provision "19_2/1/1/3", term "氏名及び役職名" en "persons whose names and titles are stated"] «銀行法施行規則».«第十九条の二の事実».«第十九条の二_氏名及び役職名を記載した者»
 attribute [provision "19_2/1/1/8", term "外国における法第二条第十四項各号に掲げる行為" en "acts listed in the items of Article 2, paragraph 14 of the Act performed in a foreign country"] «銀行法施行規則».«第十九条の二の事実».«第十九条の二_外国において行う»
@@ -359,7 +354,7 @@ attribute [provision "19_2/1/5/9", term "法第二十条第一項の規定によ
 attribute [provision "19_2/1/5/10", term "金融商品取引法第百九十三条の二の規定に基づき公認会計士（公認会計士法（昭和二十三年法律第百三号）第十六条の二第五項に規定する外国公認会計士を含む。以下同じ。）又は監査法人の監査証明" en "audit certification by a certified public accountant or audit firm under Article 193-2 of the Financial Instruments and Exchange Act"] «銀行法施行規則».«第十九条の二の事実».«第十九条の二_金融商品取引法の監査証明をした者»
 attribute [provision "19_2/1/5/11", term "単体自己資本比率及び単体レバレッジ比率（法第十四条の二第一号に規定する基準に係る算式により得られる比率（単体自己資本比率を除く。）をいう。）の算定に関する外部監査を受けている" en "has received an external audit on the calculation of the non-consolidated capital adequacy ratio and non-consolidated leverage ratio"] «銀行法施行規則».«第十九条の二の事実».«第十九条の二_自己資本比率等の算定に関する外部監査を受けている»
 attribute [provision "19_2/1/7", term "事業年度の末日（中間説明書類にあつては、中間事業年度の末日）において、当該銀行が将来にわたつて事業活動を継続するとの前提に重要な疑義を生じさせるような事象又は状況その他当該銀行の経営に重要な影響を及ぼす事象（以下この号及び次条第五号において「重要事象等」という。）が存在する" en "material events, etc. exist at the end of the business year"] «銀行法施行規則».«第十九条の二の事実».«第十九条の二_経営に重要な影響を及ぼす事象が存在する»
-attribute [provision "19_2/2", term "次に掲げる事項" en "matters stated"] «銀行法施行規則».«第十九条の二の事実».«第十九条の二_第二項の記載した事項»
+attribute [provision "19_2/2", term "次に掲げる事項" context "次に掲げる事項（中間説明書類にあつては" en "matters stated"] «銀行法施行規則».«第十九条の二の事実».«第十九条の二_第二項の記載した事項»
 attribute [provision "19_2/2/1/2", term "外国銀行支店に係る外国銀行の株式等につき、保有の多い順に十以上の株式等の保有者" en "covers ten or more holders of shares, etc. of the foreign bank in descending order of holdings"] «銀行法施行規則».«第十九条の二の事実».«第十九条の二_保有の多い順に十以上の株式等の保有者について記載した»
 attribute [provision "19_2/3", term "当該外国銀行支店（無人の営業所を除く。次項において同じ。）に備え置き、公衆の縦覧に供し" en "kept at the foreign bank branch and made available for public inspection"] «銀行法施行規則».«第十九条の二の事実».«第十九条の二_備え置き縦覧に供している書面»
 attribute [provision "19_2/3", term "業務及び財産の状況に関する事項を記載した" en "stating matters on the status of business and property of"] «銀行法施行規則».«第十九条の二の事実».«第十九条の二_業務及び財産の状況を記載された者»
@@ -369,7 +364,7 @@ attribute [provision "19_2/4", term "事業の概況並びに中間貸借対照�
 /-! ## 第一項 銀行の説明書類 -/
 
 /-- 第一項第一号: 当該銀行（その説明書類を作成すべき者）。 -/
-@[provision "19_2/1/1/1", term "当該銀行" en "the bank in question"]
+@[provision "19_2/1/1/1", term "当該銀行" context "当該銀行が他の銀行" en "the bank in question"]
 def «第十九条の二_当該銀行» (w : «第二十一条の事実») («説明書類» : Ref «第二十一条の説明書類») : Ref «民法».«人» :=
   w.«第二十一条_説明書類を作成すべき者» «説明書類»
 
@@ -448,7 +443,8 @@ instance (w : «第十九条の二の事実») (b p : Ref «民法».«人») :
 def «第十九条の二第一項第五号ヌ_監査証明を受けている» (w : «第十九条の二の事実»)
     («説明書類» : Ref «第二十一条の説明書類») : Prop :=
   ∃ a, w.«第十九条の二_金融商品取引法の監査証明をした者» «説明書類» = some a ∧
-    «公認会計士法».«公認会計士又は監査法人» (w.«監査人としての事実» a)
+    («公認会計士法».«公認会計士» w.«to監査人の事実» a ∨ «公認会計士法».«外国公認会計士» w.«to監査人の事実» a ∨
+      «公認会計士法».«監査法人» w.«to監査人の事実» a)
 
 instance (w : «第十九条の二の事実») (d : Ref «第二十一条の説明書類») :
     Decidable («第十九条の二第一項第五号ヌ_監査証明を受けている» w d) := by
@@ -981,29 +977,30 @@ instance (w : «第十九条の二の事実») (f : Ref «民法».«人») (o :
 
 /-- 第五項第一号: 銀行の無人の営業所。 -/
 @[provision "19_2/5/1", term "銀行の無人の営業所" en "an unmanned business office of a bank"]
-def «第十九条の二第五項第一号_無人の営業所» (w : «商法».«営業所の事実») («営業所» : Ref «商法».«営業所») : Prop :=
+def «第十九条の二第五項第一号_無人の営業所» (w : «銀行法».«第二十一条第一項の営業所の事実») («営業所» : Ref «商法».«営業所») : Prop :=
   w.«無人である» «営業所» = true
 
-instance (w : «商法».«営業所の事実») (o : Ref «商法».«営業所») : Decidable («第十九条の二第五項第一号_無人の営業所» w o) := by
+instance (w : «銀行法».«第二十一条第一項の営業所の事実») (o : Ref «商法».«営業所») : Decidable («第十九条の二第五項第一号_無人の営業所» w o) := by
   unfold «第十九条の二第五項第一号_無人の営業所»; infer_instance
 
 /-- 第五項第二号: 銀行の外国に所在する営業所（所在地が外国である。）。 -/
 @[provision "19_2/5/2", term "銀行の外国に所在する営業所" en "a business office of a bank located in a foreign country"]
-def «第十九条の二第五項第二号_外国に所在する営業所» (w : «商法».«営業所の事実») («営業所» : Ref «商法».«営業所») :
+def «第十九条の二第五項第二号_外国に所在する営業所» (w : «破産法».«破産法第五条第一項の営業所の事実») («営業所» : Ref «商法».«営業所») :
     Prop :=
   w.«営業所の所在地» «営業所» = .«外国»
 
-instance (w : «商法».«営業所の事実») (o : Ref «商法».«営業所») :
+instance (w : «破産法».«破産法第五条第一項の営業所の事実») (o : Ref «商法».«営業所») :
     Decidable («第十九条の二第五項第二号_外国に所在する営業所» w o) := by
   unfold «第十九条の二第五項第二号_外国に所在する営業所»; infer_instance
 
 /-- 第五項: 法第二十一条第一項前段に規定する内閣府令で定める営業所（説明書類の縦覧を要しない営業所）は、次に掲げる営業所
 とする。 -/
 @[provision "19_2/5", term "法第二十一条第一項前段に規定する内閣府令で定める営業所は、次に掲げる営業所とする" en "the business offices specified by Cabinet Office Order under the first sentence of Article 21, paragraph 1 of the Act are the following", defines «銀行法».«第二十一条第一項_内閣府令で定める営業所»]
-def «第十九条の二第五項_内閣府令で定める営業所» (w : «商法».«営業所の事実») («営業所» : Ref «商法».«営業所») : Prop :=
-  «第十九条の二第五項第一号_無人の営業所» w «営業所» ∨ «第十九条の二第五項第二号_外国に所在する営業所» w «営業所»
+def «第十九条の二第五項_内閣府令で定める営業所» (w : «第十九条の二の事実») («営業所» : Ref «商法».«営業所») : Prop :=
+  «第十九条の二第五項第一号_無人の営業所» w.«to第二十一条第一項の営業所の事実» «営業所» ∨
+    «第十九条の二第五項第二号_外国に所在する営業所» w.«to破産法第五条第一項の営業所の事実» «営業所»
 
-instance (w : «商法».«営業所の事実») (o : Ref «商法».«営業所») :
+instance (w : «第十九条の二の事実») (o : Ref «商法».«営業所») :
     Decidable («第十九条の二第五項_内閣府令で定める営業所» w o) := by
   unfold «第十九条の二第五項_内閣府令で定める営業所»; infer_instance
 

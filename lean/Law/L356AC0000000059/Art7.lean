@@ -159,13 +159,13 @@ instance (w : «第七条の事実») (b r : Ref «民法».«人») (a : Ref «
 /-- 第二項: 認可をしてはならない場合に認可をした（第二項に違反する認可）。 -/
 @[provision "7/2", term "内閣総理大臣は、前項の認可の申請があつたときは、当該申請に係る事項が当該銀行の業務の健全かつ適切な運営を妨げるおそれがないと認める場合でなければ、これを認可してはならない"
     en "the Prime Minister must not grant the authorization under the preceding paragraph unless recognizing that the matter of the application poses no risk of hindering the sound and appropriate operation of the bank's business"]
-def «第七条第二項に違反して認可をした» (w : «第七条の事実») («銀行» «申請をした者» : Ref «民法».«人»)
+def «第七条第二項に違反する認可がされている» (w : «第七条の事実») («銀行» «申請をした者» : Ref «民法».«人»)
     («申請» : Ref «第七条第一項の認可の申請») : Prop :=
   «第七条第二項により認可をしてはならない» w «銀行» «申請をした者» «申請» ∧
   «第七条第一項の認可を受けている» w (w.«第七条_申請に係る他の会社» «申請») «申請をした者»
 
 instance (w : «第七条の事実») (b r : Ref «民法».«人») (a : Ref «第七条第一項の認可の申請») :
-    Decidable («第七条第二項に違反して認可をした» w b r a) := by
-  unfold «第七条第二項に違反して認可をした»; infer_instance
+    Decidable («第七条第二項に違反する認可がされている» w b r a) := by
+  unfold «第七条第二項に違反する認可がされている»; infer_instance
 
 end «銀行法»

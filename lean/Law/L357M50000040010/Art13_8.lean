@@ -96,12 +96,12 @@ instance (w : «紛争解決等業務の事実») (b : Ref «民法».«人») (
 /-! ## 実体・事実 -/
 
 /-- 第一項第二号から第五号まで: 銀行が銀行業務関連苦情の処理を図る一の措置（手段）。 -/
-@[provision "13_8/1", term "措置" en "measure (a means by which complaints are handled)", entity]
+@[provision "13_8/1", term "措置" context "内閣府令で定める措置は" en "measure (a means by which complaints are handled)", entity]
 structure «第十三条の八の苦情の処理の手段» where
   deriving Repr, DecidableEq
 
 /-- 第二項各号: 銀行が銀行業務関連紛争の解決を図る一の措置（手段）。 -/
-@[provision "13_8/2", term "措置" en "measure (a means by which disputes are resolved)", entity]
+@[provision "13_8/2", term "措置" context "内閣府令で定める措置は" en "measure (a means by which disputes are resolved)", entity]
 structure «第十三条の八の紛争の解決の手段» where
   deriving Repr, DecidableEq
 
@@ -203,8 +203,8 @@ attribute [provision "13_8/1/4", term "指定を受けた者が実施する苦�
 attribute [provision "13_8/2/2", term "銀行業務関連紛争の解決を図る" en "seek to resolve banking-related disputes (the means used)"] «銀行法施行規則».«第十三条の八の事実».«第十三条の八_紛争の解決を図る手段»
 attribute [provision "13_8/2", term "次の各号のいずれか" en "which of the following items (the kind of the means)"] «銀行法施行規則».«第十三条の八の事実».«第十三条の八_紛争の解決の手段の別»
 attribute [provision "13_8/2/4", term "指定を受けた者が実施する紛争の解決を図る手続" en "dispute resolution procedure carried out by a designated person (who carries out the means)"] «銀行法施行規則».«第十三条の八の事実».«第十三条の八_紛争の解決の手段を実施する者»
-attribute [provision "13_8/1/2", term "同法第二条第十三項に規定する認可金融商品取引業協会" en "authorized financial instruments firms association prescribed in Article 2(13) of that Act"] «銀行法施行規則».«第十三条の八の事実».«第十三条の八_認可金融商品取引業協会である»
-attribute [provision "13_8/1/2", term "同法第七十八条第二項に規定する認定金融商品取引業協会" en "certified financial instruments firms association prescribed in Article 78(2) of that Act"] «銀行法施行規則».«第十三条の八の事実».«第十三条の八_認定金融商品取引業協会である»
+attribute [provision "13_8/1/2", term "同法第二条第十三項に規定する認可金融商品取引業協会" en "authorized financial instruments firms association prescribed in Article 2(13) of that Act" status "external"] «銀行法施行規則».«第十三条の八の事実».«第十三条の八_認可金融商品取引業協会である»
+attribute [provision "13_8/1/2", term "同法第七十八条第二項に規定する認定金融商品取引業協会" en "certified financial instruments firms association prescribed in Article 78(2) of that Act" status "external"] «銀行法施行規則».«第十三条の八の事実».«第十三条の八_認定金融商品取引業協会である»
 attribute [provision "13_8/1/2", term "同法第七十九条の十第一項に規定する認定投資者保護団体" en "certified investor protection organization prescribed in Article 79-10(1) of that Act"] «銀行法施行規則».«第十三条の八の事実».«第十三条の八_認定投資者保護団体である»
 attribute [provision "13_8/1/5", term "銀行業務関連苦情の処理に関する業務を公正かつ的確に遂行するに足りる経理的基礎及び人的構成を有する" en "has the financial basis and personnel structure sufficient to carry out the business of handling banking-related complaints fairly and accurately"] «銀行法施行規則».«第十三条の八の事実».«第十三条の八_苦情の処理に足りる経理的基礎及び人的構成を有する»
 attribute [provision "13_8/2/5", term "銀行業務関連紛争の解決に関する業務を公正かつ的確に遂行するに足りる経理的基礎及び人的構成を有する" en "has the financial basis and personnel structure sufficient to carry out the business of resolving banking-related disputes fairly and accurately"] «銀行法施行規則».«第十三条の八の事実».«第十三条の八_紛争の解決に足りる経理的基礎及び人的構成を有する»
@@ -216,7 +216,7 @@ attribute [provision "13_8/3/3", term "その業務を行う" en "conducts its b
 /-- 第一項第二号括弧書: 「金融商品取引業協会」とは、金融商品取引法第二条第十三項に規定する認可金融商品取引業協会
 又は同法第七十八条第二項に規定する認定金融商品取引業協会をいう（次項第一号において同じ。同法が符号化されるまでは
 その者がそれぞれに当たるかの事実による。）。 -/
-@[provision "13_8/1/2", term "金融商品取引業協会（同法第二条第十三項に規定する認可金融商品取引業協会又は同法第七十八条第二項に規定する認定金融商品取引業協会をいう。次項第一号において同じ。）" en "financial instruments firms association (an authorized financial instruments firms association prescribed in Article 2(13) of that Act or a certified financial instruments firms association prescribed in Article 78(2) of that Act; the same applies in item 1 of the following paragraph)" status "external"]
+@[provision "13_8/1/2", term "金融商品取引業協会（同法第二条第十三項に規定する認可金融商品取引業協会又は同法第七十八条第二項に規定する認定金融商品取引業協会をいう。次項第一号において同じ。）" en "financial instruments firms association (an authorized financial instruments firms association prescribed in Article 2(13) of that Act or a certified financial instruments firms association prescribed in Article 78(2) of that Act; the same applies in item 1 of the following paragraph)"]
 def «第十三条の八_金融商品取引業協会» (w : «第十三条の八の事実») («団体» : Ref «民法».«人») : Prop :=
   w.«第十三条の八_認可金融商品取引業協会である» «団体» = true ∨
     w.«第十三条の八_認定金融商品取引業協会である» «団体» = true
@@ -254,7 +254,7 @@ instance (w : «第十三条の八の事実») (p : Ref «民法».«人») :
     en "juridical person that was sentenced to a fine under the Act or the Attorney Act and for whom five years have not passed since the date the sentence was fully served or ceased to be enforceable"]
 def «第十三条の八第三項第一号の法人» («基準日» : Date) (w : «第十三条の八の事実») («法人» : Ref «民法».«人») : Prop :=
   ∃ k ∈ w.«処せられた刑» «法人»,
-    «刑法».«罰金の刑である» w.«to刑の事実» k ∧
+    w.«to刑の事実».«刑の種類» k = «刑法».«刑の種類».«罰金» ∧
     «刑法».«法令の規定に違反した刑である» w.«to刑の事実» k [«第五十二条の六十二_この法律», «第五十二条の六十二_弁護士法»] ∧
     «第五十二条の六十二_執行を終わつた日から五年を経過しない» «基準日» w.«to第五十二条の六十二の事実» k
 
@@ -324,7 +324,7 @@ instance («基準日» : Date) (w : «第十三条の八の事実») (p : Ref �
 
 /-- 第三項第三号ロ: その者がその取消しの日前一月以内にその法人の役員であつた（現にその地位に就いているか、その地位を
 退いた日の一月後の日が取消しの日以後である。外国の法令上これと同様に取り扱われている者を含めない。）。 -/
-@[provision "13_8/3/3/2", term "その取消しの日前一月以内にその法人の役員であつた"
+@[provision "13_8/3/3/2", term "その取消しの日前一月以内にその法人の役員であつた" context "取り消された法人において、その取消しの日前一月以内にその法人の役員であつた者でその取消しの日から五年を経過しない者又は"
     en "was an officer of the juridical person within one month before the date of the revocation"]
 def «第十三条の八_取消しの日前一月以内に役員であつた» (w : «第十三条の八の事実») («法人» «者» : Ref «民法».«人»)
     («取消し» : Ref «第五十二条の六十二の指定の取消し») : Prop :=

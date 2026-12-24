@@ -50,7 +50,7 @@ structure «第五十二条の六十六の事実» extends «銀行法施行令�
   /-- その委託により委託する業務に係る手続（苦情処理手続、紛争解決手続その他の手続）。 -/
   «第五十二条の六十六_委託する業務に係る手続» :
     Ref «第五十二条の六十六の業務の委託» → Ref «苦情処理等の手続»
-attribute [provision "52_66/1", term "指定紛争解決機関" en "designated dispute resolution organization (that entrusts)"] «銀行法».«第五十二条の六十六の事実».«第五十二条の六十六_業務を委託する者»
+attribute [provision "52_66/1", term "指定紛争解決機関" context "指定紛争解決機関は" en "designated dispute resolution organization (that entrusts)"] «銀行法».«第五十二条の六十六の事実».«第五十二条の六十六_業務を委託する者»
 attribute [provision "52_66/1", term "以外の者に対して、苦情処理手続又は紛争解決手続の業務を委託" en "entrust complaint handling or dispute resolution procedure services to a person other than"] «銀行法».«第五十二条の六十六の事実».«第五十二条の六十六_業務の委託を受ける者»
 attribute [provision "52_66/1", term "苦情処理手続又は紛争解決手続の業務" en "services of complaint handling or dispute resolution procedures"] «銀行法».«第五十二条の六十六の事実».«第五十二条の六十六_委託する業務に係る手続»
 

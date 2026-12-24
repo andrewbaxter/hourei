@@ -3,6 +3,63 @@ mod tests {
     use super::*;
 
     #[test]
+    fn a_situation_may_sit_above_the_provision_holding_its_facts() {
+        let law = "FIXTURE0010";
+        let xml = fixture_xml(law, &[("次に掲げる場合には、届け出る。", &["合併をした場合", "分割をした場合"])]);
+        let m = format!("Law.L{law}.Art1");
+        let situation = |name: &str, path: &str, field: &str| {
+            return serde_json::json!([{
+                "name": name,
+                "module": m,
+                "kind": "structure",
+                "situation": true,
+                "ir": {
+                    "structure": {
+                        "fields":[{
+                            "name": field,
+                            "ty": "bool"
+                        }]
+                    }
+                },
+                "provision": {
+                    "path": path
+                },
+            }, {
+                "name": format !("{name}.«{field}»"),
+                "module": m,
+                "ir": {
+                    "function": {
+                        "params":[],
+                        "ret": "bool",
+                        "body": {
+                            "boolLit": {
+                                "value": true
+                            }
+                        }
+                    }
+                },
+                "provision": {
+                    "path": "1/1/1"
+                },
+                "term": "合併をした",
+            },]);
+        };
+        let above = fixture_export(law, situation("«法».«第一条の事実»", "1/1", "合併をした"));
+        assert_eq!(findings(&above, &xml, &m, "situation-span"), Vec::<String>::new());
+        let beside = fixture_export(law, situation("«法».«第一条の事実»", "1/1/2", "合併をした"));
+        assert_eq!(findings(&beside, &xml, &m, "situation-span").len(), 1);
+    }
+
+    #[test]
+    fn a_span_that_is_the_whole_element_is_located() {
+        let text = "次に掲げる事項\n合併\n合併後存続する会社\n合併により設立される会社\n";
+        let lead = "次に掲げる事項\n".len();
+        assert!(own_line(text, lead, "合併"));
+        assert!(!own_line(text, lead, "合併後"));
+        assert!(!own_line(text, 0, "合併"));
+    }
+
+    #[test]
     fn allow_lines_need_a_reason() {
         let a =
             allowances(
@@ -15,12 +72,285 @@ mod tests {
     }
 
     #[test]
-    fn party_mentions() {
-        assert!(party_mention("内閣総理大臣は、当該電子決済等代行業者に対し、…命ずることができる。", "電子決済等代行業者"));
-        assert!(party_mention("電子決済等代行業者が次の各号のいずれかに該当することとなつたときは", "電子決済等代行業者"));
-        assert!(!party_mention("所属銀行が定める", "銀行"));
-        assert!(!party_mention("電子決済等代行業者という。", "電子決済等代行業者"));
-        assert!(!party_mention("銀行の業務", "銀行"));
+    fn checks_read_spans_at_their_located_occurrence() {
+        let law = "FIXTURE0009";
+        let xml =
+            fixture_xml(
+                law,
+                &[
+                    ("許可業者の事業の譲渡があつたときは、譲り受けた法人は、その地位を承継する。ただし、その法人が欠格事由に該当するときは、この限りでない。", &[]),
+                    ("変更があつたときは、変更に係る事項を登録簿に記載する。大臣は、変更に係る事項及び登録年月日を登録簿に登録する。", &[]),
+                    ("合併", &["合併後存続する会社", "合併により設立される会社"]),
+                ],
+            );
+        let m1 = format!("Law.L{law}.Art1");
+        let m2 = format!("Law.L{law}.Art2");
+        let m3 = format!("Law.L{law}.Art3");
+        let prop = serde_json::json!({
+            "function": {
+                "params":[],
+                "ret": "prop",
+                "body": {
+                    "boolLit": {
+                        "value": true
+                    }
+                }
+            }
+        });
+        let export = fixture_export(law, serde_json::json!([{
+            "name": "«法».«第一項_地位を承継する»",
+            "module": m1,
+            "ir": prop,
+            "provision": {
+                "path": "1/1"
+            },
+            "term": "譲り受けた法人は、その地位を承継する。ただし、その法人が欠格事由に該当するときは、この限りでない",
+        }, {
+            "name": "«法».«登録した»",
+            "module": m2,
+            "ir": prop,
+            "provision": {
+                "path": "2/1"
+            },
+            "term": {
+                "source": "変更に係る事項を登録簿に登録",
+                "spans":["変更に係る事項", "を登録簿に登録"],
+                "context": "変更に係る事項及び登録年月日を登録簿に登録"
+            },
+        }, {
+            "name": "«法».«合併»",
+            "module": m3,
+            "ir": prop,
+            "provision": {
+                "path": "3/1"
+            },
+            "term": "合併",
+        },]));
+        assert_eq!(findings(&export, &xml, &m1, "polarity"), Vec::<String>::new());
+        assert_eq!(findings(&export, &xml, &m2, "term-text"), Vec::<String>::new());
+        assert_eq!(findings(&export, &xml, &m3, "term-text"), Vec::<String>::new());
+    }
+
+    #[test]
+    fn defines_signature_checks_only_stated_whole_edges() {
+        let law = "FIXTURE0011";
+        let xml = fixture_xml(law, &[("大臣は、内閣府令で定める事項を公示する。", &[])]);
+        let m = "Law.LRULE.Art1".to_string();
+        let export = |part: bool, called: bool| {
+            return fixture_export(law, serde_json::json!([{
+                "name": "«法».«内閣府令で定める事項»",
+                "module": format !("Law.L{law}.Art1"),
+                "ir": {
+                    "function": {
+                        "params":[],
+                        "ret": "prop",
+                        "body": {
+                            "boolLit": {
+                                "value": true
+                            }
+                        }
+                    }
+                },
+                "provision": {
+                    "path": "1/1"
+                },
+                "term": "内閣府令で定める事項",
+                "deps":(if called {
+                    vec!["«規則».«事項»"]
+                } else {
+                    vec![]
+                }),
+            }, {
+                "name": "«規則».«事項»",
+                "module": m,
+                "ir": {
+                    "function": {
+                        "params":[{
+                            "name": "n",
+                            "ty": "nat"
+                        }],
+                        "ret": "prop",
+                        "body": {
+                            "boolLit": {
+                                "value": true
+                            }
+                        }
+                    }
+                },
+                "provision": {
+                    "law": "RULE",
+                    "path": "1/1"
+                },
+                "term": "事項",
+                "defines":[{
+                    "name": "«法».«内閣府令で定める事項»",
+                    "part": part
+                }],
+            },]));
+        };
+        assert_eq!(findings(&export(false, false), &xml, &m, "defines-signature").len(), 1);
+        assert_eq!(findings(&export(true, false), &xml, &m, "defines-signature"), Vec::<String>::new());
+        assert_eq!(findings(&export(false, true), &xml, &m, "defines-signature"), Vec::<String>::new());
+    }
+
+    #[test]
+    fn definition_sentences_name_their_definiendum() {
+        let none = |_: &str| None;
+        assert_eq!(definiendum("この法律において「銀行」とは、第四条第一項の内閣総理大臣の免許を受けて銀行業を営む者をいう。", none), Some("銀行".to_string()));
+        assert_eq!(definiendum("銀行業の免許を受けた者", none), None);
+        assert_eq!(definiendum("会社法第二条第三号に規定する子会社をいう", |s| {
+            assert_eq!(s, "会社法第二条第三号に規定する子会社をいう");
+            return Some("子会社".to_string());
+        }), Some("子会社".to_string()));
+    }
+
+    fn findings(export: &Export, xml: &str, module: &str, check_name: &str) -> Vec<String> {
+        let (file, _, _) = horei_site::law_file(xml, export).unwrap();
+        let index = LawIndex::new(&file, export);
+        return check(export, &index, module, "")
+            .findings
+            .into_iter()
+            .filter(|f| f.check == check_name)
+            .map(|f| f.message)
+            .collect();
+    }
+
+    fn fixture_export(law_id: &str, decls: serde_json::Value) -> Export {
+        let mut v = serde_json::json!({
+            "decls": decls,
+            "instruments":[{
+                "kind": "act",
+                "lawId": law_id,
+                "revisionId": "r",
+                "title": "架空法"
+            }, {
+                "kind": "rule",
+                "lawId": "RULE",
+                "revisionId": "r",
+                "title": "架空規則"
+            }],
+        });
+        for d in v["decls"].as_array_mut().unwrap() {
+            let o = d.as_object_mut().unwrap();
+            o.entry("kind").or_insert("def".into());
+            o.entry("type").or_insert("Prop".into());
+            o.entry("deps").or_insert(serde_json::json!([]));
+            if let Some(p) = o.get_mut("provision") {
+                let law = p["law"].as_str().unwrap_or(law_id).to_owned();
+                let path = p["path"].as_str().unwrap().to_owned();
+                let mut parts = path.split('/');
+                *p = serde_json::json!({
+                    "article": parts.next().unwrap(),
+                    "paragraph": parts.next().map(|n| n.parse::<u64>().unwrap()),
+                    "item": parts.next(),
+                    "instrument": {
+                        "kind": if law == "RULE" {
+                            "rule"
+                        }
+                        else {
+                            "act"
+                        },
+                        "lawId": law,
+                        "revisionId": "r",
+                        "title": ""
+                    },
+                });
+            }
+            if let Some(t) = o.get_mut("term") {
+                if let Some(s) = t.as_str().map(str::to_owned) {
+                    *t = serde_json::json!({
+                        "source": s
+                    });
+                }
+                let t = t.as_object_mut().unwrap();
+                t.entry("status").or_insert("defined".into());
+                t.entry("translations").or_insert(serde_json::json!([]));
+            }
+        }
+        return serde_json::from_value(v).unwrap();
+    }
+
+    fn fixture_xml(law_id: &str, articles: &[(&str, &[&str])]) -> String {
+        let mut body = String::new();
+        for (i, (para, items)) in articles.iter().enumerate() {
+            body.push_str(
+                &format!(
+                    "<Article Num=\"{n}\"><ArticleTitle>第{n}条</ArticleTitle><Paragraph Num=\"1\"><ParagraphNum/><ParagraphSentence><Sentence>{para}</Sentence></ParagraphSentence>",
+                    n = i + 1
+                ),
+            );
+            for (k, it) in items.iter().enumerate() {
+                body.push_str(
+                    &format!(
+                        "<Item Num=\"{k}\"><ItemTitle>{k}</ItemTitle><ItemSentence><Sentence>{it}</Sentence></ItemSentence></Item>",
+                        k = k + 1
+                    ),
+                );
+            }
+            body.push_str("</Paragraph></Article>");
+        }
+        return format!(
+            "<law_data_response><law_info><law_type>Act</law_type><law_id>{law_id}</law_id><law_num>架空</law_num></law_info><revision_info><law_revision_id>r</law_revision_id><law_title>架空法</law_title></revision_info><law_full_text><Law Lang=\"ja\" LawType=\"Act\"><LawNum>架空</LawNum><LawBody><LawTitle>架空法</LawTitle><MainProvision>{body}</MainProvision></LawBody></Law></law_full_text></law_data_response>"
+        );
+    }
+
+    #[test]
+    fn imports_follow_the_hierarchy_of_instruments() {
+        let decl = |name: &str, module: &str, deps: &[&str]| {
+            return serde_json::from_value::<DeclExport>(serde_json::json!({
+                "name": name,
+                "module": module,
+                "kind": "def",
+                "type": "Prop",
+                "deps": deps,
+            })).unwrap();
+        };
+        let instrument = |id: &str, title: &str| {
+            return serde_json::from_value::<horei_api::Instrument>(serde_json::json!({
+                "kind": "act",
+                "lawId": id,
+                "revisionId": "r",
+                "title": title,
+            })).unwrap();
+        };
+        let export = Export {
+            decls: vec![
+                decl("a", "Law.LACT.Art1", &["c"]),
+                decl("b", "Law.LORDER.Art1", &["a"]),
+                decl("c", "Law.LRULE.Art1", &["b"]),
+            ],
+            instruments: vec![
+                instrument("ACT", "銀行法"),
+                instrument("ORDER", "銀行法施行令"),
+                instrument("RULE", "銀行法施行規則"),
+            ],
+            ..Default::default()
+        };
+        let m = imports(&export);
+        assert!(m["RULE"].contains("ACT") && m["RULE"].contains("ORDER"));
+        assert!(m["ORDER"].contains("ACT") && !m["ORDER"].contains("RULE"));
+        assert!(!m["ACT"].contains("RULE") && !m["ACT"].contains("ORDER"));
+    }
+
+    #[test]
+    fn party_mentions_are_located() {
+        let mention = |t: &str, term: &str| party_mentions(t, term);
+        assert!(mention("前条第一項第四号に規定する銀行代理業再委託者と銀行代理業再受託者との間の", "銀行代理業再委託者").is_empty());
+        assert!(mention("子会社対象会社（前条第一項第十一号から第十四号までに掲げる会社を除く。）", "会社").is_empty());
+        assert!(mention("その子会社等（当該認可により子会社等となる会社を除く。）", "会社").is_empty());
+        assert_eq!(mention("会社を除く。", "会社"), vec![(0, false)]);
+        assert_eq!(mention("内閣総理大臣は、当該電子決済等代行業者に対し、…命ずることができる。", "電子決済等代行業者"), vec![("内閣総理大臣は、当該".len(), true,)]);
+        assert_eq!(mention("電子決済等代行業者が次の各号のいずれかに該当することとなつたときは", "電子決済等代行業者"), vec![(0, false)]);
+        assert!(mention("所属銀行が定める", "銀行").is_empty());
+        assert!(mention("電子決済等代行業者という。", "電子決済等代行業者").is_empty());
+        assert!(mention("銀行の業務", "銀行").is_empty());
+    }
+
+    #[test]
+    fn polarity_reads_the_main_clause_before_a_proviso() {
+        assert_eq!(main_clause("譲り受けた法人は、その地位を承継する。ただし、欠格事由に該当するときは、この限りでない"), "譲り受けた法人は、その地位を承継する");
+        assert_eq!(main_clause("届け出なければならない"), "届け出なければならない");
+        assert_eq!(main_clause("ただし、この限りでない"), "ただし、この限りでない");
     }
 
     #[test]
@@ -51,6 +381,45 @@ mod tests {
     fn short_names() {
         assert_eq!(short("«銀行法».«電子決済等代行業者»"), "電子決済等代行業者");
         assert_eq!(short("Horei.Date.rollForward"), "rollForward");
+    }
+
+    #[test]
+    fn spans_in_order_try_every_occurrence_of_the_first() {
+        let text = "変更に係る事項を登録簿に記載する。変更に係る事項及び登録年月日を登録簿に登録しなければならない。";
+        let spans = vec!["変更に係る事項".to_string(), "を登録簿に登録".to_string()];
+        assert!(in_order(text, &spans, None).is_ok());
+        let second = text.rfind("変更に係る事項").unwrap();
+        assert!(in_order(text, &spans, Some(second)).is_ok());
+        assert_eq!(in_order(text, &spans, Some(0)), Err(Some("を登録簿に記載する。変更に係る事項及び登録年月日".to_string())));
+        assert_eq!(in_order(text, &["登録年月日".to_string(), "記載".to_string()], None), Err(None));
+    }
+
+    #[test]
+    fn spans_introduced_by_reference_define_nothing_here() {
+        let term = |source: &str, context: Option<&str>| {
+            return serde_json::from_value::<horei_api::Term>(serde_json::json!({
+                "source": source,
+                "context": context,
+                "status": "external",
+            })).unwrap();
+        };
+        let text = "それぞれ障害者の雇用の促進等に関する法律第四十四条第一項、第四十五条第一項又は第四十五条の二第一項に規定する子会社、関係会社又は関係子会社をいう。";
+        assert!(by_reference(text, &term("子会社", Some("に規定する子会社、関係会社"))));
+        assert!(by_reference(text, &term("関係子会社", None)));
+        assert!(!by_reference("第二条に規定する銀行及び当該銀行の子会社をいう", &term("子会社", None)));
+        assert!(by_reference("会社法第二条第三号に定める子会社をいう", &term("子会社", None)));
+        assert!(!by_reference("この法律において「子会社」とは、会社がその総株主の議決権の過半数を保有する他の会社をいう。", &term("子会社", None)));
+        assert!(!by_reference("子会社（会社法に規定する子会社をいう。）", &term("子会社", None)));
+        assert!(!by_reference("子会社（会社法に規定する子会社をいう。）", &term("子会社", Some("子会社（会社法"))));
+    }
+
+    #[test]
+    fn thin_spans_carry_no_content() {
+        assert!(thin("とき"));
+        assert!(thin("その旨"));
+        assert!(thin("により"));
+        assert!(!thin("届け出なければならない"));
+        assert!(!thin("銀行"));
     }
 }
 
@@ -136,6 +505,29 @@ fn body_key(params: &[horei_api::Param], ret: &Ty, body: &horei_api::Expr) -> u6
     return h.finish();
 }
 
+fn by_reference(text: &str, term: &horei_api::Term) -> bool {
+    let span = term.spans.first().unwrap_or(&term.source).as_str();
+    let at = match &term.context {
+        Some(c) => text.find(c.as_str()).and_then(|i| c.find(span).map(|j| i + j)),
+        None => {
+            let mut hits = text.match_indices(span);
+            let first = hits.next().map(|(i, _)| i);
+            if hits.next().is_some() {
+                return false;
+            }
+            first
+        },
+    };
+    let Some(at) = at else {
+        return false;
+    };
+    let mut before = &text[..at];
+    while let Some(b) = ["、", "又は", "若しくは", "及び", "並びに"].iter().find_map(|c| before.strip_suffix(c)) {
+        before = b.trim_end_matches(is_word);
+    }
+    return ["に規定する", "に定める"].iter().any(|q| before.ends_with(q));
+}
+
 pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) -> Outcome {
     let mine: Vec<&DeclExport> = export.decls.iter().filter(|d| d.module == module).collect();
     let cited: Vec<(&DeclExport, String)> = mine.iter().filter_map(|d| match rule_path(export, d) {
@@ -145,6 +537,85 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
     let in_law = |d: &DeclExport, root: &str| {
         return rule_path(export, d).is_some_and(|(l, p)| l == law.law_id && within(&p, root));
     };
+    let importable = law.imports_cache.get_or_init(|| imports(export));
+    let empty = BTreeSet::new();
+    let reachable = importable.get(&law.law_id).unwrap_or(&empty);
+    let lower: BTreeSet<&str> =
+        importable
+            .iter()
+            .filter(|(m, s)| **m != law.law_id && s.contains(&law.law_id) && !reachable.contains(*m))
+            .map(|(m, _)| m.as_str())
+            .collect();
+    let rank = |d: &DeclExport| -> Option<bool> {
+        let l = law_of(d)?;
+        if l == law.law_id || reachable.contains(l) {
+            return Some(true);
+        }
+        return lower.contains(l).then_some(false);
+    };
+    let law_title = |id: &str| -> String {
+        return law
+            .base
+            .titles
+            .iter()
+            .find(|(_, x)| x == id)
+            .map(|(t, _)| t.clone())
+            .unwrap_or_else(|| id.to_owned());
+    };
+    let provision_text = |law_id: &str, path: &str| -> Option<String> {
+        if law_id != law.law_id {
+            return law.others.get(law_id)?.get(path).cloned();
+        }
+        let node = law.nodes.get(path)?;
+        let mut out = String::new();
+        let mut parent = path;
+        while let Some((up, _)) = parent.rsplit_once('/') {
+            parent = up;
+            if let Some(n) = law.nodes.get(parent) {
+                out.push_str(&n.text.lines().map(str::trim).collect::<String>());
+                out.push('\n');
+            }
+        }
+        let mut todo = vec![*node];
+        while let Some(n) = todo.pop() {
+            out.push_str(&n.text.lines().map(str::trim).collect::<String>());
+            out.push('\n');
+            todo.extend(n.children.iter().rev());
+        }
+        return Some(out);
+    };
+    let sentence_defs = law.sentences_cache.get_or_init(|| {
+        let mut sentence_defs: BTreeMap<String, Vec<String>> = BTreeMap::new();
+        for d in &export.decls {
+            let Some(t) = d.term.as_ref() else {
+                continue
+            };
+            let Some((l, p)) = rule_path(export, d) else {
+                continue
+            };
+            if !function(d).is_some_and(|(_, ret, _)| is_truth(ret)) {
+                continue;
+            }
+            let paren = |s: &str| -> Option<String> {
+                let text = provision_text(&l, &p)?;
+                let i = text.find(&format!("（{s}"))?;
+                let head: String =
+                    text[..i]
+                        .chars()
+                        .rev()
+                        .take_while(|c| is_word(*c))
+                        .collect::<Vec<char>>()
+                        .into_iter()
+                        .rev()
+                        .collect();
+                return Some(head).filter(|h| !h.is_empty());
+            };
+            if let Some(a) = definiendum(&t.source, paren) {
+                sentence_defs.entry(a).or_default().push(d.name.clone());
+            }
+        }
+        return sentence_defs;
+    });
     let mut elements: BTreeSet<String> = BTreeSet::new();
     for (_, p) in &cited {
         let parts: Vec<&str> = p.split('/').collect();
@@ -154,6 +625,175 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
     }
     let users = |e: &str| -> Vec<&str> {
         return export.decls.iter().filter(|d| in_law(d, e)).map(|d| d.name.as_str()).collect();
+    };
+    let module_deps_direct: std::collections::HashMap<&str, BTreeSet<&str>> = {
+        let mut m: std::collections::HashMap<&str, BTreeSet<&str>> = Default::default();
+        for d in &export.decls {
+            let e = m.entry(d.module.as_str()).or_default();
+            for n in d.deps.iter().chain(d.parents.iter()) {
+                if let Some(x) = export.decl(n) {
+                    if x.module != d.module {
+                        e.insert(x.module.as_str());
+                    }
+                }
+            }
+        }
+        m
+    };
+    let module_imports = |from: &str, to: &str| -> bool {
+        if from == to {
+            return false;
+        }
+        let mut seen: BTreeSet<&str> = BTreeSet::new();
+        let mut todo: Vec<&str> = vec![from];
+        while let Some(m) = todo.pop() {
+            if !seen.insert(m) {
+                continue;
+            }
+            if let Some(ds) = module_deps_direct.get(m) {
+                if ds.contains(to) {
+                    return true;
+                }
+                todo.extend(ds.iter().copied());
+            }
+        }
+        return false;
+    };
+    let situations_in_scope = |names: &[&str]| -> BTreeSet<String> {
+        let mut out: BTreeSet<String> = BTreeSet::new();
+        let mut todo: Vec<String> = Vec::new();
+        for n in names {
+            let Some(d) = export.decl(n) else {
+                continue
+            };
+            if d.situation {
+                todo.push(d.name.clone());
+            }
+            if let Some((params, _, _)) = function(d) {
+                for p in params {
+                    if let Ty::Named { name, .. } = &p.ty {
+                        todo.push(name.clone());
+                    }
+                }
+            }
+        }
+        while let Some(t) = todo.pop() {
+            if !out.insert(t.clone()) {
+                continue;
+            }
+            if let Some(d) = export.decl(&t) {
+                todo.extend(d.parents.iter().cloned());
+            }
+        }
+        return out;
+    };
+    let callable_from = |d: &DeclExport, citing: &[&str], scope: &BTreeSet<String>| -> bool {
+        if citing.iter().any(|n| export.decl(n).is_some_and(|c| module_imports(&d.module, &c.module))) {
+            return false;
+        }
+        if module_imports(&d.module, module) {
+            return false;
+        }
+        if let Some((params, _, _)) = function(d) {
+            for p in params {
+                if let Ty::Named { name, .. } = &p.ty {
+                    if export.decl(name).is_some_and(|x| x.situation) && !scope.contains(name) {
+                        return false;
+                    }
+                }
+            }
+        }
+        return true;
+    };
+
+    fn ref_at(text: &str, r: &crate::refs::Ref) -> Option<usize> {
+        let b = text.char_indices().nth(r.start).map(|(b, _)| b);
+        return b.filter(|&b| text[b..].starts_with(r.text.as_str())).or_else(|| text.find(r.text.as_str()));
+    }
+
+    fn after_named(clause: &str) -> Option<&str> {
+        let r = clause.strip_prefix("に規定する")?;
+        let i = r.char_indices().find(|(_, c)| "をがのにはと、。".contains(*c)).map(|(i, _)| i)?;
+        return (i > 0).then(|| &r[i..]);
+    }
+
+    let descriptive_after = |after: &str| -> bool {
+        let outer = parse::strip_parens(after).outer;
+        let clause: String = outer.chars().take(60).collect();
+        let clause = clause.split('。').next().unwrap_or("");
+        let head: String = clause.chars().take(30).collect();
+        let starts =
+            [
+                "に関する事項",
+                "の規定に関する事項",
+                "に掲げる書類",
+                "に掲げる書面",
+                "に規定する書面",
+                "に規定する書類",
+                "に準じて",
+                "に準ずる",
+                "に類する",
+                "と同等以上",
+                "に反する特約",
+                "の規定に反する",
+                "の規定による審査",
+                "に該当することを誓約",
+                "に該当しないことを誓約",
+                "の制定又は改廃",
+                "の適用に関し必要な事項",
+                "に規定する方法に準じ",
+                "の規定による延長",
+                "に掲げる事項",
+                "各号に掲げる事項",
+                "のいずれかに掲げる事項",
+                "各号の事項",
+                "に該当する事由があると疑うに足りる",
+                "の規定の適用については",
+                "において準用する",
+            ];
+        if starts.iter().any(|x| head.starts_with(x)) {
+            return true;
+        }
+        if after_named(clause).is_some_and(|rest| {
+            return rest.starts_with("とは") || rest.starts_with("をいう") || rest.starts_with("をいい") ||
+                rest.starts_with("により") ||
+                (rest.starts_with("にあつては") && clause.contains("に限る")) ||
+                starts.iter().any(|x| rest.starts_with(x));
+        }) {
+            return true;
+        }
+        if clause.starts_with("に掲げる") && clause.contains("を除く") {
+            return true;
+        }
+        if ["議事録", "書面", "書類", "写し", "謄本"].iter().any(|x| clause.trim_end_matches('。').ends_with(x)) {
+            return true;
+        }
+        if after.starts_with("に規定する") && after.contains("をいう。") &&
+            after_named(after.split("をいう。").next().unwrap_or("")).is_some() {
+            return true;
+        }
+        let within =
+            [
+                "ため必要があると認め",
+                "協議し",
+                "を記載した",
+                "を記載し",
+                "である旨",
+                "旨の",
+                "旨を",
+                "旨並びに",
+                "旨及び",
+                "その他の理由",
+                "であることその他",
+                "誓約する書面",
+                "誓約した書面",
+            ];
+        if within.iter().any(|x| clause.contains(x)) {
+            return true;
+        }
+        let first: &str = clause.split('、').next().unwrap_or("");
+        let ends = ["旨", "書面", "書類", "体制", "方針", "事項", "基準", "符号"];
+        return ends.iter().any(|x| first.ends_with(x)) && !first.contains("しなければならない");
     };
     let defined_articles: Vec<(String, String)> = mine.iter().flat_map(|d| d.defines.iter()).filter_map(|t| {
         return export.decl(&t.name).and_then(path_of);
@@ -180,7 +820,10 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
             .and_then(|m| m.strip_prefix("Art"))
             .filter(|a| module.contains(&format!("L{}.", law.law_id)) && law.nodes.contains_key(*a))
             .map(str::to_owned);
-    for article in articles.iter().filter(|a| own_article.as_ref().is_none_or(|o| o == *a)) {
+    for article in articles
+        .iter()
+        .filter(|a| own_article.as_ref().is_none_or(|o| o == *a))
+        .filter(|_| module.contains(&format!("L{}.", law.law_id))) {
         let Some(node) = law.nodes.get(article) else {
             continue
         };
@@ -201,7 +844,11 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                         parent.text.contains("当該各号に定める");
                 });
             let needed = n.tag == "Paragraph" || (n.tag == "Item" && parent_turns_on_items);
-            if needed && !export.decls.iter().any(|d| in_law(d, p)) {
+            let field_cites = |d: &DeclExport| {
+                return path_of(d).is_some_and(|(l, q)| l == law.law_id && within(&q, p)) &&
+                    d.name.rsplit_once('.').is_some_and(|(owner, _)| export.decl(owner).is_some());
+            };
+            if needed && !export.decls.iter().any(|d| in_law(d, p) || field_cites(d)) {
                 add(
                     "coverage",
                     p,
@@ -212,7 +859,8 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
             }
         }
     }
-    for e in &elements {
+    let own_module = module.contains(&format!("L{}.", law.law_id));
+    for e in elements.iter().filter(|_| own_module) {
         let Some(node) = law.nodes.get(e) else {
             continue
         };
@@ -223,7 +871,12 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
         let reach = closure(export, here_users.iter().copied());
         let mut seen = BTreeSet::new();
         let applies_here = here_users.iter().any(|n| export.decl(n).is_some_and(|d| d.applies.is_some()));
-        for r in law.references(e).into_iter().filter(|_| !applies_here) {
+        let delegates_all =
+            parse::sentences(&node.text).iter().all(|s| matches!(s.modality, Some(Modality::Delegation)));
+        let scope_types = situations_in_scope(&here_users);
+        let parent_users: Vec<&str> = e.rsplit_once('/').map(|(p, _)| users(p)).unwrap_or_default();
+        let parent_reach = closure(export, parent_users.iter().copied());
+        for r in law.references(e).into_iter().filter(|_| !applies_here && !delegates_all) {
             let (Some(target_law), Some(target)) = (&r.law_id, &r.path) else {
                 continue
             };
@@ -237,10 +890,21 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                 continue;
             }
             let ordinance = law.law_id.contains("CO") || law.law_id.contains('M');
-            if target_law != &law.law_id && node.text.find(r.text.as_str()).is_some_and(|i| {
+            if ref_at(&node.text, &r).is_some_and(|i| {
                 let after = &node.text[i + r.text.len()..];
-                return after.chars().take(40).collect::<String>().contains("で定める") ||
-                    (ordinance && after.starts_with("の規定により"));
+                let near: String = after.chars().take(40).collect();
+                let delegated = near.contains("で定める") || near.contains("が定める");
+                return (target_law != &law.law_id && (delegated || (ordinance && after.starts_with("の規定により")))) ||
+                    (delegated &&
+                        (near.contains("として") || near.contains("準ずる") || near.contains("類する") ||
+                            near.contains("同等")));
+            }) {
+                continue;
+            }
+            if ref_at(&node.text, &r).is_some_and(|i| {
+                let before = &node.text[..i];
+                let after = &node.text[i + r.text.len()..];
+                return before.ends_with("において準用する") || descriptive_after(after);
             }) {
                 continue;
             }
@@ -249,15 +913,24 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                 .any(|(l, a)| l == target_law && target.split('/').next() == Some(a.as_str())) {
                 continue;
             }
-            if node.text.find(r.text.as_str()).is_some_and(|i| {
+            if ref_at(&node.text, &r).is_some_and(|i| {
                 let after = &node.text[i + r.text.len()..];
                 return after.starts_with("に掲げる事項") || after.starts_with("各号に掲げる事項");
             }) {
                 continue;
             }
-            if node.text.find(r.text.as_str()).is_some_and(|i| {
+            if ref_at(&node.text, &r).is_some_and(|i| {
                 let after: String = node.text[i + r.text.len()..].chars().take(30).collect();
                 let after: String = after.split(['、', '。']).next().unwrap_or("").to_string();
+                let act: String = node.text[i + r.text.len()..].chars().take(80).collect();
+                let act = act.split('。').next().unwrap_or("");
+                let act = act.find("とき").map(|k| &act[..k]).unwrap_or(act);
+                if (act.starts_with("の規定により") || act.starts_with("の規定による")) &&
+                    ["を命じ", "を命ぜ", "を取り消され", "を取り消し", "を受け", "を停止され", "を解任され", "の処分を"]
+                        .iter()
+                        .any(|w| act.contains(w)) {
+                    return true;
+                }
                 return (after.starts_with("の規定による") || after.starts_with("の規定により") || after.starts_with("による") ||
                     after.starts_with("に規定する") ||
                     after.starts_with("の")) &&
@@ -285,13 +958,23 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                         "検査",
                         "質問",
                         "提出",
+                        "延長",
+                        "申請",
+                        "交付",
+                        "支払",
+                        "徴収",
+                        "選任",
+                        "解任",
+                        "停止",
+                        "廃止",
+                        "取消",
                     ]
                         .iter()
                         .any(|w| after.contains(w));
             }) {
                 continue;
             }
-            if node.text.find(r.text.as_str()).is_some_and(|i| {
+            if ref_at(&node.text, &r).is_some_and(|i| {
                 return node.text[i + r.text.len()..].split('。').next().unwrap_or("").contains("適用しない") ||
                     node.text[i + r.text.len()..].starts_with("の規定にかかわらず");
             }) {
@@ -309,9 +992,58 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                     return &a.law_id == target_law && (within(&a.path, target) || within(target, &a.path));
                 });
             });
-            if targets.is_empty() || via_application || targets.iter().any(|t| reach.contains(t)) {
+            let used: Vec<&str> = export.decls.iter().filter(|d| {
+                return path_of(d).is_some_and(|(l, p)| {
+                    return &l == target_law &&
+                        (within(&p, target) || last.as_deref().is_some_and(|t| within(&p, t)));
+                });
+            }).map(|d| d.name.as_str()).collect();
+            if targets.is_empty() || via_application ||
+                used.iter().any(|t| reach.contains(t) || parent_reach.contains(t)) {
                 continue;
             }
+            if ref_at(&node.text, &r).is_some_and(|i| {
+                let clause: String = node.text[i + r.text.len()..].chars().take(60).collect();
+                let Some(rest) = after_named(&clause) else {
+                    return false
+                };
+                let noun = &clause["に規定する".len() .. clause.len() - rest.len()];
+                return targets.iter().any(|t| {
+                    return export.decl(t).is_some_and(|d| {
+                        return !matches!(d.ir, Some(Decl::Function { .. })) &&
+                            d
+                                .term
+                                .as_ref()
+                                .is_some_and(|x| x.source == noun || x.spans.iter().any(|s| s == noun));
+                    });
+                });
+            }) {
+                continue;
+            }
+            let callable: Vec<&str> = targets.iter().copied().filter(|t| {
+                return export.decl(t).is_some_and(|d| callable_from(d, &here_users, &scope_types));
+            }).collect();
+            if callable.is_empty() ||
+                callable.iter().all(|t| export.decl(t).is_some_and(|d| function(d).is_none())) {
+                continue;
+            }
+            let target_reach = closure(export, callable.iter().copied());
+            if here_users.iter().any(|u| target_reach.contains(u)) {
+                continue;
+            }
+            let linked = here_users.iter().any(|u| {
+                return export
+                    .decl(u)
+                    .is_some_and(|d| d.defines.iter().any(|t| callable.contains(&t.name.as_str())));
+            }) || callable.iter().any(|t| {
+                return export
+                    .decl(t)
+                    .is_some_and(|d| d.defines.iter().any(|x| here_users.contains(&x.name.as_str())));
+            });
+            if linked {
+                continue;
+            }
+            let targets = callable;
             add(
                 "reference",
                 e,
@@ -340,20 +1072,103 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                 .filter_map(|s| s.subject.as_ref())
                 .flat_map(leaves)
                 .collect();
+        let article = e.split('/').next().unwrap_or(e);
+        let preceding = law.nodes.get(article).map(|a| {
+            let mut out = String::new();
+            let mut todo: Vec<&Node> = vec![a];
+            while let Some(n) = todo.pop() {
+                if n.path.as_deref() == Some(e) {
+                    break;
+                }
+                out.push_str(&n.text);
+                out.push('\n');
+                todo.extend(n.children.iter().rev());
+            }
+            return out;
+        }).unwrap_or_default();
+        let refs_here: std::cell::OnceCell<Vec<Ref>> = Default::default();
+        let scope_of = |term: &str| -> Option<(String, String)> {
+            let anaphoric =
+                ["前各号", "前号", "次に掲げる", "次の各号", "前項", "同項", "同号", "同条", "前条", "次条", "当該", "で定める"]
+                    .iter()
+                    .any(|m| term.contains(m)) ||
+                    (term.starts_with("その") && !term.starts_with("その他"));
+            if !anaphoric {
+                return None;
+            }
+            let by_ref = refs_here.get_or_init(|| law.references(e)).iter().find_map(|r| {
+                return match (&r.law_id, &r.path) {
+                    (Some(l), Some(p)) if term.contains(r.text.as_str()) => Some((l.clone(), p.clone())),
+                    _ => None,
+                };
+            });
+            return Some(by_ref.unwrap_or_else(|| (law.law_id.clone(), article.to_owned())));
+        };
+        let in_scope = |d: &DeclExport, scope: &Option<(String, String)>| {
+            return scope.as_ref().is_none_or(|(l, root)| {
+                return rule_path(export, d).is_some_and(|(dl, p)| &dl == l && within(&p, root));
+            });
+        };
         let mut terms: BTreeMap<&str, Vec<&str>> = BTreeMap::new();
         for d in &export.decls {
-            let Some(t) = d.term.as_ref().filter(|t| t.context.is_none()) else {
+            let Some(t) = d.term.as_ref() else {
                 continue
             };
-            if rule_path(export, d).is_none() || !function(d).is_some_and(|(_, ret, _)| is_truth(ret)) ||
-                in_law(d, e) {
+            let Some((l, p)) = rule_path(export, d) else {
+                continue
+            };
+            if !function(d).is_some_and(|(_, ret, _)| is_truth(ret)) || in_law(d, e) {
+                continue;
+            }
+            if provision_text(&l, &p).is_some_and(|text| by_reference(&text, t)) {
+                continue;
+            }
+            if !provision_text(&l, &p).is_some_and(|text| text.contains(&format!("「{}」", t.source))) {
                 continue;
             }
             terms.entry(t.source.as_str()).or_default().push(d.name.as_str());
         }
+        for (a, defs) in sentence_defs {
+            for d in defs.iter().filter(|n| export.decl(n).is_some_and(|d| !in_law(d, e))) {
+                let list = terms.entry(a.as_str()).or_default();
+                if !list.contains(&d.as_str()) {
+                    list.push(d.as_str());
+                }
+            }
+        }
+        let delegated_content = node.text.split("は、").next().is_some_and(|h| h.contains("で定める"));
         for (term, defs) in &terms {
+            if delegated_content {
+                continue;
+            }
             let person = ["者", "人", "銀行", "会社", "法人", "組合", "機関", "団体"].iter().any(|w| term.ends_with(w));
-            let article = e.split('/').next().unwrap_or(e);
+            let scope = scope_of(term);
+            let scope_types = situations_in_scope(&here_users);
+            let usable = |n: &str| -> bool {
+                return export.decl(n).is_some_and(|d| {
+                    return callable_from(d, &here_users, &scope_types) &&
+                        !(d.term.as_ref().is_some_and(|t| matches!(t.status, horei_api::TermStatus::External)) &&
+                            law_of(d) != Some(law.law_id.as_str()));
+                });
+            };
+            let placed: Vec<(&str, Option<bool>)> =
+                defs
+                    .iter()
+                    .filter(|n| usable(n))
+                    .map(|n| (*n, export.decl(n).filter(|d| in_scope(d, &scope)).and_then(rank)))
+                    .collect();
+            let defs: Vec<&str> = placed.iter().filter(|(_, r)| *r == Some(true)).map(|(n, _)| *n).collect();
+            let below: Vec<&str> = placed.iter().filter(|(n, r)| {
+                return *r == Some(false) && export.decl(n).is_some_and(|d| d.defines.is_empty());
+            }).map(|(n, _)| *n).collect();
+            if defs.is_empty() && below.is_empty() {
+                continue;
+            }
+            if mine.iter().flat_map(|d| d.defines.iter()).any(|t| {
+                return export.decl(&t.name).and_then(|d| d.term.as_ref()).is_some_and(|x| x.source == *term);
+            }) {
+                continue;
+            }
             let role = || export.decls.iter().any(|d| {
                 return in_law(d, article) && function(d).is_some_and(|(params, _, _)| {
                     return params.iter().any(|p| {
@@ -366,8 +1181,28 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                     in_law(d, article);
             });
             let ordinary = ["第三者", "当事者", "役員", "関係者", "利害関係人"].contains(term);
-            if !person || ordinary || duty_subjects.contains(*term) || !party_mention(&node.text, term) || own() ||
-                role() {
+            let party_text = parse::strip_parens(&node.text).outer;
+            let mentioned = party_mentions(&party_text, term).into_iter().any(|(start, qualified)| {
+                let before = &party_text[..start];
+                let after = &party_text[start + term.len()..];
+                if before.ends_with("に係る") || before.ends_with("において準用する") {
+                    return false;
+                }
+                if after.starts_with("であること") || after.starts_with("に係るものにあつては") || descriptive_after(after) {
+                    return false;
+                }
+                if after.starts_with("を子会社とする") || after.starts_with("としての") || before.ends_with("いずれの") ||
+                    before.ends_with("各号の") {
+                    return false;
+                }
+                let clause = after.split('。').next().unwrap_or("");
+                if clause.find("で定めるもの").is_some_and(|k| clause[..k].contains("として")) {
+                    return false;
+                }
+                return !qualified ||
+                    !(before.contains(term) || parent_text.contains(term) || preceding.contains(term));
+            });
+            if !person || ordinary || duty_subjects.contains(*term) || !mentioned || own() || role() {
                 continue;
             }
             if node.tag == "Item" && parent_text.contains(*term) {
@@ -383,12 +1218,24 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
             if defs.iter().any(|d| reach.contains(d)) || reach.iter().any(|r| short(r).ends_with(*term)) {
                 continue;
             }
+            if defs.is_empty() {
+                add(
+                    "party",
+                    e,
+                    format!(
+                        "{e} names a 「{term}」, defined only by {} in {}, which this law cannot import; that declaration must say `defines «…».«…»`, naming the term this law declares (`status \"delegated\"`) for it, and a declaration citing {e} must check the person with that term.",
+                        names(&below),
+                        below.first().and_then(|n| export.decl(n)).and_then(law_of).map(law_title).unwrap_or_default()
+                    ),
+                );
+                continue;
+            }
             add(
                 "party",
                 e,
                 format!(
                     "{e} names a 「{term}」 (defined by {}), but no declaration citing {e} uses that definition. Check the person's status with it rather than assuming it or asking it as a separate input.",
-                    names(defs)
+                    names(&defs)
                 ),
             );
         }
@@ -415,7 +1262,13 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                     )
                 });
             }).collect();
-            let requirement = s.text.trim_end_matches('。').ends_with("ものでなければならない");
+            let requirement =
+                s.text.trim_end_matches('。').ends_with("でなければならない") || s.text.contains("となるには") ||
+                    s.text.contains("するには、") ||
+                    s.predicate.contains("計算し") ||
+                    s.predicate.contains("算出し") ||
+                    s.predicate.contains("算定し") ||
+                    s.subject.as_ref().is_some_and(|c| leaves(c).iter().any(|o| o.ends_with("権利")));
             if matches!(m, Modality::Duty | Modality::Effort) && duties.is_empty() && !requirement {
                 add(
                     "duty-form",
@@ -439,7 +1292,8 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                             .any(|p| matches!(&p.ty, Ty::Named { name, .. } if name == "Horei.Ref"));
                     });
                 });
-                if matches!(subject, Coord::All(_)) && persons > 1 && duties.len() < obligors.len() && !parametric {
+                if matches!(subject, Coord::All(_)) && persons > 1 && duties.len() < obligors.len() && !parametric &&
+                    !requirement {
                     add(
                         "obligors",
                         e,
@@ -449,14 +1303,63 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                         ),
                     );
                 }
-                for o in obligors.iter().filter(|o| !["役員", "当事者", "第三者"].contains(&o.as_str())) {
-                    let defs: Vec<&str> = export.decls.iter().filter(|d| {
+                let earlier = &node.text[..node.text.find(s.text.as_str()).unwrap_or(0)];
+                let computation =
+                    s.predicate.contains("計算し") || s.predicate.contains("算出し") || s.predicate.contains("算定し");
+                let scope_types = situations_in_scope(&here_users);
+                for raw in subject.leaves() {
+                    let o = raw.trim_start_matches("当該").trim_start_matches("その");
+                    if o.is_empty() || ["役員", "当事者", "第三者"].contains(&o) {
+                        continue;
+                    }
+                    if o.starts_with('第') || o.starts_with("法第") || o.starts_with("同") || o.ends_with("権利") ||
+                        computation {
+                        continue;
+                    }
+                    if o != raw && (earlier.contains(o) || parent_text.contains(o) || preceding.contains(o)) {
+                        continue;
+                    }
+                    let scope = scope_of(o);
+                    let placed: Vec<(&str, Option<bool>)> = export.decls.iter().filter(|d| {
                         return rule_path(export, d).is_some() &&
-                            (short(&d.name) == o ||
-                                d.term.as_ref().is_some_and(|t| &t.source == o && t.context.is_none())) &&
-                            function(d).is_some_and(|(_, ret, _)| is_truth(ret));
-                    }).map(|d| d.name.as_str()).collect();
-                    if defs.is_empty() || defs.iter().any(|d| reach.contains(d)) {
+                            (short(&d.name) == o || d.term.as_ref().is_some_and(|t| t.source == o) ||
+                                d
+                                    .term
+                                    .as_ref()
+                                    .is_some_and(
+                                        |t| t.source.starts_with(&format!("{o}（")) && t.source.contains("をいう"),
+                                    ) ||
+                                sentence_defs.get(o).is_some_and(|ds| ds.contains(&d.name))) &&
+                            function(d).is_some_and(|(_, ret, _)| is_truth(ret)) &&
+                            in_scope(d, &scope) &&
+                            callable_from(d, &here_users, &scope_types);
+                    }).map(|d| (d.name.as_str(), rank(d))).collect();
+                    let defs: Vec<&str> =
+                        placed.iter().filter(|(_, r)| *r == Some(true)).map(|(n, _)| *n).collect();
+                    let below: Vec<&str> = placed.iter().filter(|(n, r)| {
+                        return *r == Some(false) && export.decl(n).is_some_and(|d| d.defines.is_empty());
+                    }).map(|(n, _)| *n).collect();
+                    if defs.iter().any(|d| reach.contains(d)) {
+                        continue;
+                    }
+                    if defs.is_empty() && !below.is_empty() {
+                        add(
+                            "subject",
+                            e,
+                            format!(
+                                "the duty in {e} falls on 「{o}」, defined only by {} in {}, which this law cannot import; that declaration must say `defines «…».«…»`, naming the term this law declares (`status \"delegated\"`) for it, and a declaration citing {e} must limit the duty with that term.",
+                                names(&below),
+                                below
+                                    .first()
+                                    .and_then(|n| export.decl(n))
+                                    .and_then(law_of)
+                                    .map(law_title)
+                                    .unwrap_or_default()
+                            ),
+                        );
+                        continue;
+                    }
+                    if defs.is_empty() {
                         continue;
                     }
                     add(
@@ -472,7 +1375,8 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
             let filing = ["届け出", "提出", "申請", "報告"].iter().any(|v| s.predicate.contains(v));
             let authority = ["内閣総理大臣", "大臣", "長官", "知事", "行政庁"].iter().any(|a| s.text.contains(&format!("{a}に")));
             let days = s.times.iter().any(|t| matches!(t, Time::Within { unit, .. } if unit == "日"));
-            if filing && authority && days && !duties.is_empty() {
+            let counted_out = node.text.contains("算入しない") || parent_text.contains("算入しない");
+            if filing && authority && days && !duties.is_empty() && !counted_out {
                 let rolls =
                     closure(export, duties.iter().copied())
                         .iter()
@@ -541,12 +1445,26 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
     let at = |d: &DeclExport| path_of(d).map(|(_, p)| p).unwrap_or_else(|| module.to_owned());
     let is_situation =
         |ty: &Ty| matches!(ty, Ty::Named { name, .. } if export.decl(name).is_some_and(|x| x.situation));
+    for d in mine.iter().filter(|d| !d.defaulted.is_empty()) {
+        for f in &d.defaulted {
+            add(
+                "field-default",
+                &at(d),
+                format!(
+                    "field «{f}» of «{}» has a default value; a field is a question and a default is an answer nobody gave: remove the default and set the field in every test.",
+                    short(&d.name)
+                ),
+            );
+        }
+    }
     for d in mine.iter().filter(|d| !d.situation) {
         let tys: Vec<(&str, &Ty)> = match &d.ir {
             Some(Decl::Structure { fields, .. }) => fields.iter().map(|f| (f.name.as_str(), &f.ty)).collect(),
             Some(Decl::Enum { ctors, .. }) => ctors
                 .iter()
-                .flat_map(|c| c.fields.iter().map(|p| (p.name.as_str(), &p.ty)))
+                .flat_map(
+                    |c| c.fields.iter().filter(|p| !is_situation(&p.ty)).map(|p| (p.name.as_str(), &p.ty)),
+                )
                 .collect(),
             _ => continue,
         };
@@ -558,6 +1476,66 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                     format!(
                         "«{field}» of «{}» holds {p}, a person, as a value; a person is an entity: refer to them with `Ref` and state what is known of them as facts of a situation.",
                         short(&d.name)
+                    ),
+                );
+            }
+        }
+    }
+    let index = export.index();
+    for d in mine.iter() {
+        let (Some(term), Some((_, _, body))) = (&d.term, function(d)) else {
+            continue
+        };
+        if !matches!(term.status, horei_api::TermStatus::Delegated | horei_api::TermStatus::External) ||
+            horei_api::undecided_read(&index, body).is_some() {
+            continue;
+        }
+        add(
+            "undecided-reads-many",
+            &at(d),
+            format!(
+                "«{}» is {} but its body reads more than one asked input; what combines them is reasoning this law does (hidden under the {} label). Either make it a spanned computed definition over one asked leaf (the input that stands for what is left undecided), or read one input.",
+                short(&d.name),
+                match term.status {
+                    horei_api::TermStatus::External => "an external term",
+                    _ => "a delegated term",
+                },
+                match term.status {
+                    horei_api::TermStatus::External => "external",
+                    _ => "delegated",
+                }
+            ),
+        );
+    }
+    for d in mine.iter() {
+        let Some((params, ret, _)) = function(d) else {
+            continue
+        };
+        for t in &d.defines {
+            let Some(target) = export.decl(&t.name) else {
+                continue
+            };
+            if t.part || target.deps.contains(&d.name) {
+                continue;
+            }
+            let Some((target_params, target_ret, _)) = function(target) else {
+                continue
+            };
+            let rest = |ps: &[horei_api::Param]| -> Vec<Ty> {
+                return ps.iter().map(|p| p.ty.clone()).filter(|ty| !is_situation(ty)).collect();
+            };
+            if rest(params) != rest(target_params) || ret != target_ret {
+                add(
+                    "defines-signature",
+                    &at(d),
+                    format!(
+                        "«{}» says it defines «{}», but their types differ: after the situation it takes ({}) and returns {}, where the term takes ({}) and returns {}. A `defines` answers the term as declared, so take the same entities in the same order and return the same type.",
+                        short(&d.name),
+                        short(&t.name),
+                        rest(params).iter().map(ty_text).collect::<Vec<_>>().join(", "),
+                        ty_text(ret),
+                        rest(target_params).iter().map(ty_text).collect::<Vec<_>>().join(", "),
+                        ty_text(target_ret)
                     ),
                 );
             }
@@ -641,7 +1619,7 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                 "many-situations",
                 &at(d),
                 format!(
-                    "«{}» takes {} different situations ({}); a provision reads one situation, so declare one that `extends` these (rename any clashing fields at their source) and take that.",
+                    "«{}» takes {} different situations ({}); a provision reads one situation, so declare one that `extends` these (rename any clashing fields at their source) and take that. When the text lists provisions as alternatives (「次の各号に掲げる規定」: one of them applies, not all), declare instead an inductive whose constructors each name one listed provision and carry that provision's situation as their one argument (with the identity `Ref`s), and take that.",
                     short(&d.name),
                     kinds.len(),
                     kinds.iter().map(|k| format!("«{}»", short(k))).collect::<Vec<_>>().join(", ")
@@ -762,7 +1740,9 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                         elem
                     } if matches !(&**elem, Ty::Named { .. }));
                     let key = (f.name.clone(), serde_json::to_string(&f.ty).unwrap_or_default());
-                    if let Some(other) = fields_elsewhere(&key).filter(|_| plain) {
+                    if let Some(other) = fields_elsewhere(&key).filter(|o| {
+                        return plain && (d.situation || export.decl(o).is_some_and(|x| x.situation));
+                    }) {
                         add(
                             "duplicate-field",
                             &at(d),
@@ -776,10 +1756,18 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                 }
             },
             Some(Decl::Function { params, ret, body }) if d.provision.is_some() => {
-                if let Some(other) = functions_get(params, ret, body).filter(|_| {
+                let stub = |x: &DeclExport| {
+                    return x.term.as_ref().is_some_and(|t| {
+                        matches!(t.status, horei_api::TermStatus::Delegated | horei_api::TermStatus::External)
+                    });
+                };
+                if let Some(other) = functions_get(params, ret, body).filter(|other| {
                     let json = serde_json::to_string(body).unwrap_or_default();
                     let tiny = json.len() < 160 || json.starts_with("{\"call\":");
-                    return !params.is_empty() && d.applies.is_none() && !tiny;
+                    let o = export.decl(other);
+                    let stubs = stub(d) || o.is_some_and(stub);
+                    let other_imports_me = o.is_some_and(|x| module_imports(&x.module, module));
+                    return !params.is_empty() && d.applies.is_none() && !tiny && !stubs && !other_imports_me;
                 }) {
                     add(
                         "duplicate-definition",
@@ -822,58 +1810,6 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
             t.spans.clone()
         };
     };
-    let in_order = |text: &str, spans: &[String]| -> bool {
-        let mut from = 0;
-        for (k, s) in spans.iter().enumerate() {
-            let Some(i) = text[from..].find(s.as_str()) else {
-                return false;
-            };
-            let gap = &text[from .. from + i];
-            let coordinated =
-                gap.chars().all(char::is_whitespace) ||
-                    ["又は", "若しくは", "及び", "並びに", "とともに", "かつ"].iter().any(|c| gap.contains(c)) ||
-                    (gap.contains('、') && (gap.chars().count() <= 20 || !{
-                        let cs: Vec<char> = gap.replace("から", "").replace("まで", "").chars().collect();
-                        let numeral = |c: char| "〇一二三四五六七八九十百千条項号".contains(c);
-                        cs.iter().enumerate().any(|(i, &c)| {
-                            if !('ぁ' ..= 'ゖ').contains(&c) {
-                                return false;
-                            }
-                            let inside =
-                                c == 'の' && i > 0 && numeral(cs[i - 1]) &&
-                                    cs.get(i + 1).is_some_and(|&n| numeral(n));
-                            return !inside;
-                        })
-                    }));
-            if k > 0 && !coordinated {
-                return false;
-            }
-            from += i + s.len();
-        }
-        return true;
-    };
-    let provision_text = |law_id: &str, path: &str| -> Option<String> {
-        if law_id != law.law_id {
-            return law.others.get(law_id)?.get(path).cloned();
-        }
-        let node = law.nodes.get(path)?;
-        let mut out = String::new();
-        let mut parent = path;
-        while let Some((up, _)) = parent.rsplit_once('/') {
-            parent = up;
-            if let Some(n) = law.nodes.get(parent) {
-                out.push_str(&n.text.lines().map(str::trim).collect::<String>());
-                out.push('\n');
-            }
-        }
-        let mut todo = vec![*node];
-        while let Some(n) = todo.pop() {
-            out.push_str(&n.text.lines().map(str::trim).collect::<String>());
-            out.push('\n');
-            todo.extend(n.children.iter().rev());
-        }
-        return Some(out);
-    };
     let read_applied = |a: &horei_api::Application| -> Option<String> {
         let applied = provision_text(&a.law_id, &a.path)?;
         if a.readings.is_empty() {
@@ -891,7 +1827,8 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
             match hit {
                 Some((from, to)) => {
                     let after = &rest[from.len()..];
-                    read.push_str(if after.starts_with('者') {
+                    let compound = ["者", "再委託", "再受託", "務"].iter().any(|x| after.starts_with(x));
+                    read.push_str(if compound {
                         from
                     } else {
                         to
@@ -914,12 +1851,31 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
         }
         return Some(text);
     };
-    let locate = |text: &str, t: &horei_api::Term| -> Result<Option<usize>, String> {
+    let lead_len = |law_id: &str, path: &str| -> usize {
+        if law_id != law.law_id {
+            return 0;
+        }
+        let mut n = 0;
+        let mut parent = path;
+        while let Some((up, _)) = parent.rsplit_once('/') {
+            parent = up;
+            if let Some(x) = law.nodes.get(parent) {
+                n += x.text.lines().map(str::trim).map(str::len).sum::<usize>() + 1;
+            }
+        }
+        return n;
+    };
+    let locate = |text: &str, lead: usize, t: &horei_api::Term| -> Result<Option<usize>, String> {
         let spans = spans_of(t);
         let s = spans[0].as_str();
         let Some(c) = &t.context else {
+            let body = text.get(lead..).unwrap_or("");
             return Ok(if text.matches(s).count() == 1 {
                 text.find(s)
+            } else if body.matches(s).count() == 1 {
+                body.find(s).map(|i| lead + i)
+            } else if own_line(text, lead, s) {
+                Some(lead)
             } else {
                 None
             });
@@ -935,9 +1891,9 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
         }
         return Ok(Some(text.find(c.as_str()).unwrap() + c.find(s).unwrap()));
     };
-    let locate_all = |text: &str, t: &horei_api::Term| -> Option<Vec<(usize, usize)>> {
+    let locate_all = |text: &str, lead: usize, t: &horei_api::Term| -> Option<Vec<(usize, usize)>> {
         let spans = spans_of(t);
-        let first = locate(text, t).ok().flatten()?;
+        let first = locate(text, lead, t).ok().flatten()?;
         let mut out = vec![(first, first + spans[0].len())];
         for s in &spans[1..] {
             let from = out.last().unwrap().1;
@@ -950,22 +1906,27 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
         let (Some(term), Some((l, p))) = (&d.term, path_of(d)) else {
             continue
         };
-        if term.status == horei_api::TermStatus::External {
-            continue;
-        }
         let Some(own) = provision_text(&l, &p) else {
             continue
         };
         if let Some(a) = &d.applies {
             let applied = provision_text(&a.law_id, &a.path);
+            let applying: Vec<String> = if l == law.law_id {
+                law.references(&p).into_iter().filter(|r| r.follows.starts_with("において準用")).filter_map(|r| {
+                    return provision_text(r.law_id.as_deref()?, r.path.as_deref()?);
+                }).collect()
+            } else {
+                Vec::new()
+            };
             for (from, to) in a.readings.iter().filter(|(f, t)| {
-                return !own.contains(t.as_str()) || applied.as_ref().is_some_and(|x| !x.contains(f.as_str()));
+                return !(own.contains(t.as_str()) || applying.iter().any(|x| x.contains(t.as_str()))) ||
+                    applied.as_ref().is_some_and(|x| !x.contains(f.as_str()));
             }) {
                 add(
                     "term-text",
                     &p,
                     format!(
-                        "the reading 「{from}」→「{to}」 of «{}» does not fit: 「{to}」 must be wording of {p} (a stated 読み替え, or what the 準用 applies the provision to) and 「{from}」 wording of the applied provision.",
+                        "the reading 「{from}」→「{to}」 of «{}» does not fit: 「{to}」 must be wording of {p} or of the provision it cites as stating the 準用 (a stated 読み替え, or what the 準用 applies the provision to) and 「{from}」 wording of the applied provision.",
                         short(&d.name)
                     ),
                 );
@@ -974,7 +1935,8 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
         let Some(text) = term_text(d) else {
             continue
         };
-        if let Err(e) = locate(&text, term) {
+        let lead = lead_len(&l, &p);
+        if let Err(e) = locate(&text, lead, term) {
             add(
                 "term-text",
                 &p,
@@ -984,9 +1946,63 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                     short(&d.name)
                 ),
             );
+        } else if term.context.is_none() && text[lead..].matches(spans_of(term)[0].as_str()).count() > 1 &&
+            !own_line(&text, lead, spans_of(term)[0].as_str()) {
+            add(
+                "term-text",
+                &p,
+                format!(
+                    "the span 「{}」 of «{}» occurs {} times in the text of {p}, so which occurrence it is stays open (and its crossings go unchecked); add `context \"…\"`: the surrounding wording, unique in the provision, that contains the span once.",
+                    spans_of(term)[0],
+                    short(&d.name),
+                    text[lead..].matches(spans_of(term)[0].as_str()).count()
+                ),
+            );
         }
         let name = short(&d.name);
         let bare = name.rsplit_once('_').map_or(name, |(_, n)| n);
+        if spans_of(term).iter().all(|s| thin(s.trim())) {
+            add(
+                "thin-span",
+                &p,
+                format!(
+                    "the term 「{}」 of «{name}» has no content of its own: a declaration means what its span says, so this one says nothing. An event's date is an `Option Date` fact of the event spanning the event's words; a relation spans the relation phrase; a condition spans the words that state it.",
+                    spans_of(term).join("…")
+                ),
+            );
+        }
+        if !d.situation {
+            let last = spans_of(term).last().map(|s| s.trim().to_owned()).unwrap_or_default();
+            let last = main_clause(&last).to_owned();
+            let negative_name = ["ない", "できない", "しない"].iter().any(|w| bare.ends_with(w));
+            let positive_name =
+                !negative_name && ["できる", "である", "する", "した", "有する"].iter().any(|w| bare.ends_with(w)) &&
+                    !["違反する", "違反した", "反する"].iter().any(|w| bare.ends_with(w)) &&
+                    !bare.contains("ない") &&
+                    !bare.contains("ずに");
+            let negative_span =
+                ["ない", "できない", "ず"].iter().any(|w| last.ends_with(w)) && !last.ends_with("なければならない");
+            let any_negative = spans_of(term).iter().any(|s| s.contains("ない") || s.contains("ず"));
+            if positive_name && negative_span {
+                add(
+                    "polarity",
+                    &p,
+                    format!(
+                        "«{name}» is named as holding (…{}) but its span 「{last}」 states the negation; name the declaration as the text states it (or span the words whose polarity the name has).",
+                        bare.chars().rev().take(4).collect::<Vec<char>>().into_iter().rev().collect::<String>()
+                    ),
+                );
+            } else if negative_name && !any_negative {
+                add(
+                    "polarity",
+                    &p,
+                    format!(
+                        "«{name}» is named as a negation but no span of its term 「{}」 has 「ない」「ず」; name the declaration as the text states it (or span the words that state the negation).",
+                        spans_of(term).join("…")
+                    ),
+                );
+            }
+        }
         if (["その他", "これら以外", "以外の"].iter().any(|w| bare.starts_with(w)) ||
             ["該当しない", "いずれにも該当しない", "なし"].contains(&bare)) &&
             !spans_of(term).iter().any(|s| ["その他", "以外", "ほか"].iter().any(|w| s.contains(w))) {
@@ -1023,8 +2039,8 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                 ),
             );
         }
-        let in_text = in_order(&text, &spans_of(term));
-        if let Some(span) = term.paraphrase.as_ref().filter(|_| in_text) {
+        let in_text = in_order(&text, &spans_of(term), locate(&text, lead, term).ok().flatten());
+        if let Some(span) = term.paraphrase.as_ref().filter(|_| in_text.is_ok()) {
             add(
                 "term-text",
                 &p,
@@ -1034,14 +2050,17 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                     short(&d.name)
                 ),
             );
-        } else if !in_text {
+        } else if let Err(gap) = in_text {
             add(
                 "term-text",
                 &p,
                 format!(
-                    "the term 「{}」 of «{}» is not in the text of provision {p}; a term is a span of the cited text, copied exactly (a note telling two identical spans apart goes in `context \"…\"`, and `paraphrase` is not accepted; several spans may only skip coordinated alternatives, 「合併」「の認可」 over 「合併又は解散の認可」, never a modifier). If the text has no wording for it, it is invented: remodel it as what the text states, or remove it.",
+                    "the term 「{}」 of «{}» is not in the text of provision {p}{}; a term is a span of the cited text, copied exactly (a note telling two identical spans apart goes in `context \"…\"`, and `paraphrase` is not accepted; several spans may only skip coordinated alternatives, 「合併」「の認可」 over 「合併又は解散の認可」, never a modifier or a long stretch that merely contains a coordinator). If the text has no wording for it, it is invented: remodel it as what the text states, or remove it.",
                     term.source,
-                    short(&d.name)
+                    short(&d.name),
+                    gap
+                        .map(|g| format!(" (its spans skip 「{g}」, which is not a coordinated alternative)"))
+                        .unwrap_or_default()
                 ),
             );
         }
@@ -1064,6 +2083,17 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
             let Some((_, p)) = rule_path(export, d) else {
                 continue
             };
+            let frames_the_fact =
+                export
+                    .decl(&format!("{}.«{}»", fact.owner, fact.field))
+                    .and_then(|m| m.term.as_ref())
+                    .zip(d.term.as_ref())
+                    .is_some_and(
+                        |(ft, dt)| dt.source.len() > ft.source.len() && dt.source.contains(ft.source.as_str()),
+                    );
+            if frames_the_fact {
+                continue;
+            }
             add(
                 "pass-through",
                 &p,
@@ -1146,7 +2176,7 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                 format!(
                     "«{}» states something about the law but has no term; give it the span of the text it encodes (`term \"…\"`; wording that is not contiguous is several spans in text order). If no wording says it, it is invented: remodel it as what the text states, or remove it.{}",
                     short(&d.name),
-                    hint(&d.name, path_of(d).map(|(_, p)| p))
+                    hint(&d.name, path_of(d).filter(|(l, _)| *l == law.law_id).map(|(_, p)| p))
                 ),
             );
         }
@@ -1191,7 +2221,7 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
         if !by_article(d) {
             continue;
         }
-        let Some((_, home)) = path_of(d) else {
+        let Some((home_law, home)) = path_of(d) else {
             continue
         };
         let cited: Vec<(String, String)> =
@@ -1204,6 +2234,19 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                         .map(|(_, p)| (f, p)),
                 )
                 .collect();
+        if home_law != law.law_id {
+            for (f, p) in &cited {
+                add(
+                    "situation-span",
+                    p,
+                    format!(
+                        "«{f}» of «{}» cites {p} of this law, but the situation is declared at {home} of {home_law}; a situation holds the facts of its own provision, so declare this fact in a situation of this law (cited at {p}) and let the borrowing situation extend it.",
+                        short(&d.name)
+                    ),
+                );
+            }
+            continue;
+        }
         let article = home.split('/').next().unwrap_or(&home).to_owned();
         for (f, p) in cited.iter().filter(|(_, p)| !within(p, &article)) {
             add(
@@ -1224,12 +2267,12 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                 common.truncate(k);
             }
             let exact = common.join("/");
-            if exact != home {
+            if !within(&exact, &home) {
                 add(
                     "situation-span",
                     &home,
                     format!(
-                        "«{}» cites {home}, but the provision holding all its facts is {exact}; cite {exact}.",
+                        "«{}» cites {home}, but the provision holding all its facts is {exact}; cite {exact} (or a provision containing it).",
                         short(&d.name)
                     ),
                 );
@@ -1247,14 +2290,35 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
             return x.clone();
         }
         let at = (|| {
-            let (_, p) = path_of(d)?;
+            let (l, p) = path_of(d)?;
             let own = provision_text(&law.law_id, &p)?.len();
-            return locate_all(&term_text(d)?, d.term.as_ref()?).filter(|r| r.iter().all(|(i, _)| *i < own));
+            return locate_all(
+                &term_text(d)?,
+                lead_len(&l, &p),
+                d.term.as_ref()?,
+            ).filter(|r| r.iter().all(|(i, _)| *i < own));
         })();
         positions.borrow_mut().insert(d.name.clone(), at.clone());
         return at;
     };
     let projection = |d: &DeclExport| rule_path(export, d).is_none();
+    let module_depends = |from: &str, to: &str| -> bool {
+        return export.decls.iter().filter(|d| d.module == from).any(|d| {
+            return d
+                .deps
+                .iter()
+                .chain(d.parents.iter())
+                .any(|n| export.decl(n).is_some_and(|x| x.module == to));
+        });
+    };
+    let route = |d: &DeclExport| -> BTreeSet<(String, String)> {
+        let Some(t) = &d.applies else {
+            return BTreeSet::new();
+        };
+        return d.deps.iter().filter_map(|n| export.decl(n)).filter(|x| {
+            return x.applies.as_ref().is_some_and(|y| y.law_id == t.law_id && y.path == t.path);
+        }).filter_map(path_of).filter(|p| Some(p) != path_of(d).as_ref()).collect();
+    };
     for (i, (a, pa, sa)) in spanned.iter().enumerate() {
         if a.module != module {
             continue;
@@ -1267,10 +2331,21 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                 if a.deps.contains(&b.name) || b.deps.contains(&a.name) {
                     continue;
                 }
+                let (field, decl) = if projection(a) {
+                    (a, b)
+                } else {
+                    (b, a)
+                };
+                if field.module != decl.module && module_depends(&decl.module, &field.module) {
+                    continue;
+                }
             }
             let (la, lb) = (at_of(a), at_of(b));
             let target = |d: &DeclExport| d.applies.as_ref().map(|x| (x.law_id.clone(), x.path.clone()));
             if target(a) != target(b) && (la.is_none() || lb.is_none()) {
+                continue;
+            }
+            if target(a).is_some() && target(a) == target(b) && route(a) != route(b) {
                 continue;
             }
             if sa == sb && !(la.is_some() && lb.is_some() && la != lb) {
@@ -1310,7 +2385,10 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
             }
         }
     }
-    for article in articles.iter().filter(|a| own_article.as_ref().is_none_or(|o| o == *a)) {
+    for article in articles
+        .iter()
+        .filter(|a| own_article.as_ref().is_none_or(|o| o == *a))
+        .filter(|_| module.contains(&format!("L{}.", law.law_id))) {
         let Some(node) = law.nodes.get(article) else {
             continue
         };
@@ -1527,6 +2605,21 @@ pub fn coverage(law: &LawIndex<'_>, prefix: Option<&str>) -> Coverage {
     return c;
 }
 
+fn definiendum(source: &str, paren: impl FnOnce(&str) -> Option<String>) -> Option<String> {
+    let s = source.trim().trim_end_matches('。');
+    if !s.ends_with("をいう") {
+        return None;
+    }
+    let Some(i) = s.find("とは") else {
+        return paren(s);
+    };
+    let head = &s[..i];
+    let head = head.rsplit('、').next().unwrap_or(head);
+    let head = head.rsplit("において").next().unwrap_or(head);
+    let head = head.trim_matches(|c| c == '「' || c == '」');
+    return Some(head.to_owned()).filter(|h| !h.is_empty());
+}
+
 pub fn explain(law: &LawIndex<'_>, path: &str) -> Value {
     let Some(node) = law.nodes.get(path) else {
         return Value::Null;
@@ -1560,8 +2653,120 @@ fn function(d: &DeclExport) -> Option<(&Vec<horei_api::Param>, &Ty, &horei_api::
     };
 }
 
+fn imports(export: &Export) -> BTreeMap<String, BTreeSet<String>> {
+    let mut hierarchy: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
+    let find = |title: &str| export.instruments.iter().find(|i| i.title == title).map(|i| i.law_id.clone());
+    for i in &export.instruments {
+        let above: Vec<Option<String>> = if let Some(stem) = i.title.strip_suffix("施行令") {
+            vec![find(stem)]
+        } else if let Some(stem) = i.title.strip_suffix("施行規則") {
+            vec![find(stem), find(&format!("{stem}施行令"))]
+        } else {
+            vec![]
+        };
+        hierarchy.entry(i.law_id.clone()).or_default().extend(above.into_iter().flatten());
+    }
+    let mut direct = hierarchy.clone();
+    for d in &export.decls {
+        let Some(l) = law_of(d) else {
+            continue
+        };
+        for m in d.deps.iter().filter_map(|x| export.decl(x)).filter_map(law_of).filter(|m| *m != l) {
+            direct.entry(l.to_owned()).or_default().insert(m.to_owned());
+        }
+    }
+    let close = |graph: &BTreeMap<String, BTreeSet<String>>, from: &str| -> BTreeSet<String> {
+        let mut seen: BTreeSet<String> = BTreeSet::new();
+        let mut todo: Vec<&str> = vec![from];
+        while let Some(n) = todo.pop() {
+            for m in graph.get(n).into_iter().flatten() {
+                if seen.insert(m.clone()) {
+                    todo.push(m);
+                }
+            }
+        }
+        seen.remove(from);
+        return seen;
+    };
+    let mut out: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
+    for l in direct.keys() {
+        let mut reach = close(&direct, l);
+        reach.retain(|m| !close(&hierarchy, m).contains(l));
+        out.insert(l.clone(), reach);
+    }
+    return out;
+}
+
+fn in_order(text: &str, spans: &[String], start: Option<usize>) -> Result<(), Option<String>> {
+    let Some(first) = spans.first() else {
+        return Ok(());
+    };
+    let starts: Vec<usize> = match start {
+        Some(i) if text.get(i..).is_some_and(|t| t.starts_with(first.as_str())) => vec![i],
+        _ => text.match_indices(first.as_str()).map(|(i, _)| i).collect(),
+    };
+    if starts.is_empty() {
+        return Err(None);
+    }
+    let mut outcome = Ok(());
+    for (n, at) in starts.iter().enumerate() {
+        let r = 'from: {
+            let mut from = *at;
+            for (k, s) in spans.iter().enumerate() {
+                let Some(i) = text[from..].find(s.as_str()) else {
+                    break 'from Err(None);
+                };
+                let gap = parse::strip_parens(&text[from .. from + i]).outer;
+                let gap = gap.as_str();
+                let coordinators = ["又は", "若しくは", "及び", "並びに", "とともに", "かつ"];
+                let edge = gap.trim().trim_matches('、');
+                let coordinated =
+                    gap.chars().all(char::is_whitespace) ||
+                        coordinators.iter().any(|c| edge.starts_with(c) || edge.ends_with(c)) ||
+                        ((coordinators.iter().any(|c| gap.contains(c)) || gap.contains('、')) &&
+                            (gap.chars().count() <= 20 || !{
+                                let cs: Vec<char> = gap.replace("から", "").replace("まで", "").chars().collect();
+                                let numeral = |c: char| "〇一二三四五六七八九十百千条項号".contains(c);
+                                cs.iter().enumerate().any(|(i, &c)| {
+                                    if !('ぁ' ..= 'ゖ').contains(&c) {
+                                        return false;
+                                    }
+                                    let inside =
+                                        c == 'の' && i > 0 && numeral(cs[i - 1]) &&
+                                            cs.get(i + 1).is_some_and(|&n| numeral(n));
+                                    return !inside;
+                                })
+                            }));
+                if k > 0 && !coordinated {
+                    break 'from Err(Some(text[from .. from + i].to_owned()));
+                }
+                from += i + s.len();
+            }
+            Ok(())
+        };
+        if r.is_ok() {
+            return r;
+        }
+        if n == 0 {
+            outcome = r;
+        }
+    }
+    return outcome;
+}
+
 fn is_truth(ty: &Ty) -> bool {
     matches!(ty, Ty::Prop | Ty::Bool)
+}
+
+fn is_word(c: char) -> bool {
+    return matches!(c, '\u{4E00}'..= '\u{9FFF}' | '\u{30A0}'..= '\u{30FF}' | '々');
+}
+
+fn law_of(d: &DeclExport) -> Option<&str> {
+    return match d.module.strip_prefix("Law.L").and_then(|m| m.split('.').next()) {
+        Some(id) if !id.is_empty() => Some(id),
+        _ => d.provision.as_ref().map(|p| p.instrument.law_id.as_str()),
+    };
 }
 
 pub struct LawIndex<'a> {
@@ -1569,9 +2774,11 @@ pub struct LawIndex<'a> {
     pub facts_cache: std::sync::OnceLock<horei_eval::Facts>,
     pub fields_cache: std::sync::OnceLock<FieldOwners>,
     pub functions_cache: std::sync::OnceLock<std::collections::HashMap<u64, Vec<(String, String)>>>,
+    pub imports_cache: std::sync::OnceLock<BTreeMap<String, BTreeSet<String>>>,
     pub law_id: String,
     pub nodes: BTreeMap<String, &'a Node>,
     pub others: BTreeMap<String, BTreeMap<String, String>>,
+    pub sentences_cache: std::sync::OnceLock<BTreeMap<String, Vec<String>>>,
 }
 
 impl<'a> LawIndex<'a> {
@@ -1664,6 +2871,8 @@ impl<'a> LawIndex<'a> {
             nodes: nodes,
             others: Default::default(),
             functions_cache: Default::default(),
+            imports_cache: Default::default(),
+            sentences_cache: Default::default(),
             fields_cache: Default::default(),
             facts_cache: Default::default(),
             base: Context {
@@ -1724,6 +2933,13 @@ pub fn link_references(file: &mut LawFile, export: &Export) {
     assign(&mut file.root, &mut found);
 }
 
+fn main_clause(span: &str) -> &str {
+    return match span.find("。ただし、") {
+        Some(i) if i > 0 => &span[..i],
+        _ => span,
+    };
+}
+
 fn mentions_var(v: &Value, names: &BTreeSet<&str>) -> bool {
     return match v {
         Value::Object(m) => {
@@ -1753,10 +2969,12 @@ pub struct Outcome {
     pub findings: Vec<Finding>,
 }
 
-fn party_mention(text: &str, term: &str) -> bool {
-    let word = |c: char| {
-        matches!(c, '\u{4E00}'..= '\u{9FFF}' | '\u{30A0}'..= '\u{30FF}' | '々')
-    };
+fn own_line(text: &str, lead: usize, s: &str) -> bool {
+    return text.get(lead..).and_then(|b| b.lines().next()).is_some_and(|line| line == s);
+}
+
+fn party_mentions(text: &str, term: &str) -> Vec<(usize, bool)> {
+    let mut out = Vec::new();
     let mut from = 0;
     while let Some(i) = text[from..].find(term) {
         let start = from + i;
@@ -1764,17 +2982,20 @@ fn party_mention(text: &str, term: &str) -> bool {
         from = end;
         let before = &text[..start];
         let qualified = ["当該", "その", "同号の", "同項の"].iter().any(|q| before.ends_with(q));
-        if !qualified && before.chars().next_back().is_some_and(word) {
+        if !qualified && before.chars().next_back().is_some_and(is_word) {
+            continue;
+        }
+        if ["に規定する", "に定める", "に掲げる", "となる"].iter().any(|q| before.ends_with(q)) {
             continue;
         }
         let rest = &text[end..];
         if ["は", "が", "と", "に対し", "から", "を", "に係る", "である"].iter().any(|p| rest.starts_with(p)) &&
             !rest.starts_with("とする") &&
             !rest.starts_with("という") {
-            return true;
+            out.push((start, qualified));
         }
     }
-    return false;
+    return out;
 }
 
 fn path_of(d: &DeclExport) -> Option<(String, String)> {
@@ -1833,7 +3054,7 @@ fn reaches_person(export: &Export, ty: &Ty, top_ok: bool) -> Option<String> {
                 if d.is_some_and(|x| x.party) && !top {
                     return Some(name.clone());
                 }
-                if !seen.insert(name.clone()) {
+                if d.is_some_and(|x| x.situation) || !seen.insert(name.clone()) {
                     continue;
                 }
                 match d.and_then(|x| x.ir.as_ref()) {
@@ -1873,6 +3094,44 @@ fn short(name: &str) -> &str {
 fn tail(predicate: &str) -> String {
     let chars: Vec<char> = predicate.chars().collect();
     return chars[chars.len().saturating_sub(16)..].iter().collect();
+}
+
+fn thin(span: &str) -> bool {
+    if ["とき", "があつた", "その旨", "係る", "当該", "を行う", "に対する", "者", "を", "に", "の", "日", "あらかじめ"].contains(&span) {
+        return true;
+    }
+    let n = span.chars().count();
+    return n > 0 && n <= 4 && span.chars().all(|c| ('ぁ' ..= 'ゖ').contains(&c) || c == 'ー');
+}
+
+fn ty_text(ty: &Ty) -> String {
+    return match ty {
+        Ty::Bool => "Bool".to_owned(),
+        Ty::Date => "Date".to_owned(),
+        Ty::Int => "Int".to_owned(),
+        Ty::Nat => "Nat".to_owned(),
+        Ty::Prop => "Prop".to_owned(),
+        Ty::Rat => "Rat".to_owned(),
+        Ty::Var { name } => name.clone(),
+        Ty::Option { elem } => format!("Option ({})", ty_text(elem)),
+        Ty::List { elem } => format!("List ({})", ty_text(elem)),
+        Ty::Fn { params, ret } => format!(
+            "{} → {}",
+            params.iter().map(ty_text).collect::<Vec<_>>().join(" → "),
+            ty_text(ret)
+        ),
+        Ty::Named { name, args } => {
+            let mut s = short(name).to_owned();
+            if name == "Horei.Ref" {
+                s = "Ref".to_owned();
+            }
+            for a in args {
+                s.push(' ');
+                s.push_str(&ty_text(a));
+            }
+            s
+        },
+    };
 }
 
 fn within(path: &str, root: &str) -> bool {

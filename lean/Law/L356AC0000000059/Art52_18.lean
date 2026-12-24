@@ -45,7 +45,7 @@ instrument "356AC0000000059" "356AC0000000059_20260812_508AC0000000064" "法律"
 
 /-- 第一項: 内閣総理大臣に対する一の認可の申請（前条第一項又は第三項ただし書の認可の申請であるかは、その申請の
 事実とする。）。 -/
-@[provision "52_18/1", term "認可の申請" en "application for authorization", entity]
+@[provision "52_18/1", term "認可の申請" context "認可の申請があつたときは" en "application for authorization", entity]
 structure «第五十二条の十八の認可の申請» where
   deriving Repr, DecidableEq
 

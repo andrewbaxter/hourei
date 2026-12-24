@@ -1,6 +1,5 @@
 import Horei
 import Law.L129AC0000000089.Persons
-import Law.L129AC0000000089.Officers
 import Law.L356AC0000000059.Art2
 import Law.L356AC0000000059.Art52_67
 import Law.L356AC0000000059.Art64
@@ -47,7 +46,6 @@ import Law.L357CO0000000040.Art1
   （`defines`）。参照符号化の `«子会社等の入力が本条に適合する»` は不要になつた。
 -/
 
--- lint: allow party 34_72/1 「内閣府令で定める者」は本項が法第五十二条の六十七第四項第三号（子会社等）について定める者そのもの（defines で同項に答える。）であり、第五十二条の二の外国銀行グループに属する内閣府令で定める者の定義ではない。
 
 open Horei «銀行法»
 
@@ -217,7 +215,7 @@ instance (w : «第三十四条の七十二の事実») (c p : Ref «民法».«
 /-- 第二号: その者が支配する側の役員又は使用人であつた者である。 -/
 @[provision "34_72/1/2", term "これらであつた者" en "person who formerly was one of these"]
 def «役員又は使用人であつた者» (w : «第三十四条の七十二の事実») («支配する側» «者» : Ref «民法».«人») : Prop :=
-  «民法».«通常の意味の役員であつた» w.«to人の事実» «支配する側» «者» ∨
+  (∃ p ∈ [«民法».«法人における地位».«取締役», .«執行役», .«会計参与», .«監査役», .«理事», .«監事», .«業務を執行する社員», .«これらに準ずる者»], (w.«地位を退いた日» «支配する側» «者» p).isSome = true) ∨
     (w.«職員の職を退いた日» «支配する側» «者»).isSome = true
 
 instance (w : «第三十四条の七十二の事実») (c p : Ref «民法».«人») : Decidable («役員又は使用人であつた者» w c p) := by
@@ -318,7 +316,7 @@ instance (w : «第三十四条の七十二の事実») (c x : Ref «民法».«
   unfold «第八号に掲げる者»; infer_instance
 
 /-- 第九号: 前各号（第一号から第八号まで）に掲げる者のいずれかである。 -/
-@[provision "34_72/1/9", term "前各号に掲げる者" en "persons listed in the preceding items"]
+@[provision "34_72/1/9", term "前各号に掲げる者" en "persons listed in the preceding items" context "前各号に掲げる者が特定の者に対して"]
 def «第一号から第八号までに掲げる者» (w : «第三十四条の七十二の事実») («指定紛争解決機関» «者» : Ref «民法».«人») :
     Prop :=
   «第一号に掲げる者» w «指定紛争解決機関» «者» ∨ «第二号に掲げる者» w «指定紛争解決機関» «者» ∨

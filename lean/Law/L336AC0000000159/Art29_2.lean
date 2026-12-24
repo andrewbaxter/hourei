@@ -91,7 +91,7 @@ structure «第二十九条の二の書面» where
   deriving Repr, DecidableEq
 
 /-- 第三項: ローン提携販売の方法による販売条件又は提供条件についての一の広告。 -/
-@[provision "29_2/3", term "広告" en "advertisement", entity]
+@[provision "29_2/3", term "広告" context "当該広告に" en "advertisement", entity]
 structure «第二十九条の二の広告» where
   deriving Repr, DecidableEq
 
@@ -103,7 +103,7 @@ structure «第二十九条の二の書面の事実» where
   /-- その書面を経済産業省令・内閣府令で定めるところにより交付したか（委任事項）。 -/
   «経済産業省令・内閣府令で定めるところにより交付した» : Ref «第二十九条の二の書面» → Bool
 attribute [provision "29_2/1", term "経済産業省令・内閣府令で定めるところ" en "as specified by ordinance (the delivery of the document)" status "delegated"] «割賦販売法».«第二十九条の二の書面の事実».«経済産業省令・内閣府令で定めるところにより交付した»
-attribute [provision "29_2/1", term "交付" en "delivery (date on which the document was delivered)"] «割賦販売法».«第二十九条の二の書面の事実».«書面を交付した日»
+attribute [provision "29_2/1", term "交付" context "当該利用者に交付" en "delivery (date on which the document was delivered)"] «割賦販売法».«第二十九条の二の書面の事実».«書面を交付した日»
 
 /-- 第一項各号の事項を記載（第三項では表示）したか。 -/
 @[provision "29_2/1", term "次の事項" en "the following matters"]
@@ -398,7 +398,7 @@ instance (w : «第二十九条の二の事実») (a : Ref «第二十九条の�
 /-- 第三項: 第一項のローン提携販売の方法により指定商品若しくは指定権利を販売する場合の販売
 条件又は指定役務を提供する場合の提供条件についての広告である（広告に係る販売条件のいずれかが
 同項の方法による。）。 -/
-@[provision "29_2/3", term "第一項" "のローン提携販売の方法により" en "by the method of loan-tie-up sale of paragraph (1)"]
+@[provision "29_2/3", term "第一項" "のローン提携販売の方法により" context "第一項又は前項のローン提携販売の方法により" en "by the method of loan-tie-up sale of paragraph (1)"]
 def «第二十九条の二第三項_第一項の方法による販売条件の広告» (w : «第二十九条の二の事実»)
     (a : Ref «第二十九条の二の広告») : Prop :=
   ∃ t ∈ w.«広告に係る販売条件» a,

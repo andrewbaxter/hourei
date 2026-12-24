@@ -56,7 +56,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 /-! ## 実体と事実 -/
 
 /-- 第四号: 顧客との間で行う為替取引の代理又は媒介においてその発行が用いられる一の電子決済手段。 -/
-@[provision "34_2_33/1/4", term "電子決済手段" en "electronic payment instrument", entity]
+@[provision "34_2_33/1/4", term "電子決済手段" context "外国電子決済手段を取り扱わない" en "electronic payment instrument", entity]
 structure «第三十四条の二の三十三の電子決済手段» where
   deriving Repr, DecidableEq
 

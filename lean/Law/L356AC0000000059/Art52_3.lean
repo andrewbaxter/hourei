@@ -1,4 +1,5 @@
 import Horei
+import Law.L129AC0000000089.Art141
 import Law.L129AC0000000089.Persons
 import Law.L356AC0000000059.Art2
 import Law.L356AC0000000059.Art52_2_11
@@ -68,7 +69,7 @@ structure «第五十二条の三の変更報告書» where
   deriving Repr, DecidableEq
 
 /-- 第四項: 提出した一の提出書類（銀行議決権保有届出書又は変更報告書）。 -/
-@[provision "52_3/4", term "提出書類" en "submitted document", entity]
+@[provision "52_3/4", term "提出書類" context "当該提出書類に記載された" en "submitted document", entity]
 structure «第五十二条の三の提出書類» where
   deriving Repr, DecidableEq
 
@@ -94,7 +95,7 @@ inductive «第五十二条の三の提出書類の種類» where
   | «変更報告書»
   deriving Repr, DecidableEq
 attribute [provision "52_3/3", term "銀行議決権保有届出書" en "notification of holding of bank voting rights"] «銀行法».«第五十二条の三の提出書類の種類».«銀行議決権保有届出書»
-attribute [provision "52_3/3", term "変更報告書" en "change report"] «銀行法».«第五十二条の三の提出書類の種類».«変更報告書»
+attribute [provision "52_3/3", term "変更報告書" context "銀行議決権保有届出書又は変更報告書" en "change report"] «銀行法».«第五十二条の三の提出書類の種類».«変更報告書»
 
 /-- 第三項: 変更報告書を提出しなければならない事由が生じた時に提出されていない提出書類（その種類と提出する日。
 人を含まない記録。）。 -/
@@ -129,8 +130,10 @@ structure «第五十二条の三の事実» extends «銀行議決権大量保�
   （委任事項）。 -/
   «第五十二条の三第一項ただし書の内閣府令で定める場合に該当する» : Ref «第五十二条の三の変更» → Bool
   /-- 第二項: 短期間に大量の議決権を譲渡したものとして政令で定める基準（銀行法施行令第十五条の三）に
-  該当するか（委任事項）。議決権保有割合が減少した場合に限つて問う。 -/
-  «短期間に大量の議決権を譲渡したものとして政令で定める基準に該当する» : Ref «第五十二条の三の変更» → Bool
+  該当するか（委任事項）。議決権保有割合が減少した場合に限つて問う。同令の基準は保有者がその銀行又は銀行持株会社に
+  ついて保有する変更後の議決権保有割合によるので、保有者、銀行又は銀行持株会社と変更について問う。 -/
+  «短期間に大量の議決権を譲渡したものとして政令で定める基準に該当する» :
+    Ref «民法».«人» → Ref «民法».«人» → Ref «第五十二条の三の変更» → Bool
   /-- 第三項: 事由が生じた時に提出されていない提出書類。なければ none。 -/
   «事由が生じた時に提出されていない提出書類» : Ref «第五十二条の三の変更» → Option «提出されていない提出書類»
   /-- その変更について提出した変更報告書（すべてを挙げる。提出していなければ空。）。 -/
@@ -161,7 +164,7 @@ attribute [provision "52_3/1", term "その日から五日以内（保有する�
 attribute [provision "52_3/1", term "議決権保有割合が百分の一以上減少したことによる変更報告書で当該変更報告書に記載された議決権保有割合が百分の五以下であるものを既に提出している" en "has already submitted a change report due to a decrease of one percent or more in the voting rights holding ratio that states a ratio of five percent or less"] «銀行法».«第五十二条の三の事実».«百分の五以下の議決権保有割合を記載した減少による変更報告書を既に提出している»
 attribute [provision "52_3/1", term "内閣総理大臣に提出し" en "date of submission of the change report"] «銀行法».«第五十二条の三の事実».«変更報告書を提出した日»
 attribute [provision "52_3/2", term "譲渡の相手方及び対価に関する事項についても当該変更報告書に記載し" en "states matters concerning the transferee and the consideration in the change report as well"] «銀行法».«第五十二条の三の事実».«譲渡の相手方及び対価に関する事項の記載がある»
-attribute [provision "52_3/4", term "提出書類" en "type of the submitted document"] «銀行法».«第五十二条の三の事実».«訂正に係る提出書類の種類»
+attribute [provision "52_3/4", term "提出書類" context "当該提出書類に記載された" en "type of the submitted document"] «銀行法».«第五十二条の三の事実».«訂正に係る提出書類の種類»
 attribute [provision "52_3/4", term "提出書類を提出した者" en "person who submitted the document"] «銀行法».«第五十二条の三の事実».«提出書類を提出した者»
 attribute [provision "52_3/4", term "提出書類を提出した" en "date of submission of the document"] «銀行法».«第五十二条の三の事実».«訂正に係る提出書類を提出した日»
 attribute [provision "52_3/4", term "当該提出書類に記載された内容が事実と相違し" actor "提出書類を提出した者" en "the content stated in the submitted document differs from the facts (as recognized)"] «銀行法».«第五十二条の三の事実».«提出書類に記載された内容が事実と相違すると認める»
@@ -224,7 +227,7 @@ instance (v : «銀行議決権の保有者の事実») (w : «第五十二条�
   unfold «議決権保有割合が百分の一以上増加した»; infer_instance
 
 /-- 第一項括弧書・第二項: 議決権保有割合が百分の一以上減少した。 -/
-@[provision "52_3/1", term "百分の一以上" "減少した" en "decreased by one percent or more"]
+@[provision "52_3/1", term "百分の一以上" "減少した" context "百分の一以上増加し又は減少した" en "decreased by one percent or more"]
 def «議決権保有割合が百分の一以上減少した» («変更の直前の状況» : «銀行議決権の保有者の事実»)
     (w : «第五十二条の三の事実») («銀行議決権大量保有者» «銀行又は銀行持株会社» : Ref «民法».«人») : Prop :=
   0 < «総株主等の議決権» «変更の直前の状況».«to人及び法人の事実» «銀行又は銀行持株会社» ∧
@@ -339,7 +342,9 @@ def «第一項の変更報告書の提出義務» («行政機関の休日» : 
              | .«五日以内» =>
                .between (w.«前条第一項各号に掲げる事項の変更があつた日» «変更»)
                  (Date.rollForward
-                   (Period.lastDay (w.«前条第一項各号に掲げる事項の変更があつた日» «変更») «変更報告書の提出期間»)
+                   («民法».«期間の末日»
+                     { «期間» := «変更報告書の提出期間», «期間の初日» := w.«前条第一項各号に掲げる事項の変更があつた日» «変更»,
+                       «午前零時から始まる» := false })
                    «行政機関の休日» true)
              | .«内閣府令で定める場合» d => .between (w.«前条第一項各号に掲げる事項の変更があつた日» «変更») d }
   else none
@@ -410,16 +415,18 @@ instance (hs : List Date) (v : «銀行議決権の保有者の事実») (w : «
 -- Kept as a placeholder: import cycle (銀行法施行令 Art15_3 imports this module); the answer is the definition there, linked to this one by a `-- defines` line in that module.
 -- PLACEHOLDER 357CO0000000040:15_3 «短期間に大量の議決権を譲渡したものとして政令で定める基準»
 /-- 第二項: 短期間に大量の議決権を譲渡したものとして政令で定める基準（銀行法施行令第十五条の三）
-に該当する。同令が本条を参照するので入力とする。 -/
+に該当する。同令が本条を参照するので入力とする。同令の基準は保有者がその銀行又は銀行持株会社について保有する変更後の
+議決権保有割合によるので、本項の記載義務と同じく保有者、銀行又は銀行持株会社と変更を受け取る。 -/
 @[provision "52_3/2", term "短期間に大量の議決権を譲渡したものとして政令で定める基準"
     en "criteria specified by Cabinet Order for transfer of a large volume of voting rights in a short period"
     status "delegated"]
 def «短期間に大量の議決権を譲渡したものとして政令で定める基準» (w : «第五十二条の三の事実»)
-    («変更» : Ref «第五十二条の三の変更») : Prop :=
-  w.«短期間に大量の議決権を譲渡したものとして政令で定める基準に該当する» «変更» = true
+    («銀行議決権大量保有者» «銀行又は銀行持株会社» : Ref «民法».«人») («変更» : Ref «第五十二条の三の変更») : Prop :=
+  w.«短期間に大量の議決権を譲渡したものとして政令で定める基準に該当する» «銀行議決権大量保有者» «銀行又は銀行持株会社»
+    «変更» = true
 
-instance (w : «第五十二条の三の事実») (e : Ref «第五十二条の三の変更») :
-    Decidable («短期間に大量の議決権を譲渡したものとして政令で定める基準» w e) := by
+instance (w : «第五十二条の三の事実») (h c : Ref «民法».«人») (e : Ref «第五十二条の三の変更») :
+    Decidable («短期間に大量の議決権を譲渡したものとして政令で定める基準» w h c e) := by
   unfold «短期間に大量の議決権を譲渡したものとして政令で定める基準»; infer_instance
 
 /-- 第二項: 議決権保有割合が減少したことにより変更報告書を提出する者は、短期間に大量の議決権を譲渡した
@@ -432,7 +439,7 @@ def «譲渡の相手方及び対価に関する事項の記載義務» («行�
     («銀行議決権大量保有者» «銀行又は銀行持株会社» : Ref «民法».«人») («変更» : Ref «第五十二条の三の変更») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «議決権保有割合が百分の一以上減少した» «変更の直前の状況» w «銀行議決権大量保有者» «銀行又は銀行持株会社» ∧
-      «短期間に大量の議決権を譲渡したものとして政令で定める基準» w «変更» then
+      «短期間に大量の議決権を譲渡したものとして政令で定める基準» w «銀行議決権大量保有者» «銀行又は銀行持株会社» «変更» then
     «変更報告書の提出義務» «行政機関の休日» «変更の直前の状況» w «銀行議決権大量保有者» «銀行又は銀行持株会社»
       «変更»
   else none

@@ -2,7 +2,6 @@ import Horei
 import Law.L323AC0000000120.Organs
 import Law.L356AC0000000059.Art2
 import Law.L356AC0000000059.Art47
-import Law.L357M50000040010.Art34_2
 
 /-! # 銀行法 第四十九条（外国銀行支店の届出）
 
@@ -14,6 +13,10 @@ import Law.L357M50000040010.Art34_2
 * 第二項は「しようとするとき」の届出であり、変更をする日に対する `Deadline.inAdvanceOf` とする。
 * 「内閣府令で定める場合」（第一項第七号、第二項第一号括弧書・第四号）は `status "delegated"` の
   入力とする。
+* 「内閣府令で定めるところにより」届け出たか（`«第四十九条第一項_内閣府令で定めるところにより届け出た»`・
+  `«第四十九条第二項_内閣府令で定めるところにより届け出た»`）も `status "delegated"` の入力であり、施行規則第三十三条
+  第四項の提出義務を満たすかの定義が `defines` で答える。同項の義務は外国銀行支店（その外国銀行から定まる。）が負うので、
+  この事実は外国銀行と事由（変更）を受け取る。
 
 読み方（関係による符号化。`Horei.Relation`）:
 
@@ -35,7 +38,7 @@ import Law.L357M50000040010.Art34_2
 * 旧符号化の `lint: allow party 49/1`（当該外国銀行支店に係る外国銀行は事由が生じた者として現れるにとどまる）は、
   規定が外国銀行を `«外国銀行»` として受け取り第四十七条の定義で確かめるようになつたため削除した。
   届出義務は、その者が「外国銀行支店に係る外国銀行」であることを施行規則第三十四条の二の定義
-  `«第三十四条の二_外国銀行支店に係る外国銀行»`（第四十七条第二項により外国銀行支店が一の銀行とみなされる外国銀行）で
+  `«第四十七条第二項_外国銀行支店を一の銀行とみなす»`（第四十七条第二項により外国銀行支店が一の銀行とみなされる外国銀行）で
   確かめる。
 -/
 
@@ -83,7 +86,7 @@ attribute [provision "49/1/6", term "破産手続開始の決定があつたと�
 attribute [provision "49/1/7", term "その他内閣府令で定める場合" en "other cases specified by Cabinet Office Order"] «銀行法».«外国銀行の事由の種類».«その他の事由»
 
 /-- 第一項: 当該外国銀行支店に係る外国銀行に生じた一の事由（「その旨」として届け出られるもの）。 -/
-@[provision "49/1", term "その旨" en "the fact (the event to be notified)", entity]
+@[provision "49/1", term "当該外国銀行支店に係る外国銀行が次の各号のいずれかに該当するとき" en "when the foreign bank to which the foreign bank branch pertains falls under any of the following items (one such event)", entity]
 structure «第四十九条第一項の事由» where
   deriving Repr, DecidableEq
 
@@ -106,7 +109,7 @@ attribute [provision "49/2/3", term "外国銀行支店の事業年度の変更�
 attribute [provision "49/2/4", term "その他内閣府令で定める場合" en "other cases specified by Cabinet Office Order"] «銀行法».«外国銀行支店の変更の種類».«その他の変更»
 
 /-- 第二項: 外国銀行支店がしようとする一の変更（「その旨」として届け出られるもの）。 -/
-@[provision "49/2", term "その旨" en "the fact (the change to be notified)", entity]
+@[provision "49/2", term "外国銀行支店は、次の各号のいずれかに該当するとき" en "when the foreign bank branch falls under any of the following items (one such intended change)", entity]
 structure «第四十九条第二項の変更» where
   deriving Repr, DecidableEq
 
@@ -128,8 +131,11 @@ structure «第四十九条の事実» extends «第四十七条の外国銀行�
   «第四十九条第一項第七号の内閣府令で定める場合に該当する» : Ref «第四十九条第一項の事由» → Bool
   /-- 第一項: その事由を内閣総理大臣に届け出た日。届け出ていなければ none。 -/
   «第四十九条第一項_届出の日» : Ref «第四十九条第一項の事由» → Option Date
-  /-- 第一項: 内閣府令で定めるところにより（その定める期限・方法に従つて）届け出たか（委任事項）。 -/
-  «第四十九条第一項_内閣府令で定めるところにより届け出た» : Ref «第四十九条第一項の事由» → Bool
+  /-- 第一項: その外国銀行の外国銀行支店が、その事由を内閣府令で定めるところにより（その定める方法・期限に従つて）
+  届け出たか（委任事項。施行規則第三十三条第四項が、届出をする外国銀行支店をその外国銀行から定めて答えるので、
+  外国銀行を受け取る。）。 -/
+  «第四十九条第一項_内閣府令で定めるところにより届け出た» :
+    («外国銀行» : Ref «民法».«人») → Ref «第四十九条第一項の事由» → Bool
   /-- 第二項: その外国銀行の外国銀行支店がしようとする変更（すべてを挙げる。）。 -/
   «外国銀行支店がしようとする変更» : («外国銀行» : Ref «民法».«人») → List (Ref «第四十九条第二項の変更»)
   /-- 第二項: 変更の種類。 -/
@@ -143,19 +149,21 @@ structure «第四十九条の事実» extends «第四十七条の外国銀行�
   «第四十九条第二項第四号の内閣府令で定める場合に該当する» : Ref «第四十九条第二項の変更» → Bool
   /-- 第二項: その変更を内閣総理大臣に届け出た日。届け出ていなければ none。 -/
   «第四十九条第二項_届出の日» : Ref «第四十九条第二項の変更» → Option Date
-  /-- 第二項: 内閣府令で定めるところにより届け出たか（委任事項）。 -/
-  «第四十九条第二項_内閣府令で定めるところにより届け出た» : Ref «第四十九条第二項の変更» → Bool
-attribute [provision "49/1", term "当該外国銀行支店に係る外国銀行が次の各号のいずれかに該当する" en "the foreign bank to which the foreign bank branch pertains falls under any of the following items (the events concerned)"] «銀行法».«第四十九条の事実».«外国銀行に生じた事由»
+  /-- 第二項: その外国銀行の外国銀行支店が、その変更を内閣府令で定めるところにより届け出たか（委任事項。施行規則
+  第三十三条第四項が答える。第一項の事実と同じく外国銀行を受け取る。）。 -/
+  «第四十九条第二項_内閣府令で定めるところにより届け出た» :
+    («外国銀行» : Ref «民法».«人») → Ref «第四十九条第二項の変更» → Bool
+attribute [provision "49/1", term "当該外国銀行支店に係る外国銀行が次の各号のいずれかに該当するとき" en "the foreign bank to which the foreign bank branch pertains falls under any of the following items (the events concerned)"] «銀行法».«第四十九条の事実».«外国銀行に生じた事由»
 attribute [provision "49/1", term "次の各号のいずれか" en "which of the following items (kind of event)"] «銀行法».«第四十九条の事実».«第四十九条第一項_事由の種類»
-attribute [provision "49/1", term "該当するとき" en "when it falls under (date on which the event occurred)"] «銀行法».«第四十九条の事実».«第四十九条第一項_事由が生じた日»
+attribute [provision "49/1", term "該当するとき" context "いずれかに該当するときは" en "when it falls under (date on which the event occurred)"] «銀行法».«第四十九条の事実».«第四十九条第一項_事由が生じた日»
 attribute [provision "49/1/3", term "当該外国銀行支店のみに係るもの" en "relates only to the foreign bank branch"] «銀行法».«第四十九条の事実».«第四十九条第一項第三号_当該外国銀行支店のみに係るものである»
 attribute [provision "49/1/4", term "合併によるもの" en "is due to a merger"] «銀行法».«第四十九条の事実».«第四十九条第一項第四号_合併によるものである»
 attribute [provision "49/1/7", term "内閣府令で定める場合" en "cases specified by Cabinet Office Order (whether the event falls under them)" status "delegated"] «銀行法».«第四十九条の事実».«第四十九条第一項第七号の内閣府令で定める場合に該当する»
 attribute [provision "49/1", term "その旨を内閣総理大臣に届け出" en "notified the Prime Minister thereof (date)"] «銀行法».«第四十九条の事実».«第四十九条第一項_届出の日»
 attribute [provision "49/1", term "内閣府令で定めるところにより" en "as specified by Cabinet Office Order (whether the notification complied)" status "delegated"] «銀行法».«第四十九条の事実».«第四十九条第一項_内閣府令で定めるところにより届け出た»
-attribute [provision "49/2", term "外国銀行支店は、次の各号のいずれかに該当する" en "the foreign bank branch falls under any of the following items (the changes concerned)"] «銀行法».«第四十九条の事実».«外国銀行支店がしようとする変更»
+attribute [provision "49/2", term "外国銀行支店は、次の各号のいずれかに該当するとき" en "the foreign bank branch falls under any of the following items (the changes concerned)"] «銀行法».«第四十九条の事実».«外国銀行支店がしようとする変更»
 attribute [provision "49/2", term "次の各号のいずれか" en "which of the following items (kind of change)"] «銀行法».«第四十九条の事実».«第四十九条第二項_変更の種類»
-attribute [provision "49/2", term "その旨" en "the change (date on which the branch intends to make it)"] «銀行法».«第四十九条の事実».«第四十九条第二項_変更をしようとする日»
+attribute [provision "49/2", term "該当するとき" context "いずれかに該当するときは" en "when it falls under (date on which the branch intends to make the change)"] «銀行法».«第四十九条の事実».«第四十九条第二項_変更をしようとする日»
 attribute [provision "49/2/1", term "内閣府令で定める場合" en "cases specified by Cabinet Office Order (whether the relocation falls under them)" status "delegated"] «銀行法».«第四十九条の事実».«第四十九条第二項第一号の内閣府令で定める場合に該当する»
 attribute [provision "49/2/4", term "内閣府令で定める場合" en "cases specified by Cabinet Office Order (whether the change falls under them)" status "delegated"] «銀行法».«第四十九条の事実».«第四十九条第二項第四号の内閣府令で定める場合に該当する»
 attribute [provision "49/2", term "その旨を内閣総理大臣に届け出" en "notified the Prime Minister thereof (date)"] «銀行法».«第四十九条の事実».«第四十九条第二項_届出の日»
@@ -186,7 +194,7 @@ instance (w : «第四十七条の外国銀行の事実») (f : Ref «民法».�
   unfold «外国銀行支店»; infer_instance
 
 /-- 届出をする外国銀行支店（第四十七条第二項により一の銀行とみなされる外国銀行支店。一体として一の者）。 -/
-@[provision "49/1", term "外国銀行支店" en "foreign bank branch (making the notification)"]
+@[provision "49/1", term "外国銀行支店" context "外国銀行支店は、" en "foreign bank branch (making the notification)"]
 def «第四十九条_届出をする外国銀行支店» (w : «第四十七条の外国銀行の事実») («外国銀行» : Ref «民法».«人») :
     Ref «民法».«人» :=
   «第四十七条第二項_一の銀行とみなされる外国銀行支店» w «外国銀行»
@@ -217,9 +225,9 @@ def «第四十九条第一項第四号該当» (w : «第四十九条の事実�
 instance (w : «第四十九条の事実») (e : Ref «第四十九条第一項の事由») : Decidable («第四十九条第一項第四号該当» w e) := by
   unfold «第四十九条第一項第四号該当»; split <;> infer_instance
 
-/-- 第一項第七号: その他内閣府令で定める場合に該当するとき（委任事項であり入力とする。）。 -/
+/-- 第一項第七号: その他内閣府令で定める場合に該当するとき（内閣府令で定める場合に該当するかは委任事項の入力。）。 -/
 @[provision "49/1/7", term "その他内閣府令で定める場合に該当するとき" en "when it falls under other cases specified by Cabinet Office Order"
-    status "delegated"]
+    ]
 def «第四十九条第一項第七号該当» (w : «第四十九条の事実») («事由» : Ref «第四十九条第一項の事由») : Prop :=
   w.«第四十九条第一項_事由の種類» «事由» = .«その他の事由» ∧
     w.«第四十九条第一項第七号の内閣府令で定める場合に該当する» «事由» = true
@@ -228,7 +236,7 @@ instance (w : «第四十九条の事実») (e : Ref «第四十九条第一項�
   unfold «第四十九条第一項第七号該当»; infer_instance
 
 /-- 第一項: 外国銀行が次の各号のいずれかに該当する。 -/
-@[provision "49/1", term "次の各号のいずれかに該当する" en "falls under any of the following items"]
+@[provision "49/1", term "次の各号のいずれかに該当するとき" en "when it falls under any of the following items"]
 def «第四十九条第一項各号のいずれかに該当する» (w : «第四十九条の事実») («事由» : Ref «第四十九条第一項の事由») :
     Prop :=
   w.«第四十九条第一項_事由の種類» «事由» = .«資本金又は出資の額の変更» ∨
@@ -251,7 +259,7 @@ instance (w : «第四十九条の事実») (e : Ref «第四十九条第一項�
 def «第四十九条第一項の届出義務» (w : «第四十九条の事実») («外国銀行» : Ref «民法».«人»)
     («事由» : Ref «第四十九条第一項の事由») : Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «外国銀行支店» w.«to第四十七条の外国銀行の事実» «外国銀行» ∧
-      «銀行法施行規則».«第三十四条の二_外国銀行支店に係る外国銀行» w.«to第四十七条の外国銀行の事実» «外国銀行» ∧
+      «第四十七条第二項_外国銀行支店を一の銀行とみなす» w.«to第四十七条の外国銀行の事実» «外国銀行» ∧
       «事由» ∈ w.«外国銀行に生じた事由» «外国銀行» ∧
       «第四十九条第一項各号のいずれかに該当する» w «事由» then
     some { obligor := .person («第四十九条_届出をする外国銀行支店» w.«to第四十七条の外国銀行の事実» «外国銀行»)
@@ -267,7 +275,7 @@ def «第四十九条第一項の届出義務を事由について満たす» (w
     («事由» : Ref «第四十九条第一項の事由») : Prop :=
   ∀ d ∈ («第四十九条第一項の届出義務» w «外国銀行» «事由»).toList,
     ∃ f ∈ (w.«第四十九条第一項_届出の日» «事由»).toList, w.«第四十九条第一項_事由が生じた日» «事由» ≤ f ∧
-      d.deadline.metBy f (w.«第四十九条第一項_内閣府令で定めるところにより届け出た» «事由») = true
+      d.deadline.metBy f (w.«第四十九条第一項_内閣府令で定めるところにより届け出た» «外国銀行» «事由») = true
 
 instance (w : «第四十九条の事実») (f : Ref «民法».«人») (e : Ref «第四十九条第一項の事由») :
     Decidable («第四十九条第一項の届出義務を事由について満たす» w f e) := by
@@ -316,8 +324,8 @@ instance (w : «第四十九条の事実») (f : Ref «民法».«人») (c : Re
     Decidable («第四十九条第二項第二号該当» w f c) := by
   unfold «第四十九条第二項第二号該当»; split <;> infer_instance
 
-/-- 第二項第四号: その他内閣府令で定める場合に該当するとき（委任事項）。 -/
-@[provision "49/2/4", term "その他内閣府令で定める場合に該当するとき" en "when it falls under other cases specified by Cabinet Office Order" status "delegated"]
+/-- 第二項第四号: その他内閣府令で定める場合に該当するとき（内閣府令で定める場合に該当するかは委任事項の入力。）。 -/
+@[provision "49/2/4", term "その他内閣府令で定める場合に該当するとき" en "when it falls under other cases specified by Cabinet Office Order"]
 def «第四十九条第二項第四号該当» (w : «第四十九条の事実») («変更» : Ref «第四十九条第二項の変更») : Prop :=
   w.«第四十九条第二項_変更の種類» «変更» = .«その他の変更» ∧
     w.«第四十九条第二項第四号の内閣府令で定める場合に該当する» «変更» = true
@@ -326,7 +334,7 @@ instance (w : «第四十九条の事実») (c : Ref «第四十九条第二項�
   unfold «第四十九条第二項第四号該当»; infer_instance
 
 /-- 第二項: 次の各号のいずれかに該当する。 -/
-@[provision "49/2", term "次の各号のいずれかに該当する" en "falls under any of the following items"]
+@[provision "49/2", term "次の各号のいずれかに該当するとき" en "when it falls under any of the following items"]
 def «第四十九条第二項各号のいずれかに該当する» (w : «第四十九条の事実») («外国銀行» : Ref «民法».«人»)
     («変更» : Ref «第四十九条第二項の変更») : Prop :=
   «第四十九条第二項第一号該当» w «外国銀行» «変更» ∨ «第四十九条第二項第二号該当» w «外国銀行» «変更» ∨
@@ -360,7 +368,7 @@ def «第四十九条第二項の届出義務を変更について満たす» (w
     («変更» : Ref «第四十九条第二項の変更») : Prop :=
   ∀ d ∈ («第四十九条第二項の届出義務» w «外国銀行» «変更»).toList,
     ∃ f ∈ (w.«第四十九条第二項_届出の日» «変更»).toList, d.deadline.metBy f false = true ∧
-      w.«第四十九条第二項_内閣府令で定めるところにより届け出た» «変更» = true
+      w.«第四十九条第二項_内閣府令で定めるところにより届け出た» «外国銀行» «変更» = true
 
 instance (w : «第四十九条の事実») (f : Ref «民法».«人») (c : Ref «第四十九条第二項の変更») :
     Decidable («第四十九条第二項の届出義務を変更について満たす» w f c) := by

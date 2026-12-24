@@ -58,6 +58,12 @@ mod tests {
     }
 
     #[test]
+    fn same_paragraph_skips_article_level_items() {
+        let p = paths("第五十二条の六十一の五第三項の規定による公告は、官報又は第二条第三十四号に規定する電子公告により行う。この場合において、同項の規定による掲示", "52_61_3/2");
+        assert_eq!(p.last().map(|x| x.0.clone()), Some(Some("52_61_5/3".into())));
+    }
+
+    #[test]
     fn unread_unit_after_law_name_terminates() {
         let r = paths("民法（明治二十九年法律第八十九号）第三編第一章第七節第一款（指図証券）に規定する指図証券", "10/2/5_2");
         assert!(r.iter().all(|(p, _, _)| p.is_none()));
@@ -550,7 +556,7 @@ pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
             follows: chars[c.i .. (c.i + 12).min(chars.len())].iter().collect(),
             start: start,
         });
-        if t.paragraph.is_some() {
+        if t.paragraph.is_some() && chars[start .. c.i].contains(&'項') {
             last_paragraph = Some((t.clone(), law.clone(), c.i));
         }
         last = Some((t, law, c.i));

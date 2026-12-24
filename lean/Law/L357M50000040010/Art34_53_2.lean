@@ -41,7 +41,6 @@ import Law.L357M50000040010.Art34_53_8
   `«銀行法».«第五十二条の四十五の二_第三十七条の広告等»`）のうち、広告に類似する行為の部分に答える（`defines part`）。
 -/
 
--- lint: allow reference 34_53_2/1/3/4 「第三十四条の五十三の八第一項に規定する方法により提供される情報を十分に確認すべき旨」は物品に表示する文言を名指すだけであり、その表示の有無は同項の方法の定義では決まらない（入力とする。第十四条の十一の十七第三号ニと同じ。）。
 
 open Horei «銀行法» «銀行法施行令»
 
@@ -68,8 +67,8 @@ structure «第三十四条の五十三の二の事実» extends «第十六条�
     «第十四条の十一の十七_提供するもの»
   /-- 第二号: 配布する個別の企業の分析及び評価に関する資料が、特定預金等契約の締結の勧誘に使用しないものであるか。 -/
   «第三十四条の五十三の二_特定預金等契約の締結の勧誘に使用しない» : Ref «第五十二条の四十五の二_第三十七条の広告» → Bool
-attribute [provision "34_53_2/1", term "多数の者に対して" en "to a large number of persons"] «銀行法施行規則».«第三十四条の五十三の二の事実».«第三十四条の五十三の二_多数の者に対して行う»
-attribute [provision "34_53_2/1", term "同様の内容で行う" en "is made with the same content"] «銀行法施行規則».«第三十四条の五十三の二の事実».«第三十四条の五十三の二_同様の内容で行う»
+attribute [provision "34_53_2/1", term "多数の者に対して" context "多数の者に対して同様の内容で行う情報の提供とする" en "to a large number of persons"] «銀行法施行規則».«第三十四条の五十三の二の事実».«第三十四条の五十三の二_多数の者に対して行う»
+attribute [provision "34_53_2/1", term "同様の内容で行う" context "多数の者に対して同様の内容で行う情報の提供とする" en "is made with the same content"] «銀行法施行規則».«第三十四条の五十三の二の事実».«第三十四条の五十三の二_同様の内容で行う»
 attribute [provision "34_53_2/1", term "次に掲げるもの" en "the thing distributed or provided (whether one of those listed below)"] «銀行法施行規則».«第三十四条の五十三の二の事実».«第三十四条の五十三の二_提供するもの»
 attribute [provision "34_53_2/1/2", term "特定預金等契約の締結の勧誘に使用しない" en "is not used to solicit specified deposit contracts"] «銀行法施行規則».«第三十四条の五十三の二の事実».«第三十四条の五十三の二_特定預金等契約の締結の勧誘に使用しない»
 
@@ -188,6 +187,7 @@ instance (w : «第三十四条の五十三の二の事実») (a : Ref «第五�
 
 /-- 柱書: 多数の者に対して同様の内容で行う情報の提供である。 -/
 @[provision "34_53_2/1", term "多数の者に対して同様の内容で行う情報の提供"
+    context "多数の者に対して同様の内容で行う情報の提供とする"
     en "provision of information with the same content to a large number of persons"]
 def «第三十四条の五十三の二_多数の者に対して同様の内容で行う情報の提供» (w : «第三十四条の五十三の二の事実»)
     (a : Ref «第五十二条の四十五の二_第三十七条の広告») : Prop :=

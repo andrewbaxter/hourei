@@ -94,19 +94,19 @@ instance (w : «第十六条の八の九の事実») (c p : Ref «民法».«人
   term "法第五十二条の六十の三十一第二項に規定する政令で定める業務は、法第二条第二十項に規定する認定電子決済等取扱事業者協会が協同組合による金融事業に関する法律第六条の四の六の規定による認定を受けた一般社団法人であつて、当該認定電子決済等取扱事業者協会の役員等（法第五十二条の六十の三十一第一項に規定する役員等をいう。以下この条において同じ。）が当該一般社団法人の協同組合による金融事業に関する法律第六条の四の七各号に掲げる業務に従事する役員等である場合における当該業務とする"
     en "the business specified by Cabinet Order under Article 52-60-31(2) of the Act is, where a certified association under Article 2(20) of the Act is a general incorporated association certified under Article 6-4-6 of the Act on Financial Businesses by Cooperatives and an officer, etc. of the association is an officer, etc. of that association engaged in the business listed in the items of Article 6-4-7 of that Act, that business", defines «銀行法».«第五十二条の六十の三十一第二項の政令で定める業務»]
 def «第十六条の八の九の政令で定める業務» (w : «第十六条の八の九の事実»)
-    («認定電子決済等取扱事業者協会» «役員等» : Ref «民法».«人»)
     («利用» : Ref «第五十二条の六十の三十一第二項_情報の利用») : Prop :=
-  «第五十二条の六十の三十一_役員等» w.«to第五十二条の六十の三十一の事実» «認定電子決済等取扱事業者協会» «役員等» ∧
+  ∃ «認定電子決済等取扱事業者協会» ∈ w.«この状況の人»,
+  «第五十二条の六十の三十一_役員等» w.«to第五十二条の六十の三十一の事実» «認定電子決済等取扱事業者協会» (w.«第五十二条の六十の三十一第二項_利用した者» «利用») ∧
   «銀行法».«一般社団法人» w.«to人及び法人の事実» «認定電子決済等取扱事業者協会» ∧
   «協同組合による金融事業に関する法律第六条の四の六の規定による認定を受けた者» w.«to第十六条の八の八の事実»
     «認定電子決済等取扱事業者協会» ∧
   «協同組合による金融事業に関する法律第六条の四の七各号に掲げる業務に従事する役員等» w
-    «認定電子決済等取扱事業者協会» «役員等» ∧
+    «認定電子決済等取扱事業者協会» (w.«第五十二条の六十の三十一第二項_利用した者» «利用») ∧
   «協同組合による金融事業に関する法律第六条の四の七各号に掲げる業務» w «認定電子決済等取扱事業者協会» «利用»
 
-instance (w : «第十六条の八の九の事実») (c p : Ref «民法».«人»)
+instance (w : «第十六条の八の九の事実»)
     (u : Ref «第五十二条の六十の三十一第二項_情報の利用») :
-    Decidable («第十六条の八の九の政令で定める業務» w c p u) := by
+    Decidable («第十六条の八の九の政令で定める業務» w u) := by
   unfold «第十六条の八の九の政令で定める業務»; infer_instance
 
 end «銀行法施行令»

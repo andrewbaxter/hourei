@@ -53,7 +53,7 @@ structure «第三十七条の事実» extends «カード等の交付の事実�
   «資金の融通に関して提供を受けた» : Ref «カード等を受ける行為» → Bool
   /-- その行為を業として行つたか（評価を要する。）。 -/
   «業として行つた» : Ref «カード等を受ける行為» → Bool
-attribute [provision "37/1", term "物" en "object"] «割賦販売法».«第三十七条の事実».«物である»
+attribute [provision "37/1", term "物" context "第二条第一項第二号のカードその他の物及び" en "object"] «割賦販売法».«第三十七条の事実».«物である»
 attribute [provision "37/1", term "何人も" en "any person"] «割賦販売法».«第三十七条の事実».«行為をした者»
 attribute [provision "37/1", term "カード等（第二条第一項第二号のカードその他の物及び同条第三項第一号のカードその他の物をいう。以下この条及び第五十一条の三において同じ。）を譲り受け、又は資金の融通に関してカード等の提供を受け" en "acquire cards, etc., or receive the provision of cards, etc. in connection with financing (the card received)"] «割賦販売法».«第三十七条の事実».«受けたカードその他の物»
 attribute [provision "37/1", term "譲り受け" en "acquire"] «割賦販売法».«第三十七条の事実».«譲り受けた»

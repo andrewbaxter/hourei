@@ -33,7 +33,7 @@ instrument "357M50000040010" "357M50000040010_20260930_508M60000002086" "府省�
 
 /-- 法第十三条の四において準用する金融商品取引法第三十四条の二第十一項の規定により復帰申出者が同意を行う
 一の書面。 -/
-@[provision "14_11_9_2/1", term "法第十三条の四において準用する金融商品取引法第三十四条の二第十一項" en "(the document under) Article 34-2(11) of the FIEA as applied mutatis mutandis under Article 13-4 of the Act", entity]
+@[provision "14_11_9_2/1", term "法第十三条の四において準用する金融商品取引法第三十四条の二第十一項" context "法第十三条の四において準用する金融商品取引法第三十四条の二第十一項に規定する内閣府令で定める事項は" en "(the document under) Article 34-2(11) of the FIEA as applied mutatis mutandis under Article 13-4 of the Act", entity]
 structure «第十四条の十一の九の二_復帰申出者が同意を行う書面» where
   deriving Repr, DecidableEq
 

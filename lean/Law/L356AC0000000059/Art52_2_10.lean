@@ -30,7 +30,11 @@ import Law.L356AC0000000059.Art59
 * 第五十二条の四十五第五号中「所属銀行の業務」は「外国銀行代理業務」と読み替える（本条後段）。第四号は準用から
   除かれ、第三号の「密接関係者」は同号の中でだけ用いる。子会社は第二条の `«子会社»` による。
 * 「必要な技術的読替えは、政令で定める」は委任事項（`status "delegated"`）とする。政令の読替え（銀行法施行令第十四
-  条の八の表）は同条の符号化で本条の定義を呼ぶものとし、ここでは法の文言（本条の読替えを除く。）による。
+  条の八の表）は同条の符号化で本条の定義を呼ぶものとし、ここでは法の文言（本条の読替えを除く。）による。表の行の
+  うち規定の内容を変えるのは第五十二条の四十第二項の行（閲覧に供する事項）だけであるから、委任事項
+  `«第五十二条の二の十_政令で定める技術的読替え»` は読み替えた同項の義務を満たすかの型（標識及び閲覧の状況、
+  外国銀行代理銀行、外国銀行代理業務 → Prop）を持ち、同項の義務を満たすかの判断がこれを読む。葉は標識及び閲覧の
+  状況の事実で、同条の `«第十四条の八_読み替えた第五十二条の四十第二項の義務を満たす»` が答える（defines）。
 * 義務の期限: 標識の掲示・公衆の閲覧・措置・帳簿書類・分別管理は期限の定めのない継続的な義務（`.continuing`）、
   第五十二条の四十四第一項は「あらかじめ」（行為を行う日に対する `.inAdvanceOf`）、第五十二条の五十第一項は内閣府令
   で定める提出期日に対する `.onOrBefore` とする。「内閣府令で定めるところにより」等は委任事項の入力とする。
@@ -69,7 +73,6 @@ import Law.L356AC0000000059.Art59
 -/
 
 
--- lint: allow party 52_2_10/1 「銀行代理業者」「所属銀行」は読替えの元の語（「銀行代理業者に係るものにあつては外国銀行代理銀行について、所属銀行に係るものにあつては所属外国銀行について」）として現れるだけで、本条が判断する者は外国銀行代理銀行（«第五十二条の二の十_外国銀行代理銀行である»）と所属外国銀行（«第五十二条の二の十_所属外国銀行がある»）である。
 
 open Horei
 
@@ -134,26 +137,6 @@ instance (w : «第五十二条の二の十の事実») (b : Ref «民法».«�
     Decidable («第五十二条の二の十_外国銀行代理業務に係る行為» w b a u) := by
   unfold «第五十二条の二の十_外国銀行代理業務に係る行為»; infer_instance
 
-/-- 後段: 必要な技術的読替えに関する事実。 -/
-@[provision "52_2_10/1",
-    term "必要な技術的読替えは、政令で定める" en "the necessary technical replacement of terms is specified by Cabinet Order"]
-structure «第五十二条の二の十_技術的読替えの事実» where
-  /-- 準用される規定を政令で定める技術的読替えにより読んだ要件を満たすか（委任事項。政令が符号化されるまでは
-  入力とする。）。 -/
-  «第五十二条の二の十_政令で定める技術的読替えによる要件を満たす» : Bool
-  deriving Repr, DecidableEq
-attribute [provision "52_2_10/1", term "必要な技術的読替え" en "meets the requirements as read with the necessary technical replacement of terms"] «銀行法».«第五十二条の二の十_技術的読替えの事実».«第五十二条の二の十_政令で定める技術的読替えによる要件を満たす»
-
-/-- 後段: 必要な技術的読替えは、政令で定める（委任事項）。 -/
-@[provision "52_2_10/1",
-    term "必要な技術的読替え" en "necessary technical replacement of terms" status "delegated"]
-def «第五十二条の二の十_政令で定める技術的読替え» (t : «第五十二条の二の十_技術的読替えの事実») : Prop :=
-  t.«第五十二条の二の十_政令で定める技術的読替えによる要件を満たす» = true
-
-instance (t : «第五十二条の二の十_技術的読替えの事実») :
-    Decidable («第五十二条の二の十_政令で定める技術的読替え» t) := by
-  unfold «第五十二条の二の十_政令で定める技術的読替え»; infer_instance
-
 /-! ## 第五十二条の四十（標識の掲示・公衆の閲覧・類似標識の掲示の禁止） -/
 
 /-- 第五十二条の四十第三項（準用）: ある者が掲示している標識の別。 -/
@@ -186,12 +169,32 @@ structure «第五十二条の二の十_標識及び閲覧の事実» extends «
   «第五十二条の二の十_営む外国銀行代理業務» : Ref «民法».«人» → List (Ref «業務»)
   /-- 第三項: その者が掲示している標識の別（いずれも掲示していなければ none）。 -/
   «第五十二条の二の十_掲示している標識» : Ref «民法».«人» → Option «第五十二条の二の十_掲示している標識の別»
+  /-- 本条後段: 外国銀行代理銀行が、外国銀行代理業務について、政令で定める技術的読替えにより読んだ第五十二条の
+  四十第二項の要件を満たすか（委任事項。銀行法施行令第十四条の八の表が答える。）。 -/
+  «第五十二条の二の十_政令で定める技術的読替えにより読んだ第五十二条の四十第二項の要件を満たす» :
+    («外国銀行代理銀行» : Ref «民法».«人») → («外国銀行代理業務» : Ref «業務») → Bool
 attribute [provision "52_2_10/1", applies "52_40/1" reading "銀行代理業者" "外国銀行代理銀行" reading "銀行代理業" "外国銀行代理業務", term "外国銀行代理業務を営む営業所又は事務所" en "office where it conducts foreign bank agency services"] «銀行法».«第五十二条の二の十_標識及び閲覧の事実».«第五十二条の二の十_当該営業所又は事務所で外国銀行代理業務を営む»
 attribute [provision "52_2_10/1", applies "52_40/2" reading "銀行代理業者" "外国銀行代理銀行", term "その他内閣府令で定める事項" en "other matters specified by Cabinet Office Order (made available for public viewing)"] «銀行法».«第五十二条の二の十_標識及び閲覧の事実».«第五十二条の二の十_内閣府令で定める事項を閲覧に供している»
-attribute [provision "52_2_10/1", applies "52_40/2" reading "銀行代理業者" "外国銀行代理銀行", term "内閣府令で定めるところにより" "電気通信回線に接続して行う自動公衆送信により公衆の閲覧に供し" en "made available for public viewing by automatic public transmission as specified by Cabinet Office Order"] «銀行法».«第五十二条の二の十_標識及び閲覧の事実».«第五十二条の二の十_内閣府令で定めるところにより自動公衆送信により閲覧に供している»
+attribute [provision "52_2_10/1", applies "52_40/2" reading "銀行代理業者" "外国銀行代理銀行", term "電気通信回線に接続して行う自動公衆送信により公衆の閲覧に供し" en "made available for public viewing by automatic public transmission as specified by Cabinet Office Order"] «銀行法».«第五十二条の二の十_標識及び閲覧の事実».«第五十二条の二の十_内閣府令で定めるところにより自動公衆送信により閲覧に供している»
 attribute [provision "52_2_10/1", applies "52_40/2" reading "銀行代理業者" "外国銀行代理銀行", term "その事業の規模が著しく小さい場合その他の内閣府令で定める場合" en "where the scale of its business is extremely small or other cases specified by Cabinet Office Order"] «銀行法».«第五十二条の二の十_標識及び閲覧の事実».«第五十二条の二の十_事業の規模が著しく小さい場合その他の内閣府令で定める場合に該当する»
 attribute [provision "52_2_10/1", applies "52_40/3" reading "銀行代理業者" "外国銀行代理銀行", term "外国銀行代理銀行以外の者" en "the foreign bank agency services the person conducts (to decide whether it is a person other than a foreign bank agency bank)"] «銀行法».«第五十二条の二の十_標識及び閲覧の事実».«第五十二条の二の十_営む外国銀行代理業務»
 attribute [provision "52_2_10/1", applies "52_40/3" reading "銀行代理業者" "外国銀行代理銀行", term "第一項の標識又はこれに類似する標識を掲示" en "the sign the person displays"] «銀行法».«第五十二条の二の十_標識及び閲覧の事実».«第五十二条の二の十_掲示している標識»
+attribute [provision "52_2_10/1", term "必要な技術的読替え" en "meets Article 52-40(2) as read with the necessary technical replacement of terms specified by Cabinet Order"] «銀行法».«第五十二条の二の十_標識及び閲覧の事実».«第五十二条の二の十_政令で定める技術的読替えにより読んだ第五十二条の四十第二項の要件を満たす»
+
+/-- 本条後段: 必要な技術的読替えは、政令で定める（委任事項）。政令の表（銀行法施行令第十四条の八）のうち規定の
+内容を変える行は第五十二条の四十第二項の行（閲覧に供する事項の読替え）であるから、委任事項は読み替えた同項の義務を
+満たすかの型を持つ: 本条の標識及び閲覧の状況と外国銀行代理銀行・外国銀行代理業務を受け取る。葉は本条の状況の事実
+`«第五十二条の二の十_政令で定める技術的読替えにより読んだ第五十二条の四十第二項の要件を満たす»`。 -/
+@[provision "52_2_10/1",
+    term "必要な技術的読替え" en "necessary technical replacement of terms" status "delegated"]
+def «第五十二条の二の十_政令で定める技術的読替え» (w : «第五十二条の二の十_標識及び閲覧の事実»)
+    («外国銀行代理銀行» : Ref «民法».«人») («外国銀行代理業務» : Ref «業務») : Prop :=
+  w.«第五十二条の二の十_政令で定める技術的読替えにより読んだ第五十二条の四十第二項の要件を満たす» «外国銀行代理銀行»
+    «外国銀行代理業務» = true
+
+instance (w : «第五十二条の二の十_標識及び閲覧の事実») (b : Ref «民法».«人») (u : Ref «業務») :
+    Decidable («第五十二条の二の十_政令で定める技術的読替え» w b u) := by
+  unfold «第五十二条の二の十_政令で定める技術的読替え»; infer_instance
 
 /-- 第五十二条の四十第一項（準用）: 内閣府令で定める様式の標識（委任事項）。 -/
 @[provision "52_2_10/1", applies "52_40/1" reading "銀行代理業者" "外国銀行代理銀行" reading "銀行代理業" "外国銀行代理業務",
@@ -260,7 +263,7 @@ instance (w : «第五十二条の二の十_標識及び閲覧の事実») (p : 
 /-- 第五十二条の四十第二項（準用）: 内閣府令で定めるところにより、自動公衆送信により公衆の閲覧に供している
 （方法は委任事項）。 -/
 @[provision "52_2_10/1", applies "52_40/2" reading "銀行代理業者" "外国銀行代理銀行",
-    term "内閣府令で定めるところにより" "電気通信回線に接続して行う自動公衆送信により公衆の閲覧に供し" en "made available for public viewing, as specified by Cabinet Office Order, by automatic public transmission over a telecommunications line" status "delegated"]
+    term "電気通信回線に接続して行う自動公衆送信により公衆の閲覧に供し" en "made available for public viewing, as specified by Cabinet Office Order, by automatic public transmission over a telecommunications line" status "delegated"]
 def «第五十二条の二の十_第五十二条の四十第二項の方法により閲覧に供している»
     (w : «第五十二条の二の十_標識及び閲覧の事実») (p : Ref «民法».«人») : Prop :=
   w.«第五十二条の二の十_内閣府令で定めるところにより自動公衆送信により閲覧に供している» p = true
@@ -298,7 +301,8 @@ instance (w : «第五十二条の二の十_標識及び閲覧の事実») (b : 
   unfold «第五十二条の二の十_所属外国銀行の商号を閲覧に供している»; infer_instance
 
 /-- 第五十二条の四十第二項（準用）: 義務が生じているときは、所定の事項（所属外国銀行の商号を含む。）のすべてを
-所定の方法により公衆の閲覧に供している。 -/
+所定の方法により公衆の閲覧に供し、かつ、政令で定める技術的読替えにより読んだ同項の要件（本条後段の委任事項）を
+満たしている。 -/
 @[provision "52_2_10/1", applies "52_40/2" reading "銀行代理業者" "外国銀行代理銀行" reading "所属銀行" "所属外国銀行"]
 def «第五十二条の二の十_第五十二条の四十第二項の義務を満たす» (w : «第五十二条の二の十_標識及び閲覧の事実»)
     («外国銀行代理銀行» : Ref «民法».«人») («外国銀行代理業務» : Ref «業務») : Prop :=
@@ -308,7 +312,8 @@ def «第五十二条の二の十_第五十二条の四十第二項の義務を�
     w.«第五十二条の四十_商号若しくは名称又は氏名を閲覧に供している» «外国銀行代理銀行» = true ∧
     w.«第五十二条の四十_許可番号を閲覧に供している» «外国銀行代理銀行» = true ∧
     «第五十二条の二の十_所属外国銀行の商号を閲覧に供している» w «外国銀行代理銀行» «外国銀行代理業務» ∧
-    «第五十二条の二の十_第五十二条の四十第二項の内閣府令で定める事項を閲覧に供している» w «外国銀行代理銀行»
+    «第五十二条の二の十_第五十二条の四十第二項の内閣府令で定める事項を閲覧に供している» w «外国銀行代理銀行» ∧
+    «第五十二条の二の十_政令で定める技術的読替え» w «外国銀行代理銀行» «外国銀行代理業務»
 
 instance (w : «第五十二条の二の十_標識及び閲覧の事実») (b : Ref «民法».«人») (u : Ref «業務») :
     Decidable («第五十二条の二の十_第五十二条の四十第二項の義務を満たす» w b u) := by
@@ -783,7 +788,7 @@ instance (w : «第五十二条の二の十_禁止行為の事実») (x : Ref «
 ならない。当該行為がこれに違反する。 -/
 @[provision "52_2_10/1", applies "52_45/1" reading "銀行代理業者" "外国銀行代理銀行" reading "銀行代理業" "外国銀行代理業務" reading "所属銀行の業務" "外国銀行代理業務" reading "所属銀行" "所属外国銀行",
     term "外国銀行代理銀行は、外国銀行代理業務に関し、次に掲げる行為（特定預金等契約の締結の代理又は媒介の業務に関しては、第五号に掲げる行為を除く。）をしてはならない" en "a foreign bank agency bank shall not, in connection with foreign bank agency services, commit the following acts (for specified deposit contracts, excluding item 5)"]
-def «第五十二条の二の十_第五十二条の四十五の禁止行為に該当する» (w : «第五十二条の二の十_禁止行為の事実»)
+def «第五十二条の二の十_第五十二条の四十五の禁止行為» (w : «第五十二条の二の十_禁止行為の事実»)
     (x : Ref «第五十二条の四十五の行為») («外国銀行代理業務» : Ref «業務») : Prop :=
   «第五十二条の二の十_外国銀行代理銀行である» w.«to第五十二条の二の十の事実» (w.«第五十二条の四十五_行為をした者» x)
     «外国銀行代理業務» ∧
@@ -795,8 +800,8 @@ def «第五十二条の二の十_第五十二条の四十五の禁止行為に�
       («特定預金等契約» w.«to第五十二条の四十五の事実» x))
 
 instance (w : «第五十二条の二の十_禁止行為の事実») (x : Ref «第五十二条の四十五の行為») (u : Ref «業務») :
-    Decidable («第五十二条の二の十_第五十二条の四十五の禁止行為に該当する» w x u) := by
-  unfold «第五十二条の二の十_第五十二条の四十五の禁止行為に該当する»; infer_instance
+    Decidable («第五十二条の二の十_第五十二条の四十五の禁止行為» w x u) := by
+  unfold «第五十二条の二の十_第五十二条の四十五の禁止行為»; infer_instance
 
 /-! ## 第五十二条の四十九（帳簿書類） -/
 

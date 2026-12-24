@@ -61,7 +61,7 @@ attribute [provision "16_3/1/2", term "譲り受ける資産" en "assets acquire
 attribute [provision "16_3/1/2", term "譲り受ける" "負債" en "liabilities acquired"] «銀行法施行令».«第十六条の三の事実».«第十六条の三_譲り受ける負債の付すこととなる帳簿価額»
 
 /-- 第一項第一号: 当該銀行持株会社が事業を譲り渡す者である事業の一部の譲渡。 -/
-@[provision "16_3/1/1", term "事業の一部の譲渡" en "transfer of part of the business"]
+@[provision "16_3/1/1", term "事業の一部の譲渡" context "以下である事業の一部の譲渡" en "transfer of part of the business"]
 def «第十六条の三_事業の一部の譲渡» (w : «第十六条の三の事実») («事業の譲渡又は譲受け» : Ref «会社分割等»)
     («銀行持株会社» : Ref «民法».«人») : Prop :=
   w.«会社分割等の別» «事業の譲渡又は譲受け» = .«事業の譲渡又は譲受け» ∧
@@ -73,7 +73,7 @@ instance (w : «第十六条の三の事実») (x : Ref «会社分割等») (p 
   unfold «第十六条の三_事業の一部の譲渡»; infer_instance
 
 /-- 第一項第二号: 当該銀行持株会社が事業を譲り受ける者である事業の一部の譲受け。 -/
-@[provision "16_3/1/2", term "事業の一部の譲受け" en "acquisition of part of a business"]
+@[provision "16_3/1/2", term "事業の一部の譲受け" context "以下である事業の一部の譲受け" en "acquisition of part of a business"]
 def «第十六条の三_事業の一部の譲受け» (w : «第十六条の三の事実») («事業の譲渡又は譲受け» : Ref «会社分割等»)
     («銀行持株会社» : Ref «民法».«人») : Prop :=
   w.«会社分割等の別» «事業の譲渡又は譲受け» = .«事業の譲渡又は譲受け» ∧

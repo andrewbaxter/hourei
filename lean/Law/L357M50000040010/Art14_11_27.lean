@@ -85,9 +85,6 @@ structure «第十四条の十一の二十七の事実» extends «第十四条�
   /-- 第二項（第十四条の十一の二十三第二項の準用）: 顧客に対し、その旨（前項に規定する情報の提供を同項第二号に掲げる
   方法により行う旨）及び事項を示し又は告知した日（示していなければない。）。 -/
   «第十四条の十一の二十七_その旨及び事項を示し又は告知した日» : Ref «第十三条の四_第三十七条の四の契機» → Option Date
-  /-- 第二項（第十四条の十一の二十三第二項の準用）: その旨（前項に規定する情報の提供を同項第二号に掲げる方法により
-  行う旨）を示し又は告知したか。 -/
-  «第十四条の十一の二十七_電磁的方法により提供する旨を示し又は告知した» : Ref «第十三条の四_第三十七条の四の契機» → Bool
   /-- 第二項（第十四条の十一の二十三第二項第一号の準用）: 前項に規定する情報の提供を同項第二号に掲げる方法により
   受けることについて顧客の承諾を得た日（得ていなければない。）。 -/
   «第十四条の十一の二十七_顧客の承諾を得た日» : Ref «第十三条の四_第三十七条の四の契機» → Option Date
@@ -103,8 +100,7 @@ attribute [provision "14_11_27/1", term "顧客から第一号に掲げる方法
 attribute [provision "14_11_27/1/1/2", term "変更すべきものがある" en "has matters that need to be changed as a result of the change"] «銀行法施行規則».«第十四条の十一の二十七の事実».«第十四条の十一の二十七_変更に伴い変更すべき事項がある»
 attribute [provision "14_11_27/1/1/2", term "当該変更すべき事項を記載した" en "has stated the matters to be changed"] «銀行法施行規則».«第十四条の十一の二十七の事実».«第十四条の十一の二十七_変更すべき事項を記載した»
 attribute [provision "14_11_27/1/2", term "前号の書面に記載すべき事項の電磁的方法による提供" en "the provision of the matters to be stated in the document under the preceding item by electronic or magnetic means (used)"] «銀行法施行規則».«第十四条の十一の二十七の事実».«第十四条の十一の二十七_電磁的方法による記載事項の提供»
-attribute [provision "14_11_27/2", applies "14_11_23/2/1", term "顧客に対し、その旨" en "date on which that effect was shown or notified to the customer"] «銀行法施行規則».«第十四条の十一の二十七の事実».«第十四条の十一の二十七_その旨及び事項を示し又は告知した日»
-attribute [provision "14_11_27/2", applies "14_11_23/2/1", term "その旨" en "that effect (has been shown or notified)"] «銀行法施行規則».«第十四条の十一の二十七の事実».«第十四条の十一の二十七_電磁的方法により提供する旨を示し又は告知した»
+attribute [provision "14_11_27/2", applies "14_11_23/2/1", term "顧客に対し、その旨" "を示し" en "date on which the bank showed the customer that effect (and the matters)"] «銀行法施行規則».«第十四条の十一の二十七の事実».«第十四条の十一の二十七_その旨及び事項を示し又は告知した日»
 attribute [provision "14_11_27/2", applies "14_11_23/2/1", term "前項に規定する情報の提供を同項第二号に掲げる方法により受けることについて、書面、当該銀行の使用に係る電子計算機に備えられたファイルに記録する方法又は第十四条の十一の八第一項第二号に掲げる方法による承諾を得" en "date of obtaining the consent to receive the information by the method in item 2 of the preceding paragraph"] «銀行法施行規則».«第十四条の十一の二十七の事実».«第十四条の十一の二十七_顧客の承諾を得た日»
 attribute [provision "14_11_27/2", applies "14_11_23/2/1", term "書面、当該銀行の使用に係る電子計算機に備えられたファイルに記録する方法又は第十四条の十一の八第一項第二号に掲げる方法" en "in writing, by recording in a file on the bank's computer, or by the method in Article 14-11-8(1)(ii)"] «銀行法施行規則».«第十四条の十一の二十七の事実».«第十四条の十一の二十七_顧客の承諾の方式»
 attribute [provision "14_11_27/2", applies "14_11_23/2/2/2", term "当該銀行に対し、当該顧客が前項第一号に掲げる方法による当該情報の提供を請求することができる旨" en "has notified that the customer may request the bank to provide the information by the method in item 1 of the preceding paragraph"] «銀行法施行規則».«第十四条の十一の二十七の事実».«第十四条の十一の二十七_書面による提供を請求することができる旨を告知した»
@@ -243,8 +239,6 @@ def «第十四条の十一の二十七第二項_準用する第十四条の十�
       w.«第十四条の十一の二十七_電磁的方法による記載事項の提供» k
     «第十四条の十一の二十三_その旨及び事項を示し又は告知した日» := fun _ =>
       w.«第十四条の十一の二十七_その旨及び事項を示し又は告知した日» k
-    «第十四条の十一の二十三_電磁的方法により提供する旨を示し又は告知した» := fun _ =>
-      w.«第十四条の十一の二十七_電磁的方法により提供する旨を示し又は告知した» k
     «第十四条の十一の二十三_顧客の承諾を得た日» := fun _ => w.«第十四条の十一の二十七_顧客の承諾を得た日» k
     «第十四条の十一の二十三_顧客の承諾の方式» := fun _ => w.«第十四条の十一の二十七_顧客の承諾の方式» k
     «第十四条の十一の二十三_書面による提供を請求することができる旨を告知した» := fun _ =>

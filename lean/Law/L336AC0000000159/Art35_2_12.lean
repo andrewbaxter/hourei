@@ -61,7 +61,7 @@ instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律"
 
 /-- 第一項: 登録少額包括信用購入あつせん業者がする（しようとする）第三十五条の二の九第一項各号に掲げる事項の
 一の変更（とその変更の登録の申請）。 -/
-@[provision "35_2_12/1", term "変更" en "change", entity]
+@[provision "35_2_12/1", term "変更" context "事項を変更しようとする" en "change", entity]
 structure «第三十五条の二の十二の変更» where
   deriving Repr, DecidableEq
 
@@ -108,7 +108,7 @@ structure «第三十五条の二の十二の事実» extends «第三十五条�
   «第三十五条の二の十二_変更の登録をした旨を遅滞なく通知した» : Ref «第三十五条の二の十二の変更» → Bool
 attribute [provision "35_2_12/1", term "変更しようとする" en "intends to change (the changes the person makes)"] «割賦販売法».«第三十五条の二の十二».«第三十五条の二の十二の事実».«第三十五条の二の十二_した変更»
 attribute [provision "35_2_12/1", term "第三十五条の二の九第一項第四号又は第五号に掲げる事項を変更しようとする" en "intends to change the matters listed in item 4 or 5 of Article 35-2-9(1)"] «割賦販売法».«第三十五条の二の十二».«第三十五条の二の十二の事実».«第三十五条の二の十二_第四号又は第五号に掲げる事項を変更しようとする»
-attribute [provision "35_2_12/1", term "変更" en "change (its date)"] «割賦販売法».«第三十五条の二の十二».«第三十五条の二の十二の事実».«第三十五条の二の十二_変更の日»
+attribute [provision "35_2_12/1", term "変更" context "事項を変更しようとする" en "change (its date)"] «割賦販売法».«第三十五条の二の十二».«第三十五条の二の十二の事実».«第三十五条の二の十二_変更の日»
 attribute [provision "35_2_12/1", term "第四号又は第五号に掲げる事項" en "the matters listed in item 4 or 5 (the method and system after the change)"] «割賦販売法».«第三十五条の二の十二».«第三十五条の二の十二の事実».«第三十五条の二の十二_変更後の算定の方法及び体制»
 attribute [provision "35_2_12/2", applies "35_2_11/1", term "申請書を提出した" en "submitted the application"] «割賦販売法».«第三十五条の二の十二».«第三十五条の二の十二の事実».«第三十五条の二の十二_変更の登録の申請書を経済産業大臣に提出した»
 attribute [provision "35_2_12/1", term "経済産業省令で定めるところにより" en "as specified by METI Order (whether the application followed it)"] «割賦販売法».«第三十五条の二の十二».«第三十五条の二の十二の事実».«第三十五条の二の十二_経済産業省令で定めるところにより変更の登録の申請をした»
@@ -117,7 +117,7 @@ attribute [provision "35_2_12/2", applies "15/3" reading "第十一条の許可"
 attribute [provision "35_2_12/2", applies "15/3" reading "第十一条の許可" "前項の変更の登録", term "その旨を申請者に通知し" actor "経済産業大臣" en "notified the applicant thereof (date)"] «割賦販売法».«第三十五条の二の十二».«第三十五条の二の十二の事実».«第三十五条の二の十二_変更の登録を拒否した旨を通知した日»
 attribute [provision "35_2_12/2", applies "15/3" reading "第十一条の許可" "前項の変更の登録", term "遅滞なく" actor "経済産業大臣" en "without delay" status "open"] «割賦販売法».«第三十五条の二の十二».«第三十五条の二の十二の事実».«第三十五条の二の十二_変更の登録の拒否の旨を遅滞なく通知した»
 attribute [provision "35_2_12/2", applies "15/3" reading "第十一条の許可" "前項の変更の登録", term "その理由を示し" actor "経済産業大臣" en "stated the reasons"] «割賦販売法».«第三十五条の二の十二».«第三十五条の二の十二の事実».«第三十五条の二の十二_変更の登録の拒否の理由を示した»
-attribute [provision "35_2_12/2", applies "35_2_10/1" reading "前条第一項各号に掲げる事項" "変更に係る事項", term "変更に係る事項" "を少額包括信用購入あつせん業者登録簿に登録" actor "経済産業大臣" en "entered the matters relating to the change in the register"] «割賦販売法».«第三十五条の二の十二».«第三十五条の二の十二の事実».«第三十五条の二の十二_変更に係る事項を少額包括信用購入あつせん業者登録簿に登録した»
+attribute [provision "35_2_12/2", applies "35_2_10/1" reading "前条第一項各号に掲げる事項" "変更に係る事項", term "変更に係る事項" "を少額包括信用購入あつせん業者登録簿に登録" context "変更に係る事項及び登録年月日を少額包括信用購入あつせん業者登録簿に登録" actor "経済産業大臣" en "entered the matters relating to the change in the register"] «割賦販売法».«第三十五条の二の十二».«第三十五条の二の十二の事実».«第三十五条の二の十二_変更に係る事項を少額包括信用購入あつせん業者登録簿に登録した»
 attribute [provision "35_2_12/2", applies "35_2_10/1" reading "前条第一項各号に掲げる事項" "変更に係る事項", term "登録年月日を少額包括信用購入あつせん業者登録簿に登録" actor "経済産業大臣" en "entered the date of registration in the register"] «割賦販売法».«第三十五条の二の十二».«第三十五条の二の十二の事実».«第三十五条の二の十二_変更の登録の年月日を少額包括信用購入あつせん業者登録簿に登録した»
 attribute [provision "35_2_12/2", applies "35_2_10/2", term "その旨を当該登録の申請をした者に通知し" actor "経済産業大臣" en "notified the applicant for the registration thereof (date)"] «割賦販売法».«第三十五条の二の十二».«第三十五条の二の十二の事実».«第三十五条の二の十二_変更の登録をした旨を通知した日»
 attribute [provision "35_2_12/2", applies "35_2_10/2", term "遅滞なく" actor "経済産業大臣" en "without delay" status "open"] «割賦販売法».«第三十五条の二の十二».«第三十五条の二の十二の事実».«第三十五条の二の十二_変更の登録をした旨を遅滞なく通知した»

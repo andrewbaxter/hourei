@@ -1,4 +1,5 @@
 import Horei
+import Law.L129AC0000000089.Art141
 import Law.L356AC0000000059.Art2
 import Law.L356AC0000000059.Art15
 import Law.L356AC0000000059.Art16
@@ -55,8 +56,6 @@ import Law.L357M50000040010.Art16
   なければ none とする。
 -/
 
--- lint: allow reference 17/1/2 第二号は添付する書面の種類（法第十六条第一項の掲示及び同条第二項の閲覧に供する措置の方法を記載した書面）を名指すもので、同条の要件を判断しない。法第十六条第一項の届出義務は «第十七条第一項の提出義務» が呼ぶ。「同条第二項」は法第十六条第二項であり、施行規則第十六条第二項ではない。
--- lint: allow party 17/2/7 「当該銀行」は法第十六条第一項により業務を休止する銀行（本項の判断が受け取る «銀行»）であり、法第三十七条の «第三十七条_事項に係る銀行»（廃止・合併・解散の事項に係る銀行）は本号が引く定義ではない。
 
 open Horei «銀行法»
 
@@ -172,7 +171,7 @@ attribute [provision "17/2/4", term "休業期間が一営業日以内" en "the 
 attribute [provision "17/2/4", term "業務が速やかに再開されることが確実に見込まれる" en "prompt resumption of business is certainly expected"] «銀行法施行規則».«第十七条の臨時休業等の事実».«第十七条_業務が速やかに再開されることが確実に見込まれる»
 attribute [provision "17/2/5", term "台風、地震その他の異常な気象、海象又は地象により営業所においてその業務を営むことが当該営業所の役員、職員又は利用者の生命又は身体に重大な危険を生じさせるおそれがあることにより当該営業所の業務の全部又は一部を休止する場合" en "the case of suspending all or part of the business of a business office because, due to a typhoon, earthquake or other abnormal weather, sea or earth conditions, conducting business there risks seriously endangering the life or body of its officers, employees or users"] «銀行法施行規則».«第十七条の臨時休業等の事実».«第十七条_異常な気象等により生命又は身体に重大な危険を生じさせるおそれがあることにより休止する»
 attribute [provision "17/2/7", term "当該銀行のために営む銀行代理業の業務の全部又は一部の休止に伴い" en "accompanying the suspension of all or part of the bank agency business conducted for the bank"] «銀行法施行規則».«第十七条の臨時休業等の事実».«第十七条_銀行代理業の業務の休止に伴う休止である»
-attribute [provision "17/2/7", term "銀行代理業者" en "bank agent (in which the bank agency business was suspended)"] «銀行法施行規則».«第十七条の臨時休業等の事実».«第十七条_銀行代理業の業務を休止した者»
+attribute [provision "17/2/7", term "銀行代理業者" context "当該銀行を所属銀行とする銀行代理業者" en "bank agent (in which the bank agency business was suspended)"] «銀行法施行規則».«第十七条の臨時休業等の事実».«第十七条_銀行代理業の業務を休止した者»
 attribute [provision "17/3/1", term "業務の全部又は一部を再開する日" en "date of resuming all or part of the business"] «銀行法施行規則».«第十七条の臨時休業等の事実».«第十七条_業務を再開する日»
 attribute [provision "17/3", term "その業務の全部又は一部の再開に関する情報が既に当該営業所の利用者に広範に提供されている" en "information on the resumption of all or part of the business has already been widely provided to the users of the business office"] «銀行法施行規則».«第十七条の臨時休業等の事実».«第十七条_再開に関する情報が既に利用者に広範に提供されている»
 attribute [provision "17/3", term "次の各号に掲げる掲示の区分に応じ、当該各号に定める日までの間、継続して営業所の店頭に掲示" en "posted continuously at the business office until the day specified in the relevant item, according to the category of posting"] «銀行法施行規則».«第十七条の臨時休業等の事実».«第十七条_定める日までの間継続して店頭に掲示した»
@@ -218,7 +217,7 @@ instance (w : «第十七条の臨時休業等の事実») (b : Ref «民法».�
 前条第一項に規定する営業時間（午前九時から午後三時まで）以外の時間である。 -/
 @[provision "17/2/2", term "法第十五条第一項に規定する休日又は前条第一項に規定する営業時間以外の時間"
     en "a holiday under Article 15(1) of the Act or hours outside the business hours under paragraph (1) of the preceding Article"]
-def «第十七条第二項第二号_休日又は営業時間以外の時間» (h : «第十五条第一項の政令で定める日の一覧»)
+def «第十七条第二項第二号_休日又は営業時間以外の時間» (h : List Date)
     (w : «第十七条の臨時休業等の事実») («銀行» : Ref «民法».«人») (t : Ref «第十六条の休止又は再開») : Prop :=
   match w.«第十七条_休止する時» t with
   | some (.«日» d) =>
@@ -226,7 +225,7 @@ def «第十七条第二項第二号_休日又は営業時間以外の時間» (
   | some (.«時間» s e) => e ≤ «第一項の営業時間の始め» ∨ «第一項の営業時間の終わり» ≤ s
   | none => False
 
-instance (h : «第十五条第一項の政令で定める日の一覧») (w : «第十七条の臨時休業等の事実»)
+instance (h : List Date) (w : «第十七条の臨時休業等の事実»)
     (b : Ref «民法».«人») (t : Ref «第十六条の休止又は再開») :
     Decidable («第十七条第二項第二号_休日又は営業時間以外の時間» h w b t) := by
   unfold «第十七条第二項第二号_休日又は営業時間以外の時間»; split <;> infer_instance
@@ -235,12 +234,12 @@ instance (h : «第十五条第一項の政令で定める日の一覧») (w : �
 一部を営む銀行の営業所において、当該休日又は時間における業務の全部又は一部を休止する場合。 -/
 @[provision "17/2/2", term "法第十五条第一項に規定する休日又は前条第一項に規定する営業時間以外の時間に、業務の全部又は一部を営む銀行の営業所において、当該休日又は時間における業務の全部又は一部を休止する場合"
     en "the case of suspending, at a business office that conducts business on a holiday or outside business hours, all or part of its business on that holiday or in those hours"]
-def «第十七条第二項第二号» (h : «第十五条第一項の政令で定める日の一覧») (w : «第十七条の臨時休業等の事実»)
+def «第十七条第二項第二号» (h : List Date) (w : «第十七条の臨時休業等の事実»)
     («銀行» : Ref «民法».«人») (t : Ref «第十六条の休止又は再開») : Prop :=
   w.«第十七条_営業所が当該休日又は時間に業務を営む» t = true ∧
     «第十七条第二項第二号_休日又は営業時間以外の時間» h w «銀行» t
 
-instance (h : «第十五条第一項の政令で定める日の一覧») (w : «第十七条の臨時休業等の事実»)
+instance (h : List Date) (w : «第十七条の臨時休業等の事実»)
     (b : Ref «民法».«人») (t : Ref «第十六条の休止又は再開») :
     Decidable («第十七条第二項第二号» h w b t) := by
   unfold «第十七条第二項第二号»; infer_instance
@@ -343,13 +342,13 @@ instance (w : «第十七条の臨時休業等の事実») (b : Ref «民法».�
 /-- 第二項: 法第十六条第一項に規定する内閣府令で定める場合は、次に掲げる場合（第一号〜第七号のいずれか）
 とする。 -/
 @[provision "17/2", term "法第十六条第一項に規定する内閣府令で定める場合は、次に掲げる場合とする" en "the cases specified by Cabinet Office Order under Article 16(1) of the Act are the following cases"]
-def «第十七条第二項の場合» (h : «第十五条第一項の政令で定める日の一覧») (w : «第十七条の臨時休業等の事実»)
+def «第十七条第二項の場合» (h : List Date) (w : «第十七条の臨時休業等の事実»)
     («銀行» : Ref «民法».«人») (t : Ref «第十六条の休止又は再開») : Prop :=
   «第十七条第二項第一号» w «銀行» t ∨ «第十七条第二項第二号» h w «銀行» t ∨ «第十七条第二項第三号» w t ∨
     «第十七条第二項第四号» w t ∨ «第十七条第二項第五号» w t ∨ «第十七条第二項第六号» w t ∨
     «第十七条第二項第七号» w «銀行» t
 
-instance (h : «第十五条第一項の政令で定める日の一覧») (w : «第十七条の臨時休業等の事実»)
+instance (h : List Date) (w : «第十七条の臨時休業等の事実»)
     (b : Ref «民法».«人») (t : Ref «第十六条の休止又は再開») :
     Decidable («第十七条第二項の場合» h w b t) := by
   unfold «第十七条第二項の場合»; infer_instance
@@ -370,12 +369,12 @@ instance (w : «第十七条の臨時休業等の事実») (t : Ref «第十六�
 /-- 第五項第二号: 第二項第二号又は第四号から第七号までのいずれかに該当する場合。 -/
 @[provision "17/5/2", term "第二項第二号又は第四号から第七号までのいずれかに該当する場合"
     en "the case falling under item (ii) or any of items (iv) to (vii) of paragraph (2)"]
-def «第十七条第五項第二号» (h : «第十五条第一項の政令で定める日の一覧») (w : «第十七条の臨時休業等の事実»)
+def «第十七条第五項第二号» (h : List Date) (w : «第十七条の臨時休業等の事実»)
     («銀行» : Ref «民法».«人») (t : Ref «第十六条の休止又は再開») : Prop :=
   «第十七条第二項第二号» h w «銀行» t ∨ «第十七条第二項第四号» w t ∨ «第十七条第二項第五号» w t ∨
     «第十七条第二項第六号» w t ∨ «第十七条第二項第七号» w «銀行» t
 
-instance (h : «第十五条第一項の政令で定める日の一覧») (w : «第十七条の臨時休業等の事実»)
+instance (h : List Date) (w : «第十七条の臨時休業等の事実»)
     (b : Ref «民法».«人») (t : Ref «第十六条の休止又は再開») :
     Decidable («第十七条第五項第二号» h w b t) := by
   unfold «第十七条第五項第二号»; infer_instance
@@ -392,11 +391,11 @@ instance (w : «第十七条の臨時休業等の事実») (t : Ref «第十六�
 
 /-- 第五項: 法第十六条第三項に規定する内閣府令で定める場合は、次に掲げる場合とする。 -/
 @[provision "17/5", term "法第十六条第三項に規定する内閣府令で定める場合は、次に掲げる場合とする" en "the cases specified by Cabinet Office Order under Article 16(3) of the Act are the following cases"]
-def «第十七条第五項の場合» (h : «第十五条第一項の政令で定める日の一覧») (w : «第十七条の臨時休業等の事実»)
+def «第十七条第五項の場合» (h : List Date) (w : «第十七条の臨時休業等の事実»)
     («銀行» : Ref «民法».«人») (t : Ref «第十六条の休止又は再開») : Prop :=
   «第十七条第五項第一号» w t ∨ «第十七条第五項第二号» h w «銀行» t ∨ «第十七条第五項第三号» w t
 
-instance (h : «第十五条第一項の政令で定める日の一覧») (w : «第十七条の臨時休業等の事実»)
+instance (h : List Date) (w : «第十七条の臨時休業等の事実»)
     (b : Ref «民法».«人») (t : Ref «第十六条の休止又は再開») :
     Decidable («第十七条第五項の場合» h w b t) := by
   unfold «第十七条第五項の場合»; infer_instance
@@ -418,22 +417,22 @@ instance (w : «第十七条の臨時休業等の事実») (t : Ref «第十六�
 /-- 第六項第二号: 第二項第二号、第四号又は第五号に該当する場合。 -/
 @[provision "17/6/2", term "第二項第二号、第四号又は第五号に該当する場合"
     en "the case falling under item (ii), (iv) or (v) of paragraph (2)"]
-def «第十七条第六項第二号» (h : «第十五条第一項の政令で定める日の一覧») (w : «第十七条の臨時休業等の事実»)
+def «第十七条第六項第二号» (h : List Date) (w : «第十七条の臨時休業等の事実»)
     («銀行» : Ref «民法».«人») (t : Ref «第十六条の休止又は再開») : Prop :=
   «第十七条第二項第二号» h w «銀行» t ∨ «第十七条第二項第四号» w t ∨ «第十七条第二項第五号» w t
 
-instance (h : «第十五条第一項の政令で定める日の一覧») (w : «第十七条の臨時休業等の事実»)
+instance (h : List Date) (w : «第十七条の臨時休業等の事実»)
     (b : Ref «民法».«人») (t : Ref «第十六条の休止又は再開») :
     Decidable («第十七条第六項第二号» h w b t) := by
   unfold «第十七条第六項第二号»; infer_instance
 
 /-- 第六項: 法第十六条第四項に規定する内閣府令で定める場合は、次に掲げる場合とする。 -/
 @[provision "17/6", term "法第十六条第四項に規定する内閣府令で定める場合は、次に掲げる場合とする" en "the cases specified by Cabinet Office Order under Article 16(4) of the Act are the following cases"]
-def «第十七条第六項の場合» (h : «第十五条第一項の政令で定める日の一覧») (w : «第十七条の臨時休業等の事実»)
+def «第十七条第六項の場合» (h : List Date) (w : «第十七条の臨時休業等の事実»)
     («銀行» : Ref «民法».«人») (t : Ref «第十六条の休止又は再開») : Prop :=
   «第十七条第六項第一号» w t ∨ «第十七条第六項第二号» h w «銀行» t
 
-instance (h : «第十五条第一項の政令で定める日の一覧») (w : «第十七条の臨時休業等の事実»)
+instance (h : List Date) (w : «第十七条の臨時休業等の事実»)
     (b : Ref «民法».«人») (t : Ref «第十六条の休止又は再開») :
     Decidable («第十七条第六項の場合» h w b t) := by
   unfold «第十七条第六項の場合»; infer_instance
@@ -447,7 +446,7 @@ instance (h : «第十五条第一項の政令で定める日の一覧») (w : �
 ときは、届出書に次に掲げる書面を添付して金融庁長官等に提出しなければならない。届出は同項により直ちにし、
 届出を受ける権限を行う行政機関（法第五十九条）に対して負う。 -/
 @[provision "17/1", term "銀行は、法第十六条第一項の規定によるその業務の全部又は一部の休止又は再開の届出をしようとするときは、届出書に次に掲げる書面を添付して金融庁長官等に提出しなければならない" en "a bank, when it intends to notify the suspension or resumption of all or part of its business under Article 16(1) of the Act, must submit a notification form with the following documents attached to the Commissioner of the Financial Services Agency etc."]
-def «第十七条第一項の提出義務» (h : «第十五条第一項の政令で定める日の一覧») (w : «第十七条の臨時休業等の事実»)
+def «第十七条第一項の提出義務» (h : List Date) (w : «第十七条の臨時休業等の事実»)
     («銀行» : Ref «民法».«人») (t : Ref «第十六条の休止又は再開») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   «第十六条第一項の届出義務»
@@ -460,7 +459,7 @@ def «第十七条第一項の提出義務» (h : «第十五条第一項の政�
 /-- 第一項: 提出義務を満たす（法第十六条第一項の届出義務を満たし、各号の書面のすべてを添付した届出書を
 金融庁長官等に提出した。）。 -/
 @[provision "17/1"]
-def «第十七条第一項の提出義務を満たす» (h : «第十五条第一項の政令で定める日の一覧»)
+def «第十七条第一項の提出義務を満たす» (h : List Date)
     (w : «第十七条の臨時休業等の事実») («銀行» : Ref «民法».«人») (t : Ref «第十六条の休止又は再開») : Prop :=
   ∀ _d ∈ («第十七条第一項の提出義務» h w «銀行» t).toList,
     «第十六条第一項の届出義務を満たす»
@@ -475,7 +474,7 @@ def «第十七条第一項の提出義務を満たす» (h : «第十五条第�
           .«金融庁長官が必要と認める事項を記載した書面»],
         s ∈ w.«第十七条_届出書に添付した書面» f
 
-instance (h : «第十五条第一項の政令で定める日の一覧») (w : «第十七条の臨時休業等の事実»)
+instance (h : List Date) (w : «第十七条の臨時休業等の事実»)
     (b : Ref «民法».«人») (t : Ref «第十六条の休止又は再開») :
     Decidable («第十七条第一項の提出義務を満たす» h w b t) := by
   unfold «第十七条第一項の提出義務を満たす»; infer_instance
@@ -497,7 +496,7 @@ def «第十七条第三項第一号の日» (w : «第十七条の臨時休業�
 def «第十七条第三項第二号の日» (w : «第十七条の臨時休業等の事実») («銀行» : Ref «民法».«人»)
     (t : Ref «第十六条の休止又は再開») : Option Date :=
   if «銀行法».«銀行» w.«to銀行の事実» «銀行» then
-    (w.«第十七条_業務を再開する日» t).map (fun d => Period.lastDay d (.months 1))
+    (w.«第十七条_業務を再開する日» t).map (fun d => «民法».«期間の末日» { «期間» := .months 1, «期間の初日» := d, «午前零時から始まる» := false })
   else none
 
 /-- 第三項: 掲示の区分（前段の休止の掲示又は後段の再開の掲示）に応じ、当該各号に定める日。 -/
@@ -525,7 +524,7 @@ instance (w : «第十七条の臨時休業等の事実») (t : Ref «第十六�
 当該営業所の利用者に広範に提供されているときは、この限りでない（銀行が負い、特定の者に対して負うものでは
 ない。）。 -/
 @[provision "17/3", term "法第十六条第一項の規定により掲示する場合には、次の各号に掲げる掲示の区分に応じ、当該各号に定める日までの間、継続して営業所の店頭に掲示しなければならない。ただし、第二号に掲げる掲示については、その業務の全部又は一部の再開に関する情報が既に当該営業所の利用者に広範に提供されているときは、この限りでない" en "where posting under Article 16(1) of the Act, the bank must post continuously at the business office until the day specified in the relevant item, according to the category of posting; this does not apply to a posting under item (ii) where information on the resumption has already been widely provided to the users of the business office"]
-def «第十七条第三項の継続掲示義務» (h : «第十五条第一項の政令で定める日の一覧»)
+def «第十七条第三項の継続掲示義務» (h : List Date)
     (w : «第十七条の臨時休業等の事実») («銀行» : Ref «民法».«人») (t : Ref «第十六条の休止又は再開») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if («第十六条第一項の掲示義務»
@@ -542,12 +541,12 @@ def «第十七条第三項の継続掲示義務» (h : «第十五条第一項�
 /-- 第三項: 継続掲示義務を満たす（掲示の区分に応じ、当該各号に定める日（`«第十七条第三項の定める日»`）までの間、
 継続して営業所の店頭に掲示した。）。 -/
 @[provision "17/3"]
-def «第十七条第三項の継続掲示義務を満たす» (h : «第十五条第一項の政令で定める日の一覧»)
+def «第十七条第三項の継続掲示義務を満たす» (h : List Date)
     (w : «第十七条の臨時休業等の事実») («銀行» : Ref «民法».«人») (t : Ref «第十六条の休止又は再開») : Prop :=
   ∀ _d ∈ («第十七条第三項の継続掲示義務» h w «銀行» t).toList,
     w.«第十七条_定める日までの間継続して店頭に掲示した» t = true
 
-instance (h : «第十五条第一項の政令で定める日の一覧») (w : «第十七条の臨時休業等の事実»)
+instance (h : List Date) (w : «第十七条の臨時休業等の事実»)
     (b : Ref «民法».«人») (t : Ref «第十六条の休止又は再開») :
     Decidable («第十七条第三項の継続掲示義務を満たす» h w b t) := by
   unfold «第十七条第三項の継続掲示義務を満たす»; infer_instance
@@ -557,7 +556,7 @@ instance (h : «第十五条第一項の政令で定める日の一覧») (w : �
 /-- 第四項: 法第十六条第二項の銀行は、同項の規定による閲覧に供する措置をするときは、前項の期間、当該銀行の
 ウェブサイトに掲載する方法によりしなければならない（銀行が負い、特定の者に対して負うものではない。）。 -/
 @[provision "17/4", term "法第十六条第二項の銀行は、同項の規定による閲覧に供する措置をするときは、前項の期間、当該銀行のウェブサイトに掲載する方法によりしなければならない" en "a bank under Article 16(2) of the Act, when taking the measure for public inspection under that paragraph, must do so for the period under the preceding paragraph by posting on its website"]
-def «第十七条第四項の掲載義務» (h : «第十五条第一項の政令で定める日の一覧») (w : «第十七条の臨時休業等の事実»)
+def «第十七条第四項の掲載義務» (h : List Date) (w : «第十七条の臨時休業等の事実»)
     («銀行» : Ref «民法».«人») (t : Ref «第十六条の休止又は再開») :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if («第十六条第二項の閲覧義務»
@@ -571,13 +570,13 @@ def «第十七条第四項の掲載義務» (h : «第十五条第一項の政�
 
 /-- 第四項: 掲載義務を満たす（前項の期間、ウェブサイトに掲載する方法により閲覧に供する措置をした。）。 -/
 @[provision "17/4"]
-def «第十七条第四項の掲載義務を満たす» (h : «第十五条第一項の政令で定める日の一覧»)
+def «第十七条第四項の掲載義務を満たす» (h : List Date)
     (w : «第十七条の臨時休業等の事実») («銀行» : Ref «民法».«人») (t : Ref «第十六条の休止又は再開») : Prop :=
   ∀ _d ∈ («第十七条第四項の掲載義務» h w «銀行» t).toList,
     w.«第十七条_前項の期間閲覧に供した» t = true ∧
       w.«第十七条_閲覧に供する措置をウェブサイトに掲載する方法によりした» t = true
 
-instance (h : «第十五条第一項の政令で定める日の一覧») (w : «第十七条の臨時休業等の事実»)
+instance (h : List Date) (w : «第十七条の臨時休業等の事実»)
     (b : Ref «民法».«人») (t : Ref «第十六条の休止又は再開») :
     Decidable («第十七条第四項の掲載義務を満たす» h w b t) := by
   unfold «第十七条第四項の掲載義務を満たす»; infer_instance

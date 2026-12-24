@@ -1,4 +1,5 @@
 import Horei
+import Law.L129AC0000000089.Art141
 import Law.L323AC0000000120.Organs
 import Law.L356AC0000000059.Art2
 import Law.L356AC0000000059.Art52_26
@@ -39,7 +40,7 @@ import Law.L357M50000040010.Art5
   令第十七条の二・第十七条の三の事実）、令第十七条の三第一項により主たる事務所の所在地を管轄する財務局長（福岡財務
   支局長）に委任されるときはその者、そうでなければ金融庁長官とする（`«第三十四条の二十四_報告書を受理する行政機関»`）。
   旧符号化は令第十七条の三の記録を本条の事実（主たる事務所の所在、指定の有無）から組み立てていたが、主たる事務所は
-  `«商法».«主たる営業所»` と令第十七条の三の事実により、指定は同条の事実による。
+  `«破産法».«破産法第五条第一項の営業所の事実».«主たる営業所»` と令第十七条の三の事実により、指定は同条の事実による。
 * 本条は報告書の提出先を「金融庁長官等」と名指すので、第一項・第二項・第四項の義務は銀行持株会社が報告書を受理する
   行政機関に対して負い、第五項の審査は同じ行政機関が申請をした銀行持株会社に対して負う。第三項の承認をする者も
   「金融庁長官（…財務局長が当該報告書を受理する場合にあつては、その財務局長…）」であるから同じ行政機関である
@@ -114,8 +115,8 @@ attribute [provision "34_24/4", term "承認申請書に理由書を添付して
 attribute [provision "34_24/4", term "金融庁長官等に提出" actor "銀行持株会社" en "submit to the Commissioner of the Financial Services Agency, etc. (the authority submitted to)"] «銀行法施行規則».«第三十四条の二十四_延期の承認の事実».«第三十四条の二十四_承認申請書を提出した先»
 attribute [provision "34_24/4", term "理由書を添付し" actor "銀行持株会社" en "attach a statement of reasons"] «銀行法施行規則».«第三十四条の二十四_延期の承認の事実».«第三十四条の二十四_承認申請書に理由書を添付した»
 attribute [provision "34_24/5", term "やむを得ないと認められる理由があるかどうかを審査" actor "金融庁長官等" en "examine whether there is a reason found to be unavoidable"] «銀行法施行規則».«第三十四条の二十四_延期の承認の事実».«第三十四条の二十四_金融庁長官等が延期の理由を審査した»
-attribute [provision "34_24/3", term "承認" en "the approval (the authority that gave it)"] «銀行法施行規則».«第三十四条の二十四_延期の承認の事実».«第三十四条の二十四_延期の承認をした者»
-attribute [provision "34_24/3", term "承認を受け" actor "銀行持株会社" en "obtain the approval (its date)"] «銀行法施行規則».«第三十四条の二十四_延期の承認の事実».«第三十四条の二十四_延期の承認を受けた日»
+attribute [provision "34_24/3", term "金融庁長官（令第十七条の三の規定により当該銀行持株会社の主たる事務所の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域内にある場合にあつては、福岡財務支局長）が当該報告書を受理する場合にあつては、その財務局長又は福岡財務支局長）の承認" en "the approval of the Commissioner of the Financial Services Agency (or of the Director-General of the Local Finance Bureau or Fukuoka Local Finance Branch Bureau that receives the report under Article 17-3 of the Order) (the authority that gave it)"] «銀行法施行規則».«第三十四条の二十四_延期の承認の事実».«第三十四条の二十四_延期の承認をした者»
+attribute [provision "34_24/3", term "あらかじめ金融庁長官（令第十七条の三の規定により当該銀行持株会社の主たる事務所の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域内にある場合にあつては、福岡財務支局長）が当該報告書を受理する場合にあつては、その財務局長又は福岡財務支局長）の承認を受け" actor "銀行持株会社" en "obtain the approval of the Commissioner of the Financial Services Agency (or the Local Finance Bureau Director-General receiving the report) in advance (the date it was obtained)"] «銀行法施行規則».«第三十四条の二十四_延期の承認の事実».«第三十四条の二十四_延期の承認を受けた日»
 attribute [provision "34_24/3", term "当該提出を延期" en "postpone the said submission (the date postponed to)"] «銀行法施行規則».«第三十四条の二十四_延期の承認の事実».«第三十四条の二十四_承認された延期後の期日»
 
 /-- 第三十四条の二十四: 銀行持株会社の中間業務報告書・業務報告書（法第五十二条の二十七の報告書）の作成・提出・提出の
@@ -167,14 +168,6 @@ attribute [provision "34_24/3", term "金融庁長官（令第十七条の三の
 
 /-! ## 共通 -/
 
-/-- 報告書を作成し提出する者が銀行持株会社である（法第五十二条の二十七、法第二条第十三項）。 -/
-@[provision "34_24/3", term "銀行持株会社" en "bank holding company"]
-def «第三十四条の二十四_銀行持株会社» (w : «第三十四条の二十四の事実») («銀行持株会社» : Ref «民法».«人») : Prop :=
-  «第五十二条の二十七_銀行持株会社である» w.«to第五十二条の二十七の業務報告書等の事実» «銀行持株会社»
-
-instance (w : «第三十四条の二十四の事実») (p : Ref «民法».«人») : Decidable («第三十四条の二十四_銀行持株会社» w p) := by
-  unfold «第三十四条の二十四_銀行持株会社»; infer_instance
-
 /-- 第一項・第二項括弧書: 当該銀行持株会社が外国所在銀行持株会社（令第十六条の六）である。 -/
 @[provision "34_24/1", term "外国所在銀行持株会社" en "foreign-located bank holding company"]
 def «第三十四条の二十四_外国所在銀行持株会社» (w : «第三十四条の二十四の事実») («銀行持株会社» : Ref «民法».«人») :
@@ -197,7 +190,7 @@ def «第三十四条の二十四_外国所在銀行持株会社の提出期間�
 
 /-- 第一項: 当該期間（事業年度開始の日から当該事業年度の九月三十日までの間）の末日（九月三十日）。第二項: 事業年度の
 末日（法第五十二条の二十六）。報告書の種類による。 -/
-@[provision "34_24/1", term "当該期間" en "the said period (its last day; for business reports, the business year)"]
+@[provision "34_24/1", term "当該期間" context "当該期間経過後三月以内（" en "the said period (its last day; for business reports, the business year)"]
 def «第三十四条の二十四_期間の末日» (w : «第三十四条の二十四の事実») («報告書» : Ref «第五十二条の二十七の報告書») :
     Date :=
   match w.«第五十二条の二十七_報告書の種類» «報告書» with
@@ -208,13 +201,14 @@ def «第三十四条の二十四_期間の末日» (w : «第三十四条の二
 六月）の末日。行政機関の休日（令第十五条の二）に当たるときはその翌日以後の最初の休日でない日。行政機関の休日に関する
 法律第二条）。 -/
 @[provision "34_24/3", term "前二項に規定する期間" en "the period prescribed in the preceding two paragraphs (its last day)"]
-def «第三十四条の二十四_期間内の最終日» (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧»)
+def «第三十四条の二十四_期間内の最終日» (h : «民法».«国民の祝日に関する法律の休日の一覧»)
     (w : «第三十四条の二十四の事実») («銀行持株会社» : Ref «民法».«人») («報告書» : Ref «第五十二条の二十七の報告書») :
     Date :=
   let p := if «第三十四条の二十四_外国所在銀行持株会社» w «銀行持株会社» then
       «第三十四条の二十四_外国所在銀行持株会社の提出期間»
     else «第三十四条の二十四_提出期間»
-  let e := Period.lastDay («第三十四条の二十四_期間の末日» w «報告書») p
+  let e := «民法».«期間の末日»
+    { «期間» := p, «期間の初日» := «第三十四条の二十四_期間の末日» w «報告書», «午前零時から始まる» := false }
   Date.rollForward e (((List.range 40).map e.addDays).filter («銀行法施行令».«第十五条の二_行政機関の休日» h ·)) true
 
 /-- 第三項（令第十七条の三第一項第四号）: その報告書の受理の行使が、当該銀行持株会社に係る法第五十二条の二十七第一項の
@@ -236,10 +230,11 @@ instance (w : «第三十四条の二十四の事実») (p : Ref «民法».«�
 @[provision "34_24/3", term "金融庁長官（令第十七条の三の規定により当該銀行持株会社の主たる事務所の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域内にある場合にあつては、福岡財務支局長）が当該報告書を受理する場合にあつては、その財務局長又は福岡財務支局長）"
     en "the Commissioner of the Financial Services Agency (where the Director-General of the Local Finance Bureau with jurisdiction over the location of the principal office of the bank holding company (or of the Fukuoka Local Finance Branch Bureau) receives the report under Article 17-3 of the Order, that Director-General)"]
 def «第三十四条の二十四_報告書を受理する行政機関» (w : «第三十四条の二十四の事実») («銀行持株会社» : Ref «民法».«人»)
-    («報告書» : Ref «第五十二条の二十七の報告書») : Ref «国家行政組織法».«行政機関» :=
+    («報告書» : Ref «第五十二条の二十七の報告書») («判断の日» : Date) : Ref «国家行政組織法».«行政機関» :=
   if «第三十四条の二十四_当該報告書の受理である» w «銀行持株会社» «報告書» then
     match «銀行法施行令».«第十七条の三第一項_委任を受けた財務局長等» w.«to第十七条の三の事実»
-        w.«to第十六条の二の事実» (w.«第三十四条の二十四_報告書の受理» «報告書») with
+        w.«to第十六条の二の事実»
+        (w.«第十七条の二_行使する長官権限» (w.«第三十四条の二十四_報告書の受理» «報告書»)) «銀行持株会社» «判断の日» with
     | some o => o
     | none => «金融庁設置法».«金融庁長官»
   else «金融庁設置法».«金融庁長官»
@@ -282,16 +277,16 @@ instance (w : «第三十四条の二十四の事実») (r : Ref «第五十二�
 延期することができる。延期することができるときは、承認された延期後の期日。 -/
 @[provision "34_24/3", term "銀行持株会社は、やむを得ない理由により前二項に規定する期間内に中間業務報告書又は業務報告書の提出をすることができない場合には、あらかじめ金融庁長官（令第十七条の三の規定により当該銀行持株会社の主たる事務所の所在地を管轄する財務局長（当該所在地が福岡財務支局の管轄区域内にある場合にあつては、福岡財務支局長）が当該報告書を受理する場合にあつては、その財務局長又は福岡財務支局長）の承認を受けて、当該提出を延期することができる" actor "銀行持株会社"
     en "a bank holding company that is unable, for an unavoidable reason, to submit the interim business report or business report within the period prescribed in the preceding two paragraphs may postpone the submission with the prior approval of the Commissioner of the Financial Services Agency (or the Director-General of the Local Finance Bureau or of the Fukuoka Local Finance Branch Bureau that receives the report)"]
-def «第三十四条の二十四第三項_延期後の期日» (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧»)
-    (w : «第三十四条の二十四の事実») («銀行持株会社» : Ref «民法».«人») («報告書» : Ref «第五十二条の二十七の報告書») :
+def «第三十四条の二十四第三項_延期後の期日» (h : «民法».«国民の祝日に関する法律の休日の一覧»)
+    (w : «第三十四条の二十四の事実») («銀行持株会社» : Ref «民法».«人») («報告書» : Ref «第五十二条の二十七の報告書») («判断の日» : Date) :
     Option Date :=
-  if «第三十四条の二十四_銀行持株会社» w «銀行持株会社» ∧
+  if «第五十二条の二十七_銀行持株会社である» w.«to第五十二条の二十七の業務報告書等の事実» «銀行持株会社» ∧
       w.«第五十二条の二十七_報告書を作成する者» «報告書» = «銀行持株会社» ∧
       «第三十四条の二十四第三項_やむを得ない理由» w «報告書» then
     match w.«第三十四条の二十四_受けた延期の承認» «報告書» with
     | some a =>
       if w.«第三十四条の二十四_延期の承認をした者» a =
-            «第三十四条の二十四_報告書を受理する行政機関» w «銀行持株会社» «報告書» ∧
+            «第三十四条の二十四_報告書を受理する行政機関» w «銀行持株会社» «報告書» «判断の日» ∧
           w.«第三十四条の二十四_延期の承認を受けた日» a ≤
             «第三十四条の二十四_期間内の最終日» h w «銀行持株会社» «報告書» then
         some (w.«第三十四条の二十四_承認された延期後の期日» a)
@@ -305,13 +300,12 @@ def «第三十四条の二十四第三項_延期後の期日» (h : «銀行法
 期間の経過後三月（外国所在銀行持株会社は六月）以内（行政機関の休日による繰延べ後の日まで）。 -/
 @[provision "34_24/1", term "当該期間経過後三月以内（外国所在銀行持株会社にあつては、当該期間経過後六月以内）"
     en "within three months (six months for a foreign-located bank holding company) after the said period (submission deadline)", defines part «銀行法».«第五十二条の二十七_報告書の提出期日»]
-def «第三十四条の二十四_提出の期限» (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧»)
-    (w : «第三十四条の二十四の事実») («銀行持株会社» : Ref «民法».«人») («報告書» : Ref «第五十二条の二十七の報告書») :
-    Deadline :=
-  match «第三十四条の二十四第三項_延期後の期日» h w «銀行持株会社» «報告書» with
-  | some e => .onOrBefore e
-  | none => .between ((«第三十四条の二十四_期間の末日» w «報告書»).addDays 1)
-      («第三十四条の二十四_期間内の最終日» h w «銀行持株会社» «報告書»)
+def «第三十四条の二十四_提出の期限» (h : «民法».«国民の祝日に関する法律の休日の一覧»)
+    (w : «第三十四条の二十四の事実») («報告書» : Ref «第五十二条の二十七の報告書») («判断の日» : Date) : Date :=
+  let «銀行持株会社» := w.«第五十二条の二十七_報告書を作成する者» «報告書»
+  match «第三十四条の二十四第三項_延期後の期日» h w «銀行持株会社» «報告書» «判断の日» with
+  | some e => e
+  | none => «第三十四条の二十四_期間内の最終日» h w «銀行持株会社» «報告書»
 
 /-! ## 第一項 中間業務報告書 -/
 
@@ -335,28 +329,31 @@ instance (w : «第三十四条の二十四の事実») (r : Ref «第五十二�
 中間業務報告書の提出義務が生ずるとき、報告書を受理する行政機関に対して負う。 -/
 @[provision "34_24/1", term "法第五十二条の二十七第一項の規定による中間業務報告書は、事業年度開始の日から当該事業年度の九月三十日までの間の業務及び財産の状況について、中間事業概況書、中間連結財務諸表に分けて、別紙様式第十一号により作成し、当該期間経過後三月以内（外国所在銀行持株会社にあつては、当該期間経過後六月以内）に金融庁長官等に提出しなければならない" actor "銀行持株会社"
     en "the interim business report under Article 52-27(1) of the Act must be prepared on the status of business and property from the start of the business year to September 30, divided into the interim business overview and interim consolidated financial statements, by Annexed Form No. 11, and submitted to the Commissioner of the Financial Services Agency, etc. within three months (six months for a foreign-located bank holding company) after the said period"]
-def «第三十四条の二十四第一項_提出義務» (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧»)
-    (w : «第三十四条の二十四の事実») («銀行持株会社» : Ref «民法».«人») («報告書» : Ref «第五十二条の二十七の報告書») :
+def «第三十四条の二十四第一項_提出義務» (h : «民法».«国民の祝日に関する法律の休日の一覧»)
+    (w : «第三十四条の二十四の事実») («銀行持株会社» : Ref «民法».«人») («報告書» : Ref «第五十二条の二十七の報告書») («判断の日» : Date) :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if («第五十二条の二十七_中間業務報告書の提出義務» w.«to第五十二条の二十七の業務報告書等の事実» «銀行持株会社»
       «報告書»).isSome = true then
     some { obligor := .person «銀行持株会社»
-           owedTo := .organ («第三十四条の二十四_報告書を受理する行政機関» w «銀行持株会社» «報告書»)
-           deadline := «第三十四条の二十四_提出の期限» h w «銀行持株会社» «報告書» }
+           owedTo := .organ («第三十四条の二十四_報告書を受理する行政機関» w «銀行持株会社» «報告書» «判断の日»)
+           deadline := match «第三十四条の二十四第三項_延期後の期日» h w «銀行持株会社» «報告書» «判断の日» with
+             | some e => .onOrBefore e
+             | none => .between ((«第三十四条の二十四_期間の末日» w «報告書»).addDays 1)
+                 («第三十四条の二十四_提出の期限» h w «報告書» «判断の日») }
   else none
 
 /-- 第一項の義務を果たした（義務が生じない場合を含む。）。 -/
 @[provision "34_24/1"]
-def «第三十四条の二十四第一項_提出義務を満たす» (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧»)
-    (w : «第三十四条の二十四の事実») («銀行持株会社» : Ref «民法».«人») («報告書» : Ref «第五十二条の二十七の報告書») :
+def «第三十四条の二十四第一項_提出義務を満たす» (h : «民法».«国民の祝日に関する法律の休日の一覧»)
+    (w : «第三十四条の二十四の事実») («銀行持株会社» : Ref «民法».«人») («報告書» : Ref «第五十二条の二十七の報告書») («判断の日» : Date) :
     Prop :=
-  ∀ d ∈ («第三十四条の二十四第一項_提出義務» h w «銀行持株会社» «報告書»).toList,
+  ∀ d ∈ («第三十四条の二十四第一項_提出義務» h w «銀行持株会社» «報告書» «判断の日»).toList,
     «第三十四条の二十四第一項_作成の要件を満たす» w «報告書» ∧
     «第三十四条の二十四_期限内に金融庁長官等に提出した» w «報告書» d.deadline
 
-instance (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧») (w : «第三十四条の二十四の事実»)
-    (p : Ref «民法».«人») (r : Ref «第五十二条の二十七の報告書») :
-    Decidable («第三十四条の二十四第一項_提出義務を満たす» h w p r) := by
+instance (h : «民法».«国民の祝日に関する法律の休日の一覧») (w : «第三十四条の二十四の事実»)
+    (p : Ref «民法».«人») (r : Ref «第五十二条の二十七の報告書») (d : Date) :
+    Decidable («第三十四条の二十四第一項_提出義務を満たす» h w p r d) := by
   unfold «第三十四条の二十四第一項_提出義務を満たす»; infer_instance
 
 /-! ## 第二項 業務報告書 -/
@@ -378,28 +375,31 @@ instance (w : «第三十四条の二十四の事実») (r : Ref «第五十二�
 金融庁長官等に提出しなければならない（第三項の延期の承認を受けたときは延期後の期日まで）。 -/
 @[provision "34_24/2", term "法第五十二条の二十七第一項の規定による業務報告書は、事業概況書、連結財務諸表に分けて、別紙様式第十二号により作成し、事業年度経過後三月以内（外国所在銀行持株会社にあつては、事業年度経過後六月以内）に金融庁長官等に提出しなければならない" actor "銀行持株会社"
     en "the business report under Article 52-27(1) of the Act must be prepared divided into the business overview and consolidated financial statements, by Annexed Form No. 12, and submitted to the Commissioner of the Financial Services Agency, etc. within three months (six months for a foreign-located bank holding company) after the end of the business year"]
-def «第三十四条の二十四第二項_提出義務» (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧»)
-    (w : «第三十四条の二十四の事実») («銀行持株会社» : Ref «民法».«人») («報告書» : Ref «第五十二条の二十七の報告書») :
+def «第三十四条の二十四第二項_提出義務» (h : «民法».«国民の祝日に関する法律の休日の一覧»)
+    (w : «第三十四条の二十四の事実») («銀行持株会社» : Ref «民法».«人») («報告書» : Ref «第五十二条の二十七の報告書») («判断の日» : Date) :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if («第五十二条の二十七_業務報告書の提出義務» w.«to第五十二条の二十七の業務報告書等の事実» «銀行持株会社»
       «報告書»).isSome = true then
     some { obligor := .person «銀行持株会社»
-           owedTo := .organ («第三十四条の二十四_報告書を受理する行政機関» w «銀行持株会社» «報告書»)
-           deadline := «第三十四条の二十四_提出の期限» h w «銀行持株会社» «報告書» }
+           owedTo := .organ («第三十四条の二十四_報告書を受理する行政機関» w «銀行持株会社» «報告書» «判断の日»)
+           deadline := match «第三十四条の二十四第三項_延期後の期日» h w «銀行持株会社» «報告書» «判断の日» with
+             | some e => .onOrBefore e
+             | none => .between ((«第三十四条の二十四_期間の末日» w «報告書»).addDays 1)
+                 («第三十四条の二十四_提出の期限» h w «報告書» «判断の日») }
   else none
 
 /-- 第二項の義務を果たした（義務が生じない場合を含む。）。 -/
 @[provision "34_24/2"]
-def «第三十四条の二十四第二項_提出義務を満たす» (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧»)
-    (w : «第三十四条の二十四の事実») («銀行持株会社» : Ref «民法».«人») («報告書» : Ref «第五十二条の二十七の報告書») :
+def «第三十四条の二十四第二項_提出義務を満たす» (h : «民法».«国民の祝日に関する法律の休日の一覧»)
+    (w : «第三十四条の二十四の事実») («銀行持株会社» : Ref «民法».«人») («報告書» : Ref «第五十二条の二十七の報告書») («判断の日» : Date) :
     Prop :=
-  ∀ d ∈ («第三十四条の二十四第二項_提出義務» h w «銀行持株会社» «報告書»).toList,
+  ∀ d ∈ («第三十四条の二十四第二項_提出義務» h w «銀行持株会社» «報告書» «判断の日»).toList,
     «第三十四条の二十四第二項_作成の要件を満たす» w «報告書» ∧
     «第三十四条の二十四_期限内に金融庁長官等に提出した» w «報告書» d.deadline
 
-instance (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧») (w : «第三十四条の二十四の事実»)
-    (p : Ref «民法».«人») (r : Ref «第五十二条の二十七の報告書») :
-    Decidable («第三十四条の二十四第二項_提出義務を満たす» h w p r) := by
+instance (h : «民法».«国民の祝日に関する法律の休日の一覧») (w : «第三十四条の二十四の事実»)
+    (p : Ref «民法».«人») (r : Ref «第五十二条の二十七の報告書») (d : Date) :
+    Decidable («第三十四条の二十四第二項_提出義務を満たす» h w p r d) := by
   unfold «第三十四条の二十四第二項_提出義務を満たす»; infer_instance
 
 /-! ## 第四項 承認申請書 -/
@@ -409,7 +409,7 @@ instance (h : «銀行法施行令».«国民の祝日に関する法律の休�
     en "a bank holding company seeks the approval under the preceding paragraph"]
 def «第三十四条の二十四第四項_承認を受けようとする» (w : «第三十四条の二十四の事実») («銀行持株会社» : Ref «民法».«人»)
     («報告書» : Ref «第五十二条の二十七の報告書») : Prop :=
-  «第三十四条の二十四_銀行持株会社» w «銀行持株会社» ∧
+  «第五十二条の二十七_銀行持株会社である» w.«to第五十二条の二十七の業務報告書等の事実» «銀行持株会社» ∧
   w.«第五十二条の二十七_報告書を作成する者» «報告書» = «銀行持株会社» ∧
   w.«第三十四条の二十四_延期の承認を受けようとする» «報告書» = true
 
@@ -422,30 +422,30 @@ instance (w : «第三十四条の二十四の事実») (p : Ref «民法».«�
 に対して）。 -/
 @[provision "34_24/4", term "銀行持株会社は、前項の規定による承認を受けようとするときは、承認申請書に理由書を添付して金融庁長官等に提出しなければならない" actor "銀行持株会社"
     en "a bank holding company seeking the approval under the preceding paragraph must submit an application for approval with a statement of reasons attached to the Commissioner of the Financial Services Agency, etc."]
-def «第三十四条の二十四第四項_承認申請義務» (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧»)
-    (w : «第三十四条の二十四の事実») («銀行持株会社» : Ref «民法».«人») («報告書» : Ref «第五十二条の二十七の報告書») :
+def «第三十四条の二十四第四項_承認申請義務» (h : «民法».«国民の祝日に関する法律の休日の一覧»)
+    (w : «第三十四条の二十四の事実») («銀行持株会社» : Ref «民法».«人») («報告書» : Ref «第五十二条の二十七の報告書») («判断の日» : Date) :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第三十四条の二十四第四項_承認を受けようとする» w «銀行持株会社» «報告書» then
     some { obligor := .person «銀行持株会社»
-           owedTo := .organ («第三十四条の二十四_報告書を受理する行政機関» w «銀行持株会社» «報告書»)
+           owedTo := .organ («第三十四条の二十四_報告書を受理する行政機関» w «銀行持株会社» «報告書» «判断の日»)
            deadline := .inAdvanceOf («第三十四条の二十四_期間内の最終日» h w «銀行持株会社» «報告書») }
   else none
 
 /-- 第四項の義務を果たした: あらかじめ、理由書を添付した承認申請書を金融庁長官等に提出した（義務が生じない場合を
 含む。）。 -/
 @[provision "34_24/4"]
-def «第三十四条の二十四第四項_承認申請義務を満たす» (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧»)
-    (w : «第三十四条の二十四の事実») («銀行持株会社» : Ref «民法».«人») («報告書» : Ref «第五十二条の二十七の報告書») :
+def «第三十四条の二十四第四項_承認申請義務を満たす» (h : «民法».«国民の祝日に関する法律の休日の一覧»)
+    (w : «第三十四条の二十四の事実») («銀行持株会社» : Ref «民法».«人») («報告書» : Ref «第五十二条の二十七の報告書») («判断の日» : Date) :
     Prop :=
-  ∀ d ∈ («第三十四条の二十四第四項_承認申請義務» h w «銀行持株会社» «報告書»).toList,
+  ∀ d ∈ («第三十四条の二十四第四項_承認申請義務» h w «銀行持株会社» «報告書» «判断の日»).toList,
     ∃ a ∈ w.«第三十四条の二十四_延期の承認申請書» «報告書»,
       d.deadline.metBy (w.«第三十四条の二十四_承認申請書を提出した日» a) false = true ∧
       «金融庁長官等» w.«to金融庁長官等の事実» (w.«第三十四条の二十四_承認申請書を提出した先» a) ∧
       w.«第三十四条の二十四_承認申請書に理由書を添付した» a = true
 
-instance (h : «銀行法施行令».«国民の祝日に関する法律の休日の一覧») (w : «第三十四条の二十四の事実»)
-    (p : Ref «民法».«人») (r : Ref «第五十二条の二十七の報告書») :
-    Decidable («第三十四条の二十四第四項_承認申請義務を満たす» h w p r) := by
+instance (h : «民法».«国民の祝日に関する法律の休日の一覧») (w : «第三十四条の二十四の事実»)
+    (p : Ref «民法».«人») (r : Ref «第五十二条の二十七の報告書») (d : Date) :
+    Decidable («第三十四条の二十四第四項_承認申請義務を満たす» h w p r d) := by
   unfold «第三十四条の二十四第四項_承認申請義務を満たす»; infer_instance
 
 /-! ## 第五項 審査 -/
@@ -471,10 +471,10 @@ instance (w : «第三十四条の二十四の事実») (p : Ref «民法».«�
 @[provision "34_24/5", term "金融庁長官等は、前項の規定による承認の申請があつたときは、当該申請をした銀行持株会社が中間業務報告書又は業務報告書の提出を延期することについてやむを得ないと認められる理由があるかどうかを審査するものとする" actor "金融庁長官等"
     en "when an application for the approval has been filed, the Commissioner of the Financial Services Agency, etc. is to examine whether there is a reason found to be unavoidable for the applicant bank holding company to postpone submission of the interim business report or business report"]
 def «第三十四条の二十四第五項_審査義務» (w : «第三十四条の二十四の事実») («銀行持株会社» : Ref «民法».«人»)
-    («報告書» : Ref «第五十二条の二十七の報告書») («承認申請書» : Ref «第三十四条の二十四第四項の承認申請書») :
+    («報告書» : Ref «第五十二条の二十七の報告書») («承認申請書» : Ref «第三十四条の二十四第四項の承認申請書») («判断の日» : Date) :
     Option (Duty «民法».«人» «国家行政組織法».«行政機関») :=
   if «第三十四条の二十四第五項_承認の申請があつた» w «銀行持株会社» «報告書» «承認申請書» then
-    some { obligor := .organ («第三十四条の二十四_報告書を受理する行政機関» w «銀行持株会社» «報告書»)
+    some { obligor := .organ («第三十四条の二十四_報告書を受理する行政機関» w «銀行持株会社» «報告書» «判断の日»)
            owedTo := .person «銀行持株会社»
            deadline := .continuing }
   else none
@@ -482,13 +482,13 @@ def «第三十四条の二十四第五項_審査義務» (w : «第三十四条
 /-- 第五項の義務を果たした（義務が生じない場合を含む。）。 -/
 @[provision "34_24/5"]
 def «第三十四条の二十四第五項_審査義務を満たす» (w : «第三十四条の二十四の事実») («銀行持株会社» : Ref «民法».«人»)
-    («報告書» : Ref «第五十二条の二十七の報告書») («承認申請書» : Ref «第三十四条の二十四第四項の承認申請書») : Prop :=
-  ∀ _d ∈ («第三十四条の二十四第五項_審査義務» w «銀行持株会社» «報告書» «承認申請書»).toList,
+    («報告書» : Ref «第五十二条の二十七の報告書») («承認申請書» : Ref «第三十四条の二十四第四項の承認申請書») («判断の日» : Date) : Prop :=
+  ∀ _d ∈ («第三十四条の二十四第五項_審査義務» w «銀行持株会社» «報告書» «承認申請書» «判断の日»).toList,
     w.«第三十四条の二十四_金融庁長官等が延期の理由を審査した» «承認申請書» = true
 
 instance (w : «第三十四条の二十四の事実») (p : Ref «民法».«人») (r : Ref «第五十二条の二十七の報告書»)
-    (a : Ref «第三十四条の二十四第四項の承認申請書») :
-    Decidable («第三十四条の二十四第五項_審査義務を満たす» w p r a) := by
+    (a : Ref «第三十四条の二十四第四項の承認申請書») (d : Date) :
+    Decidable («第三十四条の二十四第五項_審査義務を満たす» w p r a d) := by
   unfold «第三十四条の二十四第五項_審査義務を満たす»; infer_instance
 
 end «銀行法施行規則»

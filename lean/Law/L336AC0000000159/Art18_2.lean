@@ -1,6 +1,7 @@
 import Horei
 import Law.L336AC0000000159.Art17
 import Law.L336AC0000000159.Art21
+import Law.L129AC0000000089.Art141
 
 /-!
 # 割賦販売法 第十八条の二 — 営業所又は代理店の一部廃止による営業保証金の超過額の取戻し、公告、省令委任
@@ -96,7 +97,8 @@ attribute [provision "18_2/3", term "法務省令・経済産業省令で定め�
 /-- 第二項: 公告で定めた期間が六月を下らない一定期間である。 -/
 @[provision "18_2/2", term "六月を下らない一定期間" en "a fixed period of not less than six months"]
 def «六月を下らない期間» (w : «第十八条の二の事実») («公告» : Ref «第十八条の二の公告») : Prop :=
-  Period.lastDay (w.«公告の日» «公告») (.months 6) ≤ w.«期間の末日» «公告»
+  «民法».«期間の末日» { «期間» := .months 6, «期間の初日» := w.«公告の日» «公告», «午前零時から始まる» := false } ≤
+    w.«期間の末日» «公告»
 
 instance (w : «第十八条の二の事実») (a : Ref «第十八条の二の公告») : Decidable («六月を下らない期間» w a) := by
   unfold «六月を下らない期間»; infer_instance
@@ -130,7 +132,7 @@ instance («日» : Date) (w : «第十八条の二の事実») (p : Ref «民�
 /-- 第二項ただし書: 取り戻すことができる理由が発生した時から十年を経過した（「日」に）。 -/
 @[provision "18_2/2", term "営業保証金を取り戻すことができる理由が発生した時から十年を経過した" en "ten years have elapsed since the grounds for recovering the business security deposit arose"]
 def «十年を経過した» («日» : Date) («理由が発生した日» : Date) : Prop :=
-  ¬ notYetElapsedYears «理由が発生した日» 10 «日»
+  «民法».«期間が満了した» { «期間» := .years 10, «期間の初日» := «理由が発生した日», «午前零時から始まる» := false } «日»
 
 instance («日» : Date) (d : Date) : Decidable («十年を経過した» «日» d) := by
   unfold «十年を経過した»; infer_instance
@@ -207,18 +209,18 @@ instance («廃止前» w : «第十八条の二の事実») (p : Ref «民法»
     Decidable («第三項_省令で定めるところに従う» «廃止前» w p) := by
   unfold «第三項_省令で定めるところに従う»; infer_instance
 
-/-- 第一項〜第三項: 「日」に、前項の公告の要件と省令の定めに従い、第一項のこえる額を取り戻すことができる。 -/
+/-- 第二項: 前項の営業保証金の取戻し（第一項の要件を満たす者のもの）は、「日」に、公告の要件（ただし書を含む。）を
+満たさなければ、することができない（第三項の省令の定めは `«第三項_省令で定めるところに従う»` が別に問う。）。 -/
 @[provision "18_2/2", term "前項の営業保証金の取戻しは、当該営業保証金につき第二十一条第一項の権利を有する者に対し、六月を下らない一定期間内に申し出るべき旨を公告し、その期間内にその申出がなかつた場合でなければ、することができない" en "the recovery of the business security deposit under the preceding paragraph may not be made unless a public notice has been given to persons holding the right under Article 21(1) to file claims within a fixed period of not less than six months and no claim has been made within that period"]
-def «第二項_取戻しをすることができる» («日» : Date) («廃止前» w : «第十八条の二の事実»)
+def «第二項_取戻しをすることができない» («日» : Date) («廃止前» w : «第十八条の二の事実»)
     («許可割賦販売業者» : Ref «民法».«人») : Prop :=
   «第一項の要件» «廃止前» w «許可割賦販売業者» ∧
-  «公告の要件を満たす» «日» w «許可割賦販売業者»
-    (w.«第十八条の二_取り戻すことができる理由が発生した日» «許可割賦販売業者») ∧
-  «第三項_省令で定めるところに従う» «廃止前» w «許可割賦販売業者»
+  ¬ «公告の要件を満たす» «日» w «許可割賦販売業者»
+    (w.«第十八条の二_取り戻すことができる理由が発生した日» «許可割賦販売業者»)
 
 instance («日» : Date) («廃止前» w : «第十八条の二の事実») (p : Ref «民法».«人») :
-    Decidable («第二項_取戻しをすることができる» «日» «廃止前» w p) := by
-  unfold «第二項_取戻しをすることができる»; infer_instance
+    Decidable («第二項_取戻しをすることができない» «日» «廃止前» w p) := by
+  unfold «第二項_取戻しをすることができない»; infer_instance
 
 end «第十八条の二»
 

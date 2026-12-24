@@ -32,7 +32,7 @@ inductive «表示するもの» where
   /-- 第二項括弧書: 当該アドレスに代わるもの（二次元コードその他のこれに代わるもの）。 -/
   | «二次元コードその他のアドレスに代わるもの»
   deriving Repr, DecidableEq
-attribute [provision "36_3/2", term "電磁的記録に記録された事項" en "matters recorded in the electromagnetic record"] «銀行法施行規則».«表示するもの».«記録された事項»
+attribute [provision "36_3/2", term "電磁的記録に記録された事項" context "電磁的記録に記録された事項又は" en "matters recorded in the electromagnetic record"] «銀行法施行規則».«表示するもの».«記録された事項»
 attribute [provision "36_3/2", term "当該電磁的記録に記録された事項を掲載したウェブサイトのアドレス" en "address of a website carrying the matters recorded in the electromagnetic record"] «銀行法施行規則».«表示するもの».«ウェブサイトのアドレス»
 attribute [provision "36_3/2", term "二次元コードその他のこれに代わるもの" en "a two-dimensional code or other substitute for it"] «銀行法施行規則».«表示するもの».«二次元コードその他のアドレスに代わるもの»
 

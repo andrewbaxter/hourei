@@ -1,5 +1,6 @@
 import Horei
 import Law.L129AC0000000089.Persons
+import Law.L129AC0000000089.Art141
 import Law.L417AC0000000086.Company
 import Law.L356AC0000000059.Art2
 import Law.L356AC0000000059.Art52_61
@@ -37,8 +38,6 @@ import Law.L356AC0000000059.Art52_61
   ことを、各規定の要件（公開会社でないこと等）と銀行でないことの両方で判定する定義として置く。
 -/
 
--- lint: allow duty-form 7_2/1 第一項は銀行の取締役等であるための資格の要件（「…有する者でなければならない」）であり、行為を求める義務ではない。要件の充足は «第一項の要件を満たす» が判定する。
--- lint: allow party 7_2/2 「次に掲げる者」は本項各号に掲げる者であり、本条の各号の定義で判断している。提示された «第十一条_外国銀行と特殊の関係のある者» は施行令第十一条の外国銀行と特殊の関係のある者の定義で、下位法令で本法から呼べず、本項とは無関係。
 
 open Horei
 
@@ -88,8 +87,8 @@ structure «第七条の二の事実» extends «銀行の事実», «会社法�
   /-- 第三項: その刑の執行を終わり、又はその執行を受けることがなくなつた日。執行中又は執行猶予中で
   まだその日がなければ none。 -/
   «刑の執行を終わり又は受けることがなくなつた日» : Ref «第七条の二第三項の刑» → Option Date
-attribute [provision "7_2/1/1", term "銀行の常務に従事する" en "engaged in the ordinary business of the bank"] «銀行法».«第七条の二の事実».«第七条の二_銀行の常務に従事する»
-attribute [provision "7_2/1/2", term "監査等委員" en "audit and supervisory committee member" status "external"] «銀行法».«第七条の二の事実».«第七条の二_監査等委員である»
+attribute [provision "7_2/1/1", term "銀行の常務に従事する" context "銀行の常務に従事する取締役（" en "engaged in the ordinary business of the bank"] «銀行法».«第七条の二の事実».«第七条の二_銀行の常務に従事する»
+attribute [provision "7_2/1/2", term "監査等委員" context "監査等委員）" en "audit and supervisory committee member" status "external"] «銀行法».«第七条の二の事実».«第七条の二_監査等委員である»
 attribute [provision "7_2/1/3", term "監査委員" en "audit committee member" status "external"] «銀行法».«第七条の二の事実».«第七条の二_監査委員である»
 attribute [provision "7_2/1/1", term "銀行の経営管理を的確、公正かつ効率的に遂行することができる知識及び経験" en "knowledge and experience to manage a bank appropriately, fairly and efficiently"] «銀行法».«第七条の二の事実».«経営管理を的確公正かつ効率的に遂行することができる知識及び経験を有する»
 attribute [provision "7_2/1/2", term "銀行の取締役（会計参与設置会社にあつては、取締役及び会計参与）の職務の執行の監査を的確、公正かつ効率的に遂行することができる知識及び経験" en "knowledge and experience to audit the execution of duties by the bank's directors (and accounting advisors, in a company with accounting advisors) accurately, fairly and efficiently"] «銀行法».«第七条の二の事実».«取締役の職務の執行の監査を遂行することができる知識及び経験を有する»
@@ -104,7 +103,7 @@ attribute [provision "7_2/3", applies "417AC0000000086:331/1/3" reading "この�
 
 /-- 第三項: 銀行の取締役である（監査等委員又は監査委員である取締役を含む。）。その者がその銀行において就き、
 又は就こうとする地位による。 -/
-@[provision "7_2/3", term "取締役" en "director"]
+@[provision "7_2/3", term "取締役" context "銀行の取締役、執行役又は監査役に対する" en "director"]
 def «取締役である» (w : «第七条の二の事実») («銀行» «取締役等» : Ref «民法».«人») : Prop :=
   «民法».«法人における地位».«取締役» ∈ w.«就いている地位» «銀行» «取締役等»
 
@@ -112,7 +111,7 @@ instance (w : «第七条の二の事実») (b r : Ref «民法».«人») : Dec
   unfold «取締役である»; infer_instance
 
 /-- 第三項: 銀行の執行役である。 -/
-@[provision "7_2/3", term "執行役" en "executive officer"]
+@[provision "7_2/3", term "執行役" context "銀行の取締役、執行役又は監査役に対する" en "executive officer"]
 def «執行役である» (w : «第七条の二の事実») («銀行» «取締役等» : Ref «民法».«人») : Prop :=
   «民法».«法人における地位».«執行役» ∈ w.«就いている地位» «銀行» «取締役等»
 
@@ -120,7 +119,7 @@ instance (w : «第七条の二の事実») (b r : Ref «民法».«人») : Dec
   unfold «執行役である»; infer_instance
 
 /-- 第三項: 銀行の監査役である。 -/
-@[provision "7_2/3", term "監査役" en "company auditor"]
+@[provision "7_2/3", term "監査役" context "銀行の取締役、執行役又は監査役に対する" en "company auditor"]
 def «監査役である» (w : «第七条の二の事実») («銀行» «取締役等» : Ref «民法».«人») : Prop :=
   «民法».«法人における地位».«監査役» ∈ w.«就いている地位» «銀行» «取締役等»
 
@@ -128,7 +127,7 @@ instance (w : «第七条の二の事実») (b r : Ref «民法».«人») : Dec
   unfold «監査役である»; infer_instance
 
 /-- 第一項第一号: その者がその銀行の常務に従事する。 -/
-@[provision "7_2/1/1", term "銀行の常務に従事する" en "engaged in the ordinary business of the bank"]
+@[provision "7_2/1/1", term "銀行の常務に従事する" context "銀行の常務に従事する取締役（" en "engaged in the ordinary business of the bank"]
 def «銀行の常務に従事する» (w : «第七条の二の事実») («銀行» «取締役等» : Ref «民法».«人») : Prop :=
   w.«第七条の二_銀行の常務に従事する» «銀行» «取締役等» = true
 
@@ -290,7 +289,8 @@ def «刑の執行を終わつた日から二年を経過しない» («基準�
     (k : Ref «第七条の二第三項の刑») : Prop :=
   match w.«刑の執行を終わり又は受けることがなくなつた日» k with
   | none => True
-  | some d => notYetElapsedYears d 2 «基準日»
+  | some d =>
+    ¬ «民法».«期間が満了した» { «期間» := .years 2, «期間の初日» := d, «午前零時から始まる» := false } «基準日»
 
 instance («基準日» : Date) (w : «第七条の二の事実») (k : Ref «第七条の二第三項の刑») :
     Decidable («刑の執行を終わつた日から二年を経過しない» «基準日» w k) := by
@@ -328,9 +328,9 @@ instance («基準日» : Date) (w : «第七条の二の事実») (b r : Ref «
 
 /-- 第三項: 銀行の監査役に対する会社法第三百三十一条第一項第三号（同法第三百三十五条第一項において
 準用する場合）の適用（「この法律」を「銀行法、この法律」と読み替える。）。 -/
-@[provision "7_2/3", applies "417AC0000000086:335/1",
-  term "第三百三十一条第一項" "の規定は、監査役について準用する"
-  en "Article 331(1) applies mutatis mutandis to company auditors"]
+@[provision "7_2/3", applies "417AC0000000086:331/1" reading "この法律" "銀行法、この法律" reading "取締役" "監査役",
+  term "次に掲げる者は、監査役となることができない"
+  en "the following persons may not become company auditors (Article 331(1) as applied by Article 335(1))"]
 def «第三項_監査役となることができない» («基準日» : Date) (w : «第七条の二の事実»)
     («銀行» «取締役等» : Ref «民法».«人») : Prop :=
   «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧
@@ -343,9 +343,9 @@ instance («基準日» : Date) (w : «第七条の二の事実») (b r : Ref «
 
 /-- 第三項: 銀行の執行役に対する会社法第三百三十一条第一項第三号（同法第四百二条第四項において準用
 する場合）の適用（「この法律」を「銀行法、この法律」と読み替える。）。 -/
-@[provision "7_2/3", applies "417AC0000000086:402/4",
-  term "第三百三十一条第一項" "の規定は、執行役について準用する"
-  en "Article 331(1) applies mutatis mutandis to executive officers"]
+@[provision "7_2/3", applies "417AC0000000086:331/1" reading "この法律" "銀行法、この法律" reading "取締役" "執行役",
+  term "次に掲げる者は、執行役となることができない"
+  en "the following persons may not become executive officers (Article 331(1) as applied by Article 402(4))"]
 def «第三項_執行役となることができない» («基準日» : Date) (w : «第七条の二の事実»)
     («銀行» «取締役等» : Ref «民法».«人») : Prop :=
   «銀行法».«銀行» w.«to銀行の事実» «銀行» ∧
@@ -371,7 +371,7 @@ structure «第七条の二第四項の適用除外» where
   en "the proviso to Article 331(2) of the Companies Act (including as applied by Article 335(1))"]
 def «取締役又は監査役が株主でなければならない旨を定款で定めることができる» (w : «第七条の二の事実»)
     («会社» : Ref «民法».«人») : Prop :=
-  ¬ «銀行法».«銀行» w.«to銀行の事実» «会社» ∧ «会社法».«株式会社» (w.«会社としての事実» «会社») ∧
+  ¬ «銀行法».«銀行» w.«to銀行の事実» «会社» ∧ (w.«会社としての事実» «会社»).«種類» = .«株式会社» ∧
   ¬ «会社法».«公開会社» (w.«会社としての事実» «会社»)
 
 instance (w : «第七条の二の事実») (c : Ref «民法».«人») :
@@ -386,7 +386,7 @@ instance (w : «第七条の二の事実») (c : Ref «民法».«人») :
   en "Article 332(2) (including as applied by Article 334(1))"]
 def «取締役又は会計参与の任期を定款で伸長することができる» (w : «第七条の二の事実»)
     («会社» : Ref «民法».«人») : Prop :=
-  ¬ «銀行法».«銀行» w.«to銀行の事実» «会社» ∧ «会社法».«株式会社» (w.«会社としての事実» «会社») ∧
+  ¬ «銀行法».«銀行» w.«to銀行の事実» «会社» ∧ (w.«会社としての事実» «会社»).«種類» = .«株式会社» ∧
   ¬ «会社法».«公開会社» (w.«会社としての事実» «会社») ∧
   ¬ «会社法».«監査等委員会設置会社» (w.«会社としての事実» «会社») ∧
   ¬ «会社法».«指名委員会等設置会社» (w.«会社としての事実» «会社»)
@@ -400,7 +400,7 @@ instance (w : «第七条の二の事実») (c : Ref «民法».«人») :
 伸長することができるのは、銀行でない場合に限る。 -/
 @[provision "7_2/4", term "第三百三十六条第二項（監査役の任期）" en "Article 336(2)"]
 def «監査役の任期を定款で伸長することができる» (w : «第七条の二の事実») («会社» : Ref «民法».«人») : Prop :=
-  ¬ «銀行法».«銀行» w.«to銀行の事実» «会社» ∧ «会社法».«株式会社» (w.«会社としての事実» «会社») ∧
+  ¬ «銀行法».«銀行» w.«to銀行の事実» «会社» ∧ (w.«会社としての事実» «会社»).«種類» = .«株式会社» ∧
   ¬ «会社法».«公開会社» (w.«会社としての事実» «会社»)
 
 instance (w : «第七条の二の事実») (c : Ref «民法».«人») :
@@ -412,7 +412,7 @@ instance (w : «第七条の二の事実») (c : Ref «民法».«人») :
 @[provision "7_2/4", term "第四百二条第五項ただし書（執行役の選任等）" en "the proviso to Article 402(5)"]
 def «執行役が株主でなければならない旨を定款で定めることができる» (w : «第七条の二の事実»)
     («会社» : Ref «民法».«人») : Prop :=
-  ¬ «銀行法».«銀行» w.«to銀行の事実» «会社» ∧ «会社法».«株式会社» (w.«会社としての事実» «会社») ∧
+  ¬ «銀行法».«銀行» w.«to銀行の事実» «会社» ∧ (w.«会社としての事実» «会社»).«種類» = .«株式会社» ∧
   ¬ «会社法».«公開会社» (w.«会社としての事実» «会社») ∧
   «会社法».«指名委員会等設置会社» (w.«会社としての事実» «会社»)
 

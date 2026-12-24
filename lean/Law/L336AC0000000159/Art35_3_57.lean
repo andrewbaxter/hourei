@@ -44,12 +44,9 @@ import Law.L336AC0000000159.Art35_3_59
 * 参照符号化の `lint: allow party 35_3_57/2/2` は、第二項の義務が加入指定信用情報機関をその定義で確かめるので外した。
 -/
 
--- lint: allow reference 35_3_57/2/3 第三号は同意の内容（第三十五条の三の四十七第一項の規定による依頼に応じて提供する旨）を定めるにとどまり、同項の依頼の要件を判断しない。同意がその内容のものであるかを入力として問い、依頼の要件は同条の «第一項の依頼を受けた» による。
 
 open Horei
 
--- lint: allow party 35_3_57/1 「利用者又は購入者若しくは役務の提供を受ける者」は依頼に係る特定信用情報の本人（その情報が係る者）の同定であつて、その者が利用者等であるかの判断ではない。第三十八条・第三十九条の «利用者又は購入者等» は販売業者等の取引の相手方・支払能力の調査の対象を判断する定義で、それらの条の事実（取引、調査の行為）を読むが、本条の状況にはその取引・調査がない。本項の相手方は «依頼に係る本人»（依頼した情報の本人）で同定する。
--- lint: allow party 35_3_57/2 「購入者又は役務の提供を受ける者」は受領契約の相手方の同定で、«受領契約の相手方» と第三十五条の三の五十六の «購入者等を相手方とする受領契約» が共通の事実 «購入者等»（受領契約に係る取引の購入者等）から読み、個人であるかは第三十五条の三の三・第三十五条の三の六十の定義で判断する。«受領契約の購入者等» は第三十五条の三の十三が個別信用購入あつせん関係受領契約だけについてその同じ事実を読む定義で、本項の受領契約は包括信用購入あつせん関係受領契約（第三十条の二の三）を含むので、両方に共通の事実を直接読む。
 namespace «割賦販売法»
 
 instrument "336AC0000000159" "336AC0000000159_20250601_504AC0000000068" "法律" "割賦販売法"
@@ -110,7 +107,7 @@ attribute [provision "35_3_57/1", term "あらかじめ、当該利用者又は�
 attribute [provision "35_3_57/1", term "書面又は電磁的方法による" en "in writing or by electromagnetic means"] «割賦販売法».«第三十五条の三の五十七».«第三十五条の三の五十七の事実».«第三十五条の三の五十七_書面又は電磁的方法による»
 attribute [provision "35_3_57/2", term "次に掲げる同意" en "the listed consents (what was consented to)"] «割賦販売法».«第三十五条の三の五十七».«第三十五条の三の五十七の事実».«第三十五条の三の五十七_同意した事項»
 attribute [provision "35_3_57/3", term "経済産業省令で定めるところにより、当該同意に関する記録を作成し、保存し" en "makes and keeps records of the consent in the manner specified by ordinance" status "delegated"] «割賦販売法».«第三十五条の三の五十七».«第三十五条の三の五十七の事実».«第三十五条の三の五十七_記録を経済産業省令で定めるところにより作成し保存している»
-attribute [provision "35_3_57/1", term "特定信用情報の提供の依頼" en "request for provision of specified credit information"] «割賦販売法».«第三十五条の三の五十七».«第三十五条の三の五十七_同意の事項».«提供の依頼»
+attribute [provision "35_3_57/1", term "特定信用情報の提供の依頼" context "係る特定信用情報の提供の依頼（" en "request for provision of specified credit information"] «割賦販売法».«第三十五条の三の五十七».«第三十五条の三の五十七_同意の事項».«提供の依頼»
 attribute [provision "35_3_57/2/1", term "当該購入者又は当該役務の提供を受ける者に関する基礎特定信用情報を加入指定信用情報機関に提供する旨" en "that basic specified credit information on the purchaser or service recipient is provided to the member designated credit information agency"] «割賦販売法».«第三十五条の三の五十七».«第三十五条の三の五十七_同意の事項».«第二項第一号»
 attribute [provision "35_3_57/2/2", term "前号の基礎特定信用情報を加入指定信用情報機関が当該加入指定信用情報機関の他の加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者に提供する旨" en "that the agency provides that information to its other member intermediaries"] «割賦販売法».«第三十五条の三の五十七».«第三十五条の三の五十七_同意の事項».«第二項第二号»
 attribute [provision "35_3_57/2/3", term "第一号の基礎特定信用情報を第三十五条の三の四十七第一項の規定による依頼に応じ、他の指定信用情報機関の加入包括信用購入あつせん業者又は加入個別信用購入あつせん業者に提供する旨" en "that that information is provided, upon requests under Article 35-3-47(1), to member intermediaries of other designated credit information agencies"] «割賦販売法».«第三十五条の三の五十七».«第三十五条の三の五十七_同意の事項».«第二項第三号»

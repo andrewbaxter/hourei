@@ -67,7 +67,6 @@ attribute [provision "35_6/1", term "変更があつたとき" en "when the chan
 attribute [provision "35_6/1", term "その旨を経済産業大臣に届け出" en "notify the Minister of Economy, Trade and Industry to that effect"] «割賦販売法».«第三十五条の六の事実».«第三十五条の六_変更の旨を届け出た日»
 attribute [provision "35_6/1", term "遅滞なく、その旨を経済産業大臣に届け出" en "notify the Minister of Economy, Trade and Industry to that effect without delay" status "open"] «割賦販売法».«第三十五条の六の事実».«第三十五条の六_変更の旨を遅滞なく届け出た»
 
--- lint: allow reference 35_6/1 届出の義務はどの事項に変更があつたかによらない（第三十五条の四第二項各号の事項、定款、業務方法書又は約款のいずれの変更も同じ届出を要する）ので、同項各号の別を問わず、これらの事項についての変更を一の事実（`«第三十五条の六_変更»`）で問う。
 
 /-! ## 権限 -/
 

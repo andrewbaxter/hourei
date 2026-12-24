@@ -215,7 +215,7 @@ instance (w : «第三十二条の登録の申請の事実») (t : Ref «登録�
 /-! ## 第二項 -/
 
 /-- 第二項本文: 登記事項証明書を添付した。 -/
-@[provision "35_17_3/2", term "登記事項証明書" en "certificate of registered matters"]
+@[provision "35_17_3/2", term "登記事項証明書" context "定款、登記事項証明書その他" en "certificate of registered matters"]
 def «登記事項証明書を添付した» (w : «第三十二条の登録の申請の事実») («添付書類» : Ref «登録申請書の添付書類») : Prop :=
   w.«第三十二条_登記事項証明書を添付した» «添付書類» = true
 

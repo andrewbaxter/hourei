@@ -2,6 +2,7 @@ import Horei
 import Law.L356AC0000000059.Art13
 import Law.L356AC0000000059.Art14_2
 import Law.L357M50000040010.Art14
+import Law.L129AC0000000089.Art141
 
 /-! # 銀行法施行規則 第十四条の二（法第十三条第一項の規定の適用に関し必要な事項）
 
@@ -12,13 +13,13 @@ import Law.L357M50000040010.Art14
 * 名を法第十四条の二の定義と区別するため「施行規則第十四条の二」を冠する。
 * 第一項各号の控除額は信用の供与等ごとに、その種類（前条第一項の貸出金、第二項の債務の保証、第三項の出資、第四項各号の
   勘定・別に定めるもの）に応じて計算する。「…の額のうち当該担保の額（保険金額）」は、当該信用の供与等の額を上限とする
-  （`min`）。第一号ホの「船積書類到着後六月以内」は到着の日から六月（民法の期間計算、`withinPeriod`）とする。控除後の
+  （`min`）。第一号ホの「船積書類到着後六月以内」は到着の日から六月（民法第百四十条〜第百四十三条の期間計算、`«民法».«期間が満了した»`）とする。控除後の
   額は自然数の差（負にならない。）とする。
 * 「金融庁長官が別に定めるところにより計上され、又は算出される」か、「銀行その他の金融庁長官が定める者」か、第六号・
   第二項の「金融庁長官が定める」額・手段は告示への委任（`status "delegated"`）の入力とする。
 * 第三項の自己資本の額は、法第十四条の二第一号に掲げる基準（内閣総理大臣が定める告示。同条では入力）に従い算出される
   自己資本の額（入力）に金融庁長官が定める調整（告示への委任。符号付きの額）を加えた額とする。
-* 本条は法第十三条第六項の委任（`«銀行法».«第十三条の自己資本の額»`、`«銀行法».«第十三条の信用の供与等の額»`）に答える
+* 本条は法第十三条第六項の委任（`«銀行法».«第十三条の自己資本の額»`、`«銀行法».«第十三条第一項の信用の供与等の額»`）に答える
   （`defines` / `defines part`）。
 
 関係による符号化（`Horei.Relation`）:
@@ -40,9 +41,6 @@ import Law.L357M50000040010.Art14
   銀行と同一人の組）の事実とする。
 -/
 
--- lint: allow reference 14_2/2 「法第十四条の二第一号に掲げる基準に係る算式により得られる比率」は自己資本比率の語を定めるだけであり、同号の基準の算式は告示にあり法第十四条の二の符号化に定義がない。本項は自己資本比率を算出する場合かを入力で受け取る。
--- lint: allow reference 14_2/1/6 「前各号に掲げる額に準ずるものとして金融庁長官が定める額」は前各号の額に準ずる額の決定を告示に委ねるもので、前各号の額の計算を用いない（委任された額を入力とする）。
--- lint: allow reference 14_2/3 法第十四条の二第一号の基準は告示に委ねられ、同条の符号化には基準に従い算出される自己資本の額の定義がない。その額を入力とする。
 
 open Horei «銀行法»
 
@@ -62,8 +60,6 @@ structure «施行規則第十四条の二の信用リスク削減手法» where
 種類に当たる場合に限つて問う。）。 -/
 @[provision "14_2", situation]
 structure «第十四条の二の事実» extends «第十四条の事実» where
-  /-- その信用の供与等が計上される貸借対照表（前条）。 -/
-  «施行規則第十四条の二_計上される貸借対照表» : Ref «第十三条の取引» → Ref «第十四条の貸借対照表»
   /-- 金融庁長官が別に定めるところにより計上され、又は算出される信用の供与等であるか（告示への委任）。 -/
   «施行規則第十四条の二_金融庁長官が別に定めるところにより計上され又は算出される» : Ref «第十三条の取引» → Bool
   /-- 前条各項の規定により、又は金融庁長官が別に定めるところにより計上され、又は算出される信用の供与等の額（円）。 -/
@@ -144,7 +140,6 @@ structure «第十四条の二の事実» extends «第十四条の事実» wher
   /-- 第二項: その銀行が、自己資本比率（法第十四条の二第一号に掲げる基準に係る算式により得られる比率）を算出する場合に
   おいて、信用リスク削減手法を適用するか。 -/
   «施行規則第十四条の二_自己資本比率の算出において信用リスク削減手法を適用する» : Ref «民法».«人» → Bool
-attribute [provision "14_2/1", term "前条各項の規定により" "計上され" en "recorded under the provisions of the preceding Article"] «銀行法施行規則».«第十四条の二の事実».«施行規則第十四条の二_計上される貸借対照表»
 attribute [provision "14_2/1", term "金融庁長官が別に定めるところにより計上され、又は算出される信用の供与等" en "credit extension recorded or calculated as separately specified by the Commissioner of the FSA"] «銀行法施行規則».«第十四条の二の事実».«施行規則第十四条の二_金融庁長官が別に定めるところにより計上され又は算出される»
 attribute [provision "14_2/2", term "計上され、又は算出される信用の供与等の額" en "amount of credit extension recorded or calculated"] «銀行法施行規則».«第十四条の二の事実».«施行規則第十四条の二_計上され又は算出される信用の供与等の額»
 attribute [provision "14_2/1", term "銀行その他の金融庁長官が定める者" en "banks and other persons specified by the Commissioner of the FSA"] «銀行法施行規則».«第十四条の二の事実».«施行規則第十四条の二_銀行その他の金融庁長官が定める者である»
@@ -164,13 +159,13 @@ attribute [provision "14_2/1/2/2", term "銀行その他の金融機関が支払
 attribute [provision "14_2/1/2/3", term "国税又は地方税の徴収猶予又は延納の担保等についてする保証" en "guarantee given as security, etc. for deferral of collection or deferred payment of national or local taxes"] «銀行法施行規則».«第十四条の二の事実».«施行規則第十四条の二_国税又は地方税の徴収猶予又は延納の担保等についてする保証である»
 attribute [provision "14_2/1/2/4", term "輸入取引に伴つてされる保証又は手形の引受け" en "guarantee or acceptance of bills given in connection with import transactions"] «銀行法施行規則».«第十四条の二の事実».«施行規則第十四条の二_輸入取引に伴つてされる保証又は手形の引受けである»
 attribute [provision "14_2/1/2/5", term "海外事業資金貸付保険の付されている保証の額のうち当該保険金額" en "insured amount of overseas business fund loan insurance attached to the guarantee"] «銀行法施行規則».«第十四条の二の事実».«施行規則第十四条の二_保証に付された海外事業資金貸付保険の保険金額»
-attribute [provision "14_2/1/3", term "貸借対照表計上額" en "amount recorded on the balance sheet"] «銀行法施行規則».«第十四条の二の事実».«施行規則第十四条の二_貸借対照表計上額»
-attribute [provision "14_2/1/3", term "帳簿価額" en "book value"] «銀行法施行規則».«第十四条の二の事実».«施行規則第十四条の二_帳簿価額»
+attribute [provision "14_2/1/3", term "貸借対照表計上額" context "計上されるものの貸借対照表計上額が" en "amount recorded on the balance sheet"] «銀行法施行規則».«第十四条の二の事実».«施行規則第十四条の二_貸借対照表計上額»
+attribute [provision "14_2/1/3", term "帳簿価額" context "貸借対照表計上額が帳簿価額を上回る" en "book value"] «銀行法施行規則».«第十四条の二の事実».«施行規則第十四条の二_帳簿価額»
 attribute [provision "14_2/1/4", term "信用保証協会の債務の保証相当額" en "amount equivalent to the credit guarantee corporation's guarantee of obligations"] «銀行法施行規則».«第十四条の二の事実».«施行規則第十四条の二_社債に係る信用保証協会の債務の保証相当額»
 attribute [provision "14_2/1/4", term "株式会社日本政策金融公庫により当該保証に保険の付されているものの額のうち当該保険金相当額" en "amount equivalent to the insurance proceeds where Japan Finance Corporation insures the guarantee"] «銀行法施行規則».«第十四条の二の事実».«施行規則第十四条の二_社債の保証に付された日本政策金融公庫の保険金相当額»
 attribute [provision "14_2/2", term "信用の供与等に係る債権を保全するために提供された手段" en "means provided to secure the claims relating to the credit extension"] «銀行法施行規則».«第十四条の二の事実».«施行規則第十四条の二_適用する信用リスク削減手法»
 attribute [provision "14_2/2", term "担保、保険、債務の保証その他の銀行の同一人に対する信用の供与等に係る債権を保全するために提供された手段として金融庁長官が定める手段（以下この項において「信用リスク削減手法」という" en "collateral, insurance, guarantees and other means provided to secure claims relating to a bank's credit extension to the same person, as specified by the Commissioner of the FSA (\"credit risk mitigation techniques\")"] «銀行法施行規則».«第十四条の二の事実».«施行規則第十四条の二_金融庁長官が定める手段に該当する»
-attribute [provision "14_2/2", term "信用リスク削減手法により保全される額" en "amount secured by the credit risk mitigation technique"] «銀行法施行規則».«第十四条の二の事実».«施行規則第十四条の二_信用リスク削減手法により保全される額»
+attribute [provision "14_2/2", term "信用リスク削減手法により保全される額" context "の額の合計額から信用リスク削減手法により保全される額を控除する" en "amount secured by the credit risk mitigation technique"] «銀行法施行規則».«第十四条の二の事実».«施行規則第十四条の二_信用リスク削減手法により保全される額»
 attribute [provision "14_2/2", term "信用リスク削減手法により債務を負担する者等" en "person bearing the obligation under the credit risk mitigation technique"] «銀行法施行規則».«第十四条の二の事実».«施行規則第十四条の二_信用リスク削減手法により債務を負担する者等»
 attribute [provision "14_2/2", term "当該信用リスク削減手法に係る発行者がある" en "there is an issuer relating to the credit risk mitigation technique"] «銀行法施行規則».«第十四条の二の事実».«施行規則第十四条の二_信用リスク削減手法に係る発行者がある»
 attribute [provision "14_2/2", term "信用リスク削減手法に係る発行者" en "issuer relating to the credit risk mitigation technique"] «銀行法施行規則».«第十四条の二の事実».«施行規則第十四条の二_信用リスク削減手法に係る発行者»
@@ -182,14 +177,14 @@ attribute [provision "14_2/2", term "自己資本比率（法第十四条の二�
 
 /-- 第一項: 信用の供与等が当該同一人（法第十三条第一項本文に規定する同一人。政令で定める特殊の関係のある者を含む。）に
 係る（同条第五項により規定を適用する相手方が当該同一人に含まれる。）。 -/
-@[provision "14_2/1", term "同一人に係る" en "relating to the same person"]
-def «施行規則第十四条の二_同一人に係る» (w : «第十四条の二の事実») («同一人» : Ref «民法».«人»)
+@[provision "14_2/1", term "同一人に係る" context "は、同一人に係る前条各項の規定により" en "relating to the same person"]
+def «施行規則第十四条の二_同一人に係る» (w : «第十四条の二の事実») («銀行» «同一人» : Ref «民法».«人»)
     (t : Ref «第十三条の取引») : Prop :=
-  «第十三条の同一人に含まれる» w.«to第十四条の事実».«to第十三条の事実» «同一人»
+  «第十三条の同一人に含まれる» w.«to第十四条の事実».«to第十三条の事実» «銀行» «同一人»
     («第十三条の規定を適用する相手方» w.«to第十四条の事実».«to第十三条の事実» t)
 
-instance (w : «第十四条の二の事実») (s : Ref «民法».«人») (t : Ref «第十三条の取引») :
-    Decidable («施行規則第十四条の二_同一人に係る» w s t) := by
+instance (w : «第十四条の二の事実») (b s : Ref «民法».«人») (t : Ref «第十三条の取引») :
+    Decidable («施行規則第十四条の二_同一人に係る» w b s t) := by
   unfold «施行規則第十四条の二_同一人に係る»; infer_instance
 
 /-- 第一項: 金融庁長官が別に定めるところにより計上され、又は算出される信用の供与等（告示への委任）。 -/
@@ -207,10 +202,10 @@ instance (w : «第十四条の二の事実») (t : Ref «第十三条の取引�
 @[provision "14_2/1", term "前条各項の規定により、又は金融庁長官が別に定めるところにより計上され、又は算出される信用の供与等" en "credit extension recorded or calculated under the provisions of the preceding Article or as separately specified by the Commissioner of the FSA"]
 def «施行規則第十四条の二_計上され又は算出される信用の供与等» (w : «第十四条の二の事実»)
     (t : Ref «第十三条の取引») : Prop :=
-  («第十四条第一項_貸出金» w.«to第十四条の事実» (w.«施行規則第十四条の二_計上される貸借対照表» t) t ∨
-      «第十四条第二項_債務の保証» w.«to第十四条の事実» (w.«施行規則第十四条の二_計上される貸借対照表» t) t ∨
-      «第十四条第三項_出資» w.«to第十四条の事実» (w.«施行規則第十四条の二_計上される貸借対照表» t) t ∨
-      «第十四条第四項_類するもの» w.«to第十四条の事実» (w.«施行規則第十四条の二_計上される貸借対照表» t) t) ∨
+  («第十四条第一項_貸出金» w.«to第十四条の事実» t ∨
+      «第十四条第二項_債務の保証» w.«to第十四条の事実» t ∨
+      «第十四条第三項_出資» w.«to第十四条の事実» t ∨
+      «第十四条第四項_類するもの» w.«to第十四条の事実» t) ∨
     «施行規則第十四条の二_金融庁長官が別に定めるところによる信用の供与等» w t
 
 instance (w : «第十四条の二の事実») (t : Ref «第十三条の取引») :
@@ -241,14 +236,16 @@ instance (w : «第十四条の二の事実») (t : Ref «第十三条の取引�
   unfold «施行規則第十四条の二_同日に決済が行われるもの»; infer_instance
 
 /-- 第一項: 当該銀行が行つた信用の供与等のうち、同一人に係り、前条各項の規定により又は金融庁長官が別に定めるところにより
-計上され又は算出されるもの（同日に決済が行われるものを除く。同じ取引は一度だけ数える。）。 -/
+計上され又は算出されるもの（同日に決済が行われるものを除く。同じ取引は一度だけ数える。法第十三条第三項により同条第一項・
+第二項の規定を適用しない信用の供与等は、同項の額に含まれないので除く。）。 -/
 @[provision "14_2/1", term "同一人に係る前条各項の規定により、又は金融庁長官が別に定めるところにより計上され、又は算出される信用の供与等（銀行その他の金融庁長官が定める者に対する債権債務の決済が同日に行われるものを除く" en "credit extension relating to the same person recorded or calculated under the provisions of the preceding Article or as separately specified by the Commissioner of the FSA (excluding those settled on the same day with banks and other persons specified by the Commissioner)"]
 def «施行規則第十四条の二_同一人に係る信用の供与等» (w : «第十四条の二の事実»)
     («銀行» «同一人» : Ref «民法».«人») : List (Ref «第十三条の取引») :=
   (w.«行つた信用の供与等» «銀行»).eraseDups.filter (fun t =>
-    decide («施行規則第十四条の二_同一人に係る» w «同一人» t ∧
+    decide («施行規則第十四条の二_同一人に係る» w «銀行» «同一人» t ∧
       «施行規則第十四条の二_計上され又は算出される信用の供与等» w t ∧
-      ¬ «施行規則第十四条の二_同日に決済が行われるもの» w t))
+      ¬ «施行規則第十四条の二_同日に決済が行われるもの» w t ∧
+      ¬ «第十三条第三項により適用しない信用の供与等» w.«to第十四条の事実».«to第十三条の事実» t))
 
 /-- 第一項: 同一人に係る前条各項の規定により、又は金融庁長官が別に定めるところにより計上され、又は算出される信用の供与等
 （同日に決済が行われるものを除く。）の額の合計額（円）。前条第六項により当該同一人（政令で定める特殊の関係のある者を
@@ -262,7 +259,7 @@ def «施行規則第十四条の二_信用の供与等の額の合計額» (w :
   ((w.«行つた信用の供与等» «銀行»).eraseDups.map (fun t =>
     (((w.«第十四条第六項_原資産を構成する個別資産等» t).filter (fun a =>
         decide («第十四条第六項_個別資産等に係る者に対する信用の供与等とみなす» w.«to第十四条の事実» «銀行» t a) &&
-          decide («第十三条の同一人に含まれる» w.«to第十四条の事実».«to第十三条の事実» «同一人»
+          decide («第十三条の同一人に含まれる» w.«to第十四条の事実».«to第十三条の事実» «銀行» «同一人»
             (w.«第十四条第六項_実質的に間接的信用供与等を受けている者» a)))).map
       (fun a => w.«第十四条第六項_金融庁長官が定める方法により計上され又は算出される額» a)).sum)).sum
 
@@ -271,7 +268,7 @@ def «施行規則第十四条の二_信用の供与等の額の合計額» (w :
 /-- 第一号: 前条第一項に規定する貸出金である。 -/
 @[provision "14_2/1/1", term "前条第一項に規定する貸出金" en "loans prescribed in paragraph (1) of the preceding Article"]
 def «施行規則第十四条の二_貸出金である» (w : «第十四条の二の事実») (t : Ref «第十三条の取引») : Prop :=
-  «第十四条第一項_貸出金» w.«to第十四条の事実» (w.«施行規則第十四条の二_計上される貸借対照表» t) t
+  «第十四条第一項_貸出金» w.«to第十四条の事実» t
 
 instance (w : «第十四条の二の事実») (t : Ref «第十三条の取引») :
     Decidable («施行規則第十四条の二_貸出金である» w t) := by
@@ -313,7 +310,10 @@ def «施行規則第十四条の二_六月» : Period := .months 6
 def «施行規則第十四条の二第一項第一号ホの貸付金» (w : «第十四条の二の事実») (t : Ref «第十三条の取引») :
     Prop :=
   w.«施行規則第十四条の二_輸入代金の決済に係る本邦通貨による貸付金である» t = true ∧
-    withinPeriod (w.«施行規則第十四条の二_船積書類到着の日» t) «施行規則第十四条の二_六月»
+    w.«施行規則第十四条の二_船積書類到着の日» t ≤ w.«施行規則第十四条の二_返済期限» t ∧
+    ¬ «民法».«期間が満了した»
+      { «期間» := «施行規則第十四条の二_六月», «期間の初日» := w.«施行規則第十四条の二_船積書類到着の日» t,
+        «午前零時から始まる» := false }
       (w.«施行規則第十四条の二_返済期限» t)
 
 instance (w : «第十四条の二の事実») (t : Ref «第十三条の取引») :
@@ -350,7 +350,7 @@ def «施行規則第十四条の二第一項第一号の額» (w : «第十四�
 /-- 第二号: 前条第二項に規定する債務の保証である。 -/
 @[provision "14_2/1/2", term "前条第二項に規定する債務の保証" en "guarantees prescribed in paragraph (2) of the preceding Article"]
 def «施行規則第十四条の二_債務の保証である» (w : «第十四条の二の事実») (t : Ref «第十三条の取引») : Prop :=
-  «第十四条第二項_債務の保証» w.«to第十四条の事実» (w.«施行規則第十四条の二_計上される貸借対照表» t) t
+  «第十四条第二項_債務の保証» w.«to第十四条の事実» t
 
 instance (w : «第十四条の二の事実») (t : Ref «第十三条の取引») :
     Decidable («施行規則第十四条の二_債務の保証である» w t) := by
@@ -408,8 +408,8 @@ def «施行規則第十四条の二第一項第二号の額» (w : «第十四�
 /-- 第三号: 前条第三項に規定する出資又は同条第四項第四号、第七号若しくは第八号に掲げる勘定に計上されるもの。 -/
 @[provision "14_2/1/3", term "前条第三項に規定する出資又は同条第四項第四号、第七号若しくは第八号に掲げる勘定に計上されるもの" en "investments prescribed in paragraph (3) of the preceding Article or items recorded in the accounts listed in paragraph (4)(iv), (vii) or (viii) of that Article"]
 def «施行規則第十四条の二第一項第三号のもの» (w : «第十四条の二の事実») (t : Ref «第十三条の取引») : Prop :=
-  «第十四条第三項_出資» w.«to第十四条の事実» (w.«施行規則第十四条の二_計上される貸借対照表» t) t ∨
-    («第十四条_貸借対照表である» w.«to第十四条の事実» (w.«施行規則第十四条の二_計上される貸借対照表» t) ∧
+  «第十四条第三項_出資» w.«to第十四条の事実» t ∨
+    («第十四条_貸借対照表である» w.«to第十四条の事実» (w.«第十四条_計上される貸借対照表» t) ∧
       ((w.«第十四条_次に掲げる勘定に計上される» t = true ∧ w.«第十四条_計上される勘定» t = .«買入金銭債権勘定») ∨
         (w.«第十四条_次に掲げる勘定に計上される» t = true ∧ w.«第十四条_計上される勘定» t = .«金銭の信託勘定») ∨
         «第十四条第四項第八号» w.«to第十四条の事実» t))
@@ -429,7 +429,7 @@ def «施行規則第十四条の二第一項第三号の額» (w : «第十四�
 /-- 第四号: 前条第四項第八号に掲げる社債（短期社債勘定又は社債勘定に計上されるもの）である。 -/
 @[provision "14_2/1/4", term "前条第四項第八号に掲げる社債" en "bonds listed in paragraph (4)(viii) of the preceding Article"]
 def «施行規則第十四条の二第一項第四号の社債» (w : «第十四条の二の事実») (t : Ref «第十三条の取引») : Prop :=
-  «第十四条_貸借対照表である» w.«to第十四条の事実» (w.«施行規則第十四条の二_計上される貸借対照表» t) ∧
+  «第十四条_貸借対照表である» w.«to第十四条の事実» (w.«第十四条_計上される貸借対照表» t) ∧
     «第十四条第四項第八号» w.«to第十四条の事実» t ∧
     ((w.«第十四条_次に掲げる勘定に計上される» t = true ∧ w.«第十四条_計上される勘定» t = .«短期社債勘定») ∨ (w.«第十四条_次に掲げる勘定に計上される» t = true ∧ w.«第十四条_計上される勘定» t = .«社債勘定»))
 
@@ -449,7 +449,7 @@ def «施行規則第十四条の二第一項第四号の額» (w : «第十四�
 /-- 第五号: 前条第四項各号に掲げるもの及び同項の金融庁長官が別に定めるものである。 -/
 @[provision "14_2/1/5", term "前条第四項各号に掲げるもの及び同項の金融庁長官が別に定めるもの" en "items listed in paragraph (4) of the preceding Article and items separately specified by the Commissioner of the FSA under that paragraph"]
 def «施行規則第十四条の二第一項第五号のもの» (w : «第十四条の二の事実») (t : Ref «第十三条の取引») : Prop :=
-  «第十四条第四項_類するもの» w.«to第十四条の事実» (w.«施行規則第十四条の二_計上される貸借対照表» t) t
+  «第十四条第四項_類するもの» w.«to第十四条の事実» t
 
 instance (w : «第十四条の二の事実») (t : Ref «第十三条の取引») :
     Decidable («施行規則第十四条の二第一項第五号のもの» w t) := by
@@ -547,13 +547,13 @@ instance (w : «第十四条の二の事実») (b : Ref «民法».«人») :
 ある者を含む。）に対する信用の供与等とみなされる。 -/
 @[provision "14_2/2", term "当該信用リスク削減手法により保全される額は、当該信用リスク削減手法により債務を負担する者等（当該信用リスク削減手法に係る発行者がある場合にあつては、当該発行者。以下この項において「担保等提供者」という。）に対する信用の供与等とみなして" en "the amount secured by the credit risk mitigation technique is deemed credit extension to the collateral provider, etc."]
 def «施行規則第十四条の二_担保等提供者に対する信用の供与等とみなす» (w : «第十四条の二の事実»)
-    («同一人» : Ref «民法».«人») (m : Ref «施行規則第十四条の二の信用リスク削減手法») : Prop :=
+    («銀行» «同一人» : Ref «民法».«人») (m : Ref «施行規則第十四条の二の信用リスク削減手法») : Prop :=
   «施行規則第十四条の二_信用リスク削減手法» w m ∧
-    «第十三条の同一人に含まれる» w.«to第十四条の事実».«to第十三条の事実» «同一人»
+    «第十三条の同一人に含まれる» w.«to第十四条の事実».«to第十三条の事実» «銀行» «同一人»
       («施行規則第十四条の二_担保等提供者» w m)
 
-instance (w : «第十四条の二の事実») (s : Ref «民法».«人») (m : Ref «施行規則第十四条の二の信用リスク削減手法») :
-    Decidable («施行規則第十四条の二_担保等提供者に対する信用の供与等とみなす» w s m) := by
+instance (w : «第十四条の二の事実») (b s : Ref «民法».«人») (m : Ref «施行規則第十四条の二の信用リスク削減手法») :
+    Decidable («施行規則第十四条の二_担保等提供者に対する信用の供与等とみなす» w b s m) := by
   unfold «施行規則第十四条の二_担保等提供者に対する信用の供与等とみなす»; infer_instance
 
 /-- 第二項後段・ただし書: 当該同一人を担保等提供者として、当該銀行の他の信用の供与等（相手方を問わない。計上され又は
@@ -566,7 +566,7 @@ def «施行規則第十四条の二_担保等提供者として合計される�
       decide («施行規則第十四条の二_計上され又は算出される信用の供与等» w t) &&
         !decide («施行規則第十四条の二_同日に決済が行われるもの» w t))).map (fun t =>
     (((w.«施行規則第十四条の二_適用する信用リスク削減手法» t).filter (fun m =>
-        decide («施行規則第十四条の二_担保等提供者に対する信用の供与等とみなす» w «同一人» m) &&
+        decide («施行規則第十四条の二_担保等提供者に対する信用の供与等とみなす» w «銀行» «同一人» m) &&
           !decide («施行規則第十四条の二第二項ただし書の手法» w m))).map
       (fun m => w.«施行規則第十四条の二_信用リスク削減手法により保全される額» m)).sum)).sum
 
@@ -586,7 +586,7 @@ def «施行規則第十四条の二第二項の単体信用供与等総額» (w
 
 /-- 第一項・第二項: 銀行の同一人に対する信用の供与等の額（単体信用供与等総額）。第二項の場合は同項により、それ以外の場合は
 第一項により計算する。法第十三条第六項（第一項の信用の供与等の額の計算方法）に答える部分。 -/
-@[provision "14_2/1", term "銀行の同一人（法第十三条第一項本文に規定する同一人をいう。以下同じ。）に対する信用の供与等の額（次項及び第十四条の五第二項第一号において「単体信用供与等総額」という" en "a bank's credit extension, etc. to the same person (\"total amount of non-consolidated credit extension, etc.\")", defines part «銀行法».«第十三条の信用の供与等の額»]
+@[provision "14_2/1", term "銀行の同一人（法第十三条第一項本文に規定する同一人をいう。以下同じ。）に対する信用の供与等の額（次項及び第十四条の五第二項第一号において「単体信用供与等総額」という" en "a bank's credit extension, etc. to the same person (\"total amount of non-consolidated credit extension, etc.\")", defines «銀行法».«第十三条第一項の信用の供与等の額»]
 def «施行規則第十四条の二_単体信用供与等総額» (w : «第十四条の二の事実») («銀行» «同一人» : Ref «民法».«人») :
     Nat :=
   if «施行規則第十四条の二第二項の場合» w «銀行» then
