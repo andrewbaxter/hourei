@@ -564,6 +564,53 @@ mod tests {
         assert_eq!(r.value, Value::Nat(1u64.into()));
     }
 
+    #[test]
+    fn invariants_are_checked_over_known_entities() {
+        let export = load_fixture();
+        let interp = Interpreter::new(&export);
+        let r = |id: u64| rec(REF, &[("id", Value::Nat(id.into()))]);
+        let table =
+            |rows: Vec<(Vec<u64>, Value)>| Value::Table {
+                rows: rows.into_iter().map(|(args, value)| horei_api::TableRow {
+                    args: args.into_iter().map(AppArg::Ref).collect(),
+                    value: value,
+                }).collect(),
+            };
+        let fact = "«試験法».«与信の事実»";
+        let invs: Vec<&str> = interp.invariants(fact).iter().map(|d| d.name.as_str()).collect();
+        assert_eq!(invs, ["«試験法».«自らを審査しない»"]);
+        let mut inputs = BTreeMap::new();
+        inputs.insert("業者".to_string(), r(1));
+        inputs.insert("借主".to_string(), r(0));
+        inputs.insert(
+            "w".to_string(),
+            rec(
+                fact,
+                &[
+                    (
+                        "した審査",
+                        table(
+                            vec![(vec![1, 0], Value::List(vec![r(7)])), (vec![0, 0], Value::List(vec![]))],
+                        ),
+                    ),
+                ],
+            ),
+        );
+        let checked = interp.check_invariants("«試験法».«審査済み»", &inputs).unwrap();
+        assert_eq!(checked.len(), 1);
+        assert!(checked[0].holds);
+        assert_eq!(checked[0].args, vec![("p".to_string(), 0)]);
+        inputs.insert(
+            "w".to_string(),
+            rec(fact, &[("した審査", table(vec![(vec![1, 1], Value::List(vec![r(7)]))]))]),
+        );
+        let checked = interp.check_invariants("«試験法».«審査済み»", &inputs).unwrap();
+        let broken: Vec<_> = checked.iter().filter(|c| !c.holds).collect();
+        assert_eq!(broken.len(), 1);
+        assert_eq!(broken[0].decl, "«試験法».«自らを審査しない»");
+        assert_eq!(broken[0].args, vec![("p".to_string(), 1)]);
+    }
+
     fn load() -> Export {
         let path = std::env::var("HOREI_CORPUS").unwrap_or_else(|_| {
             return concat!(env!("CARGO_MANIFEST_DIR"), "/../../lean/nosync/build/corpus.json").into();
@@ -1374,6 +1421,18 @@ pub fn facts(decls: &[DeclExport]) -> Facts {
     return out;
 }
 
+fn flatten<'v>(v: &'v Value, out: &mut BTreeMap<String, &'v Value>) {
+    let Value::Record { fields, .. } = v else {
+        return;
+    };
+    for (k, x) in fields {
+        out.entry(k.clone()).or_insert(x);
+        if k.starts_with("to") && matches!(x, Value::Record { .. }) {
+            flatten(x, out);
+        }
+    }
+}
+
 pub struct Interpreter<'a> {
     index: BTreeMap<&'a str, &'a DeclExport>,
     order: Option<Order>,
@@ -1396,6 +1455,136 @@ impl<'a> Interpreter<'a> {
             env.push((p.name.clone(), self.run(a, Vec::new(), &mut ctx)?));
         }
         return self.evaluate_env(fn_, env);
+    }
+
+    pub fn check_invariants(&self, fn_: &str, inputs: &BTreeMap<String, Value>) -> Result<Vec<InvariantResult>> {
+        let (params, _) = self.function(fn_)?;
+        let mut entities: BTreeMap<String, BTreeSet<u64>> = BTreeMap::new();
+        for p in params {
+            if let Some((kind, _)) = self.ref_kind(&p.ty) {
+                if let Some(id) = inputs.get(&p.name).and_then(ref_id) {
+                    entities.entry(kind).or_default().insert(id);
+                }
+            }
+            if self.is_situation(&p.ty) {
+                if let Some(v) = inputs.get(&p.name) {
+                    self.collect_entities(&p.ty, v, &mut entities);
+                }
+            }
+        }
+        let mut out = Vec::new();
+        for p in params.iter().filter(|p| self.is_situation(&p.ty)) {
+            let Ty::Named { name: sit, .. } = &p.ty else {
+                continue;
+            };
+            let Some(record) = inputs.get(&p.name) else {
+                continue;
+            };
+            let mut flat = BTreeMap::new();
+            flatten(record, &mut flat);
+            for inv in self.invariants(sit) {
+                let (ips, _) = self.function(&inv.name)?;
+                let Some(first) = ips.first() else {
+                    continue;
+                };
+                let Ty::Named { name: target, .. } = &first.ty else {
+                    continue;
+                };
+                let projected = self.project(target, &flat);
+                let mut tuples: Vec<Vec<(String, Option<u64>, Value)>> = vec![vec![]];
+                for q in &ips[1..] {
+                    let mut next = Vec::new();
+                    if let Some((kind, _)) = self.ref_kind(&q.ty) {
+                        let Some(ids) = entities.get(&kind) else {
+                            tuples.clear();
+                            break;
+                        };
+                        for t in &tuples {
+                            for id in ids {
+                                let mut t = t.clone();
+                                t.push((q.name.clone(), Some(*id), ref_value(*id)));
+                                next.push(t);
+                            }
+                        }
+                    } else {
+                        let Some(v) =
+                            params
+                                .iter()
+                                .find(|r| r.name == q.name && r.ty == q.ty)
+                                .and_then(|r| inputs.get(&r.name)) else {
+                                tuples.clear();
+                                break;
+                            };
+                        for t in &tuples {
+                            let mut t = t.clone();
+                            t.push((q.name.clone(), None, v.clone()));
+                            next.push(t);
+                        }
+                    }
+                    tuples = next;
+                }
+                for t in tuples {
+                    let mut env: Env =
+                        vec![
+                            (
+                                first.name.clone(),
+                                self.load_value(&projected, &first.ty, &InputPath::root(&first.name))?,
+                            ),
+                        ];
+                    let mut args = Vec::new();
+                    for ((n, id, v), q) in t.into_iter().zip(&ips[1..]) {
+                        if let Some(id) = id {
+                            args.push((n.clone(), id));
+                        }
+                        env.push((n.clone(), self.load_value(&v, &q.ty, &InputPath::root(&n))?));
+                    }
+                    let ev = self.evaluate_env(&inv.name, env)?;
+                    if let Value::Bool(holds) = ev.value {
+                        out.push(InvariantResult {
+                            decl: inv.name.clone(),
+                            args: args,
+                            holds: holds,
+                        });
+                    }
+                }
+            }
+        }
+        return Ok(out);
+    }
+
+    fn collect_entities(&self, ty: &Ty, v: &Value, out: &mut BTreeMap<String, BTreeSet<u64>>) {
+        match (ty, v) {
+            (Ty::Named { name, args }, Value::Record { fields, .. }) => {
+                if let Some(id) = ref_id(v) {
+                    if let Some((kind, _)) = self.ref_kind(ty) {
+                        out.entry(kind).or_default().insert(id);
+                    }
+                    return;
+                }
+                let Some(Decl::Structure { fields: schema, params }) =
+                    self.index.get(name.as_str()).and_then(|d| d.ir.as_ref()) else {
+                        return;
+                    };
+                for f in schema {
+                    if let Some(x) = fields.get(&f.name) {
+                        self.collect_entities(&f.ty.subst(params, args), x, out);
+                    }
+                }
+            },
+            (Ty::Fn { params, ret }, Value::Table { rows }) => {
+                for r in rows {
+                    for (a, pty) in r.args.iter().zip(params) {
+                        if let (AppArg::Ref(id), Some((kind, _))) = (a, self.ref_kind(pty)) {
+                            out.entry(kind).or_default().insert(*id);
+                        }
+                    }
+                    self.collect_entities(ret, &r.value, out);
+                }
+            },
+            (Ty::List { elem }, Value::List(xs)) => xs.iter().for_each(|x| self.collect_entities(elem, x, out)),
+            (Ty::Option { elem }, Value::Some(x)) => self.collect_entities(elem, x, out),
+            _ => { },
+        }
     }
 
     pub fn constructor_form(&self, ty: &str, args: &[Ty], ctor: &str) -> Result<Vec<FormField>> {
@@ -1650,6 +1839,26 @@ impl<'a> Interpreter<'a> {
             inputs.insert(p.name.clone(), v.to_value());
         }
         return Ok(inputs);
+    }
+
+    pub fn invariants(&self, situation: &str) -> Vec<&'a DeclExport> {
+        let Some(sit) = self.index.get(situation) else {
+            return vec![];
+        };
+        let mut types: Vec<&str> = vec![situation];
+        types.extend(sit.parents.iter().map(String::as_str));
+        let mut out: Vec<&'a DeclExport> = self.index.values().copied().filter(|d| {
+            return d.invariant &&
+                matches!(
+                    &d.ir,
+                    Some(
+                        Decl::Function { params, .. }
+                    ) if params.first(
+                    ).is_some_and(|p| matches!(&p.ty, Ty::Named { name, .. } if types.contains(&name.as_str())))
+                );
+        }).collect();
+        out.sort_by(|a, b| a.name.cmp(&b.name));
+        return out;
     }
 
     fn is_situation(&self, ty: &Ty) -> bool {
@@ -1973,6 +2182,29 @@ impl<'a> Interpreter<'a> {
         let mut i = Interpreter::with_decls(&export.decls, &NO_FACTS);
         i.terms = std::borrow::Cow::Owned(facts(&export.decls));
         return i;
+    }
+
+    fn project(&self, target: &str, flat: &BTreeMap<String, &Value>) -> Value {
+        let mut fields = BTreeMap::new();
+        if let Some(Decl::Structure { fields: schema, .. }) = self.index.get(target).and_then(|d| d.ir.as_ref()) {
+            for f in schema {
+                match &f.ty {
+                    Ty::Named { name, .. } if
+                        f.name.starts_with("to") && self.index.get(name.as_str()).is_some_and(|d| d.situation) => {
+                        fields.insert(f.name.clone(), self.project(name, flat));
+                    },
+                    _ => {
+                        if let Some(v) = flat.get(&f.name) {
+                            fields.insert(f.name.clone(), (*v).clone());
+                        }
+                    },
+                }
+            }
+        }
+        return Value::Record {
+            ty: target.to_string(),
+            fields: fields,
+        };
     }
 
     pub fn question(&self, fn_: &str, path: &InputPath) -> Result<FactQuestion> {
@@ -3413,6 +3645,13 @@ impl<'a> Interpreter<'a> {
     }
 }
 
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize)]
+pub struct InvariantResult {
+    pub args: Vec<(String, u64)>,
+    pub decl: String,
+    pub holds: bool,
+}
+
 fn is_unknown(v: &Val) -> bool {
     matches!(v, Val::Unknown(_))
 }
@@ -3469,6 +3708,27 @@ fn period_arg(fn_: &str, v: &Val) -> Result<Period> {
 }
 
 pub type ProvisionTexts = BTreeMap<(String, String), (usize, String)>;
+
+pub fn ref_id(v: &Value) -> Option<u64> {
+    let Value::Record { ty, fields } = v else {
+        return None;
+    };
+    if ty != REF {
+        return None;
+    }
+    let Some(Value::Nat(n)) = fields.get("id") else {
+        return None;
+    };
+    return n.to_string().parse().ok();
+}
+
+pub fn ref_value(id: u64) -> Value {
+    return Value::Record {
+        ty: REF.into(),
+        fields: [("id".to_string(), Value::Nat(id.into()))].into(),
+    };
+}
+
 pub type Result<T> = std::result::Result<T, Error>;
 
 pub struct SituationFact {

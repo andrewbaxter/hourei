@@ -34,6 +34,7 @@ use {
 
 pub const FACTS: &str = "decls/facts.json";
 pub const FORMAT: u32 = 3;
+pub const INVARIANTS: &str = "decls/invariants.json";
 pub const PAGE_BYTES: usize = 64 << 10;
 pub const PAGES: &str = "decls/pages.bin";
 pub const ROOT: &str = "decls/root.json";
@@ -145,10 +146,19 @@ pub fn build_with(export: &Export, facts: &BTreeMap<Fact, Vec<FieldTerm>>, page_
     let mut terms: Vec<(String, String)> =
         by_name.values().filter_map(|d| d.term.as_ref().map(|t| (t.source.clone(), d.name.clone()))).collect();
     terms.sort_by_key(|(s, _)| std::cmp::Reverse(s.chars().count()));
+    let mut invariants: BTreeMap<String, Vec<String>> = BTreeMap::new();
+    for d in by_name.values().filter(|d| d.invariant) {
+        if let Some(Decl::Function { params, .. }) = &d.ir {
+            if let Some(horei_api::Ty::Named { name, .. }) = params.first().map(|p| &p.ty) {
+                invariants.entry(name.clone()).or_default().push(d.name.clone());
+            }
+        }
+    }
     return Files {
         root: root,
         pages: pages,
         facts: facts.iter().map(|(f, ts)| (f.clone(), ts.clone())).collect(),
+        invariants: invariants.into_iter().collect(),
         rules: rules,
         terms: terms,
     };
@@ -174,6 +184,7 @@ pub fn facts_from_json(s: &str) -> Result<BTreeMap<Fact, Vec<FieldTerm>>, String
 
 pub struct Files {
     pub facts: Vec<(Fact, Vec<FieldTerm>)>,
+    pub invariants: Vec<(String, Vec<String>)>,
     pub pages: Vec<u8>,
     pub root: Root,
     pub rules: Vec<Rule>,
@@ -186,6 +197,7 @@ impl Files {
         std::fs::write(dir.join(ROOT), serde_json::to_vec(&self.root).expect("root serializes"))?;
         std::fs::write(dir.join(PAGES), &self.pages)?;
         std::fs::write(dir.join(FACTS), serde_json::to_vec(&self.facts).expect("facts serialize"))?;
+        std::fs::write(dir.join(INVARIANTS), serde_json::to_vec(&self.invariants).expect("invariants serialize"))?;
         let mut rules = Vec::new();
         for r in &self.rules {
             serde_json::to_writer(&mut rules, r).expect("rules serialize");
@@ -195,6 +207,11 @@ impl Files {
         std::fs::write(dir.join(TERMS), serde_json::to_vec(&self.terms).expect("terms serialize"))?;
         return Ok(());
     }
+}
+
+pub fn invariants_from_json(s: &str) -> Result<BTreeMap<String, Vec<String>>, String> {
+    let pairs: Vec<(String, Vec<String>)> = serde_json::from_str(s).map_err(|e| format!("{INVARIANTS}: {e}"))?;
+    return Ok(pairs.into_iter().collect());
 }
 
 #[derive(Default)]

@@ -34,6 +34,12 @@ import Horei.Source
   交付等) that situations refer to with `Horei.Ref`. See `Horei.Relation`.
 * `@[situation]` on a structure — its fields are facts: functions of entities
   (`Ref K → T`), each asked of the entities a rule holds.
+* `@[invariant]` on a `def` — a well-formedness condition of a situation:
+  `def «…» (w : S) (p : Ref K) … : Prop`. It states what the facts presuppose
+  of one another (a registration is cancelled only after it was made; a
+  person is not their own 役員). The forms check it for every entity they
+  know of each kind and report a violation instead of a result. It cites the
+  provision whose facts it constrains and needs no term.
 * `@[defines «銀行法».«X», part «銀行法».«Y»]` — the delegated definitions a
   declaration supplies: it answers «X» whole and «Y» in part (several
   provisions filling one delegation together). Names are not resolved, so a
@@ -163,6 +169,9 @@ initialize entityAttr : TagAttribute ←
 
 initialize situationAttr : TagAttribute ←
   registerTagAttribute `situation "a situation: a structure whose fields are facts, functions of entities (`Ref`)"
+
+initialize invariantAttr : TagAttribute ←
+  registerTagAttribute `invariant "an invariant of a situation: a proposition of the situation and the entities it ranges over that every well-formed situation satisfies; the forms check it over the entities they know"
 
 /-- `@[plumbing "why"]`: a declaration that states nothing of the law — it only combines, indexes or
 enumerates what cited declarations already say (wiring between two paragraphs' declarations, an index

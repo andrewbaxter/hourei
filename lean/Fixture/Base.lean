@@ -703,4 +703,11 @@ def «貸付の日に登録を受けていた» (w : «与信の事実») («業
 instance (w : «与信の事実») (p : Ref «者») (d : Date) : Decidable («貸付の日に登録を受けていた» w p d) := by
   unfold «貸付の日に登録を受けていた»; infer_instance
 
+/-- Well-formedness of a 与信の事実: nobody examines themselves. -/
+@[provision "11", invariant]
+def «自らを審査しない» (w : «与信の事実») (p : Ref «者») : Prop := w.«した審査» p p = []
+
+instance (w : «与信の事実») (p : Ref «者») : Decidable («自らを審査しない» w p) := by
+  unfold «自らを審査しない»; infer_instance
+
 end «試験法»

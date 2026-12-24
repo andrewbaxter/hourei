@@ -30,6 +30,7 @@ mod tests {
                 defines: vec![],
                 doc: None,
                 deps: vec![],
+                invariant: false,
                 ir: None,
                 ir_error: Some("recursive helper «法».«再帰» is outside the IR".into()),
                 party: false,
@@ -57,6 +58,16 @@ mod tests {
         assert!(!report.known_limits.is_empty());
         assert!(serde_json::to_value(&report).unwrap()["note"].as_str().unwrap().contains("not a proof"));
         assert_eq!(capability_kind("unsupported match pattern Unit.unit"), Some("pattern-matching"));
+    }
+
+    #[test]
+    fn module_names_of_tables_and_supplementary_provisions() {
+        assert_eq!(module_name("52_61_5"), "Art52_61_5");
+        assert_eq!(module_name("別表第三の二"), "Table3_2");
+        assert_eq!(module_name("附則第二条の二"), "Suppl_2_2");
+        assert_eq!(module_name("附則（令和八年七月二三日法律第六四号）第八十九条"), "SupplR8L64_89");
+        assert_eq!(module_name("附則（昭和五八年一二月二日法律第七八号）"), "SupplS58L78");
+        assert_eq!(module_name("附則（平成一〇年一二月一五日大蔵省令第一〇〇号）第二条"), "SupplH10M100_2");
     }
 
     #[test]
@@ -514,6 +525,27 @@ fn install(tree: &Path, p: &Placement, module: &str, tests: &str) -> Result<()> 
     add_import(&tree.join("Law.lean"), &p.law_import)?;
     add_import(&tree.join("Tests").join("Law.lean"), &p.tests_import)?;
     return Ok(());
+}
+
+fn kanji_numbers(s: &str) -> Vec<String> {
+    return s.split(['第', 'の', '条']).filter(|s| !s.is_empty()).map(|s| {
+        let (mut total, mut digit) = (0u64, 0u64);
+        for c in s.chars() {
+            if let Some(d) = "〇一二三四五六七八九".chars().position(|k| k == c) {
+                digit = d as u64;
+                continue;
+            }
+            let unit = match c {
+                '十' => 10,
+                '百' => 100,
+                '千' => 1000,
+                _ => return s.to_string(),
+            };
+            total += digit.max(1) * unit;
+            digit = 0;
+        }
+        return (total + digit).to_string();
+    }).collect();
 }
 
 fn kind_keyword(k: horei_api::SourceKind) -> &'static str {
@@ -1020,29 +1052,55 @@ impl ModelOpts {
 
 fn module_name(article: &str) -> String {
     if let Some(rest) = article.strip_prefix("別表") {
-        let numbers = rest.split(['第', 'の']).filter(|s| !s.is_empty()).map(|s| {
-            let (mut total, mut digit) = (0u64, 0u64);
-            for c in s.chars() {
-                if let Some(d) = "〇一二三四五六七八九".chars().position(|k| k == c) {
-                    digit = d as u64;
-                    continue;
-                }
-                let unit = match c {
-                    '十' => 10,
-                    '百' => 100,
-                    '千' => 1000,
-                    _ => return s.to_string(),
-                };
-                total += digit.max(1) * unit;
-                digit = 0;
-            }
-            return (total + digit).to_string();
-        }).collect::<Vec<_>>();
+        let numbers = kanji_numbers(rest);
         return format!("Table{}", if numbers.is_empty() {
             "1".to_string()
         } else {
             numbers.join("_")
         });
+    }
+    if let Some(rest) = article.strip_prefix("附則") {
+        let (amendment, article) = match rest.strip_prefix('（').and_then(|r| r.split_once('）')) {
+            Some((a, rest)) => (Some(a), rest),
+            None => (None, rest),
+        };
+        let mut name = "Suppl".to_string();
+        if let Some(law_num) = amendment {
+            let digits = |s: &str| -> String {
+                return s
+                    .chars()
+                    .filter_map(|c| "〇一二三四五六七八九".chars().position(|k| k == c))
+                    .map(|d| d.to_string())
+                    .collect();
+            };
+            let era = match law_num.chars().take(2).collect::<String>().as_str() {
+                "明治" => "M",
+                "大正" => "T",
+                "昭和" => "S",
+                "平成" => "H",
+                "令和" => "R",
+                _ => "X",
+            };
+            let year = law_num.split('年').next().map(digits).unwrap_or_default();
+            let tail = law_num.split('日').next_back().unwrap_or(law_num);
+            let (kind, number) = tail.split_once('第').unwrap_or((tail, ""));
+            let kind = if kind == "法律" {
+                "L"
+            } else if kind == "政令" {
+                "CO"
+            } else if kind.ends_with("府令") || kind.ends_with("省令") {
+                "M"
+            } else {
+                "X"
+            };
+            name.push_str(&format!("{era}{year}{kind}{}", digits(number)));
+        }
+        let numbers = kanji_numbers(article);
+        if !numbers.is_empty() {
+            name.push('_');
+            name.push_str(&numbers.join("_"));
+        }
+        return name;
     }
     format!("Art{}", article.replace(['-', '/', ':'], "_"))
 }
@@ -1130,6 +1188,10 @@ fn plan(cli: &Cli, laws: &[NotFlag], prefix: &Option<String>) -> Result<Plan> {
         let mut tops = Vec::new();
         while let Some(n) = stack.pop() {
             if matches!(n.tag.as_str(), "Article" | "AppdxTable") && n.path.is_some() {
+                tops.push(n);
+                continue;
+            }
+            if n.tag == "SupplProvision" && n.path.is_some() && !n.children.iter().any(|c| c.tag == "Article") {
                 tops.push(n);
                 continue;
             }

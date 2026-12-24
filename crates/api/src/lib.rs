@@ -316,6 +316,8 @@ pub struct DeclExport {
     pub doc: Option<String>,
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub entity: bool,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub invariant: bool,
     #[serde(default)]
     pub ir: Option<Decl>,
     #[serde(default)]

@@ -2128,6 +2128,27 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
     };
     let member = |d: &DeclExport, f: &str| export.decl(&format!("{}.«{f}»", d.name));
     let by_article = |d: &DeclExport| d.situation;
+    for d in mine.iter().filter(|d| d.invariant) {
+        let situation_first = function(d).is_some_and(|(params, ret, _)| {
+            let is_sit =
+                |p: &horei_api::Param| matches!(
+                    &p.ty,
+                    Ty::Named { name, .. }
+                    if export.decl(name).is_some_and(|x| x.situation)
+                );
+            return params.first().is_some_and(is_sit) && !params.iter().skip(1).any(is_sit) && is_truth(ret);
+        });
+        if !situation_first {
+            add(
+                "invariant-form",
+                &at(d),
+                format!(
+                    "«{}» is marked `invariant` but is not a proposition of a situation: an invariant takes the situation first, then the entities (`Ref`) and values it ranges over, and returns `Prop`, with IR.",
+                    short(&d.name)
+                ),
+            );
+        }
+    }
     let hint = |name: &str, home: Option<String>| -> String {
         let n = short(name);
         let n = match n.split_once('_') {
@@ -2169,7 +2190,7 @@ pub fn check(export: &Export, law: &LawIndex<'_>, module: &str, source: &str) ->
                 ),
             );
         }
-        if d.term.is_none() && !by_article(d) && !spanned_ctors && !duty_met {
+        if d.term.is_none() && !by_article(d) && !spanned_ctors && !duty_met && !d.invariant {
             add(
                 "term-missing",
                 &at(d),

@@ -38,6 +38,8 @@ structure DeclExport where
   entity : Bool := false
   /-- A structure marked `@[situation]`: its fields are facts about entities. -/
   situation : Bool := false
+  /-- A definition marked `@[invariant]`: a well-formedness condition of a situation. -/
+  invariant : Bool := false
   /-- For a structure: every structure it extends, transitively (their fields are copied, not its own). -/
   parents : Array String := #[]
   /-- For a structure: its own fields declared with a default value (`:= …`); an asked fact never has one. -/
@@ -182,6 +184,7 @@ def exportDecl (annotated : NameSet) (n origin : Name) :
     defines := (definesAttr.getParam? env n).getD #[],
     party := partyAttr.hasTag env n,
     entity := entityAttr.hasTag env n, situation := situationAttr.hasTag env n,
+    invariant := invariantAttr.hasTag env n,
     parents := parents, defaulted := defaulted,
     doc, deps := (deps.map (·.toString)).qsort (· < ·), kind := kindOf ci,
     ir, irError, range, source }, helpers)

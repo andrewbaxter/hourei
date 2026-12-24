@@ -52,6 +52,15 @@ mod tests {
     #[test]
     fn relative() {
         assert_eq!(paths("前条の登録", "52_61_3/1"), [(Some("52_61_2".into()), None, false)]);
+        assert_eq!(paths("附則第二条の規定", "1/1"), [(Some("附則第二条".into()), None, false)]);
+        assert_eq!(paths("第二条の二の規定", "附則第三条/1"), [(Some("附則第二条の二".into()), None, false)]);
+        assert_eq!(
+            paths("前項及び第二条の規定", "附則（令和八年七月二三日法律第六四号）第三条/2"),
+            [
+                (Some("附則（令和八年七月二三日法律第六四号）第三条/1".into()), None, false),
+                (Some("附則（令和八年七月二三日法律第六四号）第二条".into()), None, false),
+            ]
+        );
         assert_eq!(paths("前項の規定による届出", "52_61_6/2"), [(Some("52_61_6/1".into()), None, false)]);
         assert_eq!(paths("前項各号のいずれか", "52_61_7/2"), [(Some("52_61_7/1".into()), None, true)]);
         assert_eq!(paths("前三号に掲げるもののほか", "13_3/1/4"), [(Some("13_3/1/1".into()), Some("13_3/1/3".into()), false)]);
@@ -208,6 +217,7 @@ pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
         let mut law: Option<String> = Some(ctx.law_id.clone());
         let mut external = None;
         let mut explicit_law = false;
+        let mut suppl_prefix: Option<String> = None;
         if c.eat("この法律") {
             explicit_law = true;
         } else if let Some((title, id)) =
@@ -255,12 +265,13 @@ pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
                 }
             }
         } else if chars[i] == '第' && i >= 2 {
-            let i = if i >= 4 && chars[i - 2] == '附' && chars[i - 1] == '則' {
+            let suppl_here = chars[i - 2] == '附' && chars[i - 1] == '則';
+            let i = if suppl_here {
                 i - 2
             } else {
                 i
             };
-            let mut i = if chars[i - 1] == '）' {
+            let mut i = if i >= 1 && chars[i - 1] == '）' {
                 let mut depth = 0;
                 let mut k = i - 1;
                 loop {
@@ -297,6 +308,8 @@ pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
                 law = None;
                 external = Some(chars[k .. i].iter().collect());
                 explicit_law = true;
+            } else if suppl_here {
+                suppl_prefix = Some("附則".to_string());
             }
         }
         if explicit_law && chars.get(c.i) == Some(&'（') {
@@ -349,7 +362,20 @@ pub fn refs(text: &str, ctx: &Context) -> Vec<Ref> {
             }
         };
         if let Some(a) = c.article() {
-            t.article = Some(a);
+            let prefix = suppl_prefix.clone().or_else(|| {
+                if other_law {
+                    return None;
+                }
+                let m = me.article.as_deref().filter(|m| m.starts_with("附則"))?;
+                return Some(match m.find('）') {
+                    Some(k) => m[..k + "）".len()].to_string(),
+                    None => m.split('第').next().unwrap_or(m).to_string(),
+                });
+            });
+            t.article = Some(match prefix {
+                Some(p) => format!("{p}{}", crate::skeleton::article_label(&a)),
+                None => a,
+            });
             matched = true;
         } else if c.nth("章").is_some() || c.nth("節").is_some() || c.nth("款").is_some() {
             matched = true;

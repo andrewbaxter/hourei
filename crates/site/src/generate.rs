@@ -13,6 +13,10 @@ mod tests {
 <TableStruct><Table><TableRow><TableColumn><Sentence>区分</Sentence></TableColumn><TableColumn><Sentence>金額</Sentence></TableColumn></TableRow>
 <TableRow><TableColumn><Sentence>一般</Sentence></TableColumn><TableColumn><Sentence>千円</Sentence></TableColumn></TableRow></Table></TableStruct></AppdxTable>
 <AppdxStyle><AppdxStyleTitle>別紙様式第１号</AppdxStyleTitle><StyleStruct><Style><Fig src=""/></Style></StyleStruct></AppdxStyle>
+<SupplProvision><SupplProvisionLabel>附　則</SupplProvisionLabel><Article Num="1"><ArticleTitle>第一条</ArticleTitle><Paragraph Num="1"><ParagraphSentence><Sentence>施行する。</Sentence></ParagraphSentence></Paragraph></Article>
+<Article Num="2_2"><ArticleTitle>第二条の二</ArticleTitle><Paragraph Num="1"><ParagraphSentence><Sentence>経過措置。</Sentence></ParagraphSentence></Paragraph></Article></SupplProvision>
+<SupplProvision AmendLawNum="令和八年七月二三日法律第六四号" Extract="true"><SupplProvisionLabel>附　則</SupplProvisionLabel><Paragraph Num="1"><ParagraphSentence><Sentence>施行する。</Sentence></ParagraphSentence></Paragraph>
+<Paragraph Num="2"><ParagraphSentence><Sentence>なお従前の例による。</Sentence></ParagraphSentence></Paragraph></SupplProvision>
 </LawBody></Law>"#;
 
     fn find<'n>(n: &'n Node, path: &str) -> Option<&'n Node> {
@@ -45,6 +49,14 @@ mod tests {
         let style = find(&law.root, "別紙様式第１号").unwrap();
         assert_eq!(style.children[0].tag, "Fig");
         assert!(style.children[0].text.contains("PDF"));
+        let suppl = find(&law.root, "附則").unwrap();
+        assert_eq!(suppl.tag, "SupplProvision");
+        assert_eq!(suppl.status, Some(Status::None));
+        assert_eq!(find(&law.root, "附則第二条の二/1").unwrap().text, "経過措置。");
+        assert!(find(&law.root, "附則第一条").is_some());
+        let amended = find(&law.root, "附則（令和八年七月二三日法律第六四号）/2").unwrap();
+        assert_eq!(amended.text, "なお従前の例による。");
+        assert_eq!(find(&law.root, "附則（令和八年七月二三日法律第六四号）").unwrap().title.as_deref(), Some("附則（令和八年七月二三日法律第六四号）"));
     }
 }
 
@@ -77,16 +89,28 @@ struct Builder<'a> {
 }
 
 impl Builder<'_> {
-    fn build(&mut self, n: roxmltree::Node, prefix: Option<&str>, in_main: bool) -> Node {
+    fn build(&mut self, n: roxmltree::Node, prefix: Option<&str>) -> Node {
         let tag = n.tag_name().name().to_string();
         let num = n.attribute("Num").map(str::to_string);
         let citable = CITABLE.contains(&tag.as_str());
         let appendix = APPENDICES.contains(&tag.as_str());
-        let path = if appendix && in_main {
+        let path = if tag == "SupplProvision" {
+            Some(match n.attribute("AmendLawNum") {
+                Some(amend) => format!("附則（{amend}）"),
+                None => "附則".to_string(),
+            })
+        } else if appendix && prefix.is_none() {
             child_text(n, &format!("{tag}Title")).map(|t| t.chars().filter(|c| !c.is_whitespace()).collect())
-        } else if citable && in_main {
+        } else if citable {
             num.as_ref().map(|num| match prefix {
                 Some(p) if tag != "Article" => format!("{p}/{num}"),
+                Some(p) if p.starts_with("附則") => {
+                    let title: String =
+                        child_text(n, "ArticleTitle")
+                            .map(|t| t.chars().filter(|c| !c.is_whitespace()).collect())
+                            .unwrap_or_else(|| format!("第{num}条"));
+                    format!("{p}{title}")
+                },
                 _ => num.clone(),
             })
         } else {
@@ -117,7 +141,7 @@ impl Builder<'_> {
                     "MainProvision",
                     "SupplProvision",
                 ].contains(&ct) {
-                children.push(self.build(c, child_prefix, in_main));
+                children.push(self.build(c, child_prefix));
             } else if ct == "TableStruct" {
                 let rows = if appendix {
                     path.as_deref()
@@ -574,10 +598,8 @@ pub fn law_file(xml: &str, export: &Export) -> Result<(LawFile, BTreeMap<Status,
     let mut children = Vec::new();
     for c in body.children().filter(|c| c.is_element()) {
         let t = c.tag_name().name();
-        if t == "MainProvision" || APPENDICES.contains(&t) {
-            children.push(b.build(c, None, true));
-        } else if t == "SupplProvision" {
-            children.push(b.build(c, None, false));
+        if t == "MainProvision" || t == "SupplProvision" || APPENDICES.contains(&t) {
+            children.push(b.build(c, None));
         }
     }
     let root_node = Node {
