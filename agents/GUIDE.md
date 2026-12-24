@@ -39,6 +39,18 @@ Rules:
   element that the declaration implements. A declaration with no citation is
   rejected. Appendices are cited by their title (`別表第一`), a 別表's rows by
   number as shown in the task (`別表第一/3`; the heading row is 1).
+- **附則 are text and are cited like the main body.** The original
+  supplementary provisions are the article `附則`; those of an amending act
+  carry its law number: `附則（令和八年七月二三日法律第六四号）`. An article in
+  them is cited with its title, `附則第二条/1`,
+  `附則（令和八年七月二三日法律第六四号）第八十九条/1`; a 附則 that has only
+  paragraphs is cited as `附則（昭和五八年一二月二日法律第七八号）/2`. Their
+  modules are `Suppl_2`, `SupplR8L64_89`, `SupplS58L78`. 施行期日 and
+  経過措置 decide which rule applies to whom and from when, so they are
+  encoded, with their spans, like any other provision: a transitional rule is
+  a rule over the situation (the dates of the acts it names are facts), and a
+  施行期日 is a cited `Date` constant. Inside a 附則, 「第二条」 means its own
+  第二条; the main body is 「新法」「改正後の…」.
 - **Names.** Statute content is Japanese in «guillemets»: `«登録申請者»`,
   `«第一号該当»`. Field names, binders and hypothesis names too. Library names
   (`Date`, `unless'`, `notYetElapsedYears`) are English. Never invent English
@@ -333,10 +345,27 @@ Never put a person inside another value. (Background: `plan-relational.md`.)
   rule is judged at, a ratio the minister sets) is not a fact: it is a rule
   parameter. A fact must not share its name with a kind used in the same
   situation.
+- **A fact without a date is a fact at the evaluation date.** `«登録を受けている» : Ref 人 → Bool`
+  is asked as it stands when the rule is judged (the 基準日 the rule takes). A
+  fact takes a `Date` argument only where the text asks about a time other
+  than that one (「…の日において」「…の日前三十日以内に」). Do not add dates to
+  facts the text does not date.
 - **Situations compose.** A rule that needs the facts of several provisions
   takes a situation that `extends` theirs and passes the parent on
   (`w.«to登録の申請に関する事実»`). Declare each fact once, in the module of
   the provision that first needs it.
+- **Situations have invariants.** What the facts presuppose of one another is
+  stated once, as an `@[invariant]` definition over the situation and the
+  entities it ranges over:
+  `@[provision "52_61_17/1", invariant] def «取消しは登録の後» (w : «第五十二条の六十一の十七の事実») (p : Ref «民法».«人») : Prop := …`.
+  The forms check every invariant of the situation (and of the situations it
+  extends) for every entity they know of each kind, and report a violation
+  instead of a result. An invariant cites the provision whose facts it
+  constrains and needs no term; it carries no legal content, only what the
+  facts' wording presupposes (a 取消し presupposes a 登録; 役員 of A are not A).
+  It is a `Prop` with a `Decidable` instance like any rule, and may take the
+  same value parameters as the rules (a 基準日), which the forms bind from
+  the rule's own inputs.
 - **Rules take the situation and the entities they are about.**
   `def «登録拒否事由» («基準日» : Date) (w : «登録の申請に関する事実») («登録申請者» : Ref «民法».«人») : Prop`.
   Name an entity parameter by its role's term: the forms list it as a party
@@ -543,6 +572,8 @@ and shows the parse). Each finding is reported as a build problem:
   (an external term, exact in its span) points at it and does not translate
   it, and only its spans are checked. Every cited law has a pinned snapshot
   and is linted.
+- `invariant-form` — an `@[invariant]` definition takes a situation first,
+  then entities and values, and returns `Prop` with IR.
 - `reference` — where the text relies on another provision (「第二条第二十一項各号に掲げる行為」,
   「前項の規定により」, 「前項各号のいずれかに該当する」) and that provision is
   encoded, a declaration citing this element (or one placed at its paragraph or
