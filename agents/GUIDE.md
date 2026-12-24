@@ -167,7 +167,16 @@ Rules:
   (「とき」 is not content), and a constructor argument carries only identity
   data, never a `Bool` judgement (state that as a spanned fact of the entity);
   and a situation, being a bundle of facts, cites the provision holding them
-  and carries no span of its own, whatever its name. Two corollaries: a cited
+  and carries no span of its own, whatever its name. A span must carry the
+  content the declaration stands for: 「とき」「があつた」「その旨」「係る」「当該」
+  「者」 alone name nothing, so a declaration left with such a span is an
+  invented concept — most often an event's date, which is a fact of the event
+  (an `Option Date` field spanning the event's words, 「承継があつた」), or a
+  relation that should span the relation phrase. Polarity is the text's: a
+  definition named positively never spans 「…することができない」; name it as the
+  text does and let callers negate. An open-textured judgement (「必要かつ適切」,
+  「著しいおそれ」) always carries `status "open"` on the field or definition
+  that asks it. Two corollaries: a cited
   definition never takes a truth value (`Bool`/`Prop`) as a parameter, since
   that lets the caller decide what the text decides; it computes the judgement
   from the situation or asks it as a spanned fact (a `Bool` that only selects a
@@ -175,12 +184,23 @@ Rules:
   situation: where it reads several provisions' facts it takes a situation that
   `extends` theirs (field names are article-prefixed so unions never clash; a
   before/after pair is one type twice or the later type extending the earlier).
-  And where a situation would exceed the structure-field limit, split it into
-  sub-situations with the same provision and `extends` them.
+  `extends` is for facts the text needs *together*. Where the text lists
+  provisions as alternatives (a penalty's 「各号に掲げる規定」, a lead-in's 「次の
+  各号のいずれかに該当する場合」), the facts needed are those of the one
+  provision in question, not of all of them: encode the list as an inductive
+  with one constructor per listed provision, each carrying that provision's
+  situation as its single argument (identity `Ref`s may join it) and spanning
+  the item's reference wording (「第三条第一項」); the rule takes the article's
+  own situation and one value of that index. Never invent intermediate
+  situations (「…までの事実」) to fit a flattened product under the
+  structure-field limit; the limit is a sign the product is wrong.
 - **A term nothing encoded decides is a definition over one input.** For a
   delegated term, write the cited definition that reads the input and nothing
   else (`def «除外行為» (x : «行為») : Prop := x.«内閣府令で定める除外行為に該当する»`)
-  and use the definition, never the field, in rules. The forms label the input
+  and use the definition, never the field, in rules (the lint
+  `undecided-reads-many` rejects a delegated or external definition reading
+  more than one asked input: that is reasoning the text delegated elsewhere, or
+  a composite of the text's own that must lose the status). The forms label the input
   with the term, and encoding the ordinance later means replacing that one
   body. It may first call the undecided term for the case it exists in
   (`def «公開会社» (c : «会社») : Prop := «株式会社» c ∧ c.«譲渡制限のない株式を発行している»`);
@@ -207,6 +227,11 @@ Rules:
   placeholders over an input until that instrument is encoded. If the term you
   need has no placeholder yet, do not add a field for it: say so in the module
   header and stop, so the placeholder is added once, in the right module.
+  `status "external"` says the wording that defines the term is not in the
+  corpus; once the defining article is encoded and the declaration spans it (an
+  organ its law establishes, an entity its law names), the status goes. It
+  stays on a leaf whose definition lives in text still outside the corpus
+  (信託業法's 信託会社, 国籍法's requirements in its later articles).
 - **Conditions first.** In `A ∧ B`, `A → B` and `if A then … else …` put the
   condition that decides whether the rest applies (「法人である場合において」)
   first. The forms ask `A` before facts used only in the guarded calculation.
@@ -214,6 +239,18 @@ Rules:
   how the text is organised; a 項 that lists alternatives becomes a disjunction
   of the item definitions. Keep the docstring of each definition a faithful
   paraphrase of the provision, in Japanese.
+- **Plumbing.** Every declaration in a `Law` module cites a provision (the
+  build's `citationRequired` linter). The one exception is
+  `@[plumbing "why"]`: a declaration that states nothing of the law — wiring
+  that only combines two paragraphs' declarations, an index whose span another
+  declaration holds, a value domain such as a list of prefectures. It cites no
+  provision and carries no term, and the string says why no wording is behind
+  it. Plumbing is exported like a cited declaration (a form needs the value
+  domain a parameter ranges over), only without a citation. If a sentence of
+  the text says what the declaration says, it is not plumbing: cite and span
+  it. A constant naming one organ or person is `named%` (the eval checks that
+  named entities are distinct); 「Xの長は、Yとする」 is a predicate over an
+  organ (`(o : Ref …) : Prop := o = «Y»`), not a second constant for Y.
 - **Purpose clauses** (「この法律は、…を目的とする。」) are text, so they are
   encoded like any other: the purpose is one entity the law names
   (`@[provision "1/1", term "目的" …, entity] structure «目的»` and
@@ -308,6 +345,11 @@ Never put a person inside another value. (Background: `plan-relational.md`.)
   (`∃ r ∈ w.«役員» p, «役員の欠格» 基準日 (w.«自然人としての事実» r)`). An
   inductive that names an event of another provision carries the entity
   (`| «停止命令» («業者» : Ref «民法».«人») …`), not that provision's facts.
+- **Parameter order.** A rule's own judgement day (`基準日`, `判断の日` — a day
+  the text does not state) comes first, then the situation, then the entities
+  the rule is about, then the dates and lists the text states (a stated date
+  bound by the duty, a holiday list). A delegated definition keeps the order of
+  the Act declaration it fills (`defines-signature` compares them).
 - **Who does what.** When the term of a fact or definition has a statutory
   subject other than the entity it is asked of, record it:
   `term "登録を拒否した" actor "内閣総理大臣"` (asked of the applicant; the
@@ -331,10 +373,15 @@ Never put a person inside another value. (Background: `plan-relational.md`.)
 
 ## Dates, periods, duties and sanctions
 
-Periods follow the Civil Code (民法 第百四十条〜第百四十三条) unless the statute
-says otherwise: the first day is not counted when the event happens during the
-day, months and years run by the calendar, and a period ends the day before the
-応当日 (or on the last day of a month that has none).
+Periods follow the Civil Code (民法 第百三十八条〜第百四十三条) unless the statute
+says otherwise. Those articles are encoded, with their spans, in
+`Law/L129AC0000000089/Art138.lean`…`Art143.lean`: a rule that computes a
+period's end calls «民法».«期間の末日» / «期間が満了した» / «期間の満了日» (142,
+holidays) with a «日、週、月又は年によって定めた期間» value (期間, 初日,
+午前零時から始まる). The Horei helpers below are calendar arithmetic only
+(改暦ノ布告); `Period.lastDay`, `Period.endFrom`, `withinPeriod`,
+`notYetElapsedYears`, `withinDaysBefore`, `Deadline.within` and `withinRolled`
+restate 140–143 without a span and are deprecated: do not use them in new code.
 
 - `Date.addDays`, `Date.subDays`, `Date.addMonths`, `Date.addYears` (both clamp
   to the month's last day), `Date.daysInMonth`, `Date.valid`, `Date.weekday`
@@ -488,25 +535,49 @@ and shows the parse). Each finding is reported as a build problem:
 
 - `coverage` — every paragraph of the article (purpose clauses too), and every item of a paragraph
   whose rule turns on its items (「次の各号のいずれかに該当する」「当該各号に定める」),
-  is cited by some declaration.
+  is cited by some declaration (a situation's field cited there counts: a
+  paragraph that states one asked fact is encoded by that fact). Completeness (`coverage`, `text-coverage`) and
+  what the cited text demands of its encoding (`reference`, `party`,
+  `duty-form`, `obligors`, `subject`, `holiday`) are asked of a law's own
+  modules (`Law.L<lawId>.*`); a module of another law citing a provision here
+  (an external term, exact in its span) points at it and does not translate
+  it, and only its spans are checked. Every cited law has a pinned snapshot
+  and is linted.
 - `reference` — where the text relies on another provision (「第二条第二十一項各号に掲げる行為」,
   「前項の規定により」, 「前項各号のいずれかに該当する」) and that provision is
-  encoded, a declaration citing this element uses its definitions.
+  encoded, a declaration citing this element (or one placed at its paragraph or
+  article) uses what it encodes: a definition, an entity or a fact it asks.
+  Only definitions the citing module could call count (the definer's module must
+  not import this one, and every situation it needs must be in reach), so a
+  provision encoded the other way round (the cited module reads this one) is
+  not demanded twice. A reference that only names the subject matter — a
+  document's contents 「…に掲げる事項」, a disposition 「…の規定による命令」, a
+  thing 「…に規定する業務」 encoded there as an entity, a 準用 lead-in, a
+  delegation 「…で定める」, a suspicion 「…に該当する事由があると疑うに足りる」,
+  a sentence that only delegates — is exempt.
 - `subject` — a duty whose subject is a defined term (「電子決済等代行業者は、…」)
-  depends on that term's definition, so it binds only such a person.
+  depends on that term's definition, so it binds only such a person. A
+  requirement (「…でなければならない」), a computation (算定し, 算出し) or a right
+  as subject is not a duty on a person.
 - `party` — a person the text names by a defined term as counterparty,
   addressee or the one affected (「電子決済等代行業者と」「…に対し」) is checked
-  with that definition by some declaration citing the provision.
+  with that definition by some declaration citing the provision. Only terms
+  defined in the text (「X」とは…) whose definer this module could call count;
+  a term inside parentheses, after 「に係る」/「において準用する」, or describing
+  a document's contents is a mention, not a party.
 - `obligors` — a duty on several persons (「銀行及び電子決済等代行業者は」) is a
   duty for each.
 - `duty-form` — a 「…しなければならない」 provision has a cited definition
-  returning `Option (Duty …)`.
+  returning `Option (Duty …)` (a requirement — 「…でなければならない」, or
+  「…となるには、…なければならない」 stating what a status takes — is a `Prop`).
 - `embedded-person` — no structure or inductive holds a person as a value
   (a person's own `@[party]` record holding no other person may be a fact of
   that person alone).
 - `situation-only-facts` — every field of a situation is a fact of some entity
   (a function of `Ref`s), and a rule that takes a situation takes persons only
   as `Ref`, never inside another parameter.
+- `field-default` — no field has a default value (`:= …`): a field is a
+  question, and a default is an answer nobody gave. Tests set every field.
 - `term-text` — a term is a span of the cited provision (with its lead-in),
   copied exactly; its `actor` is in the article.
 - `term-missing` — every declaration, field and constructor that states
@@ -522,19 +593,27 @@ and shows the parse). Each finding is reported as a build problem:
   has the span that covers the words joining them (「又は」「及び」「場合において」).
 - `pass-through` — a definition that only restates one fact is used by some
   other declaration (or answers a delegation); otherwise it adds nothing and
-  is removed.
+  is removed. A definition whose span is the text's own sentence around the
+  fact (「Xとは、…をいう」, 「…は、…しない」) states that sentence and stays.
 - `holiday` — a filing with an authority within a number of days rolls its
-  last day off the authority's holidays (`Date.rollForward`).
+  last day off the authority's holidays (`Date.rollForward`), unless the text
+  says the days are not counted (「算入しない」).
 - `field-is-defined`, `duplicate-field`, `duplicate-definition` — a field
-  does not ask for what an existing definition decides or a plain fact an
-  existing structure already asks; a definition does not repeat another.
+  does not ask for what an existing definition decides or a plain fact a
+  situation already asks (two records of different things may ask alike); a
+  definition does not repeat another it could call (two delegated or external
+  stubs over one input are two delegations, not one definition).
 - `constant` — a `Prop` does not ignore its inputs or stand as a bare
   `True`/`False` when the text limits when it applies.
 
 The checks follow the drafting conventions and can be wrong for an unusual
-text. When one is, do not bend the encoding: add a line to the module,
-`-- lint: allow <check> <provision> <why this text is different>`, which
-silences that finding and tells reviewers why.
+text. When one is, do not bend the encoding, and do not silence the finding
+first: a class of false findings is a lint refinement (the checks above list
+the exemptions added so far). Only for a text whose reading no rule captures
+add a line to the module, `-- lint: allow <check> <provision> <why this text
+is different>`, stating the legal reason a reviewer can verify against the
+text; `unused-allow` reports an allow line that silences nothing, and the
+corpus carries about twenty.
 
 ## Capability blocks
 
